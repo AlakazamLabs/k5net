@@ -1,0 +1,45 @@
+{
+ "id": "T2-KC-04",
+ "rows": "CN19",
+ "what": "a machine that restarts is handed an old heartbeat (above its saved top, below its est) first, then the newest",
+ "definitions": [
+  "HB h1010 s1 1010 0 on",
+  "HB h1500 s1 1500 0 on",
+  "HB h2100 s1 2100 0 on",
+  "MACHINE M s1 saved 1000 1000"
+ ],
+ "events": [
+  "GIVE h1010",
+  "TICKS 1000",
+  "RESTART",
+  "GIVE h1500",
+  "GIVE h2100"
+ ],
+ "trace": [
+  "GIVE M h1010",
+  "> ACCEPT M h1010",
+  "> TIME M 1010 1010",
+  "> LEASE M yes",
+  "# 1000 TICK lines (one a second), each followed by its > lines; after the last:",
+  "> TIME M 1010 2010",
+  "> LEASE M yes",
+  "RESTART M",
+  "> TIME M 1010 1970",
+  "> LEASE M no",
+  "GIVE M h1500",
+  "> ACCEPT M h1500",
+  "> TIME M 1500 1970",
+  "> LEASE M yes",
+  "GIVE M h2100",
+  "> ACCEPT M h2100",
+  "> TIME M 2100 2100",
+  "> LEASE M yes"
+ ],
+ "at the end": {
+  "top": 2100,
+  "est": 2100,
+  "time_epoch": 0,
+  "active signer key": "s1",
+  "lease holds": true
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "id": "T2-KC-10",
+ "rows": "section 6.5, CV5",
+ "what": "a re-root with `lower`: est is set to its time, whatever it was",
+ "definitions": [
+  "RR r2 9 50000 1 s2",
+  "HB h50001 s2 50001 9 on",
+  "MACHINE M s1 saved 100000 100000"
+ ],
+ "events": [
+  "GIVE r2",
+  "GIVE h50001"
+ ],
+ "trace": [
+  "GIVE M r2",
+  "> APPLY M r2",
+  "> TIME M 50000 50000",
+  "> LEASE M no",
+  "GIVE M h50001",
+  "> ACCEPT M h50001",
+  "> TIME M 50001 50001",
+  "> LEASE M yes"
+ ],
+ "at the end": {
+  "top": 50001,
+  "est": 50001,
+  "time_epoch": 9,
+  "active signer key": "s2",
+  "lease holds": true
+ }
+}

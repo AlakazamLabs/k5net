@@ -1,0 +1,44 @@
+{
+ "id": "T2-KH-11",
+ "rows": "CN139 (drafts 59, 60 and 65)",
+ "what": "the machine holds a re-root for a brand-new signer key; the hub names its two approving keys as objected, and no objection has reached the machine: not whole. When the objection comes, the re-root is dropped",
+ "note": "rewritten for draft 65",
+ "definitions": [
+  "HUBLIST h1",
+  "PARTY m1 b0 -",
+  "PARTY h1 b0 -",
+  "HELD m1 sn t1,t2 new over",
+  "HUBHAS h1 obj sn t1,t2"
+ ],
+ "events": [
+  "ASK h1",
+  "RECV m1 h1 ASK 1",
+  "RECV h1 m1 END",
+  "RECV h1 m1 OBJ"
+ ],
+ "trace": [
+  "> SEND m1 h1 ASK 1",
+  "RECV h1 m1 ASK 1",
+  "> SEND h1 m1 OBJ sn t1,t2 b0",
+  "> SEND h1 m1 HEAD",
+  "> SEND h1 m1 END 1 b0 - t1,t2 -",
+  "RECV m1 h1 END 1 b0 - t1,t2 -",
+  "> SEND m1 h1 ASK 2",
+  "RECV m1 h1 OBJ sn t1,t2 b0",
+  "> OBJECTED m1 t1",
+  "> OBJECTED m1 t2",
+  "> DROP m1 sn"
+ ],
+ "at the end": {
+  "m1": {
+   "applied": null,
+   "holds (held re-roots)": [],
+   "vetoed in force": [],
+   "objected keys": [
+    "t1",
+    "t2"
+   ],
+   "answers counted (hub, nonce)": []
+  }
+ }
+}

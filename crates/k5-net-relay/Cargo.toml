@@ -1,0 +1,32 @@
+[package]
+name = "k5-net-relay"
+description = "The k5net relay: the envelope, the relay frames, relayed-source names, a hub's path table and forwarding rule with its limits, and a member's path sets."
+# Published as 0.0.x until the protocol has had an outside review.
+version = "0.0.1"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage = "https://github.com/AlakazamLabs/k5net/tree/main/crates/k5-net-relay"
+documentation = "https://docs.rs/k5-net-relay"
+readme = "README.md"
+keywords = ["k5net", "relay", "forwarding", "hub"]
+categories = ["network-programming"]
+include.workspace = true
+# Not released yet. Releases are made only by the release owner.
+publish = false
+
+[lib]
+name = "k5net_relay"
+path = "src/lib.rs"
+
+[dependencies]
+# HASH for the names of relayed sources (§5). No provider is chosen here.
+k5-p-crypto = { path = "../k5-p-crypto", version = "0.0.1" }
+
+[dev-dependencies]
+# The tests compute names with the development provider.
+k5-p-crypto = { path = "../k5-p-crypto", version = "0.0.1", features = ["dev-provider"] }
+
+[lints]
+workspace = true

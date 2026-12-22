@@ -1,0 +1,17 @@
+#!/bin/sh
+# A stand-in for `journalctl -u k5net.service -n N --no-pager`, for the install tests only:
+# the end of the stand-in systemctl's log of the daemon.
+set -eu
+R="${K5NET_TEST_ROOT:?the stand-in journalctl runs only under K5NET_TEST_ROOT}"
+n=30
+while [ $# -gt 0 ]; do
+    case "$1" in
+    -n) n="$2"; shift 2 ;;
+    *) shift ;;
+    esac
+done
+if [ -f "$R.stub/journal" ]; then
+    tail -n "$n" "$R.stub/journal"
+else
+    echo "-- No entries --"
+fi

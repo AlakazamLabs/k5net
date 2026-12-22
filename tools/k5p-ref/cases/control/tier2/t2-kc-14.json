@@ -1,0 +1,46 @@
+{
+ "id": "T2-KC-14",
+ "rows": "CN127",
+ "what": "three hubs, the signer silent; a machine that has just started is handed the heartbeat it holds: by one hub (nothing), by a second (re-armed: est gains 60), by the third and the first again (nothing); a restart shows the 60 is on disk",
+ "note": "control draft 53, §6.3 rule 7. The spec's numbers; nothing is scaled. `HUBGIVE <heartbeat> <hub>`: that hub of the machine's list hands it the heartbeat on its session; `GIVE`: it comes any other way",
+ "definitions": [
+  "HUBS 3",
+  "HB h1000 s1 1000 0 on",
+  "MACHINE M s1 saved 1000 1000"
+ ],
+ "events": [
+  "HUBGIVE h1000 ha",
+  "HUBGIVE h1000 hb",
+  "HUBGIVE h1000 hc",
+  "HUBGIVE h1000 ha",
+  "RESTART"
+ ],
+ "trace": [
+  "HUBGIVE M h1000 ha",
+  "> REFUSE M h1000",
+  "> TIME M 1000 1000",
+  "> LEASE M no",
+  "HUBGIVE M h1000 hb",
+  "> REARM M h1000",
+  "> TIME M 1000 1060",
+  "> LEASE M yes",
+  "HUBGIVE M h1000 hc",
+  "> REFUSE M h1000",
+  "> TIME M 1000 1060",
+  "> LEASE M yes",
+  "HUBGIVE M h1000 ha",
+  "> REFUSE M h1000",
+  "> TIME M 1000 1060",
+  "> LEASE M yes",
+  "RESTART M",
+  "> TIME M 1000 1060",
+  "> LEASE M no"
+ ],
+ "at the end": {
+  "top": 1000,
+  "est": 1060,
+  "time_epoch": 0,
+  "active signer key": "s1",
+  "lease holds": false
+ }
+}

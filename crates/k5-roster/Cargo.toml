@@ -1,0 +1,55 @@
+[package]
+name = "k5-roster"
+description = "One k5net machine's roster log: what it does with each control-plane object it is given. No I/O and no clock of its own."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage = "https://github.com/AlakazamLabs/k5net/tree/main/crates/k5-roster"
+documentation = "https://docs.rs/k5-roster"
+readme = "README.md"
+keywords = ["k5net", "control", "roster", "log"]
+categories = ["network-programming", "cryptography"]
+include.workspace = true
+# Not released yet. Releases are made only by the release owner.
+publish = false
+
+[lib]
+name = "k5roster"
+path = "src/lib.rs"
+
+[features]
+default = []
+# Test only: builds tests/limits_long.rs, which makes and judges 5,000 signed entries.
+# Unoptimized that takes minutes, so scripts/check.sh runs it in the `fuzz` profile
+# (optimized, with debug assertions and overflow checks on). It changes nothing in the
+# library.
+long-tests = []
+
+[[test]]
+name = "limits_long"
+path = "tests/limits_long.rs"
+required-features = ["long-tests"]
+
+[dependencies]
+k5-control = { path = "../k5-control", version = "0.0.0" }
+k5-p-crypto = { path = "../k5-p-crypto", version = "0.0.1" }
+
+[dev-dependencies]
+k5-p-crypto = { path = "../k5-p-crypto", version = "0.0.1", features = ["dev-provider"] }
+# Everything below is for the test harness (tests/judge/), which BUILDS the objects of
+# the vector cases with fixed TEST keys. None of it is in what ships.
+# The cases' Ed25519 tokens.
+ed25519-dalek = { version = "=3.0.0", default-features = false }
+# The cases' P-256 token (tokC): ECDSA signing by RFC 6979. Allowed by the Kessel
+# release review for this harness only; scripts/check.sh proves p256's `ecdsa` feature is off in
+# every shipped feature graph.
+p256 = { version = "=0.14.0", default-features = false, features = ["arithmetic", "ecdsa"] }
+# The second verifier: every signature the harness makes is also verified by AWS-LC.
+aws-lc-rs = { version = "=1.19.0", default-features = false, features = ["aws-lc-sys"] }
+# BLAKE2b with a 4-byte output: the `hash` of a log case's STATE line (vectors/control/README.md).
+blake2 = { version = "0.11.0", default-features = false }
+
+[lints]
+workspace = true

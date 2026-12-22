@@ -1,0 +1,53 @@
+{
+ "id": "T2-KD-18",
+ "rows": "CN12, CN42",
+ "what": "a pass whose holder is suspended here (refused); a pass of the last re-root's epoch honoured, and ended by the next re-root; a pass of the earlier epoch after it (refused)",
+ "definitions": [
+  "ROOT e1 0 - tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 -",
+  "RULE bravo charlie",
+  "ROOT r1 5 e1 tokA,tokB alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 tokA,tokB",
+  "NOTICE nb bravo 0 tokA",
+  "PASS pb 0 bravo tokA,tokB charlie 3600",
+  "PASS pa 0 alpha tokA,tokB charlie 3600",
+  "PASS pa2 0 alpha tokA,tokB charlie 60",
+  "MACHINE charlie e1"
+ ],
+ "events": [
+  "GIVE nb s1",
+  "GIVE pb bravo",
+  "GIVE pa alpha",
+  "GIVE r1 s1",
+  "GIVE pa2 alpha"
+ ],
+ "trace": [
+  "GIVE charlie nb s1",
+  "> ACT charlie nb",
+  "> PASSON charlie nb",
+  "> OUT charlie bravo",
+  "GIVE charlie pb bravo",
+  "> REFUSE charlie pb",
+  "> OUT charlie bravo",
+  "GIVE charlie pa alpha",
+  "> PASSED charlie pa",
+  "> OUT charlie bravo",
+  "GIVE charlie r1 s1",
+  "> APPLY charlie r1",
+  "> PASSEND charlie pa",
+  "> OUT charlie bravo",
+  "GIVE charlie pa2 alpha",
+  "> REFUSE charlie pa2",
+  "> OUT charlie bravo"
+ ],
+ "at the end": {
+  "last re-root": "r1",
+  "entries since": [],
+  "in force": [
+   "nb"
+  ],
+  "kept": [],
+  "admits nothing from": [
+   "bravo"
+  ],
+  "passes honoured": []
+ }
+}

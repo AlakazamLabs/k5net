@@ -1,0 +1,83 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/k5-p",
+    "crates/k5-p-crypto",
+    "crates/k5-net-path",
+    "crates/k5-net-io",
+    "crates/k5-control",
+    "crates/k5-enclave",
+    "crates/k5-roster",
+    "crates/k5-signer",
+    "crates/k5-node",
+    "crates/k5-net-ctl",
+    "crates/k5-net-relay",
+    "crates/k5-net-client",
+    "crates/k5-net-stream",
+    "crates/k5-net-traffic",
+    "crates/k5-net",
+    "fuzz",
+    "bench/cipher",
+    "spikes/linux-tun",
+    "spikes/quinn-keys",
+]
+
+# Shared by the crates under crates/. The bench and spikes set their own.
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/AlakazamLabs/k5net"
+include = [
+    "src/**",
+    "Cargo.toml",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE-MIT",
+    "LICENSE-APACHE",
+]
+
+# Opted into by the crates under crates/ only.
+[workspace.lints.rust]
+missing_docs = "warn"
+# k5-p-crypto's test cfg (its lib.rs, "A cfg for tests"): set only by scripts/check.sh.
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(k5p_crypto_test_provider, values(none(), "ring", "aws-lc"))'] }
+
+[workspace.lints.clippy]
+undocumented_unsafe_blocks = "deny"
+
+# The fuzz targets (fuzz/): fast, with the checks a fuzzer wants kept on.
+[profile.fuzz]
+inherits = "release"
+lto = false
+codegen-units = 16
+overflow-checks = true
+debug-assertions = true
+debug = 1
+
+# The host tests that measure (crates/k5-net/FIRST-LIGHT.md): release optimizations, with
+# debug assertions on, which k5-net's development feature for static peers requires.
+[profile.host-test]
+inherits = "release"
+debug-assertions = true
+overflow-checks = false
+lto = false
+codegen-units = 16
+
+# The data loop's benchmark harness (crates/k5-net/tests/bench_loop.rs): the release
+# profile (fat LTO, one codegen unit) with debug assertions off in every crate but k5-net,
+# whose development feature for static peers requires them.
+[profile.bench-loop]
+inherits = "release"
+debug-assertions = false
+overflow-checks = false
+
+[profile.bench-loop.package.k5-net]
+debug-assertions = true
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+debug = false

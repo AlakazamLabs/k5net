@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Merged into the bundle's Info.plist by Tauri (K2 keeps its usage strings here,
+	     src-tauri/Info.plist at v0.46.19). k5net's app asks for no device, so it has no
+	     usage string; it states that it needs no network of its own: it reads one local
+	     socket. -->
+	<key>NSHumanReadableCopyright</key>
+	<string>k5net, MIT OR Apache-2.0</string>
+</dict>
+</plist>

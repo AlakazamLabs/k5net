@@ -1,0 +1,42 @@
+{
+ "id": "T2-KS-07",
+ "rows": "CN24, CN91, section 5.2",
+ "what": "the same with only the far-ahead report and the third hub's: the time moves to the third hub's candidate, the lowest; a report whose heartbeat another key signed gives no candidate; one report of three moves nothing",
+ "note": "h2's candidate is 990 + 604,800 (the cap); h3's is 1200",
+ "definitions": [
+  "HUB h1 behind",
+  "HUB h2 behind",
+  "HUB h3 behind",
+  "NHUBS 3",
+  "SIGNER p0 1000 s1",
+  "REPORTDEF h1 s0 990 5000",
+  "REPORTDEF h2 s1 990 9000000",
+  "REPORTDEF h3 s1 990 1200"
+ ],
+ "events": [
+  "START clean",
+  "REPORT h2",
+  "EVAL",
+  "REPORT h1",
+  "EVAL",
+  "REPORT h3",
+  "EVAL"
+ ],
+ "trace": [
+  "START clean",
+  "REPORT h2",
+  "EVAL",
+  "REPORT h1",
+  "EVAL",
+  "REPORT h3",
+  "EVAL",
+  "> TIMESET 1200"
+ ],
+ "at the end": {
+  "head": "p0",
+  "signer time": 1200,
+  "caught up": false,
+  "holds (held re-roots)": [],
+  "hubs ignored": []
+ }
+}

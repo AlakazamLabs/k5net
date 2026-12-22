@@ -1,0 +1,89 @@
+{
+ "case": "T2-KD-01",
+ "rows": "CN14",
+ "what": "a notice signed by a key not in the admin list; a one-token notice against a hub and against the signer's machine; a two-token one against the hub",
+ "world": "CV2's e0 and e1 (tier 1)",
+ "README faults (states \u00a73 calls malformed)": [],
+ "network_id": "145db59a490341902dd01d5e39200ccd8479e293d11bf90b9be67a6aff33f0a9",
+ "e1": "af2a77410a2ae37a35c6f333998af46ef1150ba1e3dd46e55593d8f5f0e278db",
+ "objects": {
+  "nq": {
+   "kind": "notice",
+   "length": 165,
+   "bytes": "1101145db59a490341902dd01d5e39200ccd8479e293d11bf90b9be67a6aff33f0a9fe63a3f3acc3e53ffa89604527098cece42e74edb01b42e900000000000000000101fa4834147f6e690c3693eff61336046403cd8ae2a14f31b3c407358569239565002a14ab1a5a7b7d2d730905b31361f5e497df129e4c615c7429df5ceac5b198de44fe0be132f23c4322c73a196d5d4559f5e94e373c20f72466cd2b228894860b",
+   "notice_id": "fe63a3f3acc3e53f",
+   "digest": "1da4df6109eaef3ad18f96b645fd6376dea1a3ef240fec7f7e455144e670ff89",
+   "notice": "1101145db59a490341902dd01d5e39200ccd8479e293d11bf90b9be67a6aff33f0a9fe63a3f3acc3e53ffa89604527098cece42e74edb01b42e900000000000000000101fa4834147f6e690c3693eff61336046403cd8ae2a14f31b3c407358569239565002a14ab1a5a7b7d2d730905b31361f5e497df129e4c615c7429df5ceac5b198de44fe0be132f23c4322c73a196d5d4559f5e94e373c20f72466cd2b228894860b"
+  },
+  "nh": {
+   "kind": "notice",
+   "length": 165,
+   "bytes": "1101145db59a490341902dd01d5e39200ccd8479e293d11bf90b9be67a6aff33f0a9e5e6b891dc37a688cdae378fc5d42ff072660d6789f2a72f00000000000000000102032464a2f8813e007299b9c0beef9c8d6d8d17470b32bba0329c145f0cfc60b6837d5ff88201fb6c876345b18f5fe0484a4a7092bc951ac5809939837eb5f82d276000390fd427789ff1759d222733619933f3263de1ac1eaa85cd784f643d4db3",
+   "notice_id": "e5e6b891dc37a688",
+   "digest": "44b8c1f4f22fadcfa2244200d403bbf0c7c32c706ed61464ba269a7e2f0865ee",
+   "notice": "1101145db59a490341902dd01d5e39200ccd8479e293d11bf90b9be67a6aff33f0a9e5e6b891dc37a688cdae378fc5d42ff072660d6789f2a72f00000000000000000102032464a2f8813e007299b9c0beef9c8d6d8d17470b32bba0329c145f0cfc60b6837d5ff88201fb6c876345b18f5fe0484a4a7092bc951ac5809939837eb5f82d276000390fd427789ff1759d222733619933f3263de1ac1eaa85cd784f643d4db3"
+  },
+  "ns": {
+   "kind": "notice",
+   "length": 165,
+   "bytes": "1101145db59a490341902dd01d5e39200ccd8479e293d11bf90b9be67a6aff33f0a93860b13ad9189fd1b3ce4aa9dc603658aba098e98901118a00000000000000000102032464a2f8813e007299b9c0beef9c8d6d8d17470b32bba0329c145f0cfc60b6835a8dbbf2f26eea9572a789fda19c18f1cae10707994f5c5c0f7ee049e81c5f984f523ebd0e60f750c62632c734db26c3f44ce93d85cd2dc9ca0e8039a07836cd",
+   "notice_id": "3860b13ad9189fd1",
+   "digest": "8200c3273115bc33e1ad0992c89847ec1f2429918d516becf50473baee688862",
+   "notice": "1101145db59a490341902dd01d5e39200ccd8479e293d11bf90b9be67a6aff33f0a93860b13ad9189fd1b3ce4aa9dc603658aba098e98901118a00000000000000000102032464a2f8813e007299b9c0beef9c8d6d8d17470b32bba0329c145f0cfc60b6835a8dbbf2f26eea9572a789fda19c18f1cae10707994f5c5c0f7ee049e81c5f984f523ebd0e60f750c62632c734db26c3f44ce93d85cd2dc9ca0e8039a07836cd"
+  },
+  "nh2": {
+   "kind": "notice",
+   "length": 263,
+   "bytes": "1101145db59a490341902dd01d5e39200ccd8479e293d11bf90b9be67a6aff33f0a9be8de153572a0697cdae378fc5d42ff072660d6789f2a72f00000000000000000201884b8857f4eaa1613c61504db34d4beaf346517a0e31de3cddd4d9b4201d9d0b000b22d6d2f37b2b645afe5469b7c60e3354d6c8523cef9f6df6b9029c45b2da95b046f1e5bad14ef3c33a053a7eee2033e965259c2584d433980cce56bb0c940102032464a2f8813e007299b9c0beef9c8d6d8d17470b32bba0329c145f0cfc60b68384d7a90c8219ddaacb36d68cdc78ce26e161b9895cc0bdaaf66c05aeed0aec5a2408c07a3e12005c90dc14290b2ceeebd2acb4ed318d3e64913a44eda513e0ae",
+   "notice_id": "be8de153572a0697",
+   "digest": "75a04246b419128d6f6761a473b75a7adcfd8d66306aab0c376a9a6e473a5c1a",
+   "notice": "1101145db59a490341902dd01d5e39200ccd8479e293d11bf90b9be67a6aff33f0a9be8de153572a0697cdae378fc5d42ff072660d6789f2a72f00000000000000000201884b8857f4eaa1613c61504db34d4beaf346517a0e31de3cddd4d9b4201d9d0b000b22d6d2f37b2b645afe5469b7c60e3354d6c8523cef9f6df6b9029c45b2da95b046f1e5bad14ef3c33a053a7eee2033e965259c2584d433980cce56bb0c940102032464a2f8813e007299b9c0beef9c8d6d8d17470b32bba0329c145f0cfc60b68384d7a90c8219ddaacb36d68cdc78ce26e161b9895cc0bdaaf66c05aeed0aec5a2408c07a3e12005c90dc14290b2ceeebd2acb4ed318d3e64913a44eda513e0ae"
+  }
+ },
+ "log": [
+  "GIVE charlie nq s1",
+  "> REFUSE charlie nq",
+  "> OUT charlie -",
+  "GIVE charlie nh s1",
+  "> REFUSE charlie nh",
+  "> OUT charlie -",
+  "GIVE charlie ns s1",
+  "> REFUSE charlie ns",
+  "> OUT charlie -",
+  "GIVE charlie nh2 s1",
+  "> ACT charlie nh2",
+  "> PASSON charlie nh2",
+  "> OUT charlie hub"
+ ],
+ "at the end": {
+  "last re-root": "e1",
+  "entries since": [],
+  "in force": [
+   "nh2"
+  ],
+  "kept": [],
+  "admits nothing from": [
+   "hub"
+  ],
+  "passes honoured": []
+ },
+ "why (not part of the log)": [
+  {
+   "line": 2,
+   "object": "nq",
+   "reason": "\u00a77: an approving key is not a token of the admin list"
+  },
+  {
+   "line": 5,
+   "object": "nh",
+   "reason": "\u00a77: too few approvals for the target"
+  },
+  {
+   "line": 8,
+   "object": "ns",
+   "reason": "\u00a77: too few approvals for the target"
+  }
+ ],
+ "trace agrees": true,
+ "at the end agrees": true
+}

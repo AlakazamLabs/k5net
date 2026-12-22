@@ -1,0 +1,40 @@
+{
+ "id": "T2-KD-02",
+ "rows": "CN14",
+ "what": "a second notice for a machine already suspended",
+ "definitions": [
+  "ROOT e1 0 - tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 -",
+  "NOTICE n1 bravo 0 tokC",
+  "NOTICE n2 bravo 0 tokA",
+  "MACHINE charlie e1"
+ ],
+ "events": [
+  "GIVE n1 s1",
+  "GIVE n2 s1",
+  "GIVE n1 s1"
+ ],
+ "trace": [
+  "GIVE charlie n1 s1",
+  "> ACT charlie n1",
+  "> PASSON charlie n1",
+  "> OUT charlie bravo",
+  "GIVE charlie n2 s1",
+  "> REFUSE charlie n2",
+  "> OUT charlie bravo",
+  "GIVE charlie n1 s1",
+  "> REFUSE charlie n1",
+  "> OUT charlie bravo"
+ ],
+ "at the end": {
+  "last re-root": "e1",
+  "entries since": [],
+  "in force": [
+   "n1"
+  ],
+  "kept": [],
+  "admits nothing from": [
+   "bravo"
+  ],
+  "passes honoured": []
+ }
+}

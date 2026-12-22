@@ -1,0 +1,44 @@
+{
+ "id": "T2-KD-11",
+ "rows": "CN89",
+ "what": "two kept notices against one machine, made good by one re-root: the one with the lower notice_id is in force, the other is dropped as a repeat",
+ "note": "the notice_id of n-61 is the byte 61 repeated, of n-62 the byte 62: the order of the two ids is what the case is about",
+ "definitions": [
+  "ROOT e1 0 - tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 -",
+  "ROOT r1 5 e1 tokA,tokB alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 tokA,tokB",
+  "NOTICE n-61 bravo 5 tokA",
+  "NOTICE n-62 bravo 5 tokB",
+  "MACHINE charlie e1"
+ ],
+ "events": [
+  "GIVE n-62 s1",
+  "GIVE n-61 s2",
+  "GIVE r1 s1"
+ ],
+ "trace": [
+  "GIVE charlie n-62 s1",
+  "> KEEP charlie n-62",
+  "> OUT charlie -",
+  "GIVE charlie n-61 s2",
+  "> KEEP charlie n-61",
+  "> OUT charlie -",
+  "GIVE charlie r1 s1",
+  "> APPLY charlie r1",
+  "> ACT charlie n-61",
+  "> PASSON charlie n-61",
+  "> DROPKEPT charlie n-62",
+  "> OUT charlie bravo"
+ ],
+ "at the end": {
+  "last re-root": "r1",
+  "entries since": [],
+  "in force": [
+   "n-61"
+  ],
+  "kept": [],
+  "admits nothing from": [
+   "bravo"
+  ],
+  "passes honoured": []
+ }
+}

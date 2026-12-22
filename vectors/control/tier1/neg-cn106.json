@@ -1,0 +1,21 @@
+{
+ "id": "NEG-CN106",
+ "rows": "CN106",
+ "from": "tier 1 kind: bytes. From the spec's text; no model part judges this case. The case names the object to build and the one thing wrong with it; the reference builds the bytes and reports its verdict. A disagreement is a question about the spec first",
+ "spec": "3.1",
+ "world": "the network after CV2's e1 (tier1/cv2.json); the machine under test holds that chain",
+ "what": "a v4 network that is not a network",
+ "variants": [
+  {
+   "n": 1,
+   "build": "a two-token re-root on e1 (tokA and tokB, signer_active co-signs, time 1000, base_epoch 0) whose state is e1's with one thing changed: v4_net is 198.18.0.1 with v4_len 24 (every member's v4 is still inside 198.18.0.0/24)",
+   "expect": "malformed: rejected; the head and the state do not change"
+  },
+  {
+   "n": 2,
+   "build": "a two-token re-root on e1 (tokA and tokB, signer_active co-signs, time 1000, base_epoch 0) whose state is e1's with one thing changed: v4_len is 33",
+   "expect": "malformed: rejected; the head and the state do not change"
+  }
+ ],
+ "open": []
+}

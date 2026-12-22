@@ -1,0 +1,29 @@
+{
+ "id": "T2-KA-01",
+ "rows": "section 2.4, C1",
+ "what": "a chain of three entries delivered in order: each becomes the head; the state after each",
+ "definitions": [
+  "DEF e0 - 0 birth:alpha=ka,bravo=kb,charlie=kc ok",
+  "DEF e1 e0 1 remove:charlie ok",
+  "DEF e2 e1 2 add:delta=kd ok",
+  "DEF e3 e2 3 bind:alpha=ka2 ok",
+  "BASE m1 e0",
+  "START m1 e0"
+ ],
+ "events": [
+  "DELIVER m1 e1",
+  "DELIVER m1 e2",
+  "DELIVER m1 e3"
+ ],
+ "trace": [
+  "DELIVER m1 e1",
+  "> ACCEPT m1 e1",
+  "> STATE m1 e1 20361413 0 alpha,bravo",
+  "DELIVER m1 e2",
+  "> ACCEPT m1 e2",
+  "> STATE m1 e2 07f1d864 0 alpha,bravo,delta",
+  "DELIVER m1 e3",
+  "> ACCEPT m1 e3",
+  "> STATE m1 e3 30b7a960 0 alpha,bravo,delta"
+ ]
+}

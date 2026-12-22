@@ -1,0 +1,61 @@
+{
+ "record": "k1-keepalives",
+ "spec rows": [
+  "PA6.3 (\u00a76: which paths need keepalives; 25 s)",
+  "PA6.4, PA6.5 (\u00a76: traffic is an IP packet in the last 60 s; with none, nothing is sent)",
+  "PA6.7 (\u00a76: a hub session always counts as having traffic for keepalives, a control-only one too)"
+ ],
+ "what": "a pair session with IP traffic until 100 s (a packet every 10 s), on three paths: direct with no NAT, direct behind a NAT, relayed; and a control-only session with a hub",
+ "required": "keepalives every 25 s of silence on the NAT and relayed paths while the pair has traffic (to 160 s: the last at 150 s), none on the direct path with no NAT; the hub session's path every 25 s throughout",
+ "keepalives at (ms)": {
+  "d-lan": [],
+  "d-nat": [
+   25000,
+   50000,
+   75000,
+   100000,
+   125000,
+   150000
+  ],
+  "r1": [
+   25000,
+   50000,
+   75000,
+   100000,
+   125000,
+   150000
+  ],
+  "hub": [
+   25000,
+   50000,
+   75000,
+   100000,
+   125000,
+   150000,
+   175000,
+   200000
+  ]
+ },
+ "lines": [
+  "  25000 > KEEPALIVE d-nat (direct, observed not one of its interface addresses: a NAT may be there)",
+  "  25000 > KEEPALIVE r1 (relayed)",
+  "  25000 > KEEPALIVE hub (the path of a control-only session with a hub)",
+  "  50000 > KEEPALIVE d-nat (direct, observed not one of its interface addresses: a NAT may be there)",
+  "  50000 > KEEPALIVE r1 (relayed)",
+  "  50000 > KEEPALIVE hub (the path of a control-only session with a hub)",
+  "  75000 > KEEPALIVE d-nat (direct, observed not one of its interface addresses: a NAT may be there)",
+  "  75000 > KEEPALIVE r1 (relayed)",
+  "  75000 > KEEPALIVE hub (the path of a control-only session with a hub)",
+  " 100000 > KEEPALIVE d-nat (direct, observed not one of its interface addresses: a NAT may be there)",
+  " 100000 > KEEPALIVE r1 (relayed)",
+  " 100000 > KEEPALIVE hub (the path of a control-only session with a hub)",
+  " 125000 > KEEPALIVE d-nat (direct, observed not one of its interface addresses: a NAT may be there)",
+  " 125000 > KEEPALIVE r1 (relayed)",
+  " 125000 > KEEPALIVE hub (the path of a control-only session with a hub)",
+  " 150000 > KEEPALIVE d-nat (direct, observed not one of its interface addresses: a NAT may be there)",
+  " 150000 > KEEPALIVE r1 (relayed)",
+  " 150000 > KEEPALIVE hub (the path of a control-only session with a hub)",
+  " 175000 > KEEPALIVE hub (the path of a control-only session with a hub)",
+  " 200000 > KEEPALIVE hub (the path of a control-only session with a hub)"
+ ]
+}

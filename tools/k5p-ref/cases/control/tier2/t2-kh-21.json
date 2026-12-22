@@ -1,0 +1,41 @@
+{
+ "id": "T2-KH-21",
+ "rows": "CN148 (draft 65)",
+ "what": "the hub's objection marks the key of a re-root the machine holds under a ONE-token hold: an objection stops only the brand-new-signer form, the named key binds nothing, and the re-root is applied",
+ "definitions": [
+  "HUBLIST h1",
+  "PARTY m1 b0 -",
+  "PARTY h1 b0 -",
+  "HELD m1 ht t3 one over",
+  "HUBHAS h1 obj x1 t3,t4"
+ ],
+ "events": [
+  "ASK h1",
+  "RECV m1 h1 ASK 1",
+  "RECV h1 m1 END"
+ ],
+ "trace": [
+  "> SEND m1 h1 ASK 1",
+  "RECV h1 m1 ASK 1",
+  "> SEND h1 m1 OBJ x1 t3,t4 b0",
+  "> SEND h1 m1 HEAD",
+  "> SEND h1 m1 END 1 b0 - t3,t4 -",
+  "RECV m1 h1 END 1 b0 - t3,t4 -",
+  "> WHOLE m1 h1 1",
+  "> APPLY m1 ht"
+ ],
+ "at the end": {
+  "m1": {
+   "applied": "ht",
+   "holds (held re-roots)": [],
+   "vetoed in force": [],
+   "objected keys": [],
+   "answers counted (hub, nonce)": [
+    [
+     "h1",
+     1
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "id": "S6-RULES-IN-WORDS",
+ "spec": "\u00a76: the rules that apply to this machine, in words, from the working state",
+ "what": "\u00a78's world: each member's",
+ "rules in words": {
+  "A": [
+   "R1: this machine may open TCP port 22 to any member",
+   "R1: Any member of role 1 may open TCP port 22 to this machine",
+   "R3: this machine may open ICMP echo to any member",
+   "R3: Any member of role 1 may open ICMP echo to this machine",
+   "R4: this machine may open UDP ports 5000-5010 to member B"
+  ],
+  "B": [
+   "R1: Any member of role 1 may open TCP port 22 to this machine",
+   "R2: Any member of role 4 may open TCP port 443 to this machine",
+   "R3: Any member of role 1 may open ICMP echo to this machine",
+   "R4: Member A may open UDP ports 5000-5010 to this machine",
+   "R5: Any member of role 4 may open TCP and UDP port 8443 to this machine"
+  ],
+  "C": [
+   "R1: Any member of role 1 may open TCP port 22 to this machine",
+   "R2: this machine may open TCP port 443 to any member of role 2",
+   "R3: Any member of role 1 may open ICMP echo to this machine",
+   "R5: this machine may open TCP and UDP port 8443 to any member of role 2"
+  ],
+  "D": [],
+  "E": [
+   "R1: Any member of role 1 may open TCP port 22 to this machine",
+   "R3: Any member of role 1 may open ICMP echo to this machine"
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+[package]
+name = "k5-net-client"
+description = "The library an application uses to talk to the local k5net daemon."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage = "https://github.com/AlakazamLabs/k5net/tree/main/crates/k5-net-client"
+documentation = "https://docs.rs/k5-net-client"
+readme = "README.md"
+keywords = ["k5net", "client", "daemon", "ipc"]
+categories = ["network-programming"]
+include.workspace = true
+# Not released yet. Releases are made only by the release owner.
+publish = false
+
+[lib]
+name = "k5net_client"
+path = "src/lib.rs"
+
+[lints]
+workspace = true

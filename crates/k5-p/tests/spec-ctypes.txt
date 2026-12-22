@@ -1,0 +1,46 @@
+# Every control-frame ctype the specifications define, one per line: the value,
+# the frame's name, and every place that defines it. Written by
+# crates/k5-p/tests/spec_ctypes.py from spec/; do not edit by hand.
+0x01	PK1	K5P §8.2
+0x02	PK2	K5P §8.2
+0x03	PK3	K5P §8.2
+0x04	PK_REQ	K5P §8.2
+0x05	PK_ACK	K5P §8.2
+0x06	PK_PING	K5P §8.2
+0x10	HEAD	control §8.1
+0x11	GET_ENTRIES	control §8.1
+0x12	ENTRY	control §8.1
+0x13	HEARTBEAT	control §8.1
+0x14	FORK_PROOF	control §8.1
+0x15	SUSPENSION	control §8.1
+0x16	PASS	control §8.1
+0x17	SUBMIT	control §8.1
+0x18	SUBMIT_RESULT	control §8.1
+0x19	INVITE	control §8.1
+0x1A	OBJECTION	control §8.1
+0x1B	JOIN_WAITING	control §8.1; control §9.2
+0x1C	JOIN_NONCE	control §8.1; control §9.2
+0x1D	JOIN_REVEAL	control §8.1; control §9.2
+0x1E	JOIN_DECISION	control §8.1; control §9.2
+0x1F	TIME	control §8.1
+0x20	J_HELLO	control §8.1; control §9.2
+0x21	J_NONCE	control §8.1; control §9.2
+0x22	J_REVEAL	control §8.1; control §9.2
+0x23	J_DONE	control §8.1; control §9.2
+0x24	J_REFUSED	control §8.1; control §9.2
+0x25	GET_HELD	control §8.1
+0x26	ENTRY_BIG	control §8.1
+0x27	GET_PART / ENTRY_PART	control §8.1
+0x28	INVITE_RESULT	control §8.1
+0x29	INVITE_SIGN	control §8.1
+0x2A	INVITE_SIGNED	control §8.1
+0x2B	HELD_END	control §8.1
+0x2C	INVITE_END	control §8.1
+0x30	CAND	paths §7.1
+0x31	CAND_ACK	paths §7.1
+0x33	REPORT	paths §7.3
+0x38	RELAY_OPEN	relay §3
+0x39	RELAY_GRANT	relay §3
+0x3A	RELAY_REFUSE	relay §3
+0x3B	RELAY_CLOSE	relay §3
+0x3C	RELAY_SIZE	relay §3

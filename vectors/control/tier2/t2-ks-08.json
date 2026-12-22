@@ -1,0 +1,47 @@
+{
+ "id": "T2-KS-08",
+ "rows": "CN94",
+ "what": "a signer that starts without its records; a hub holds a held re-root built on the true head: the signer holds it before its first signature, co-signs no ordinary entry while it is live and no second re-root for that prev, until it holds a veto of the held one's key",
+ "note": "the refusal of `next` is SUBMIT_RESULT code 9",
+ "definitions": [
+  "HUB h1 true",
+  "NHUBS 1",
+  "SIGNER p0 1000 s1",
+  "BODY real p0 ord -",
+  "TRUE real",
+  "BODY owned real rrh tokA",
+  "HUBHELD h1 owned",
+  "BODY next real ord -",
+  "BODY again real rr2 - tokA"
+ ],
+ "events": [
+  "START lost",
+  "HEADFROM h1",
+  "SUBMIT next net",
+  "SUBMIT again net",
+  "VETO tokA",
+  "SUBMIT again net"
+ ],
+ "trace": [
+  "START lost",
+  "HEADFROM h1",
+  "> HOLD owned",
+  "> APPLY real",
+  "> CAUGHTUP",
+  "SUBMIT next net",
+  "> REFUSE next",
+  "SUBMIT again net",
+  "> REFUSE again",
+  "VETO tokA",
+  "SUBMIT again net",
+  "> COSIGN again",
+  "> HEARTBEAT"
+ ],
+ "at the end": {
+  "head": "again",
+  "signer time": 1000,
+  "caught up": true,
+  "holds (held re-roots)": [],
+  "hubs ignored": []
+ }
+}

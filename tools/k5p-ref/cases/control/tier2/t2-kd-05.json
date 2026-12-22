@@ -1,0 +1,33 @@
+{
+ "id": "T2-KD-05",
+ "rows": "CN25",
+ "what": "a reinstate naming a notice this machine never saw: applied; the notice, arriving later, is refused",
+ "definitions": [
+  "ROOT e1 0 - tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 -",
+  "NOTICE n1 bravo 0 tokA",
+  "LIFT l1 e1 n1 tokA,tokB",
+  "MACHINE charlie e1"
+ ],
+ "events": [
+  "GIVE l1 s1",
+  "GIVE n1 s1"
+ ],
+ "trace": [
+  "GIVE charlie l1 s1",
+  "> ACCEPT charlie l1",
+  "> OUT charlie -",
+  "GIVE charlie n1 s1",
+  "> REFUSE charlie n1",
+  "> OUT charlie -"
+ ],
+ "at the end": {
+  "last re-root": "e1",
+  "entries since": [
+   "l1"
+  ],
+  "in force": [],
+  "kept": [],
+  "admits nothing from": [],
+  "passes honoured": []
+ }
+}

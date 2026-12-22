@@ -1,0 +1,43 @@
+{
+ "record": "pa1-8-ranks",
+ "spec rows": [
+  "PA1.8 (\u00a71's rank table: host 1, reflexive 2, relayed 3; \u00a75: the lowest rank first, srtt only within a rank)"
+ ],
+ "what": "three Validated paths: to a host candidate (srtt 30 ms), to a reflexive one (10 ms), relayed (5 ms); the host path fails at 1 s",
+ "required": "ranks 1, 2 and 3; the host path is chosen though it is the slowest; when it fails sending moves to the reflexive path, not the faster relayed one",
+ "ranks": {
+  "host": 1,
+  "reflexive": 2,
+  "relayed": 3
+ },
+ "in use first": "host",
+ "in use after the host path fails": "reflexive",
+ "lines": [
+  "      0 > IN USE host",
+  "   2000 > REQUEST host smallest (the path in use: nothing authenticated in the last second)",
+  "   2056 > STATE host Validated -> Suspect (a request unanswered at its rto (56 ms), nothing authenticated since it was sent)",
+  "   2056 > REQUEST host smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   2056 > DUPLICATE on reflexive (host is Suspect; the copy's path chosen once)",
+  "   2106 > REQUEST host smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   2156 > REQUEST host smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   2206 > REQUEST host smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   2256 > REQUEST host smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   2306 > REQUEST host smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   2356 > REQUEST host smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   2406 > REQUEST host smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   2456 > REQUEST host smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   2506 > REQUEST host smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   2556 > REQUEST host smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   2606 > REQUEST host smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   2656 > REQUEST host smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   2706 > REQUEST host smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   2756 > REQUEST host smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   2806 > REQUEST host smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   2856 > REQUEST host smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   2906 > REQUEST host smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   2956 > REQUEST host smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   3006 > REQUEST host smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   3056 > STATE host Suspect -> Probing (max(3 x rto, 1 s) = 1000 ms in Suspect)",
+  "   3056 > IN USE reflexive (commit: host went to Probing)"
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "id": "AN15",
+ "input": "an ICMP error quoting a packet of no known flow, from A; an ICMP error from C quoting a packet of B's flow with A (fragmentation needed, 68)",
+ "required (\u00a78)": "dropped, both; no flow is opened; B's flow with A is untouched",
+ "steps": [
+  {
+   "t": 0,
+   "what": "AV1: SYN",
+   "from": "A",
+   "to": "B",
+   "packet": "45000028100000004006566d0a00005a0a00000a9c400016000003e8000000005002faf000500000",
+   "at A (out)": {
+    "verdict": "pass",
+    "by": "a rule (a new entry, opened by this machine)"
+   },
+   "at B (in)": {
+    "verdict": "pass",
+    "by": "a rule (a new entry, opened by the peer)"
+   }
+  },
+  {
+   "t": 0,
+   "what": "AV1: SYN+ACK",
+   "from": "B",
+   "to": "A",
+   "packet": "45000028100000004006566d0a00000a0a00005a00169c40000003e8000000005012faf000400000",
+   "at B (out)": {
+    "verdict": "pass",
+    "by": "the flow"
+   },
+   "at A (in)": {
+    "verdict": "pass",
+    "by": "the flow"
+   }
+  },
+  {
+   "t": 1,
+   "what": "an ICMP error from A quoting a packet of no known flow",
+   "from": "A",
+   "to": "B",
+   "packet": "4500003810000000400156620a00005a0a00000a0303897b000000004500001d100000004011566d0a00000a0a00005a138d9c490009c3a1",
+   "at A (out)": {
+    "verdict": "drop",
+    "reason": "an ICMP error that quotes no flow of this peer"
+   },
+   "at B (in)": {
+    "verdict": "drop",
+    "reason": "an ICMP error that quotes no flow of this peer"
+   }
+  },
+  {
+   "t": 1,
+   "what": "an ICMP error from C quoting A's packet of its flow with B (fragmentation needed, 68)",
+   "from": "C",
+   "to": "A",
+   "packet": "4500003810000000400156110a00005b0a00005a03045c790000004445000028100000004006566d0a00005a0a00000a9c400016000003e8",
+   "at C (out)": {
+    "verdict": "drop",
+    "reason": "an ICMP error that quotes no flow of this peer"
+   },
+   "at A (in)": {
+    "verdict": "drop",
+    "reason": "an ICMP error that quotes no flow of this peer"
+   }
+  }
+ ],
+ "A's entry with B, after": [
+  {
+   "state": "open",
+   "openers": [
+    "me"
+   ],
+   "life": 7440
+  }
+ ],
+ "world": "the \u00a78 world (world.json), unless the vector names other rules"
+}

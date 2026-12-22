@@ -1,0 +1,393 @@
+/* k5net's own layout: the popover, the main window, the sheet and Health, as the
+   design's mocks draw them (round 1, and the Glass mock, K5's Glass, glass-theme.md), on K5's Glass tokens
+   (styles.generated.css) and shared controls (globals.css). The only token k5net
+   changes: mono is ui-monospace, so no font file is bundled (design.md §10). Colours
+   are the palette's slots only; k5net's own few (the drop-down's tint, the lit wash)
+   are tokens in styles/glass/overrides.css. The mock's scenery (the desktop, the menu
+   bar, the window's lights) is not here: the system draws those. */
+
+html[data-style='glass'] {
+  --font-code: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; height: 100%; }
+body {
+  background: var(--color-bg-canvas);
+  color: var(--color-text-primary);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+p, h1, h2, h3, dl, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+/* No unlayered `button { font: inherit }` here: Tailwind's preflight already resets
+   buttons inside its layer, and an unlayered reset beat the layered type roles and the
+   kit's Button sizes (build-1 review, items 3 and 4: names at 16 px, a 16 px button). */
+svg { display: block; }
+
+.mono { font-family: var(--font-code); }
+:is(.type-title, .type-heading, .type-row, .type-name, .type-hint, dd) .mono:not([class*='type-']) { font-size: 0.9em; }
+.num { font-variant-numeric: tabular-nums; }
+.t1 { color: var(--color-text-primary); }
+.t2 { color: var(--color-text-secondary); }
+.t3 { color: var(--color-text-muted); }
+.tone-warn { color: var(--color-status-warn-text); }
+.tone-error { color: var(--color-status-error-text); }
+.tone-dim { color: var(--color-text-muted); }
+.trunc { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.grow { flex: 1; }
+
+/* The status shapes (icons.tsx): only the connecting ring turns, never under reduced
+   motion (design.md §10). */
+.dot { width: 12px; height: 12px; flex-shrink: 0; }
+.dot-connecting { animation: k5-spin 1.2s linear infinite; }
+@keyframes k5-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .dot-connecting { animation: none; } }
+
+/* An icon button (copy, search, the ⋯): a quiet round chip. */
+.k2-icon-btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: var(--radius-pill); border: 0; padding: 0;
+  background: transparent; color: var(--color-text-secondary); cursor: pointer; flex-shrink: 0;
+}
+.k2-icon-btn:hover { background: var(--color-row-hover); }
+.k2-icon-btn svg { width: 13px; height: 13px; }
+.copied { position: absolute; left: 26px; white-space: nowrap; color: var(--color-text-secondary); }
+
+/* ── The drop-down (design.md §2; glass-theme.md §5.3) ──────────────────
+   Native vibrancy (data-vibrancy="native"): the window is see-through and macOS
+   draws its popover material behind the page, so the page, body and root paint
+   nothing, and the drop-down paints the palette's tint over the material, the rim and
+   the sheen, rounded as the native mask is (--k5n-drop-radius, 16). No
+   backdrop-filter anywhere in it: the material already blurs, and a blur here would
+   only blur the page itself. Solid (data-vibrancy="none", §5.4): the tint is the raised
+   tile, the rim the tile's edge and sheen. */
+html[data-window='drop-down'], html[data-window='drop-down'] body, html[data-window='drop-down'] #root { background: transparent; }
+.pop {
+  height: 100%; display: flex; flex-direction: column; overflow: hidden;
+  border-radius: var(--k5n-drop-radius); background: var(--k5n-drop-tint);
+  box-shadow: inset 0 0 0 0.5px var(--color-frost-edge), var(--material-sheen);
+}
+html[data-vibrancy='none'] .pop { box-shadow: inset 0 0 0 1px var(--tile-edge), var(--tile-sheen); }
+/* The popover itself takes the focus when it opens (Popover.tsx): it is no control, so
+   it draws no ring, even where WebKit carries "visible" focus over from a control. */
+.pop:focus { outline: none; }
+/* The window is as tall as the content (up to the shell's cap); past it, only the
+   machines list scrolls. */
+.pop > .pop-sec { flex: none; }
+.pop > .pop-list { flex: 0 1 auto; min-height: 0; }
+.pop-sec { padding: calc(var(--spacing) * 3) calc(var(--spacing) * 3.5); }
+/* K5's menu separator (--k2-menu-separator, overrides.css: --color-border all but
+   vanishes on glass), inset 14 px, the sections' own inset. */
+.pop-sep { flex: none; height: 1px; margin: 0 14px; background: var(--k2-menu-separator); }
+.pop-head .l1 { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pop-head .name { font-weight: 600; }
+.onoff { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; font-size: var(--type-lg); color: var(--color-text-secondary); }
+.pop-head .onoff { gap: 8px; font-size: var(--type-sm); }
+/* The question before turning off. */
+.ask h2 { font-size: 15px; font-weight: 600; color: var(--color-text-primary); }
+.ask p { margin-top: 6px; font-size: var(--type-lg); line-height: 1.5; color: var(--color-text-secondary); }
+.ask.ask:not(.pop-sec) { width: 380px; max-width: calc(100vw - 32px); padding: 20px; }
+.ask-act { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+.addr { display: flex; align-items: center; gap: 4px; margin-top: 2px; min-width: 0; }
+.status { display: flex; align-items: flex-start; gap: 6px; margin-top: 6px; }
+.status .dot, .status-spin { margin-top: 2px; }
+.status .sub { margin-top: 2px; }
+.note { display: flex; gap: 8px; align-items: flex-start; }
+.note + .note { margin-top: 8px; }
+.note svg { width: 13px; height: 13px; flex-shrink: 0; margin-top: 1px; }
+/* At the row size (Health's overall line) the ⓘ sits on the taller first line's middle. */
+.note.type-row svg { margin-top: 2px; }
+.list-head { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; min-height: 22px; }
+.type-section { text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-muted); }
+.pop-search {
+  width: 100%; margin: 2px 0 6px; padding: 4px 10px; border-radius: var(--radius-field);
+  border: 1px solid var(--color-control-edge); background: var(--tile-raised); color: var(--color-text-primary);
+}
+.m-row {
+  display: grid; grid-template-columns: 12px 64px minmax(0, 1fr) auto; align-items: center; column-gap: 8px;
+  width: calc(100% + 12px); padding: 5px 6px; margin: 0 -6px; border: 0;
+  border-radius: calc(var(--radius-menu) - var(--inset-menu));
+  background: transparent; text-align: left; cursor: pointer;
+}
+/* Rows light inside the content inset, rounded at the menu's radius less the inset
+   (16 - 6 = 10); none is lit at rest. Keyboard focus is K5's ring, 2 px in, so it stays
+   inside the panel. */
+.m-row:hover { background: var(--color-row-hover); }
+:is(.m-row, .mrow):focus-visible { outline: 2px solid var(--color-accent-text); outline-offset: -2px; }
+.m-row .ms { color: var(--color-text-secondary); }
+/* A lit row's words (hover, keyboard focus) all take the primary text: amber, red and
+   grey words lose their contrast on the row's wash. The mark keeps its colour, so the
+   state still reads (the design, 12-21). */
+.m-row:is(:hover, :focus-visible) :is(.t2, .tone-warn, .tone-error, .ms) { color: var(--color-text-primary); }
+.m-more { padding: 2px 0 0 20px; color: var(--color-text-muted); }
+.pop-menu { padding: var(--inset-menu); }
+.pop-menu .mrow {
+  display: flex; width: 100%; align-items: center; justify-content: space-between; padding: 6px 8px;
+  border: 0; border-radius: calc(var(--radius-menu) - var(--inset-menu)); background: transparent;
+  color: var(--color-text-primary); font-size: var(--type-md); line-height: normal; text-align: left; cursor: pointer;
+}
+.pop-menu .mrow:hover { background: var(--color-row-hover); }
+.pop-menu .mrow .k { color: var(--color-text-muted); font-size: var(--type-sm); }
+
+/* ── The main window ──────────────────────────────────────────────────── */
+.win { --k5n-strip: 0px; position: relative; height: 100%; display: flex; flex-direction: column; background: var(--color-bg-canvas); }
+/* K5's shell (its Layout.tsx at Glass's sizes): two panels side by side on the bare
+   canvas, the sidebar and the page, each a tile, 8 px from the window's edges and from
+   each other. On a Mac the title bar is an overlay (tauri.macos.conf.json; theme-boot.js
+   stamps data-titlebar), so above the panels lies K5's top bar's room, 32 px between two
+   gaps of 8, bare canvas with the window buttons centred in it (trafficLightPosition). */
+html[data-titlebar='overlay'] .win { --k5n-strip: calc(32px + var(--gap-pane)); }
+.win-body {
+  flex: 1; min-height: 0; display: flex; gap: var(--gap-pane); padding: var(--inset-window);
+  padding-top: calc(var(--inset-window) + var(--k5n-strip));
+}
+.side { position: relative; z-index: 2; width: 220px; flex-shrink: 0; padding: 8px; display: flex; flex-direction: column; gap: 2px; }
+/* That strip drags the window, over its full width, in every state of the page
+   (data-tauri-drag-region). No fill, no border, no line; only the app's name lies over it. */
+.win-drag { position: absolute; top: 0; left: 0; right: 0; height: calc(var(--inset-window) + var(--k5n-strip)); }
+/* The app's name (K5's mark, a slash, K5 Net's own), on the window's own centre line and level with the window buttons (24 px
+   down: the 8 px inset and half the 32 px strip). Where the system draws a title bar, that
+   has the name instead. */
+.win-title { display: none; }
+.k5-mark { height: 11px; width: auto; }
+/* Its ink sits high in its box: half a pixel down, it is level with K5's. */
+.net-mark { width: 15px; height: 15px; transform: translateY(0.5px); }
+.slash { font-weight: 400; color: var(--color-text-muted); }
+html[data-titlebar='overlay'] .win-title {
+  display: flex; align-items: center; justify-content: center; gap: 7px; pointer-events: none;
+  position: absolute; top: var(--inset-window); left: 0; right: 0; height: 32px;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: var(--color-text-secondary);
+}
+[data-tauri-drag-region='false'] { -webkit-app-region: no-drag; app-region: no-drag; }
+/* Every scrolling area (the page's panel, the drop-down's machines) keeps the scroll bar's
+   lane always, and only the thumb comes and goes, so nothing moves when a page grows
+   (the owner, 12-20). `scroll`, not scrollbar-gutter, which macOS 13 and 14 lack; the colour
+   set to auto, as newer WebKit ignores the ::-webkit-scrollbar rules under one. */
+.steady-scroll { overflow-x: hidden; overflow-y: scroll; scrollbar-color: auto; }
+.steady-scroll::-webkit-scrollbar { width: 8px; }
+.steady-scroll::-webkit-scrollbar-track { background: transparent; margin-block: 12px; }
+.steady-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-scrollbar-thumb-strong); background-clip: padding-box; border: 1px solid transparent; border-radius: 999px;
+}
+.steady-scroll::-webkit-scrollbar-thumb:hover { background: var(--color-scrollbar-thumb-strong-hover); background-clip: padding-box; }
+/* The same 8 px on the left, so the column stays centred. */
+.main.steady-scroll { padding-left: 8px; }
+/* The 14 px inset less the lane, so the rows keep their right edge. */
+.pop > .pop-list.steady-scroll { padding-right: 6px; }
+
+/* The pages, at the design's sizes). */
+.nav {
+  display: flex; align-items: center; gap: 10px; min-height: 32px; padding: 6px 10px; border: 0; flex-shrink: 0;
+  border-radius: calc(var(--radius-box) - 8px);
+  background: transparent; font-size: var(--type-lg); color: var(--color-text-secondary); cursor: pointer; text-align: left;
+}
+.nav svg { width: 14px; height: 14px; flex-shrink: 0; }
+.nav:hover { background: var(--color-row-hover); color: var(--color-text-primary); }
+.nav:focus-visible { outline-offset: -2px; }
+/* Selected: K5's neutral lit wash, primary text. The accent is kept for controls (Dusk
+   would paint gold text here). */
+.nav[aria-current='page'] { background: var(--k5n-lit-wash); color: var(--color-text-primary); font-weight: 500; }
+/* What a tab says when it needs a look, in the state's colour, on a lit row too (its stronger
+   one); a quiet one is primary there. */
+.flag { font-size: var(--type-sm); font-weight: 400; white-space: nowrap; }
+.nav:is([aria-current='page'], :hover) .flag.tone-warn { color: var(--k5n-lit-warn-text); }
+.nav:is([aria-current='page'], :hover) .flag.tone-error { color: var(--drop-danger-text); }
+.nav:is([aria-current='page'], :hover) .flag.t3 { color: var(--color-text-primary); }
+
+.main { flex: 1; min-width: 0; position: relative; container-type: inline-size; }
+.empty { padding: 28px 24px; }
+/* Every page is one centred column, at most 640 px: a wider window gives it more air, never
+   longer rows. */
+.col { max-width: 640px; margin: 0 auto; padding: 28px 24px 24px; }
+/* One centred message (the daemon isn't running, or the app waits for it). */
+.centred {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 6px; padding: 40px; text-align: center;
+}
+.centred h1 { font-size: 20px; font-weight: 600; }
+.centred p { max-width: 440px; font-size: var(--type-lg); line-height: 1.5; color: var(--color-text-secondary); }
+.centred-spin { width: 22px; height: 22px; margin-bottom: 6px; }
+.centred .cmd { margin-top: 10px; }
+.centred .cmd code { padding: 6px 12px; border-radius: 8px; font-size: 13px; }
+.centred .btn, .centred .after { margin-top: 12px; }
+
+.page-head { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 24px; }
+.page-head .t { flex: 1; min-width: 0; }
+.page-title { font-size: 20px; line-height: 1.3; font-weight: 600; }
+.page-head .status { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: var(--type-lg); }
+.page-head .status .dot { margin: 0; }
+.page-head .act { display: flex; align-items: center; gap: 10px; min-height: 28px; }
+
+/* A page's sections sit 24 px apart; the first after the head has the head's own gap. */
+.sec { margin-top: 24px; min-width: 0; }
+.page-head + .sec, .callout + .sec { margin-top: 0; }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0 0 8px; }
+.sec-foot { margin: 8px 0 0; }
+/* The search is a line of its own over the list, so the count above never wraps. */
+.search { display: flex; width: 100%; margin-bottom: 8px; }
+
+/* The cards inside the page's panel are raised, and flat: the panel has the shadow. */
+html[data-style][data-palette] .main :is(.card, .callout, .pcard:not([data-checked]))[data-material] { box-shadow: none; }
+.card { overflow: hidden; }
+[data-settings-card] > * + * { border-top: 1px solid var(--color-border); }
+html[data-scheme='dark'] .card > * + * { border-top-color: color-mix(in srgb, var(--color-text-primary) 12%, transparent); }
+
+/* The callout (K5's warn Callout; without its tone, a plain raised card, for what needs no
+   doing): a warn edge at 45% and a warn wash at 9% over the tile,
+   heavier than the cards beneath it, with the ◐ mark. (The selector outranks Glass's tile
+   rules, Veil's edge too.) */
+.callout {
+  display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; column-gap: 10px; align-items: start;
+  padding: 14px 16px; margin-bottom: 24px; font-size: var(--type-lg); line-height: 1.45;
+}
+html[data-style][data-palette] .callout[data-tone='warn'][data-material] {
+  border-color: color-mix(in oklab, var(--color-status-warn) 45%, transparent);
+  background: color-mix(in oklab, var(--color-status-warn) 9%, var(--tile-fill));
+}
+.callout > .dot { width: 14px; height: 14px; margin-top: 2px; }
+.callout .go { align-self: center; }
+:is(.callout, .say) .hd { font-weight: 600; color: var(--color-text-primary); }
+.callout .bd { margin-top: 2px; color: var(--color-text-secondary); }
+
+/* This machine, at the top of General. */
+.hero { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
+.hero .t { flex: 1; min-width: 0; }
+.hero .nm { font-size: 15px; font-weight: 600; color: var(--color-text-primary); }
+.hero .st { margin-top: 1px; font-size: var(--type-lg); }
+
+/* A card's rows: `f` a fact, `c` a check, `h` the signer, `m` a machine or a hub. */
+.row { display: grid; align-items: center; column-gap: 12px; width: 100%; min-height: 40px; padding: 8px 16px; font-size: var(--type-lg); }
+.row .l { font-weight: 500; color: var(--color-text-primary); }
+.row .v { min-width: 0; overflow-wrap: anywhere; }
+.row .v:not(.tone-warn, .tone-error) { color: var(--color-text-secondary); }
+.row .why { grid-column: 2 / -1; margin-top: 2px; }
+.row .v .l, .row .v .why { display: block; }
+.row .kind { color: var(--color-text-secondary); }
+.row .ms { text-align: right; color: var(--color-text-secondary); }
+/* A fact: the label quiet, the value bright. */
+.row.f { grid-template-columns: 112px minmax(0, 1fr); }
+.row.f .l { font-weight: 400; color: var(--color-text-secondary); }
+.row.f > .v { color: var(--color-text-primary); }
+/* A setting: its name and what it does, and its switch. */
+.row.set { grid-template-columns: minmax(0, 1fr) auto; }
+.row.set .d { display: block; margin-top: 1px; color: var(--color-text-secondary); }
+.row.c { grid-template-columns: 12px minmax(0, 1fr); align-items: start; }
+.row.c > .dot { margin-top: 3px; }
+.fix { display: block; margin-top: 1px; line-height: 1.5; }
+/* The checks that passed: two columns of plain names; one in a narrow panel. */
+.passed { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; margin: 0; padding: 8px 16px; list-style: none; }
+.passed li { display: flex; align-items: center; gap: 12px; min-height: 30px; font-size: var(--type-lg); color: var(--color-text-primary); }
+@container (max-width: 520px) {
+  .passed { grid-template-columns: 1fr; }
+}
+.row.h { grid-template-columns: 12px 116px minmax(0, 1fr); }
+.row.m { grid-template-columns: 12px 124px 80px minmax(0, 1fr) 48px 12px; }
+
+/* A machine opens in its row (layout.md §4.3): the row is the button; open, the machine has
+   a wash of the text's own colour, so it reads as one block, with no card in the card. */
+button.row { border: 0; background: transparent; font-family: inherit; text-align: left; cursor: pointer; }
+button.row:is(:hover, :focus-visible) { background: var(--color-row-hover); }
+/* Its words take the primary text, but for amber ones: "Not answering" stays amber. */
+button.row:is(:hover, :focus-visible) :is(.v:not(.tone-warn), .ms, .kind) { color: var(--color-text-primary); }
+button.row:is(:hover, :focus-visible) .v.tone-warn { color: var(--k5n-lit-warn-text); }
+button.row:focus-visible { outline-offset: -3px; border-radius: var(--radius-box); }
+.mach .chev { display: flex; color: var(--color-text-muted); transform: rotate(90deg); transition: transform var(--motion-duration-fast) var(--motion-ease-standard); }
+.mach .chev svg { width: 12px; height: 12px; }
+.mach[data-open] .chev { transform: rotate(-90deg); }
+.mach[data-open] { background: color-mix(in srgb, var(--color-text-primary) 4%, transparent); }
+/* Lined up under the name: the row's 16 px, its 12 px mark and one 12 px gap. */
+.panel { padding: 2px 16px 16px 40px; font-size: var(--type-lg); line-height: 1.45; }
+.say { display: grid; grid-template-columns: 12px minmax(0, 1fr); column-gap: 8px; margin: 2px 0 12px; }
+.say.plain { display: block; }
+.say .dot { margin-top: 4px; }
+.say .bd { margin-top: 1px; color: var(--color-text-secondary); }
+/* The values start in the row's own second column. */
+.pf { display: grid; grid-template-columns: 124px minmax(0, 1fr); column-gap: 12px; row-gap: 6px; align-items: start; }
+.pl { padding: 2px 0; color: var(--color-text-secondary); }
+.pv2 { min-width: 0; padding: 2px 0; overflow-wrap: anywhere; color: var(--color-text-primary); }
+.pb { margin-top: 14px; }
+
+/* The copy icon: right after a value, seen while the pointer is on its line or the keyboard
+   is on it. Hidden by opacity alone, so it keeps its place in the Tab order. */
+.ci {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 24px; height: 24px; margin: -4px 0 -4px 6px;
+  padding: 0; border: 0; border-radius: var(--radius-pill); flex-shrink: 0; vertical-align: middle; cursor: pointer;
+  background: transparent; color: var(--color-text-secondary); font-size: var(--type-md); opacity: 0;
+}
+.ci svg { width: 13px; height: 13px; }
+/* Its ring stays inside its own circle, clear of the value. */
+.ci:focus-visible { outline-offset: -2px; }
+/* "Copied" keeps the icon's height, so no row moves. */
+.ci[data-done] { margin-left: 4px; padding: 0 4px; }
+.ci[data-done] svg { width: 11px; height: 11px; }
+.ci:is(:focus-visible, [data-done]), :is(.row.f, .pv2, .cl, .line):hover .ci { opacity: 1; }
+.ci:hover:not([data-done]) { background: var(--color-row-hover); color: var(--color-text-primary); }
+/* In the machines' list the icon lies over the row, which is a button and can't hold one:
+   the same grid, only the icon taking the pointer. */
+.line { position: relative; }
+.line > button.row .l { max-width: calc(100% - 30px); }
+.row.over { position: absolute; inset: 0; pointer-events: none; }
+.row.over .l { display: flex; align-items: center; min-width: 0; overflow: visible; }
+.row.over b { min-width: 0; visibility: hidden; font-weight: 500; }
+.row.over .ci { margin-block: 0; pointer-events: auto; }
+/* A command, or a text, on a line of its own. */
+.cl { display: block; margin-top: 5px; }
+.cl code { padding: 3px 7px; }
+.next { display: block; margin-top: 5px; }
+/* The same step on each system: its name, then its command. */
+.both { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; align-items: baseline; margin-top: 2px; }
+
+/* The page's button. */
+html[data-style] .btn {
+  display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 14px; flex-shrink: 0;
+  border-radius: var(--radius-pill); font-size: var(--type-md); font-weight: 500; line-height: normal; white-space: nowrap;
+}
+.btn svg, .btn-spin { width: 12px; height: 12px; }
+/* A command, on a wash, never broken over two lines. */
+.main code {
+  padding: 1px 5px; border-radius: 5px; white-space: nowrap; font-size: 0.92em; color: var(--color-text-primary);
+  background: color-mix(in srgb, var(--color-text-primary) 9%, transparent);
+}
+.more {
+  display: flex; align-items: center; gap: 8px; margin: 16px 0 0; padding: 0; border: 0; border-radius: 4px;
+  background: transparent; font-size: var(--type-md); color: var(--color-text-secondary); cursor: pointer;
+}
+.more svg { width: 11px; height: 11px; }
+.more[aria-expanded='true'] svg { transform: rotate(90deg); }
+.details-card { margin-top: 10px; }
+/* Words that wrap in their column rather than cut or push the card wider. */
+.wrap { min-width: 0; overflow-wrap: anywhere; }
+
+/* ── The Theme page ───────────────────────────────────────────────────── */
+.theme-page .k2-segmented { width: 300px; max-width: 100%; }
+.theme-page .k2-segment { flex: 1; padding: 5px 6px; font-size: var(--type-md); }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.theme-default { margin-top: 16px; }
+/* A palette card: K5's RadioTile rules (overrides.css, data-radio-tile) draw its edge. */
+.cards .pcard[data-material] {
+  display: block; padding: 8px 8px 10px; text-align: left; cursor: pointer; color: inherit;
+  border-radius: var(--radius-box); font-size: var(--type-lg);
+}
+.pcard .nm { display: flex; align-items: center; justify-content: space-between; margin: 9px 4px 0; font-weight: 500; color: var(--color-text-primary); }
+.pcard .kd { margin-left: 6px; font-weight: 400; color: var(--color-text-secondary); }
+.pcard .nm svg { width: 14px; height: 14px; color: var(--color-accent-text); }
+/* The preview: this window in small, drawn with the palette's own tokens (it carries the
+   palette's attributes itself), but for the window buttons, which are macOS's. */
+.pv {
+  position: relative; display: flex; gap: 5px; height: 112px; padding: 15px 5px 5px; overflow: hidden;
+  background: var(--color-bg-canvas); border: 1px solid var(--color-control-edge); border-radius: 9px;
+}
+.pv b { position: absolute; top: 5px; width: 5px; height: 5px; border-radius: 50%; }
+.pv-a, .pv-b { display: flex; flex-direction: column; gap: 5px; padding: 6px; border-radius: 6px; background: var(--color-bg-surface); }
+.pv-a { width: 34%; }
+.pv-b { flex: 1; }
+.pv i { display: block; height: 4px; border-radius: 2px; }
+.pv-accent { background: var(--color-accent); }
+.pv-line { background: var(--color-neutral); }
+.pv-title { background: var(--color-text-primary); }
+.pv-card { display: flex; flex-direction: column; gap: 5px; margin-top: 3px; padding: 6px; border-radius: 5px; background: var(--color-bg-elevated); }
+
+/* The drop-down's notes open the window at what they are about. */
+.note-link { display: block; width: 100%; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }

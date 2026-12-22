@@ -1,0 +1,11 @@
+[package]
+name = "linux-tun-spike"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.99"
+publish = false
+description = "Phase-0 spike: TUN offloads, UDP GSO/GRO and batching on a Linux node, inside a throwaway namespace. Never shipped."
+
+[dependencies]
+# The only crate: raw syscalls. MIT OR Apache-2.0, already allowed.
+libc = "=0.2.191"

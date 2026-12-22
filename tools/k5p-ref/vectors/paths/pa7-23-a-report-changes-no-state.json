@@ -1,0 +1,13 @@
+{
+ "record": "pa7-23-a-report-changes-no-state",
+ "spec rows": [
+  "PA7.23 (\u00a77.3: a report is measurement; it changes no path's state and never makes the path rules withhold a packet or stop using a path)"
+ ],
+ "what": "reports twice a second for 60 s saying none of the 30 packets sent on path d in the last 3 s arrived",
+ "required": "d is ranked below every other Validated path (for 60 s from each such report) and stays Validated; with no other path it is still the one used and carries every packet",
+ "d's state after every report": "Validated",
+ "ranked below until (ms)": 123000,
+ "sent on, with d the only path": [
+  "d"
+ ]
+}

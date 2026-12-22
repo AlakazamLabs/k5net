@@ -1,0 +1,33 @@
+{
+ "id": "NEG-CN64",
+ "rows": "CN64",
+ "from": "tier 1 kind: bytes. From the spec's text; no model part judges this case. The case names the object to build and the one thing wrong with it; the reference builds the bytes and reports its verdict. A disagreement is a question about the spec first",
+ "spec": "3.2, 4.3 step 2",
+ "world": "the network after CV2's e1 (tier1/cv2.json); the machine under test holds that chain",
+ "what": "states and forms the policy forbids",
+ "variants": [
+  {
+   "n": 1,
+   "build": "a two-token re-root on e1 whose admin list has a record with alg 4",
+   "expect": "malformed: rejected; the head and the state do not change"
+  },
+  {
+   "n": 2,
+   "build": "a two-token re-root on e1 whose policy has reserved[32] with one byte 01",
+   "expect": "malformed: rejected; the head and the state do not change"
+  },
+  {
+   "n": 3,
+   "build": "in the second network of T2-KB-11 with hold_recovery_alone 0 and hold_with_recovery 86,400: a re-root approved by the recovery key alone",
+   "expect": "refused (that form's hold is 0); not held"
+  },
+  {
+   "n": 4,
+   "build": "the same network: a re-root approved by t1 and the recovery key",
+   "expect": "held for 86,400 seconds"
+  }
+ ],
+ "open": [
+  "variants 3 and 4 need a base whose FORMS are 'with' only; T2-KB-11's base has 'alone' and 'with'. The reference builds the variant base (entry 0 as T2-KB-11's with hold_recovery_alone 0)"
+ ]
+}

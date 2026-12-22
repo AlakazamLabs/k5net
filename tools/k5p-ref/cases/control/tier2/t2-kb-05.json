@@ -1,0 +1,47 @@
+{
+ "id": "T2-KB-05",
+ "rows": "CN81, CN84, C20",
+ "what": "three hubs, one of which leaves vetoes out of its answers: a veto given to one honest hub is passed to the other two at once; the machine needs answers from two hubs; the withholding hub's and one honest hub's are enough to count, and the honest one carries the veto",
+ "note": "the second PUBLISH is the veto arriving at h2, passed on by h1",
+ "definitions": [
+  "DEF e0 0 - s1 t1,t2,t3 s1,s2",
+  "DEF ht 7 t3 s1 t3,tx s1,s2",
+  "HUBLIST h1 h2 h3",
+  "HOSTILE h3",
+  "BASE m1 e0"
+ ],
+ "events": [
+  "m1 DELIVER ht",
+  "m1 TICKS 86400",
+  "PUBLISH h1:t3@e0@t1",
+  "PUBLISH h2:t3@e0@t1",
+  "m1 ASK h3",
+  "m1 ASK h2"
+ ],
+ "trace": [
+  "DELIVER m1 ht",
+  "> HOLD m1 ht",
+  "> ALARM m1 held ht",
+  "# 86400 TICK m1 lines (one a second), and in them:",
+  "# (nothing)",
+  "PUBLISH h1:t3@e0@t1",
+  "> PASS h1 h2:t3@e0@t1",
+  "> PASS h1 h3:t3@e0@t1",
+  "PUBLISH h2:t3@e0@t1",
+  "> PASS h2 h1:t3@e0@t1",
+  "> PASS h2 h3:t3@e0@t1",
+  "ASK m1 h3 -",
+  "ASK m1 h2 t3@e0@t1",
+  "> DROP m1 ht"
+ ],
+ "at the end": {
+  "m1": {
+   "last re-root": "e0",
+   "head": "e0",
+   "holds (held re-roots)": [],
+   "dropped for good": [
+    "ht"
+   ]
+  }
+ }
+}

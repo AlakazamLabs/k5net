@@ -1,0 +1,52 @@
+{
+ "id": "AN20",
+ "input": "rule R9 (and no other), {any -> any, proto 0, 0-65535}: A to D, TCP 22; D to B, TCP 443",
+ "required (\u00a78)": "dropped: no rule matches the signer's machine, so may_talk is false for each pair and the refusal record's reason is 'the peer may not talk', not 'no rule'",
+ "steps": [
+  {
+   "t": 0,
+   "what": "A to D, TCP 22",
+   "from": "A",
+   "to": "D",
+   "packet": "45000028100000004006561b0a00005a0a00005c9c400016000003e8000000005002faf0fffd0000",
+   "at A (out)": {
+    "verdict": "drop",
+    "reason": "the peer may not talk",
+    "refusal record": "the peer may not talk",
+    "answer": "ICMP administratively prohibited to the local sender, from the peer's address"
+   },
+   "at D (in)": {
+    "verdict": "drop",
+    "reason": "the peer may not talk",
+    "refusal record": "the peer may not talk",
+    "answer": "ICMP administratively prohibited to the peer, from this machine's address"
+   }
+  },
+  {
+   "t": 0,
+   "what": "D to B, TCP 443",
+   "from": "D",
+   "to": "B",
+   "packet": "45000028100000004006566b0a00005c0a00000a9c4001bb000003e8000000005002faf0fea80000",
+   "at D (out)": {
+    "verdict": "drop",
+    "reason": "the peer may not talk",
+    "refusal record": "the peer may not talk",
+    "answer": "ICMP administratively prohibited to the local sender, from the peer's address"
+   },
+   "at B (in)": {
+    "verdict": "drop",
+    "reason": "the peer may not talk",
+    "refusal record": "the peer may not talk",
+    "answer": "ICMP administratively prohibited to the peer, from this machine's address"
+   }
+  }
+ ],
+ "rules (and no others)": {
+  "R9": {
+   "rule": "any -> any, proto 0, 0-65535",
+   "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000ffff"
+  }
+ },
+ "world": "the \u00a78 world (world.json), unless the vector names other rules"
+}

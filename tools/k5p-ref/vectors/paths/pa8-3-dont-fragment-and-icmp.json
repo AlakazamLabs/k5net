@@ -1,0 +1,47 @@
+{
+ "record": "pa8-3-dont-fragment-and-icmp",
+ "spec rows": [
+  "PA8.3 (\u00a78: on IPv4 every probe above the smallest and every data packet above 1312 bytes goes with 'don't fragment'; an ICMP message from the outer network about packet size is ignored)"
+ ],
+ "what": "probes of 1232, 1408 and 8944 bytes and data packets of 1312, 1313 and 1472 on IPv4; a path confirmed at 1472 that then gets an outer ICMP message saying 576",
+ "required": "'don't fragment' on every probe but 1232 and on data above 1312; the size stays 1472",
+ "don't fragment": [
+  {
+   "what": "probe",
+   "size": 1232,
+   "don't fragment": false
+  },
+  {
+   "what": "probe",
+   "size": 1408,
+   "don't fragment": true
+  },
+  {
+   "what": "probe",
+   "size": 8944,
+   "don't fragment": true
+  },
+  {
+   "what": "data",
+   "size": 1312,
+   "don't fragment": false
+  },
+  {
+   "what": "data",
+   "size": 1313,
+   "don't fragment": true
+  },
+  {
+   "what": "data",
+   "size": 1472,
+   "don't fragment": true
+  }
+ ],
+ "size after the ICMP message": 1472,
+ "lines": [
+  "      0 > CONFIRMED 1408 (a response with req_len 1408)",
+  "   1000 > CONFIRMED 1440 (a response with req_len 1440)",
+  "   2000 > CONFIRMED 1472 (a response with req_len 1472)",
+  "   2500 > IGNORED outer ICMP size message (576)"
+ ]
+}

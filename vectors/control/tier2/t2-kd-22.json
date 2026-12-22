@@ -1,0 +1,41 @@
+{
+ "id": "T2-KD-22",
+ "rows": "CN99",
+ "what": "the same objects at a machine that goes straight to the higher re-root: the notice, given after, is in force; the lower re-root is refused",
+ "definitions": [
+  "ROOT e1 0 - tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 -",
+  "ROOT ra 5 e1 tokA,tokB alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 tokA,tokB",
+  "ROOT rb 5 e1 tokA,tokB alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 tokA,tokB",
+  "NOTICE n5 bravo 5 tokA",
+  "MACHINE charlie e1"
+ ],
+ "events": [
+  "GIVE rb s1",
+  "GIVE n5 s1",
+  "GIVE ra s1"
+ ],
+ "trace": [
+  "GIVE charlie rb s1",
+  "> APPLY charlie rb",
+  "> OUT charlie -",
+  "GIVE charlie n5 s1",
+  "> ACT charlie n5",
+  "> PASSON charlie n5",
+  "> OUT charlie bravo",
+  "GIVE charlie ra s1",
+  "> REFUSE charlie ra",
+  "> OUT charlie bravo"
+ ],
+ "at the end": {
+  "last re-root": "rb",
+  "entries since": [],
+  "in force": [
+   "n5"
+  ],
+  "kept": [],
+  "admits nothing from": [
+   "bravo"
+  ],
+  "passes honoured": []
+ }
+}

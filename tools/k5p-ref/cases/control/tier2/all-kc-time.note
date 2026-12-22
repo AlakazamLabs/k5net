@@ -1,0 +1,8 @@
+The time cases have long runs of TICK lines that the case files summarise in a comment, so there is no
+single trace file of them here: a generator's own log, with every TICK line, is what the monitor judges.
+
+t2-kc-14 to t2-kc-25 (control draft 53's re-arm rule) were made by model/tools/kc_rearm_cases.py on the
+model's branch, under the spec's numbers: the rule model's machine wrote each log and the monitor judged
+every line. In a case file, `TICKS n` in the events is n TICK lines; a `saved` est on disk is the value at
+the last multiple of 60 seconds of the machine's clock from the case's beginning, or the value a re-root,
+a settle OR A RE-ARM set, whichever is later.

@@ -1,0 +1,58 @@
+{
+ "id": "T2-KD-28",
+ "rows": "CN30",
+ "what": "a notice made before a re-root and delivered after it; a two-token suspension of a hub given again after one re-root, and after a second",
+ "note": "a notice counts if its epoch is the last re-root's or the base_epoch that re-root names (section 7): stamped 0, both outlive r1 (base_epoch 0) and end at r2 (base_epoch 5). The hub's notice given again after r1 is refused as a repeat: it is still in force. The notice_id of n0 is the byte 01 repeated, of nh the byte 02: the two END lines of one event are in ascending notice_id",
+ "definitions": [
+  "ROOT e1 0 - tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 -",
+  "ROOT r1 5 e1 tokA,tokB alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 tokA,tokB",
+  "ROOT r2 9 r1 tokA,tokB alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 tokA,tokB",
+  "NOTICE n0 bravo 0 tokA",
+  "NOTICE nh hub 0 tokA,tokB",
+  "MACHINE charlie e1"
+ ],
+ "events": [
+  "GIVE nh s1",
+  "GIVE r1 s1",
+  "GIVE n0 s1",
+  "GIVE nh s1",
+  "GIVE r2 s1",
+  "GIVE n0 s1",
+  "GIVE nh s1"
+ ],
+ "trace": [
+  "GIVE charlie nh s1",
+  "> ACT charlie nh",
+  "> PASSON charlie nh",
+  "> OUT charlie hub",
+  "GIVE charlie r1 s1",
+  "> APPLY charlie r1",
+  "> OUT charlie hub",
+  "GIVE charlie n0 s1",
+  "> ACT charlie n0",
+  "> PASSON charlie n0",
+  "> OUT charlie bravo,hub",
+  "GIVE charlie nh s1",
+  "> REFUSE charlie nh",
+  "> OUT charlie bravo,hub",
+  "GIVE charlie r2 s1",
+  "> APPLY charlie r2",
+  "> END charlie n0",
+  "> END charlie nh",
+  "> OUT charlie -",
+  "GIVE charlie n0 s1",
+  "> REFUSE charlie n0",
+  "> OUT charlie -",
+  "GIVE charlie nh s1",
+  "> REFUSE charlie nh",
+  "> OUT charlie -"
+ ],
+ "at the end": {
+  "last re-root": "r2",
+  "entries since": [],
+  "in force": [],
+  "kept": [],
+  "admits nothing from": [],
+  "passes honoured": []
+ }
+}

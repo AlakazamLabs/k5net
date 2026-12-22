@@ -1,0 +1,25 @@
+[package]
+name = "cipher-bench"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.99"
+publish = false
+description = "Phase-0 AEAD provider benchmark for K5P (which AEAD provider ships). Never shipped."
+
+[features]
+# Build the `aegis` crate from its pure-Rust code instead of the bundled C
+# library (libaegis). The two cannot live in one binary, so each is its own
+# build; the results label which one a row came from.
+aegis-pure-rust = ["aegis/pure-rust"]
+
+[dependencies]
+# Versions are pinned exactly: the benchmark measures these builds and no other.
+aes-gcm = { version = "=0.11.1", default-features = false, features = ["aes"] }
+chacha20poly1305 = { version = "=0.11.0", default-features = false }
+ring = { version = "=0.17.14", default-features = false }
+aws-lc-rs = { version = "=1.19.0", default-features = false, features = ["aws-lc-sys"] }
+# k5net's own provider interface and protocol, for the k5p-* rows and --kex.
+k5-p-crypto = { path = "../../crates/k5-p-crypto", features = ["ring", "aws-lc", "dev-provider"] }
+k5-p = { path = "../../crates/k5-p" }
+# Benchmark only: approved in the release review for this binary.
+aegis = { version = "=0.9.22", default-features = false, features = ["std"] }

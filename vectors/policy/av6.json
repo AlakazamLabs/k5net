@@ -1,0 +1,39 @@
+{
+ "id": "AV6",
+ "input": "an ICMP port unreachable from B quoting AV4's packet",
+ "required (\u00a78)": "passes with no entry",
+ "steps": [
+  {
+   "t": 0,
+   "what": "AV4's packet",
+   "from": "A",
+   "to": "B",
+   "packet": "4500001d100000004011566d0a00005a0a00000a9c41138d0009c3a978",
+   "at A (out)": {
+    "verdict": "pass",
+    "by": "a rule (a new entry, opened by this machine)"
+   },
+   "at B (in)": {
+    "verdict": "pass",
+    "by": "a rule (a new entry, opened by the peer)"
+   }
+  },
+  {
+   "t": 1,
+   "what": "B's ICMP port unreachable quoting AV4's packet",
+   "from": "B",
+   "to": "A",
+   "packet": "4500003810000000400156620a00000a0a00005a0303897b000000004500001d100000004011566d0a00005a0a00000a9c41138d0009c3a9",
+   "at B (out)": {
+    "verdict": "pass",
+    "by": "an ICMP error quoting a flow"
+   },
+   "at A (in)": {
+    "verdict": "pass",
+    "by": "an ICMP error quoting a flow"
+   }
+  }
+ ],
+ "entries made by the error": 0,
+ "world": "the \u00a78 world (world.json), unless the vector names other rules"
+}

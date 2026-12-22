@@ -1,0 +1,23 @@
+[package]
+name = "k5-net-stream"
+description = "Streams and messages carried inside a K5P session."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage = "https://github.com/AlakazamLabs/k5net/tree/main/crates/k5-net-stream"
+documentation = "https://docs.rs/k5-net-stream"
+readme = "README.md"
+keywords = ["k5net", "k5p", "stream", "transport"]
+categories = ["network-programming"]
+include.workspace = true
+# Not released yet. Releases are made only by the release owner.
+publish = false
+
+[lib]
+name = "k5net_stream"
+path = "src/lib.rs"
+
+[lints]
+workspace = true

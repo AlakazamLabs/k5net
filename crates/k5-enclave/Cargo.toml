@@ -1,0 +1,42 @@
+[package]
+name = "k5-enclave"
+description = "The k5net Mac approver's key: a P-256 key in the Secure Enclave, kept as its wrapped blob, signing a 32-byte digest behind Touch ID."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage = "https://github.com/AlakazamLabs/k5net/tree/main/crates/k5-enclave"
+documentation = "https://docs.rs/k5-enclave"
+readme = "README.md"
+keywords = ["k5net", "secure-enclave", "touch-id", "approver"]
+categories = ["cryptography", "os::macos-apis"]
+include.workspace = true
+# Not released yet. Releases are made only by the release owner.
+publish = false
+
+[lib]
+name = "k5enclave"
+path = "src/lib.rs"
+
+# No dependencies: the macOS part is hand-written FFI to Apple's own frameworks
+# (Security, CoreFoundation, LocalAuthentication, and the Objective-C runtime for
+# LAContext), and the rest is plain Rust.
+[dependencies]
+
+[dev-dependencies]
+# Test only: the control plane's verifier and its vectors' P-256 case, to verify what the
+# Enclave signs (control §1). Workspace crates; no crate from outside.
+k5-control = { path = "../k5-control", version = "0.0.0" }
+k5-p-crypto = { path = "../k5-p-crypto", version = "0.0.1", features = ["dev-provider"] }
+
+[features]
+default = []
+# Test only: the Enclave keys of the headless tests, which have no Touch ID (an access
+# control of private-key use alone, and one of user presence for the refusal path).
+# Off by default; a release build with it on does not compile (src/lib.rs), and
+# scripts/check.sh checks that, and that no shipped graph holds it.
+dev-no-biometry = []
+
+[lints]
+workspace = true

@@ -1,0 +1,43 @@
+{
+ "id": "T2-KH-04",
+ "rows": "CN139 (drafts 59, 60 and 65)",
+ "what": "the HELD_END arrives before the veto: nothing is applied until the veto arrives, and then the re-root is dropped",
+ "definitions": [
+  "HUBLIST h1",
+  "PARTY m1 b0 -",
+  "PARTY h1 b0 -",
+  "HELD m1 ht t3 one over",
+  "HUBHAS h1 veto t3"
+ ],
+ "events": [
+  "ASK h1",
+  "RECV m1 h1 ASK 1",
+  "RECV h1 m1 END",
+  "RECV h1 m1 HEAD",
+  "RECV h1 m1 VETO"
+ ],
+ "trace": [
+  "> SEND m1 h1 ASK 1",
+  "RECV h1 m1 ASK 1",
+  "> SEND h1 m1 VETO t3 b0",
+  "> SEND h1 m1 HEAD",
+  "> SEND h1 m1 END 1 b0 t3 - -",
+  "RECV m1 h1 END 1 b0 t3 - -",
+  "> SEND m1 h1 ASK 2",
+  "RECV m1 h1 HEAD",
+  "RECV m1 h1 VETO t3 b0",
+  "> VETOED m1 t3",
+  "> DROP m1 ht"
+ ],
+ "at the end": {
+  "m1": {
+   "applied": null,
+   "holds (held re-roots)": [],
+   "vetoed in force": [
+    "t3"
+   ],
+   "objected keys": [],
+   "answers counted (hub, nonce)": []
+  }
+ }
+}

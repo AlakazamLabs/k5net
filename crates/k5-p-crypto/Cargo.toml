@@ -1,0 +1,80 @@
+[package]
+name = "k5-p-crypto"
+description = "The cipher-provider interface for K5P and its providers."
+# Published as 0.0.x until the protocol has had an outside review.
+version = "0.0.1"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage = "https://github.com/AlakazamLabs/k5net/tree/main/crates/k5-p-crypto"
+documentation = "https://docs.rs/k5-p-crypto"
+readme = "README.md"
+keywords = ["k5p", "k5net", "aead", "kdf", "key-exchange"]
+categories = ["cryptography"]
+include.workspace = true
+# Not released yet. Releases are made only by the release owner.
+publish = false
+
+[lib]
+name = "k5p_crypto"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+# docs.rs builds the documentation with every provider, so that `Ring`, `AwsLc`, `Selected`,
+# `Choice` and `Cpu` are shown.
+[package.metadata.docs.rs]
+all-features = true
+
+[features]
+default = []
+# With none of these on, the crate is the `Provider` interface alone.
+#
+# The fast providers (the cipher benchmark, bench/cipher/REPORT.md). Each one is off unless
+# asked for; the daemon turns on the ones its platform uses.
+ring = ["dep:ring"]
+aws-lc = ["dep:aws-lc-rs"]
+# The development provider: SHA-256, HMAC, HKDF and both AEADs from the RustCrypto
+# crates. For testing and development only: not a supported production provider. The tests, the vectors, the fuzz targets and the benches turn it on. A binary
+# that ships is built without it, so sha2, hkdf, hmac and aes-gcm are not in what ships
+# (scripts/check.sh checks the daemon's dependency graph for them).
+dev-provider = ["dep:aes-gcm", "dep:hkdf", "dep:hmac", "dep:sha2"]
+
+[dependencies]
+aes-gcm = { version = "0.11.1", default-features = false, features = ["aes"], optional = true }
+blake2 = { version = "0.11.0", default-features = false }
+chacha20poly1305 = { version = "0.11.0", default-features = false }
+hkdf = { version = "0.13.0", default-features = false, optional = true }
+hmac = { version = "0.13.0", default-features = false, optional = true }
+libcrux-ml-kem = { version = "=0.0.12", default-features = false, features = ["mlkem768"] }
+# Pinned exactly: reviewed versions (ring 0.17.14; aws-lc-rs 1.19.0 with aws-lc-sys 0.47.0,
+# whose bundled C had a source read). A new version is a new review. No default features:
+# ring's (alloc, dev_urandom_fallback) and aws-lc-rs's (alloc, ring-io, ring-sig-verify)
+# serve APIs this crate doesn't call. aws-lc-rs needs one backend feature; `aws-lc-sys`
+# builds the aws-lc-sys crate, and nothing else.
+ring = { version = "=0.17.14", default-features = false, optional = true }
+aws-lc-rs = { version = "=1.19.0", default-features = false, features = ["aws-lc-sys"], optional = true }
+sha2 = { version = "0.11.1", default-features = false, optional = true }
+subtle = { version = "2.6.1", default-features = false }
+x25519-dalek = { version = "3.0.0", default-features = false, features = ["static_secrets", "zeroize"] }
+zeroize = { version = "1.9.2", default-features = false }
+
+[dev-dependencies]
+# Test only: the allocation test counts AWS-LC's own allocations through
+# CRYPTO_set_mem_functions. The same crate and version aws-lc-rs links; default features
+# off, as aws-lc-rs takes it.
+aws-lc-sys = { version = "=0.47.0", default-features = false }
+
+# Each fast provider against the development provider, primitive by primitive.
+[[test]]
+name = "equivalence"
+path = "tests/equivalence.rs"
+required-features = ["ring", "aws-lc", "dev-provider"]
+
+# What each provider allocates per AEAD call, in Rust and inside AWS-LC.
+[[test]]
+name = "alloc"
+path = "tests/alloc.rs"
+required-features = ["ring", "aws-lc", "dev-provider"]

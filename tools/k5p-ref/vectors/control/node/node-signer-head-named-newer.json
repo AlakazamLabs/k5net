@@ -1,0 +1,332 @@
+{
+ "record": "node-signer-head-named-newer",
+ "rows": "CN189 (control draft 130, \u00a75.1 'Entries submitted over the network')",
+ "what": "One hub H, which is the whole hub list, and the signer S, each on the base b0 (no re-root on its log yet). E5 is S's head and E6 an ordinary entry built on it. R is a held re-root of the form one token (tokA's) built on E5 that keeps S's key active; S co-signed it and holds it, as H does (\u00a74.3, \"The signer co-signs a held form ... and then holds it like any machine\"). X1, X2 and X3 are ordinary entries, each valid and each built on S's head when it is submitted, from the network (a member gives it to H, and H to S). H sends its HEAD when its session with S becomes Established and every 60 seconds after (\u00a74.1 rule 1), from 0 s. A frame arrives in the second it is sent, after the frames sent before it, except where a row loses or delays it. CN189: H's hold of R ended and H applied R while S's sessions were down; S's hold ended then too. At 0 s S's session with H becomes Established: H's HEAD names R, and S asks GET_HELD. The HEAD inside H's answer is lost, and so is every later HEAD of H's. (a) The answer's HELD_END reaches S at 2 s; X1 is submitted at 3 s, X2 at 150 s and X3 at 151 s. (b) It reaches S at 160 s (an answer that came late, \u00a78); X1 is submitted at 161 s.",
+ "required": "(a) S applies R at 2 s; X1 at 3 s and X2 at 150 s are co-signed; X3 at 151 s is refused with 8. (b) S applies R at 160 s, and X1 at 161 s is refused with 8: the HEAD that named R came 161 s before. Counted from the applying, (b)'s would be co-signed; with only a HEAD that showed nothing above counting, (a)'s X1 is refused",
+ "readings": [
+  "The records are of names, not bytes: the rows ask when S co-signs or refuses, not what it signs. The entries are valid and each is the next after S's head, so the codes these rows turn on are 8 (not caught up, or no HEAD that counts in the last 150 s), 9 (a live held re-root) and 0",
+  "A HEAD counts when the head it named is S's own or one below it on S's chain, from its arrival; one that named a head above S's own counts in the same way from the moment S has applied that head (draft 130), so whether a HEAD counts is judged at each submission. The 150 seconds include their end: a HEAD of 0 s counts for a submission at 150 s",
+  "H sends a HEAD in each answer to GET_HELD as well (\u00a78.1); those are taken as any other. The HEAD rounds are H's 60-second ones from 0 s; a run ends with its last submission, so the round of the last submission's second is not sent (CN190: the rounds are 0 s to 240 s, as the row lists them)",
+  "CN188 (a): S is started with its records (nothing about them is in question here); it asks GET_HELD on its first session (\u00a75.1) and sends its HEAD. H holds no held re-root, so its answer is a HEAD and a HELD_END. S is caught up when H has answered its HEAD and its GET_HELD whole and it has applied E6, the one head it was waiting for",
+  "CN188 (c): the veto reaches S in the frame H passes on at once and again in H's answer; the first drops R at S, and the second changes nothing. The answer is whole, and counts for no held re-root, since S holds none any more",
+  "CN189: S's hold ended while it had no session, so it asks GET_HELD on its first session (\u00a74.3, 'asked GET_HELD since the hold ended'). The repeats of an ask that has no whole answer (\u00a78) are not run: the row has every frame of H's lost after its first HEAD but the one HELD_END, and the answers to them would be lost too, so S's state is the same",
+  "Ignoring a hub (\u00a75.1: 3 failures, 600 s) means its HEADs are not taken while it lasts; nothing in these rows' rule is ignored, and a mutation only reaches it",
+  "Each co-signed entry goes to H first and then its SUBMIT_RESULT (\u00a75.1); H's later HEADs name it"
+ ],
+ "cases": {
+  "(a)": {
+   "lines (t, machine, what)": [
+    [
+     0,
+     "S",
+     "HEAD",
+     "H",
+     "R",
+     "(held here as a held re-root: not waited for, and no failure is counted against the hub)"
+    ],
+    [
+     0,
+     "S",
+     "asks GET_HELD on its new session (its hold of",
+     "R",
+     "ended while it had none)"
+    ],
+    [
+     2,
+     "S",
+     "WHOLE",
+     "H",
+     "1"
+    ],
+    [
+     2,
+     "S",
+     "APPLY",
+     "R"
+    ],
+    [
+     3,
+     "S",
+     "SUBMIT",
+     "X1",
+     "from the network: SUBMIT_RESULT",
+     "0"
+    ],
+    [
+     150,
+     "S",
+     "SUBMIT",
+     "X2",
+     "from the network: SUBMIT_RESULT",
+     "0"
+    ],
+    [
+     151,
+     "S",
+     "SUBMIT",
+     "X3",
+     "from the network: SUBMIT_RESULT",
+     "8"
+    ]
+   ],
+   "frames (t, from, to, frame...)": [
+    [
+     0,
+     "H",
+     "S",
+     "HEAD",
+     "R"
+    ],
+    [
+     0,
+     "S",
+     "H",
+     "ASK",
+     "1"
+    ],
+    [
+     0,
+     "H",
+     "S",
+     "HEAD",
+     "R",
+     "(lost)"
+    ],
+    [
+     0,
+     "H",
+     "S",
+     "END",
+     "1",
+     "R",
+     "-",
+     "-",
+     "-",
+     "(reaches S at 2 s)"
+    ],
+    [
+     3,
+     "S",
+     "H",
+     "ENTRY",
+     "X1",
+     "R"
+    ],
+    [
+     3,
+     "S",
+     "H",
+     "SUBMIT_RESULT",
+     "X1",
+     0
+    ],
+    [
+     60,
+     "H",
+     "S",
+     "HEAD",
+     "X1",
+     "(lost)"
+    ],
+    [
+     120,
+     "H",
+     "S",
+     "HEAD",
+     "X1",
+     "(lost)"
+    ],
+    [
+     150,
+     "S",
+     "H",
+     "ENTRY",
+     "X2",
+     "X1"
+    ],
+    [
+     150,
+     "S",
+     "H",
+     "SUBMIT_RESULT",
+     "X2",
+     0
+    ]
+   ],
+   "HEADs S took (t, hub, the head it named, counts from)": [
+    [
+     0,
+     "H",
+     "R",
+     0
+    ]
+   ],
+   "submissions (t, entry, SUBMIT_RESULT)": [
+    [
+     3,
+     "X1",
+     0
+    ],
+    [
+     150,
+     "X2",
+     0
+    ],
+    [
+     151,
+     "X3",
+     8
+    ]
+   ],
+   "failures counted against a hub (t, hub, head)": [],
+   "hubs ignored (hub, from, until)": [],
+   "that moment (its catch-up, or the hold's end, done)": 2,
+   "at the end": {
+    "S's chain from E5": [
+     "E5",
+     "R",
+     "X1",
+     "X2"
+    ],
+    "applied at": {
+     "R": 2,
+     "X1": 3,
+     "X2": 150
+    },
+    "held re-roots": [],
+    "caught up": true,
+    "H's chain from E5": [
+     "E5",
+     "R",
+     "X1",
+     "X2"
+    ]
+   }
+  },
+  "(b)": {
+   "lines (t, machine, what)": [
+    [
+     0,
+     "S",
+     "HEAD",
+     "H",
+     "R",
+     "(held here as a held re-root: not waited for, and no failure is counted against the hub)"
+    ],
+    [
+     0,
+     "S",
+     "asks GET_HELD on its new session (its hold of",
+     "R",
+     "ended while it had none)"
+    ],
+    [
+     160,
+     "S",
+     "WHOLE",
+     "H",
+     "1"
+    ],
+    [
+     160,
+     "S",
+     "APPLY",
+     "R"
+    ],
+    [
+     161,
+     "S",
+     "SUBMIT",
+     "X1",
+     "from the network: SUBMIT_RESULT",
+     "8"
+    ]
+   ],
+   "frames (t, from, to, frame...)": [
+    [
+     0,
+     "H",
+     "S",
+     "HEAD",
+     "R"
+    ],
+    [
+     0,
+     "S",
+     "H",
+     "ASK",
+     "1"
+    ],
+    [
+     0,
+     "H",
+     "S",
+     "HEAD",
+     "R",
+     "(lost)"
+    ],
+    [
+     0,
+     "H",
+     "S",
+     "END",
+     "1",
+     "R",
+     "-",
+     "-",
+     "-",
+     "(reaches S at 160 s)"
+    ],
+    [
+     60,
+     "H",
+     "S",
+     "HEAD",
+     "R",
+     "(lost)"
+    ],
+    [
+     120,
+     "H",
+     "S",
+     "HEAD",
+     "R",
+     "(lost)"
+    ]
+   ],
+   "HEADs S took (t, hub, the head it named, counts from)": [
+    [
+     0,
+     "H",
+     "R",
+     0
+    ]
+   ],
+   "submissions (t, entry, SUBMIT_RESULT)": [
+    [
+     161,
+     "X1",
+     8
+    ]
+   ],
+   "failures counted against a hub (t, hub, head)": [],
+   "hubs ignored (hub, from, until)": [],
+   "that moment (its catch-up, or the hold's end, done)": 160,
+   "at the end": {
+    "S's chain from E5": [
+     "E5",
+     "R"
+    ],
+    "applied at": {
+     "R": 160
+    },
+    "held re-roots": [],
+    "caught up": true,
+    "H's chain from E5": [
+     "E5",
+     "R"
+    ]
+   }
+  }
+ }
+}

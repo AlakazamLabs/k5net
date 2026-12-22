@@ -1,0 +1,142 @@
+{
+ "record": "pa6-6-traffic-again",
+ "spec rows": [
+  "PA6.6 (\u00a76: when traffic starts again, a direct path silent for 30 s is not trusted: the first packets go on it and on the relayed path until a request is answered; a kept path is erased instead)"
+ ],
+ "what": "a pair whose last packet authenticated at 0; traffic starts again at 100 s (the direct path silent 100 s), and in a second run at 20 s; a request on the direct path is answered 40 ms later; a kept path k",
+ "required": "at 100 s the packets go on the direct path and the relayed path until the answer, then on the direct path alone; at 20 s on the direct path alone; the kept path is erased at traffic again",
+ "after 100 s quiet": [
+  {
+   "t (ms)": 100000,
+   "on": [
+    "d",
+    "relayed"
+   ]
+  },
+  {
+   "t (ms)": 100010,
+   "on": [
+    "d",
+    "relayed"
+   ]
+  },
+  {
+   "t (ms)": 100020,
+   "on": [
+    "d",
+    "relayed"
+   ]
+  },
+  {
+   "t (ms)": 100030,
+   "on": [
+    "d",
+    "relayed"
+   ]
+  },
+  {
+   "t (ms)": 100040,
+   "on": [
+    "d"
+   ]
+  },
+  {
+   "t (ms)": 100050,
+   "on": [
+    "d"
+   ]
+  },
+  {
+   "t (ms)": 100060,
+   "on": [
+    "d"
+   ]
+  },
+  {
+   "t (ms)": 100070,
+   "on": [
+    "d"
+   ]
+  },
+  {
+   "t (ms)": 100080,
+   "on": [
+    "d"
+   ]
+  },
+  {
+   "t (ms)": 100090,
+   "on": [
+    "d"
+   ]
+  }
+ ],
+ "after 20 s quiet": [
+  {
+   "t (ms)": 20000,
+   "on": [
+    "d"
+   ]
+  },
+  {
+   "t (ms)": 20010,
+   "on": [
+    "d"
+   ]
+  },
+  {
+   "t (ms)": 20020,
+   "on": [
+    "d"
+   ]
+  },
+  {
+   "t (ms)": 20030,
+   "on": [
+    "d"
+   ]
+  },
+  {
+   "t (ms)": 20040,
+   "on": [
+    "d"
+   ]
+  },
+  {
+   "t (ms)": 20050,
+   "on": [
+    "d"
+   ]
+  },
+  {
+   "t (ms)": 20060,
+   "on": [
+    "d"
+   ]
+  },
+  {
+   "t (ms)": 20070,
+   "on": [
+    "d"
+   ]
+  },
+  {
+   "t (ms)": 20080,
+   "on": [
+    "d"
+   ]
+  },
+  {
+   "t (ms)": 20090,
+   "on": [
+    "d"
+   ]
+  }
+ ],
+ "lines": [
+  " 100000 > NOT TRUSTED d (silent 100000 ms): request on it; packets on d and the relayed path",
+  " 100000 > ERASE k (a kept path, at traffic again)",
+  " 100040 > ANSWERED on d: packets on d alone",
+  "  20000 > ERASE k (a kept path, at traffic again)"
+ ]
+}

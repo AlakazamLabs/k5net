@@ -1,0 +1,177 @@
+{
+ "case": "SL-CN156",
+ "rows": "CN156 (control drafts 80 and 81)",
+ "spec": "9.2 (L668); K5P 4.9",
+ "what": "what is not a join line, and what is read: every line CN156 lists, the honest line of SL-CN16's world, and IPv6 lines with and without brackets",
+ "from": "from the spec's text (L668, L900): no case file; the reference made it, and an implementation's parser is held to it",
+ "the line's parts": {
+  "code": "inv1's code, inputs.json's join code (its invite_id is inv1's)",
+  "hub": "the hub's record at e8 (inputs.json's hub, whose ports e5 set to 5001): 198.19.0.1 port 5001, and 2001:2:0:ffff::1 port 5001",
+  "hub S": "513f6639b3e84e8db530e84bba689373da3b6f3ecf45df32414738d58d792d66",
+  "network_id": "145db59a490341902dd01d5e39200ccd8479e293d11bf90b9be67a6aff33f0a9"
+ },
+ "readings": [
+  "a line written back from one read writes the code as its 20 characters, so a line read with its code in lower case, with hyphens or with O for 0 is written back in the code's one form; the honest line and the IPv6 line are written back byte for byte",
+  "an IPv6 address is written in RFC 5952's canonical form, its one spelling (control draft 81)"
+ ],
+ "steps": [
+  {
+   "line": "the honest line (SL-CN16's world: inv1's code, the hub's record at e8)",
+   "join line": "k5n1:0123456789ABCDEFGHJK@198.19.0.1:5001/ke7wmont5bhi3njq5bf3u2etopndw3z6z5c56msbi44nldlzfvta/cro3lgsjanazaloqdvpdsiamzwchtyut2en7sc434z5gv7zt6cuq",
+   "expect": "read",
+   "mine": {
+    "code": "0123456789ABCDEFGHJK",
+    "hub address": "198.19.0.1",
+    "port": 5001,
+    "hub S": "513f6639b3e84e8db530e84bba689373da3b6f3ecf45df32414738d58d792d66",
+    "network_id": "145db59a490341902dd01d5e39200ccd8479e293d11bf90b9be67a6aff33f0a9"
+   },
+   "written back": "k5n1:0123456789ABCDEFGHJK@198.19.0.1:5001/ke7wmont5bhi3njq5bf3u2etopndw3z6z5c56msbi44nldlzfvta/cro3lgsjanazaloqdvpdsiamzwchtyut2en7sc434z5gv7zt6cuq",
+   "written back is the line read": true
+  },
+  {
+   "line": "another prefix (k5n2:)",
+   "join line": "k5n2:0123456789ABCDEFGHJK@198.19.0.1:5001/ke7wmont5bhi3njq5bf3u2etopndw3z6z5c56msbi44nldlzfvta/cro3lgsjanazaloqdvpdsiamzwchtyut2en7sc434z5gv7zt6cuq",
+   "expect": "refused; nothing sent",
+   "mine": "refused (another prefix); nothing sent: no handshake starts"
+  },
+  {
+   "line": "a code of 19 characters",
+   "join line": "k5n1:0123456789ABCDEFGHJ@198.19.0.1:5001/ke7wmont5bhi3njq5bf3u2etopndw3z6z5c56msbi44nldlzfvta/cro3lgsjanazaloqdvpdsiamzwchtyut2en7sc434z5gv7zt6cuq",
+   "expect": "refused; nothing sent",
+   "mine": "refused (the code: not 20 characters of the join code's alphabet once read as K5P \u00a74.9 reads a typed code); nothing sent: no handshake starts"
+  },
+  {
+   "line": "a code with a U",
+   "join line": "k5n1:0123456789ABCDEFGHJU@198.19.0.1:5001/ke7wmont5bhi3njq5bf3u2etopndw3z6z5c56msbi44nldlzfvta/cro3lgsjanazaloqdvpdsiamzwchtyut2en7sc434z5gv7zt6cuq",
+   "expect": "refused; nothing sent",
+   "mine": "refused (the code: not 20 characters of the join code's alphabet once read as K5P \u00a74.9 reads a typed code); nothing sent: no handshake starts"
+  },
+  {
+   "line": "port 0",
+   "join line": "k5n1:0123456789ABCDEFGHJK@198.19.0.1:0/ke7wmont5bhi3njq5bf3u2etopndw3z6z5c56msbi44nldlzfvta/cro3lgsjanazaloqdvpdsiamzwchtyut2en7sc434z5gv7zt6cuq",
+   "expect": "refused; nothing sent",
+   "mine": "refused (the port: 0, not 1 to 65535); nothing sent: no handshake starts"
+  },
+  {
+   "line": "no port",
+   "join line": "k5n1:0123456789ABCDEFGHJK@198.19.0.1/ke7wmont5bhi3njq5bf3u2etopndw3z6z5c56msbi44nldlzfvta/cro3lgsjanazaloqdvpdsiamzwchtyut2en7sc434z5gv7zt6cuq",
+   "expect": "refused; nothing sent",
+   "mine": "refused (no port); nothing sent: no handshake starts"
+  },
+  {
+   "line": "a name where the address belongs",
+   "join line": "k5n1:0123456789ABCDEFGHJK@hub.example:5001/ke7wmont5bhi3njq5bf3u2etopndw3z6z5c56msbi44nldlzfvta/cro3lgsjanazaloqdvpdsiamzwchtyut2en7sc434z5gv7zt6cuq",
+   "expect": "refused; nothing sent",
+   "mine": "refused (the hub address: not an IPv4 address in dotted form (a name is not an address)); nothing sent: no handshake starts"
+  },
+  {
+   "line": "the hub S in upper-case base32",
+   "join line": "k5n1:0123456789ABCDEFGHJK@198.19.0.1:5001/KE7WMONT5BHI3NJQ5BF3U2ETOPNDW3Z6Z5C56MSBI44NLDLZFVTA/cro3lgsjanazaloqdvpdsiamzwchtyut2en7sc434z5gv7zt6cuq",
+   "expect": "refused; nothing sent",
+   "mine": "refused (the hub S: a character outside the lower-case base32 alphabet (upper case, padding or another)); nothing sent: no handshake starts"
+  },
+  {
+   "line": "the hub S of 51 characters",
+   "join line": "k5n1:0123456789ABCDEFGHJK@198.19.0.1:5001/ke7wmont5bhi3njq5bf3u2etopndw3z6z5c56msbi44nldlzfvt/cro3lgsjanazaloqdvpdsiamzwchtyut2en7sc434z5gv7zt6cuq",
+   "expect": "refused; nothing sent",
+   "mine": "refused (the hub S: 51 characters, not 52); nothing sent: no handshake starts"
+  },
+  {
+   "line": "the hub S with a spare bit set in its last character",
+   "join line": "k5n1:0123456789ABCDEFGHJK@198.19.0.1:5001/ke7wmont5bhi3njq5bf3u2etopndw3z6z5c56msbi44nldlzfvtb/cro3lgsjanazaloqdvpdsiamzwchtyut2en7sc434z5gv7zt6cuq",
+   "expect": "refused; nothing sent",
+   "mine": "refused (the hub S: a spare bit of the last character is set); nothing sent: no handshake starts"
+  },
+  {
+   "line": "a fourth part after the network_id",
+   "join line": "k5n1:0123456789ABCDEFGHJK@198.19.0.1:5001/ke7wmont5bhi3njq5bf3u2etopndw3z6z5c56msbi44nldlzfvta/cro3lgsjanazaloqdvpdsiamzwchtyut2en7sc434z5gv7zt6cuq/cro3lgsjanazaloqdvpdsiamzwchtyut2en7sc434z5gv7zt6cuq",
+   "expect": "refused; nothing sent",
+   "mine": "refused (4 parts after the prefix, not 3 (code@address:port, hub S, network_id)); nothing sent: no handshake starts"
+  },
+  {
+   "line": "no '@'",
+   "join line": "k5n1:0123456789ABCDEFGHJK198.19.0.1:5001/ke7wmont5bhi3njq5bf3u2etopndw3z6z5c56msbi44nldlzfvta/cro3lgsjanazaloqdvpdsiamzwchtyut2en7sc434z5gv7zt6cuq",
+   "expect": "refused; nothing sent",
+   "mine": "refused (no '@' between the code and the hub address); nothing sent: no handshake starts"
+  },
+  {
+   "line": "a port with a leading zero (05000)",
+   "join line": "k5n1:0123456789ABCDEFGHJK@198.19.0.1:05000/ke7wmont5bhi3njq5bf3u2etopndw3z6z5c56msbi44nldlzfvta/cro3lgsjanazaloqdvpdsiamzwchtyut2en7sc434z5gv7zt6cuq",
+   "expect": "refused; nothing sent",
+   "mine": "refused (the port: a leading zero); nothing sent: no handshake starts"
+  },
+  {
+   "line": "an IPv4 octet with a leading zero (198.018.0.1)",
+   "join line": "k5n1:0123456789ABCDEFGHJK@198.018.0.1:5001/ke7wmont5bhi3njq5bf3u2etopndw3z6z5c56msbi44nldlzfvta/cro3lgsjanazaloqdvpdsiamzwchtyut2en7sc434z5gv7zt6cuq",
+   "expect": "refused; nothing sent",
+   "mine": "refused (the hub address: an IPv4 octet with a leading zero); nothing sent: no handshake starts"
+  },
+  {
+   "line": "an IPv6 address in upper case",
+   "join line": "k5n1:0123456789ABCDEFGHJK@[2001:2:0:FFFF::1]:5001/ke7wmont5bhi3njq5bf3u2etopndw3z6z5c56msbi44nldlzfvta/cro3lgsjanazaloqdvpdsiamzwchtyut2en7sc434z5gv7zt6cuq",
+   "expect": "refused; nothing sent",
+   "mine": "refused (the hub address: an IPv6 address not in RFC 5952's form); nothing sent: no handshake starts"
+  },
+  {
+   "line": "an IPv6 address with its zero run written out",
+   "join line": "k5n1:0123456789ABCDEFGHJK@[2001:2:0:ffff:0:0:0:1]:5001/ke7wmont5bhi3njq5bf3u2etopndw3z6z5c56msbi44nldlzfvta/cro3lgsjanazaloqdvpdsiamzwchtyut2en7sc434z5gv7zt6cuq",
+   "expect": "refused; nothing sent",
+   "mine": "refused (the hub address: an IPv6 address not in RFC 5952's form); nothing sent: no handshake starts"
+  },
+  {
+   "line": "an IPv4 address as [::ffff:198.18.0.1]",
+   "join line": "k5n1:0123456789ABCDEFGHJK@[::ffff:198.18.0.1]:5001/ke7wmont5bhi3njq5bf3u2etopndw3z6z5c56msbi44nldlzfvta/cro3lgsjanazaloqdvpdsiamzwchtyut2en7sc434z5gv7zt6cuq",
+   "expect": "refused; nothing sent",
+   "mine": "refused (the hub address: an IPv4 address written as an IPv4-mapped IPv6 address); nothing sent: no handshake starts"
+  },
+  {
+   "line": "the code in lower case with hyphens",
+   "join line": "k5n1:01234-56789-abcde-fghjk@198.19.0.1:5001/ke7wmont5bhi3njq5bf3u2etopndw3z6z5c56msbi44nldlzfvta/cro3lgsjanazaloqdvpdsiamzwchtyut2en7sc434z5gv7zt6cuq",
+   "expect": "read",
+   "mine": {
+    "code": "0123456789ABCDEFGHJK",
+    "hub address": "198.19.0.1",
+    "port": 5001,
+    "hub S": "513f6639b3e84e8db530e84bba689373da3b6f3ecf45df32414738d58d792d66",
+    "network_id": "145db59a490341902dd01d5e39200ccd8479e293d11bf90b9be67a6aff33f0a9"
+   },
+   "written back": "k5n1:0123456789ABCDEFGHJK@198.19.0.1:5001/ke7wmont5bhi3njq5bf3u2etopndw3z6z5c56msbi44nldlzfvta/cro3lgsjanazaloqdvpdsiamzwchtyut2en7sc434z5gv7zt6cuq",
+   "written back is the line read": false
+  },
+  {
+   "line": "the code with O for 0",
+   "join line": "k5n1:O123456789ABCDEFGHJK@198.19.0.1:5001/ke7wmont5bhi3njq5bf3u2etopndw3z6z5c56msbi44nldlzfvta/cro3lgsjanazaloqdvpdsiamzwchtyut2en7sc434z5gv7zt6cuq",
+   "expect": "read",
+   "mine": {
+    "code": "0123456789ABCDEFGHJK",
+    "hub address": "198.19.0.1",
+    "port": 5001,
+    "hub S": "513f6639b3e84e8db530e84bba689373da3b6f3ecf45df32414738d58d792d66",
+    "network_id": "145db59a490341902dd01d5e39200ccd8479e293d11bf90b9be67a6aff33f0a9"
+   },
+   "written back": "k5n1:0123456789ABCDEFGHJK@198.19.0.1:5001/ke7wmont5bhi3njq5bf3u2etopndw3z6z5c56msbi44nldlzfvta/cro3lgsjanazaloqdvpdsiamzwchtyut2en7sc434z5gv7zt6cuq",
+   "written back is the line read": false
+  },
+  {
+   "line": "an IPv6 hub address in square brackets",
+   "join line": "k5n1:0123456789ABCDEFGHJK@[2001:2:0:ffff::1]:5001/ke7wmont5bhi3njq5bf3u2etopndw3z6z5c56msbi44nldlzfvta/cro3lgsjanazaloqdvpdsiamzwchtyut2en7sc434z5gv7zt6cuq",
+   "expect": "read",
+   "mine": {
+    "code": "0123456789ABCDEFGHJK",
+    "hub address": "2001:2:0:ffff::1",
+    "port": 5001,
+    "hub S": "513f6639b3e84e8db530e84bba689373da3b6f3ecf45df32414738d58d792d66",
+    "network_id": "145db59a490341902dd01d5e39200ccd8479e293d11bf90b9be67a6aff33f0a9"
+   },
+   "written back": "k5n1:0123456789ABCDEFGHJK@[2001:2:0:ffff::1]:5001/ke7wmont5bhi3njq5bf3u2etopndw3z6z5c56msbi44nldlzfvta/cro3lgsjanazaloqdvpdsiamzwchtyut2en7sc434z5gv7zt6cuq",
+   "written back is the line read": true
+  },
+  {
+   "line": "an IPv6 hub address without brackets",
+   "join line": "k5n1:0123456789ABCDEFGHJK@2001:2:0:ffff::1:5001/ke7wmont5bhi3njq5bf3u2etopndw3z6z5c56msbi44nldlzfvta/cro3lgsjanazaloqdvpdsiamzwchtyut2en7sc434z5gv7zt6cuq",
+   "expect": "refused; nothing sent",
+   "mine": "refused (the hub address: an IPv6 address without square brackets); nothing sent: no handshake starts"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "id": "NEG-CN58",
+ "rows": "CN58 (its first clause)",
+ "from": "tier 1 kind: bytes and frames. From the spec's text; no model part judges this case. The reference builds the bytes and reports its verdict. A disagreement is a question about the spec first",
+ "spec": "section 1 ('A re-root's time MUST be below 2^61 - 604,800'); 4.3 step 4; 6.5",
+ "world": "the network after CV2's e1",
+ "what": "a re-root whose time is out of range",
+ "note": "the row's other two clauses are the standby TOOL's (two hubs frozen on different branches; a prev one hub lacks): they are on the phase-3 builder checklist, not vectors",
+ "variants": [
+  {
+   "build": "a two-token re-root on e1 whose `time` is exactly 2^61 - 604,800, otherwise well formed",
+   "expect": "refused; est, top and the head do not change",
+   "n": 1
+  },
+  {
+   "build": "the same with `time` = 2^61 - 604,801",
+   "expect": "applied (T2-KC-13 has both as a machine's verdicts)",
+   "n": 2
+  }
+ ],
+ "open": [],
+ "settled": [
+  "the bound is section 1's and always was; this file first said no bound was written, which was wrong (found by the reference). The row's '2^61' is above the bound and is refused too"
+ ]
+}

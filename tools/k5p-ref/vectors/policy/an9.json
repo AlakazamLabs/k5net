@@ -1,0 +1,48 @@
+{
+ "id": "AN9",
+ "input": "9 extension headers; a routing header (segments left 0 and 1); an IPv4 source-route option",
+ "required (\u00a78)": "dropped",
+ "steps": [
+  {
+   "t": 0,
+   "what": "an IPv6 packet with 9 extension headers",
+   "at": "B (in, the session with A)",
+   "packet": "60000000005c3c40200100020000000a0000000000000001200100020000000b00000000000000013c000104000000003c000104000000003c000104000000003c000104000000003c000104000000003c000104000000003c000104000000003c0001040000000006000104000000009c400016000003e8000000005002faf0d4960000",
+   "verdict": {
+    "verdict": "drop",
+    "reason": "form: more than 8 extension headers"
+   }
+  },
+  {
+   "t": 0,
+   "what": "an IPv6 routing header, segments left 0",
+   "at": "B (in, the session with A)",
+   "packet": "60000000002c2b40200100020000000a0000000000000001200100020000000b00000000000000010602000000000000200100020000000f00000000000000019c400016000003e8000000005002faf0d4960000",
+   "verdict": {
+    "verdict": "drop",
+    "reason": "form: a routing header"
+   }
+  },
+  {
+   "t": 0,
+   "what": "an IPv6 routing header, segments left 1",
+   "at": "B (in, the session with A)",
+   "packet": "60000000002c2b40200100020000000a0000000000000001200100020000000b00000000000000010602000100000000200100020000000f00000000000000019c400016000003e8000000005002faf0d4960000",
+   "verdict": {
+    "verdict": "drop",
+    "reason": "form: a routing header"
+   }
+  },
+  {
+   "t": 0,
+   "what": "an IPv4 packet with a source-route option (LSRR)",
+   "at": "B (in, the session with A)",
+   "packet": "47000030100000004006b9970a00005a0a00000a830704c6120001009c400016000003e8000000005002faf000500000",
+   "verdict": {
+    "verdict": "drop",
+    "reason": "form: IPv4 header length not 20 (options)"
+   }
+  }
+ ],
+ "world": "the \u00a78 world (world.json), unless the vector names other rules"
+}

@@ -1,0 +1,67 @@
+{
+ "id": "T2-KB-14",
+ "rows": "CN17, CN80",
+ "what": "a two-token re-root naming a brand-new signer key is held, not applied; an objection signed by a key that is not the base's active or standby signer key changes nothing; an objection by the base's signer key drops it, and it is refused when offered again, at once and after a restart; a machine that slept through the objection receives it from the hubs at its hold's end and drops the re-root",
+ "definitions": [
+  "DEF e0 0 - s1 t1,t2,t3 s1,s2",
+  "DEF sn 30 t1,t2 n1 t1,t2,t3 n1,n2",
+  "BASE m1 e0",
+  "BASE m2 e0"
+ ],
+ "events": [
+  "m1 DELIVER sn",
+  "m1 BADOBJ sn",
+  "m1 TICKS 3600",
+  "m1 HUBS",
+  "m1 VETO obj:sn@s1",
+  "m1 DELIVER sn",
+  "m1 RESTART",
+  "m1 DELIVER sn",
+  "m2 DELIVER sn",
+  "m2 TICKS 86400",
+  "PUBLISH obj:sn@s1",
+  "m2 HUBS"
+ ],
+ "trace": [
+  "DELIVER m1 sn",
+  "> HOLD m1 sn",
+  "> ALARM m1 held sn",
+  "BADOBJ m1 sn",
+  "# 3600 TICK m1 lines (one a second), and in them:",
+  "# (nothing)",
+  "HUBS m1",
+  "VETO m1 obj:sn@s1",
+  "> DROP m1 sn",
+  "DELIVER m1 sn",
+  "> REFUSE m1 sn",
+  "RESTART m1",
+  "DELIVER m1 sn",
+  "> REFUSE m1 sn",
+  "DELIVER m2 sn",
+  "> HOLD m2 sn",
+  "> ALARM m2 held sn",
+  "# 86400 TICK m2 lines (one a second), and in them:",
+  "# (nothing)",
+  "PUBLISH obj:sn@s1",
+  "HUBS m2",
+  "> DROP m2 sn"
+ ],
+ "at the end": {
+  "m1": {
+   "last re-root": "e0",
+   "head": "e0",
+   "holds (held re-roots)": [],
+   "dropped for good": [
+    "sn"
+   ]
+  },
+  "m2": {
+   "last re-root": "e0",
+   "head": "e0",
+   "holds (held re-roots)": [],
+   "dropped for good": [
+    "sn"
+   ]
+  }
+ }
+}

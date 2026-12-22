@@ -1,0 +1,30 @@
+{
+ "record": "pv1-probe",
+ "spec rows": [
+  "PV1",
+  "\u00a72 (the probe, the response once to its source, observed)",
+  "\u00a73 (validated by a token round trip)"
+ ],
+ "what": "a smallest request and its response, both whole packets, observed filled, the port's two bytes shown",
+ "required (\u00a711)": "the request by the initiator with counter 1, the response by the responder with counter 1; lane 0, phase 0",
+ "session": "K5P set 1, suite 1: the V1 handshake's session (restricted), lane 0, phase 0",
+ "request plaintext": "010000003131313131313131323232320000000000000000000000000000000000000000000000000000000000000000",
+ "request packet": "060400000e0f101101000000000000006bc489416681dafb67d74c96b3057e7ab2dea82c3822657d20429dbdd3e3b5e030281525b258ba50d2be5983a617128205bd951a966662b06ed741dc7116862e",
+ "its source, as the responder saw it": "198.51.100.7:40000",
+ "response plaintext": "0200000031313131313131313232323200000000000000000000ffffc6336407409c5000000000000000000000000000",
+ "response packet": "060400000a0b0c0d01000000000000004602e4c2a2b7e7d8f443d02853173989f5e08b913f65600c7678d3038a778af91bca80ee98424655c1e3ebcd5c11007a314e34cf8d078fe4804853988b7148bd",
+ "observed": "00000000000000000000ffffc6336407409c",
+ "observed's port bytes (little-endian 40000)": "409c",
+ "req_len": 80,
+ "on the wire": {
+  "request": 80,
+  "response": 80
+ },
+ "responder's lines": [
+  "      0 > R RESPONSE to 198.51.100.7:40000 from socket s0 (80 bytes on the wire) table pair"
+ ],
+ "initiator's lines": [
+  "      0 > I PATH p1 R pair direct 198.18.9.9:51820 lane 0 Probing (a candidate record)",
+  "     10 > I VALIDATED p1 (a token round trip)"
+ ]
+}

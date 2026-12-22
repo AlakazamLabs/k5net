@@ -1,0 +1,19 @@
+{
+ "record": "pn27-lease",
+ "spec rows": [
+  "PN27",
+  "\u00a75 (a path carries data only while admit for that kind of path is yes)"
+ ],
+ "what": "the direct lease out and the relayed lease holding: a Validated direct path and a Validated relayed path",
+ "required (\u00a711)": "data moves to the relayed path; the direct path carries probes (and control frames) only; when the lease holds again, data returns",
+ "data with the direct lease out": "p2",
+ "data after": "p1",
+ "lines": [
+  "      0 > M PATH p1 Q pair direct 198.51.100.80:4000 lane 0 Probing (a candidate record)",
+  "      0 > M PATH p2 Q pair relayed hubA-relay lane 0 Probing (a relayed grant)",
+  "      0 > M VALIDATED p1 (a token round trip)",
+  "      0 > M VALIDATED p2 (a token round trip)",
+  "      1 > M REFUSE data on p1 (its lease does not allow data on a direct path)",
+  "      1 > M SEND probe on p1"
+ ]
+}

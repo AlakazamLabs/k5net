@@ -1,0 +1,140 @@
+{
+  "contract": "k5net.app.status",
+  "version": 1,
+  "daemon": {
+    "version": "0.0.0",
+    "control_plane": "running",
+    "stopped_alarm": null
+  },
+  "this_machine": {
+    "peer_id": "01010101010101010101010101010101",
+    "name": "unknown",
+    "address": "198.18.0.10",
+    "address6": "2001:2:0:5::10",
+    "on": true,
+    "up_seconds": 8550,
+    "cut_off": false,
+    "removed": "unknown"
+  },
+  "network": {
+    "roster_epoch": 0,
+    "frozen": "unknown",
+    "reroot_conflict": "unknown",
+    "held_change_pending": "unknown",
+    "clock_suspect": "unknown",
+    "signer_heartbeat_age_s": "unknown",
+    "signer_on_hub": "unknown",
+    "alarms": 0
+  },
+  "hubs": [
+    {
+      "peer_id": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+      "name": "unknown",
+      "state": "answering",
+      "session": "normal",
+      "path": {
+        "kind": "direct_public",
+        "via_hub": null
+      },
+      "rtt_ms": 49,
+      "last_seen_s": 0,
+      "last_handshake_s": 45,
+      "tx_bytes": 0,
+      "rx_bytes": 0
+    }
+  ],
+  "peers": [
+    {
+      "peer_id": "03030303030303030303030303030303",
+      "name": "unknown",
+      "address": "198.18.0.21",
+      "role": "mini",
+      "state": "cant_reach",
+      "session": "none",
+      "path": {
+        "kind": "none",
+        "via_hub": null
+      },
+      "rtt_ms": "unknown",
+      "last_seen_s": 8155,
+      "last_handshake_s": 8216,
+      "tx_bytes": 272,
+      "rx_bytes": 624,
+      "lease": {
+        "direct": true,
+        "relayed": true,
+        "ends_in_s": "unknown"
+      },
+      "version": "unknown"
+    },
+    {
+      "peer_id": "04040404040404040404040404040404",
+      "name": "unknown",
+      "address": "198.18.0.11",
+      "role": "admin",
+      "state": "last_seen",
+      "session": "none",
+      "path": {
+        "kind": "none",
+        "via_hub": null
+      },
+      "rtt_ms": "unknown",
+      "last_seen_s": 1211,
+      "last_handshake_s": 1272,
+      "tx_bytes": 2995552,
+      "rx_bytes": 190320,
+      "lease": {
+        "direct": true,
+        "relayed": true,
+        "ends_in_s": "unknown"
+      },
+      "version": "unknown"
+    },
+    {
+      "peer_id": "05050505050505050505050505050505",
+      "name": "unknown",
+      "address": "198.18.0.22",
+      "role": "mini",
+      "state": "connected",
+      "session": "normal",
+      "path": {
+        "kind": "direct_lan",
+        "via_hub": null
+      },
+      "rtt_ms": 24,
+      "last_seen_s": 0,
+      "last_handshake_s": 3,
+      "tx_bytes": 456,
+      "rx_bytes": 392,
+      "lease": {
+        "direct": true,
+        "relayed": true,
+        "ends_in_s": "unknown"
+      },
+      "version": "unknown"
+    },
+    {
+      "peer_id": "06060606060606060606060606060606",
+      "name": "unknown",
+      "address": "198.18.0.23",
+      "role": "mini",
+      "state": "cant_reach",
+      "session": "none",
+      "path": {
+        "kind": "none",
+        "via_hub": null
+      },
+      "rtt_ms": "unknown",
+      "last_seen_s": 8154,
+      "last_handshake_s": 8214,
+      "tx_bytes": 272,
+      "rx_bytes": 624,
+      "lease": {
+        "direct": true,
+        "relayed": true,
+        "ends_in_s": "unknown"
+      },
+      "version": "unknown"
+    }
+  ]
+}

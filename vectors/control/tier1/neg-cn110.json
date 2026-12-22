@@ -1,0 +1,32 @@
+{
+ "id": "NEG-CN110",
+ "rows": "CN110",
+ "from": "tier 1 kind: bytes. From the spec's text; no model part judges this case. The case names the object to build and the one thing wrong with it; the reference builds the bytes and reports its verdict. A disagreement is a question about the spec first",
+ "spec": "2.3 (0x05), 3.4",
+ "world": "the network after CV2's e8, then two bindings (0x03) for the hub, h1 and h2, each signed by the hub's device key and co-signed: h1 sets S and ekS from an X25519 secret and an ML-KEM seed of the byte D1 repeated (counter 1), h2 from the byte D2 repeated (counter 2). The hub's counter is 2; the machine under test holds that chain",
+ "what": "a change to a hub that does not carry the hub's current binding counter",
+ "note": "in variants 1 to 3 the state the change would give is well formed and state_hash matches it, so nothing but the counter refuses them",
+ "variants": [
+  {
+   "n": 1,
+   "build": "a 0x05 on h2 by tokA and tokB: the hub's record with port4 one higher and counter 1; state_hash is the hash of the state with that record in the hub's place",
+   "expect": "rejected; the head and the state do not change"
+  },
+  {
+   "n": 2,
+   "build": "the same with counter 0",
+   "expect": "rejected; the head and the state do not change"
+  },
+  {
+   "n": 3,
+   "build": "the same with counter 3",
+   "expect": "rejected; the head and the state do not change"
+  },
+  {
+   "n": 4,
+   "build": "the same with counter 2",
+   "expect": "accepted; the hub's port4 is one higher and its counter is still 2"
+  }
+ ],
+ "open": []
+}

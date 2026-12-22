@@ -1,0 +1,20 @@
+{
+ "case": "T2-KH-19",
+ "rows": "CN140 (draft 61)",
+ "what": "a hub of three with no other hub's answer: what it holds itself is one answer of three, and nothing is applied",
+ "trace agrees": true,
+ "m1's lines agree": true,
+ "at the end agrees": true,
+ "log": [
+  "CHECK m1"
+ ],
+ "at the end": {
+  "applied": null,
+  "holds (held re-roots)": [
+   "ht"
+  ],
+  "vetoed in force": [],
+  "objected keys": [],
+  "answers counted (hub, nonce)": []
+ }
+}

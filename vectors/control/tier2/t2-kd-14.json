@@ -1,0 +1,38 @@
+{
+ "id": "T2-KD-14",
+ "rows": "CN92, and the follow-up reading's F2",
+ "what": "a machine keeps the notice stamped 5 and then skips to r2, which names base_epoch 5: it acts on it",
+ "definitions": [
+  "ROOT e1 0 - tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 -",
+  "ROOT r1 5 e1 tokA,tokB alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 tokA,tokB",
+  "ROOT r2 9 r1 tokA,tokB alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 tokA,tokB",
+  "NOTICE n5 bravo 5 tokA",
+  "MACHINE charlie e1"
+ ],
+ "events": [
+  "GIVE n5 s1",
+  "GIVE r2 s1"
+ ],
+ "trace": [
+  "GIVE charlie n5 s1",
+  "> KEEP charlie n5",
+  "> OUT charlie -",
+  "GIVE charlie r2 s1",
+  "> APPLY charlie r2",
+  "> ACT charlie n5",
+  "> PASSON charlie n5",
+  "> OUT charlie bravo"
+ ],
+ "at the end": {
+  "last re-root": "r2",
+  "entries since": [],
+  "in force": [
+   "n5"
+  ],
+  "kept": [],
+  "admits nothing from": [
+   "bravo"
+  ],
+  "passes honoured": []
+ }
+}

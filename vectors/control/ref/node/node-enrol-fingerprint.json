@@ -1,0 +1,210 @@
+{
+ "record": "node-enrol-fingerprint",
+ "rows": "CN178 (control drafts 117 and 118, \u00a71: an approval key enrolled by its typed fingerprint)",
+ "what": "The new device N makes a key record K: alg 2 (P-256), the scalar the first 32 bytes of HASH(\"cn178 K\"). K' is another, from HASH(\"cn178 K'\"). N shows K's enrolment fingerprint F for a birth (network_id 32 zero bytes). B, the device that builds entry 0, is given a record and a typed fingerprint; each case is a fresh B. (a) K and F. (b) K and F with its first character changed to the next one of the alphabet. (c) K' and F. (d) K and no fingerprint. (e) K, and F: in upper case; with spaces where N shows hyphens; with no separators; with a 27th character ('a'); without its last character (25); with its first character made '1', '0' and '8'; with the last character's lower spare bit set. (f) B builds a re-root of the network whose id is X (the reference's fixture network_id, 32 bytes of 0x09): K with the fingerprint N shows for X, and K with F. (g) K, and the first 16 bytes of HASH(\"k5r enrol\" \u2016 32 zero bytes \u2016 K) spelled as a fingerprint is spelled.",
+ "required": "(a) K is listed, and B shows the fingerprint it computed only then. (b), (c) not listed: B says the fingerprint is not the record's, shows neither value, and builds no entry. (d) not listed: B says a fingerprint is needed. (e) the upper-case one and the two with other spacing are read as F, and K is listed; each of the others is refused as not a fingerprint, before anything is compared. (f) with X's fingerprint K is listed; with the birth's it is refused as in (b). (g) refused as in (b)",
+ "readings": [
+  "(e) gives six refused forms, as control draft 118's row counts them ('each of the others'): the row's 'a 1, a 0 or an 8' is three separate inputs, one character each",
+  "B's tool is modelled as its screen, a list of lines in the order shown; 'shows neither value' is checked as neither the computed fingerprint nor the typed text appearing on any line, with or without hyphens, in either case",
+  "'builds no entry' is modelled as nothing taken from the record into the entry B builds: the record does not build entry 0's or the re-root's bytes",
+  "K and K' are P-256 key records (alg 2), 34 bytes, from the reference's keys.Token"
+ ],
+ "cases": {
+  "K": "0202635f7651c75cb6ff400b78e8bada49d5cfb20f50272245cc2cd89da7301b1269",
+  "K'": "02030838583c8c2ab1740e43a450d2e88b7af83f393f60b5e296bac69a6d1cf20e9d",
+  "F (K's fingerprint for a birth, as N shows it)": "m3pd-2kx3-xedu-elbo-uniw-r754-ia",
+  "X (network_id)": "0909090909090909090909090909090909090909090909090909090909090909",
+  "K's fingerprint for X, as N shows it": "rsql-d7vt-yw2l-whh5-sksy-bxiy-7a",
+  "the scanned label's value for K, spelled": "r4g7-xmfg-xkkm-o746-tzm5-4jj6-4q",
+  "(a)": {
+   "the record given": "0202635f7651c75cb6ff400b78e8bada49d5cfb20f50272245cc2cd89da7301b1269",
+   "typed": "m3pd-2kx3-xedu-elbo-uniw-r754-ia",
+   "listed (key records)": [
+    "0202635f7651c75cb6ff400b78e8bada49d5cfb20f50272245cc2cd89da7301b1269"
+   ],
+   "compared": true,
+   "an entry is built from the record": true,
+   "B's screen, in order": [
+    "a key record of 34 bytes is given for entry 0 (a birth); type the fingerprint the new device shows",
+    "listed: the record's fingerprint is m3pd-2kx3-xedu-elbo-uniw-r754-ia, as typed"
+   ]
+  },
+  "(b)": {
+   "the record given": "0202635f7651c75cb6ff400b78e8bada49d5cfb20f50272245cc2cd89da7301b1269",
+   "typed": "n3pd-2kx3-xedu-elbo-uniw-r754-ia",
+   "listed (key records)": [],
+   "compared": true,
+   "an entry is built from the record": false,
+   "B's screen, in order": [
+    "a key record of 34 bytes is given for entry 0 (a birth); type the fingerprint the new device shows",
+    "refused: the fingerprint typed is not the record's; nothing is listed and nothing is built"
+   ]
+  },
+  "(c)": {
+   "the record given": "02030838583c8c2ab1740e43a450d2e88b7af83f393f60b5e296bac69a6d1cf20e9d",
+   "typed": "m3pd-2kx3-xedu-elbo-uniw-r754-ia",
+   "listed (key records)": [],
+   "compared": true,
+   "an entry is built from the record": false,
+   "B's screen, in order": [
+    "a key record of 34 bytes is given for entry 0 (a birth); type the fingerprint the new device shows",
+    "refused: the fingerprint typed is not the record's; nothing is listed and nothing is built"
+   ]
+  },
+  "(d)": {
+   "the record given": "0202635f7651c75cb6ff400b78e8bada49d5cfb20f50272245cc2cd89da7301b1269",
+   "typed": null,
+   "listed (key records)": [],
+   "compared": false,
+   "an entry is built from the record": false,
+   "B's screen, in order": [
+    "a key record of 34 bytes is given for entry 0 (a birth); type the fingerprint the new device shows",
+    "refused: a fingerprint is needed, and none was typed; in this form no record is listed without one, and nothing is built from it"
+   ]
+  },
+  "(e)": {
+   "upper case": {
+    "the record given": "0202635f7651c75cb6ff400b78e8bada49d5cfb20f50272245cc2cd89da7301b1269",
+    "typed": "M3PD-2KX3-XEDU-ELBO-UNIW-R754-IA",
+    "listed (key records)": [
+     "0202635f7651c75cb6ff400b78e8bada49d5cfb20f50272245cc2cd89da7301b1269"
+    ],
+    "compared": true,
+    "an entry is built from the record": true,
+    "B's screen, in order": [
+     "a key record of 34 bytes is given for entry 0 (a birth); type the fingerprint the new device shows",
+     "listed: the record's fingerprint is m3pd-2kx3-xedu-elbo-uniw-r754-ia, as typed"
+    ]
+   },
+   "spaces where N shows hyphens": {
+    "the record given": "0202635f7651c75cb6ff400b78e8bada49d5cfb20f50272245cc2cd89da7301b1269",
+    "typed": "m3pd 2kx3 xedu elbo uniw r754 ia",
+    "listed (key records)": [
+     "0202635f7651c75cb6ff400b78e8bada49d5cfb20f50272245cc2cd89da7301b1269"
+    ],
+    "compared": true,
+    "an entry is built from the record": true,
+    "B's screen, in order": [
+     "a key record of 34 bytes is given for entry 0 (a birth); type the fingerprint the new device shows",
+     "listed: the record's fingerprint is m3pd-2kx3-xedu-elbo-uniw-r754-ia, as typed"
+    ]
+   },
+   "no separators": {
+    "the record given": "0202635f7651c75cb6ff400b78e8bada49d5cfb20f50272245cc2cd89da7301b1269",
+    "typed": "m3pd2kx3xeduelbouniwr754ia",
+    "listed (key records)": [
+     "0202635f7651c75cb6ff400b78e8bada49d5cfb20f50272245cc2cd89da7301b1269"
+    ],
+    "compared": true,
+    "an entry is built from the record": true,
+    "B's screen, in order": [
+     "a key record of 34 bytes is given for entry 0 (a birth); type the fingerprint the new device shows",
+     "listed: the record's fingerprint is m3pd-2kx3-xedu-elbo-uniw-r754-ia, as typed"
+    ]
+   },
+   "a 27th character": {
+    "the record given": "0202635f7651c75cb6ff400b78e8bada49d5cfb20f50272245cc2cd89da7301b1269",
+    "typed": "m3pd-2kx3-xedu-elbo-uniw-r754-iaa",
+    "listed (key records)": [],
+    "compared": false,
+    "an entry is built from the record": false,
+    "B's screen, in order": [
+     "a key record of 34 bytes is given for entry 0 (a birth); type the fingerprint the new device shows",
+     "refused: not a fingerprint (27 characters once spaces and hyphens are taken out, not 26); nothing is compared, listed or built"
+    ]
+   },
+   "25 characters": {
+    "the record given": "0202635f7651c75cb6ff400b78e8bada49d5cfb20f50272245cc2cd89da7301b1269",
+    "typed": "m3pd-2kx3-xedu-elbo-uniw-r754-i",
+    "listed (key records)": [],
+    "compared": false,
+    "an entry is built from the record": false,
+    "B's screen, in order": [
+     "a key record of 34 bytes is given for entry 0 (a birth); type the fingerprint the new device shows",
+     "refused: not a fingerprint (25 characters once spaces and hyphens are taken out, not 26); nothing is compared, listed or built"
+    ]
+   },
+   "a '1' in it": {
+    "the record given": "0202635f7651c75cb6ff400b78e8bada49d5cfb20f50272245cc2cd89da7301b1269",
+    "typed": "13pd-2kx3-xedu-elbo-uniw-r754-ia",
+    "listed (key records)": [],
+    "compared": false,
+    "an entry is built from the record": false,
+    "B's screen, in order": [
+     "a key record of 34 bytes is given for entry 0 (a birth); type the fingerprint the new device shows",
+     "refused: not a fingerprint (a character outside the alphabet); nothing is compared, listed or built"
+    ]
+   },
+   "a '0' in it": {
+    "the record given": "0202635f7651c75cb6ff400b78e8bada49d5cfb20f50272245cc2cd89da7301b1269",
+    "typed": "03pd-2kx3-xedu-elbo-uniw-r754-ia",
+    "listed (key records)": [],
+    "compared": false,
+    "an entry is built from the record": false,
+    "B's screen, in order": [
+     "a key record of 34 bytes is given for entry 0 (a birth); type the fingerprint the new device shows",
+     "refused: not a fingerprint (a character outside the alphabet); nothing is compared, listed or built"
+    ]
+   },
+   "an '8' in it": {
+    "the record given": "0202635f7651c75cb6ff400b78e8bada49d5cfb20f50272245cc2cd89da7301b1269",
+    "typed": "83pd-2kx3-xedu-elbo-uniw-r754-ia",
+    "listed (key records)": [],
+    "compared": false,
+    "an entry is built from the record": false,
+    "B's screen, in order": [
+     "a key record of 34 bytes is given for entry 0 (a birth); type the fingerprint the new device shows",
+     "refused: not a fingerprint (a character outside the alphabet); nothing is compared, listed or built"
+    ]
+   },
+   "the last character's spare bit set": {
+    "the record given": "0202635f7651c75cb6ff400b78e8bada49d5cfb20f50272245cc2cd89da7301b1269",
+    "typed": "m3pd-2kx3-xedu-elbo-uniw-r754-ib",
+    "listed (key records)": [],
+    "compared": false,
+    "an entry is built from the record": false,
+    "B's screen, in order": [
+     "a key record of 34 bytes is given for entry 0 (a birth); type the fingerprint the new device shows",
+     "refused: not a fingerprint (a spare bit of the last character is set); nothing is compared, listed or built"
+    ]
+   }
+  },
+  "(f)": {
+   "K with X's fingerprint": {
+    "the record given": "0202635f7651c75cb6ff400b78e8bada49d5cfb20f50272245cc2cd89da7301b1269",
+    "typed": "rsql-d7vt-yw2l-whh5-sksy-bxiy-7a",
+    "listed (key records)": [
+     "0202635f7651c75cb6ff400b78e8bada49d5cfb20f50272245cc2cd89da7301b1269"
+    ],
+    "compared": true,
+    "an entry is built from the record": true,
+    "B's screen, in order": [
+     "a key record of 34 bytes is given for a re-root of the network X; type the fingerprint the new device shows",
+     "listed: the record's fingerprint is rsql-d7vt-yw2l-whh5-sksy-bxiy-7a, as typed"
+    ]
+   },
+   "K with the birth's F": {
+    "the record given": "0202635f7651c75cb6ff400b78e8bada49d5cfb20f50272245cc2cd89da7301b1269",
+    "typed": "m3pd-2kx3-xedu-elbo-uniw-r754-ia",
+    "listed (key records)": [],
+    "compared": true,
+    "an entry is built from the record": false,
+    "B's screen, in order": [
+     "a key record of 34 bytes is given for a re-root of the network X; type the fingerprint the new device shows",
+     "refused: the fingerprint typed is not the record's; nothing is listed and nothing is built"
+    ]
+   }
+  },
+  "(g)": {
+   "the record given": "0202635f7651c75cb6ff400b78e8bada49d5cfb20f50272245cc2cd89da7301b1269",
+   "typed": "r4g7-xmfg-xkkm-o746-tzm5-4jj6-4q",
+   "listed (key records)": [],
+   "compared": true,
+   "an entry is built from the record": false,
+   "B's screen, in order": [
+    "a key record of 34 bytes is given for entry 0 (a birth); type the fingerprint the new device shows",
+    "refused: the fingerprint typed is not the record's; nothing is listed and nothing is built"
+   ]
+  }
+ }
+}

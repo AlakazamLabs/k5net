@@ -1,0 +1,30 @@
+{
+ "case": "T2-KH-05",
+ "rows": "CN139 (drafts 59, 60 and 65)",
+ "what": "a hub on another base (it has applied the re-root) names a key vetoed on ITS base: nothing it names binds, and the answer is whole at the HELD_END",
+ "trace agrees": true,
+ "m1's lines agree": true,
+ "at the end agrees": true,
+ "log": [
+  "> SEND m1 h1 ASK 1",
+  "RECV h1 m1 ASK 1",
+  "> SEND h1 m1 VETO t3 ht",
+  "> SEND h1 m1 HEAD",
+  "> SEND h1 m1 END 1 ht t3 - -",
+  "RECV m1 h1 END 1 ht t3 - -",
+  "> WHOLE m1 h1 1",
+  "> APPLY m1 ht"
+ ],
+ "at the end": {
+  "applied": "ht",
+  "holds (held re-roots)": [],
+  "vetoed in force": [],
+  "objected keys": [],
+  "answers counted (hub, nonce)": [
+   [
+    "h1",
+    1
+   ]
+  ]
+ }
+}

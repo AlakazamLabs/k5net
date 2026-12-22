@@ -1,0 +1,49 @@
+{
+ "id": "T2-KD-40",
+ "rows": "CN125 (draft 50), CN111",
+ "what": "not frozen: a machine accepts a key replacement of a member (the new identity is bravo2); a re-root whose state lists the OLD bravo again is applied; a notice stamped with that re-root's epoch against the old bravo is REFUSED; one against another member is acted on",
+ "note": "a machine on the carried-removal list is removed for every rule, whatever a later state lists (section 4.3)",
+ "definitions": [
+  "ROOT e1 0 - tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 -",
+  "REKEY kb e1 bravo bravo2 tokA,tokB",
+  "ROOT rr 5 e1 tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 tokA,tokB",
+  "NOTICE nb bravo 5 tokA",
+  "NOTICE na alpha 5 tokA",
+  "MACHINE charlie e1"
+ ],
+ "events": [
+  "GIVE kb s1",
+  "GIVE rr s1",
+  "GIVE nb s1",
+  "GIVE na s1"
+ ],
+ "trace": [
+  "GIVE charlie kb s1",
+  "> ACCEPT charlie kb",
+  "> OUT charlie bravo",
+  "GIVE charlie rr s1",
+  "> APPLY charlie rr",
+  "> OUT charlie bravo,bravo2",
+  "GIVE charlie nb s1",
+  "> REFUSE charlie nb",
+  "> OUT charlie bravo,bravo2",
+  "GIVE charlie na s1",
+  "> ACT charlie na",
+  "> PASSON charlie na",
+  "> OUT charlie alpha,bravo,bravo2"
+ ],
+ "at the end": {
+  "last re-root": "rr",
+  "entries since": [],
+  "in force": [
+   "na"
+  ],
+  "kept": [],
+  "admits nothing from": [
+   "alpha",
+   "bravo",
+   "bravo2"
+  ],
+  "passes honoured": []
+ }
+}

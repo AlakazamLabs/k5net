@@ -1,0 +1,67 @@
+{
+ "id": "T2-KB-22",
+ "rows": "the HEAD case (tier 3 in the plan): section 8.1 (draft 36), CN51, CN46",
+ "what": "HEADs that raise the alarm and HEADs that do not. m1 is on the higher of two two-token re-roots: the lower one delivered is refused with no alarm; a peer's HEAD naming it: the alarm. m2 went through the lower to the higher: a HEAD naming the lower (a peer that is behind): nothing. m2 is given a HEAD naming a re-root it lacks, below its own, and fetches it: refused as a delivery with no alarm, and then the HEAD's alarm. m3 is given a HEAD naming a re-root nobody delivers: counted, no alarm; then fetched: applied",
+ "note": "m2's fetch of hq: it is on `own` (epoch 5) and hq has epoch 1, at or below its own, so the fetched bytes are refused as a delivery with no alarm, and the HEAD then raises the alarm: it has the bytes, is not on it, never was, and does not hold it",
+ "definitions": [
+  "DEF e0 0 - s1 t1,t2,t3 s1,s2",
+  "DEF own 5 t1,t2 s1 t1,t2,t4 s1,s2",
+  "DEF old 3 t1,t2 s1 t1,t2,t3 s1,s2",
+  "DEF hq 1 t1 s1 t1,t9 s1,s2 x1",
+  "ORD x1 e0 1 s1",
+  "BASE m1 e0",
+  "BASE m2 e0",
+  "BASE m3 e0"
+ ],
+ "events": [
+  "m1 DELIVER own",
+  "m1 DELIVER old",
+  "m1 HEAD old True",
+  "m2 DELIVER old",
+  "m2 DELIVER own",
+  "m2 HEAD old True",
+  "m2 HEAD hq True",
+  "m3 HEAD own False",
+  "m3 HEAD own True"
+ ],
+ "trace": [
+  "DELIVER m1 own",
+  "> APPLY m1 own",
+  "DELIVER m1 old",
+  "> REFUSE m1 old",
+  "HEAD m1 old fetched",
+  "> ALARM m1 conflict old",
+  "DELIVER m2 old",
+  "> APPLY m2 old",
+  "DELIVER m2 own",
+  "> APPLY m2 own",
+  "HEAD m2 old fetched",
+  "HEAD m2 hq fetched",
+  "> REFUSE m2 hq",
+  "> ALARM m2 conflict hq",
+  "HEAD m3 own unfetched",
+  "> UNFETCHED m3 own",
+  "HEAD m3 own fetched",
+  "> APPLY m3 own"
+ ],
+ "at the end": {
+  "m1": {
+   "last re-root": "own",
+   "head": "own",
+   "holds (held re-roots)": [],
+   "dropped for good": []
+  },
+  "m2": {
+   "last re-root": "own",
+   "head": "own",
+   "holds (held re-roots)": [],
+   "dropped for good": []
+  },
+  "m3": {
+   "last re-root": "own",
+   "head": "own",
+   "holds (held re-roots)": [],
+   "dropped for good": []
+  }
+ }
+}

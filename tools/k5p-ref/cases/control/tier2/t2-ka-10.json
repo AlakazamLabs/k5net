@@ -1,0 +1,33 @@
+{
+ "id": "T2-KA-10",
+ "rows": "CV13 (a walk-back ending at a re-root)",
+ "what": "a HEAD frame names an entry two back on a branch that forks BELOW the machine's last re-root: the machine asks for it and for its parent, the walk ends below the re-root, and the result is an alarm and no freeze",
+ "note": "the machine's last re-root is e1 (BASE m1 e1); g1's parent e0 is below it",
+ "definitions": [
+  "DEF e0 - 0 birth:alpha=ka,bravo=kb,charlie=kc ok",
+  "DEF e1 e0 1 bind:alpha=ka2 ok",
+  "DEF e2 e1 2 remove:charlie ok",
+  "DEF g1 e0 1 remove:bravo ok",
+  "DEF g2 g1 2 add:xray=kx ok",
+  "BASE m1 e1",
+  "START m1 e2"
+ ],
+ "events": [
+  "HEAD m1 g2",
+  "DELIVER m1 g2",
+  "DELIVER m1 g1"
+ ],
+ "trace": [
+  "HEAD m1 g2",
+  "> WANT m1 g2",
+  "> STATE m1 e2 7a352bec 0 alpha,bravo",
+  "DELIVER m1 g2",
+  "> KEEP m1 g2",
+  "> WANT m1 g1",
+  "> STATE m1 e2 7a352bec 0 alpha,bravo",
+  "DELIVER m1 g1",
+  "> KEEP m1 g1",
+  "> ALARM m1 old-proof e0",
+  "> STATE m1 e2 7a352bec 0 alpha,bravo"
+ ]
+}

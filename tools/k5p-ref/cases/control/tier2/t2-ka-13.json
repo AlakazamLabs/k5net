@@ -1,0 +1,26 @@
+{
+ "id": "T2-KA-13",
+ "rows": "section 3.4 (0x04), 4.2 (a key replacement on another branch: ruled for draft 39)",
+ "what": "a key replacement (0x04) accepted on the machine's own chain; then one on another branch: the machine freezes, and the member whose key the other branch replaced is out under its old peer_id",
+ "note": "after e1 alpha's record is under its new peer_id (alpha2 here) with the same static key, and alpha is in the removed list; f1 replaces bravo's key on the other branch: frozen, the machine no longer admits bravo (the peer_id in its own head's state), and bravo2 is not in that state",
+ "definitions": [
+  "DEF e0 - 0 birth:alpha=ka,bravo=kb,charlie=kc ok",
+  "DEF e1 e0 1 rekey:alpha=alpha2 ok",
+  "DEF f1 e0 1 rekey:bravo=bravo2 ok",
+  "BASE m1 e0",
+  "START m1 e0"
+ ],
+ "events": [
+  "DELIVER m1 e1",
+  "DELIVER m1 f1"
+ ],
+ "trace": [
+  "DELIVER m1 e1",
+  "> ACCEPT m1 e1",
+  "> STATE m1 e1 ce0bcee0 0 alpha2,bravo,charlie",
+  "DELIVER m1 f1",
+  "> KEEP m1 f1",
+  "> FREEZE m1 e0",
+  "> STATE m1 e1 ce0bcee0 1 alpha2,charlie"
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "id": "T2-KD-21",
+ "rows": "CN99",
+ "what": "two two-token re-roots from one base at one epoch that keep the same tokens; a notice stamped with that epoch: a machine on the lower one applies the higher and the notice stays in force",
+ "note": "rb's entry_id is the higher of the two: the generator names the two re-roots so, whichever bytes come out higher",
+ "definitions": [
+  "ROOT e1 0 - tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 -",
+  "ROOT ra 5 e1 tokA,tokB alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 tokA,tokB",
+  "ROOT rb 5 e1 tokA,tokB alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 tokA,tokB",
+  "NOTICE n5 bravo 5 tokA",
+  "MACHINE charlie e1"
+ ],
+ "events": [
+  "GIVE ra s1",
+  "GIVE n5 s1",
+  "GIVE rb s1"
+ ],
+ "trace": [
+  "GIVE charlie ra s1",
+  "> APPLY charlie ra",
+  "> OUT charlie -",
+  "GIVE charlie n5 s1",
+  "> ACT charlie n5",
+  "> PASSON charlie n5",
+  "> OUT charlie bravo",
+  "GIVE charlie rb s1",
+  "> APPLY charlie rb",
+  "> OUT charlie bravo"
+ ],
+ "at the end": {
+  "last re-root": "rb",
+  "entries since": [],
+  "in force": [
+   "n5"
+  ],
+  "kept": [],
+  "admits nothing from": [
+   "bravo"
+  ],
+  "passes honoured": []
+ }
+}

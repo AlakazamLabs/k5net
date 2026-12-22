@@ -1,0 +1,31 @@
+{
+ "case": "T2-KH-09",
+ "rows": "CN140 (draft 61)",
+ "what": "two held re-roots whose holds end one after the other. The answer to an ask sent after the FIRST hold ended arrives after the second has ended too: it counts for the first re-root, which is applied, and the other held re-root is dropped with it",
+ "trace agrees": true,
+ "m1's lines agree": true,
+ "at the end agrees": true,
+ "log": [
+  "> SEND m1 h1 ASK 1",
+  "HOLDEND m1 h2r",
+  "RECV h1 m1 ASK 1",
+  "> SEND h1 m1 HEAD",
+  "> SEND h1 m1 END 1 b0 - - -",
+  "RECV m1 h1 END 1 b0 - - -",
+  "> WHOLE m1 h1 1",
+  "> APPLY m1 ht",
+  "> DROP m1 h2r"
+ ],
+ "at the end": {
+  "applied": "ht",
+  "holds (held re-roots)": [],
+  "vetoed in force": [],
+  "objected keys": [],
+  "answers counted (hub, nonce)": [
+   [
+    "h1",
+    1
+   ]
+  ]
+ }
+}

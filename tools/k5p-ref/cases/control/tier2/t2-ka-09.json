@@ -1,0 +1,30 @@
+{
+ "id": "T2-KA-09",
+ "rows": "CN6 (a peer_id in the removed list)",
+ "what": "a member is removed; an add of that same member is rejected (its peer_id is in the removed list); another add at that position is accepted",
+ "note": "`add:charlie=kc` is an add of charlie's own record again, signed as any add is; a removed peer_id never comes back by an entry",
+ "definitions": [
+  "DEF e0 - 0 birth:alpha=ka,bravo=kb,charlie=kc ok",
+  "DEF e1 e0 1 remove:charlie ok",
+  "DEF e2 e1 2 add:charlie=kc ok",
+  "DEF g2 e1 2 add:delta=kd ok",
+  "BASE m1 e0",
+  "START m1 e0"
+ ],
+ "events": [
+  "DELIVER m1 e1",
+  "DELIVER m1 e2",
+  "DELIVER m1 g2"
+ ],
+ "trace": [
+  "DELIVER m1 e1",
+  "> ACCEPT m1 e1",
+  "> STATE m1 e1 20361413 0 alpha,bravo",
+  "DELIVER m1 e2",
+  "> REJECT m1 e2",
+  "> STATE m1 e1 20361413 0 alpha,bravo",
+  "DELIVER m1 g2",
+  "> ACCEPT m1 g2",
+  "> STATE m1 g2 07f1d864 0 alpha,bravo,delta"
+ ]
+}

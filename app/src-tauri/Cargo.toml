@@ -1,0 +1,63 @@
+[package]
+name = "k5net-app"
+description = "The k5net desktop app: a read-only window onto the daemon (status, doctor and its stream), through the app's socket."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "k5net_app"
+path = "src/lib.rs"
+
+[[bin]]
+name = "k5net-app"
+path = "src/main.rs"
+
+[dependencies]
+# The release review's ruling: tauri 2.x and its graph,
+# with only the upstream plugins it names. The tray and PNG icons; not devtools (so
+# never in a release build), protocol-asset or the updater (app/scripts/check.sh checks
+# the features in the graph).
+# Held at 2.12 (K2's line at v0.46.19), with the npm packages of the same minor
+# (package.json): Tauri's CLI refuses a crate and its npm package of different minors.
+# Its default features but `compression` (brotli: the bundle is small, and it would add
+# crates the notices must carry with no licence file of their own).
+# No macos-private-api, on any platform, though the macOS drop-down is see-through:
+# `transparent` in tauri.macos.conf.json alone turns on the private WebKit key, in the
+# locked tauri (2.12.7) nothing reads the feature, and with the config's
+# `macOSPrivateApi` false Tauri's CLI takes the feature out of this file at each build.
+# The flag stays false because it can't be true for macOS only (tauri-build 2.7.6 holds it
+# to this entry, every platform's). So: Developer ID + notarized distribution only; a Mac
+# App Store build must remove `transparent` from tauri.macos.conf.json, and shows the solid
+# fallback. Why: K5 itself ships a see-through window, and we distribute with our
+# Developer ID, notarized, not the App Store (cleared in the release review).
+tauri = { version = "~2.12", default-features = false, features = ["wry", "common-controls-v6", "dynamic-acl", "x11", "dbus", "tray-icon", "image-png"] }
+tauri-plugin-single-instance = "~2.5"
+tauri-plugin-clipboard-manager = "~2.4"
+# In tauri's own graph already (its IPC): the commands' arguments and answers.
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# The daemon's socket protocol (frames, requests, responses): k5net's own crate, no
+# dependencies of its own.
+k5-net-ctl = { path = "../../crates/k5-net-ctl" }
+
+# Demo mode's window numbers (`src/demo.rs`): `NSWindow.windowNumber` of the app's own
+# windows, read through AppKit's safe bindings. Both crates and these features are in
+# tauri's own macOS graph already (tauri 2.12.7 asks objc2 0.6 and objc2-app-kit 0.3.2
+# with std, NSApplication, NSResponder and NSWindow), so nothing is added to Cargo.lock
+# but these edges.
+[target.'cfg(target_os = "macos")'.dependencies]
+# The drop-down window's own appearance (`src/appearance.rs`: NSAppearance, named by an
+# NSString) is one more edge, objc2-foundation, in the same graph.
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3.2", default-features = false, features = ["std", "NSAppearance", "NSApplication", "NSResponder", "NSWindow"] }
+objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "NSString"] }
+
+[build-dependencies]
+tauri-build = { version = "~2.7", features = [] }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"

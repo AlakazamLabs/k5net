@@ -1,0 +1,36 @@
+[package]
+name = "k5-net-path"
+description = "Path management for k5net: candidates, probing, validation, failover and MTU discovery."
+# Published as 0.0.x until the protocol has had an outside review.
+version = "0.0.1"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage = "https://github.com/AlakazamLabs/k5net/tree/main/crates/k5-net-path"
+documentation = "https://docs.rs/k5-net-path"
+readme = "README.md"
+keywords = ["k5net", "path", "udp", "nat", "mtu"]
+categories = ["network-programming"]
+include.workspace = true
+# Not released yet. Releases are made only by the release owner.
+publish = false
+
+[lib]
+name = "k5net_path"
+path = "src/lib.rs"
+
+[features]
+# For this repository's own checks: one more test (tests/paths_monitor.rs), which puts the
+# paths model's walks through a real PathManager and writes a trace for the model's monitor
+# to judge. Off by default: it needs the walks file and model/checker/paths_check.py from
+# the repository, and scripts/paths-monitor.sh runs the whole step.
+paths-monitor = []
+
+[[test]]
+name = "paths_monitor"
+path = "tests/paths_monitor.rs"
+required-features = ["paths-monitor"]
+
+[lints]
+workspace = true

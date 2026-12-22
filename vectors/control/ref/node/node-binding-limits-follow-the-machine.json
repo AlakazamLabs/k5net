@@ -1,0 +1,93 @@
+{
+ "record": "node-binding-limits-follow-the-machine",
+ "rows": "CN197 (control draft 138, \u00a75.1, \u00a73.4: the binding limits across a 0x04)",
+ "what": "(a) The signer co-signs member M's binding at 0 s; at 1,000 s it co-signs a 0x04 that replaces M's device key (M's new peer_id M'); M, as M', submits a binding at 1,200 s, the same body again at 3,599 s and at 3,600 s. (b) Two hubs, H1 and H2. The signer co-signs H2's binding at 0 s (no other hub has rotated); at 1,000 s a 0x04 that replaces H2's device key (H2'); H2, as H2', submits a binding at 3,599 s and the same body at 3,600 s. longest_absence is its default.",
+ "required": "(a) the binding of 1,200 s is refused, SUBMIT_RESULT 7, with the alarm: a second binding of that machine inside 3,600 seconds. At 3,599 s the same; at 3,600 s it is co-signed: the hour is counted from the binding of 0 s, not from the replacement. (b) at 3,599 s refused with 7 and the alarm (its own hour); at 3,600 s co-signed: the last binding the signer holds for a hub is H2's own, under its new peer_id, and holds back no binding of H2's",
+ "readings": [
+  "names, not bytes: peer_ids are named (M, M', H1, H2, H2'); the record runs the reference's signer's own binding limits and the move a co-signed 0x04 makes, at the instants given; the entries' bytes and their other checks (\u00a72.4) are not run",
+  "times are signer time; 'the same body again' is a submission of a body the signer has not co-signed, so it is judged again (\u00a75.1's stored answer is for a body co-signed)"
+ ],
+ "cases": {
+  "(a)": {
+   "events (t, what, the signer's answer, why, alarms so far)": [
+    [
+     0,
+     "a binding of M",
+     "co-signed",
+     null,
+     0
+    ],
+    [
+     1000,
+     "a 0x04: M becomes M'",
+     "co-signed",
+     null,
+     0
+    ],
+    [
+     1200,
+     "a binding of M'",
+     "SUBMIT_RESULT 7",
+     "\u00a75.1 (draft 44): a second binding for one machine within 3,600 s",
+     1
+    ],
+    [
+     3599,
+     "a binding of M'",
+     "SUBMIT_RESULT 7",
+     "\u00a75.1 (draft 44): a second binding for one machine within 3,600 s",
+     2
+    ],
+    [
+     3600,
+     "a binding of M'",
+     "co-signed",
+     null,
+     2
+    ]
+   ],
+   "the signer's last binding per peer_id at the end": {
+    "M'": 3600
+   },
+   "its hubs' last bindings at the end": {}
+  },
+  "(b)": {
+   "events (t, what, the signer's answer, why, alarms so far)": [
+    [
+     0,
+     "a binding of H2",
+     "co-signed",
+     null,
+     0
+    ],
+    [
+     1000,
+     "a 0x04: H2 becomes H2'",
+     "co-signed",
+     null,
+     0
+    ],
+    [
+     3599,
+     "a binding of H2'",
+     "SUBMIT_RESULT 7",
+     "\u00a75.1 (draft 44): a second binding for one machine within 3,600 s",
+     1
+    ],
+    [
+     3600,
+     "a binding of H2'",
+     "co-signed",
+     null,
+     1
+    ]
+   ],
+   "the signer's last binding per peer_id at the end": {
+    "H2'": 3600
+   },
+   "its hubs' last bindings at the end": {
+    "H2'": 3600
+   }
+  }
+ }
+}

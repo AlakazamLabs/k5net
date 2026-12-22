@@ -1,0 +1,31 @@
+{
+ "record": "pv3-cand",
+ "spec rows": [
+  "PV3",
+  "\u00a77.1 (CAND, CAND_ACK)"
+ ],
+ "what": "CAND with 3 records and its CAND_ACK",
+ "required (\u00a711)": "a host candidate on lane 0, a reflexive one on lane 0, a host one on lane 1, gen 1",
+ "CAND (ctype 0x30) body": "0100000003000000010000000000000000000000ffffc00002016cca020000000000000000000000ffffc6336407409c010120010db80000000000000000000000016cca",
+ "CAND_ACK (ctype 0x31) body": "01000000",
+ "records": [
+  {
+   "kind": 1,
+   "lane": 0,
+   "address": "192.0.2.1:51820",
+   "bytes": "010000000000000000000000ffffc00002016cca"
+  },
+  {
+   "kind": 2,
+   "lane": 0,
+   "address": "198.51.100.7:40000",
+   "bytes": "020000000000000000000000ffffc6336407409c"
+  },
+  {
+   "kind": 1,
+   "lane": 1,
+   "address": "2001:db8::1:51820",
+   "bytes": "010120010db80000000000000000000000016cca"
+  }
+ ]
+}

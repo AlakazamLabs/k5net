@@ -1,0 +1,54 @@
+{
+ "id": "T2-KH-03",
+ "rows": "CN139 (drafts 59, 60 and 65)",
+ "what": "the veto's frame is lost. The HELD_END names its key: nothing is applied. The machine asks again with a new nonce; the veto comes; the re-root is dropped",
+ "note": "the second ask goes out in the step the HELD_END arrives and is found not whole",
+ "definitions": [
+  "HUBLIST h1",
+  "PARTY m1 b0 -",
+  "PARTY h1 b0 -",
+  "HELD m1 ht t3 one over",
+  "HUBHAS h1 veto t3"
+ ],
+ "events": [
+  "ASK h1",
+  "RECV m1 h1 ASK 1",
+  "LOSE h1 m1 VETO",
+  "RECV h1 m1 HEAD",
+  "RECV h1 m1 END",
+  "RECV m1 h1 ASK 2",
+  "RECV h1 m1 VETO",
+  "RECV h1 m1 END 2"
+ ],
+ "trace": [
+  "> SEND m1 h1 ASK 1",
+  "RECV h1 m1 ASK 1",
+  "> SEND h1 m1 VETO t3 b0",
+  "> SEND h1 m1 HEAD",
+  "> SEND h1 m1 END 1 b0 t3 - -",
+  "LOSE h1 m1 VETO t3 b0",
+  "RECV m1 h1 HEAD",
+  "RECV m1 h1 END 1 b0 t3 - -",
+  "> SEND m1 h1 ASK 2",
+  "RECV h1 m1 ASK 2",
+  "> SEND h1 m1 VETO t3 b0",
+  "> SEND h1 m1 HEAD",
+  "> SEND h1 m1 END 2 b0 t3 - -",
+  "RECV m1 h1 VETO t3 b0",
+  "> VETOED m1 t3",
+  "> DROP m1 ht",
+  "RECV m1 h1 END 2 b0 t3 - -",
+  "> IGNORE m1 h1 2"
+ ],
+ "at the end": {
+  "m1": {
+   "applied": null,
+   "holds (held re-roots)": [],
+   "vetoed in force": [
+    "t3"
+   ],
+   "objected keys": [],
+   "answers counted (hub, nonce)": []
+  }
+ }
+}

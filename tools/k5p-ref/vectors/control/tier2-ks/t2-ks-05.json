@@ -1,0 +1,42 @@
+{
+ "case": "T2-KS-05",
+ "rows": "C16c, section 5.1",
+ "what": "the catch-up with one honest hub and one that names heads it won't deliver: each named head is given up after 10 seconds, the third failure has the hub ignored for 600 seconds, and the signer is caught up",
+ "note": "three heads named 9 seconds apart: the signer is held up for 28 seconds in all; a head the ignored hub names is not waited for; after 600 seconds it is heard again",
+ "network_id": "145db59a490341902dd01d5e39200ccd8479e293d11bf90b9be67a6aff33f0a9",
+ "p0": "f3311666b29d60c4d57480f375d9cf9bc5db0968c921c4d95980827c4fb4afa1",
+ "objects": {},
+ "log, TICK runs summarised as in the case": [
+  "START clean",
+  "HEADFROM hf",
+  "HEADFROM h1",
+  "# 9 TICK lines (one a second); in them 0 > HEARTBEAT line(s), and these others:",
+  "# (none)",
+  "HEADFROM hf",
+  "# 9 TICK lines (one a second); in them 0 > HEARTBEAT line(s), and these others:",
+  "# (none)",
+  "HEADFROM hf",
+  "# 12 TICK lines (one a second); in them 1 > HEARTBEAT line(s), and these others:",
+  "> IGNORE hf",
+  "> CAUGHTUP",
+  "HEADFROM hf",
+  "# 600 TICK lines (one a second); in them 10 > HEARTBEAT line(s), and these others:",
+  "# (none)",
+  "HEADFROM hf"
+ ],
+ "full log lines": 650,
+ "at the end": {
+  "head": "p0",
+  "signer time": 1630,
+  "caught up": true,
+  "holds (held re-roots)": [],
+  "hubs ignored": []
+ },
+ "refusal codes (SUBMIT_RESULT, not part of the log)": [],
+ "codes the note names": [],
+ "trace agrees": true,
+ "at the end agrees": true,
+ "finding": null,
+ "the case's trace": null,
+ "the case's end": null
+}

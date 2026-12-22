@@ -1,0 +1,36 @@
+{
+ "id": "T2-KB-17",
+ "rows": "CN77 (first run)",
+ "what": "a held re-root arrives before the entry it is built on (a machine that was behind); the entry arrives and is accepted; the re-root is still held, and is applied at the end of its hold",
+ "definitions": [
+  "DEF e0 0 - s1 t1,t2,t3 s1,s2",
+  "DEF h 100 t1 s1 t1,t9 s1,s2 x1",
+  "ORD x1 e0 1 s1",
+  "BASE m1 e0"
+ ],
+ "events": [
+  "m1 DELIVER h",
+  "m1 DELIVER x1",
+  "m1 TICKS 86400",
+  "m1 HUBS"
+ ],
+ "trace": [
+  "DELIVER m1 h",
+  "> HOLD m1 h",
+  "> ALARM m1 held h",
+  "DELIVER m1 x1",
+  "> ACCEPT m1 x1",
+  "# 86400 TICK m1 lines (one a second), and in them:",
+  "# (nothing)",
+  "HUBS m1",
+  "> APPLY m1 h"
+ ],
+ "at the end": {
+  "m1": {
+   "last re-root": "h",
+   "head": "h",
+   "holds (held re-roots)": [],
+   "dropped for good": []
+  }
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "T2-KD-23",
+ "rows": "CN12",
+ "what": "a pass with ONE approval record: it does not decode (section 10 fixes two), and is refused before any step",
+ "note": "the model has one line for every refusal; the generator's own reason here is 'does not decode', not step 3",
+ "definitions": [
+  "ROOT e1 0 - tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 -",
+  "RULE bravo charlie",
+  "PASS p0 0 bravo tokA charlie 3600",
+  "MACHINE charlie e1"
+ ],
+ "events": [
+  "GIVE p0 bravo"
+ ],
+ "trace": [
+  "GIVE charlie p0 bravo",
+  "> REFUSE charlie p0",
+  "> OUT charlie -"
+ ],
+ "at the end": {
+  "last re-root": "e1",
+  "entries since": [],
+  "in force": [],
+  "kept": [],
+  "admits nothing from": [],
+  "passes honoured": []
+ }
+}

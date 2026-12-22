@@ -1,0 +1,44 @@
+{
+ "id": "T2-KH-09",
+ "rows": "CN140 (draft 61)",
+ "what": "two held re-roots whose holds end one after the other. The answer to an ask sent after the FIRST hold ended arrives after the second has ended too: it counts for the first re-root, which is applied, and the other held re-root is dropped with it",
+ "note": "'after the hold ended' is for each held re-root by itself (draft 61); and a machine drops a held re-root when it accepts another (4.3)",
+ "definitions": [
+  "HUBLIST h1",
+  "PARTY m1 b0 -",
+  "PARTY h1 b0 -",
+  "HELD m1 ht t3 one over",
+  "HELD m1 h2r t2 one running"
+ ],
+ "events": [
+  "ASK h1",
+  "HOLDEND h2r",
+  "RECV m1 h1 ASK 1",
+  "RECV h1 m1 END 1"
+ ],
+ "trace": [
+  "> SEND m1 h1 ASK 1",
+  "HOLDEND m1 h2r",
+  "RECV h1 m1 ASK 1",
+  "> SEND h1 m1 HEAD",
+  "> SEND h1 m1 END 1 b0 - - -",
+  "RECV m1 h1 END 1 b0 - - -",
+  "> WHOLE m1 h1 1",
+  "> APPLY m1 ht",
+  "> DROP m1 h2r"
+ ],
+ "at the end": {
+  "m1": {
+   "applied": "ht",
+   "holds (held re-roots)": [],
+   "vetoed in force": [],
+   "objected keys": [],
+   "answers counted (hub, nonce)": [
+    [
+     "h1",
+     1
+    ]
+   ]
+  }
+ }
+}

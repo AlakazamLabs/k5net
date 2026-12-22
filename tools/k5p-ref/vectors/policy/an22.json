@@ -1,0 +1,57 @@
+{
+ "id": "AN22",
+ "input": "AV1's connection: a TCP SYN without ACK from B on the same four ports",
+ "required (\u00a78)": "dropped: only the opener may",
+ "steps": [
+  {
+   "t": 0,
+   "what": "AV1: SYN",
+   "from": "A",
+   "to": "B",
+   "packet": "45000028100000004006566d0a00005a0a00000a9c400016000003e8000000005002faf000500000",
+   "at A (out)": {
+    "verdict": "pass",
+    "by": "a rule (a new entry, opened by this machine)"
+   },
+   "at B (in)": {
+    "verdict": "pass",
+    "by": "a rule (a new entry, opened by the peer)"
+   }
+  },
+  {
+   "t": 0,
+   "what": "AV1: SYN+ACK",
+   "from": "B",
+   "to": "A",
+   "packet": "45000028100000004006566d0a00000a0a00005a00169c40000003e8000000005012faf000400000",
+   "at B (out)": {
+    "verdict": "pass",
+    "by": "the flow"
+   },
+   "at A (in)": {
+    "verdict": "pass",
+    "by": "the flow"
+   }
+  },
+  {
+   "t": 1,
+   "what": "a TCP SYN without ACK from B on the same four ports",
+   "from": "B",
+   "to": "A",
+   "packet": "45000028100000004006566d0a00000a0a00005a00169c40000003e8000000005002faf000500000",
+   "at B (out)": {
+    "verdict": "drop",
+    "reason": "no rule",
+    "refusal record": "no rule",
+    "answer": "ICMP administratively prohibited to the local sender, from the peer's address"
+   },
+   "at A (in)": {
+    "verdict": "drop",
+    "reason": "no rule",
+    "refusal record": "no rule",
+    "answer": "ICMP administratively prohibited to the peer, from this machine's address"
+   }
+  }
+ ],
+ "world": "the \u00a78 world (world.json), unless the vector names other rules"
+}

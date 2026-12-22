@@ -1,0 +1,27 @@
+{
+ "record": "h1-hint-writes",
+ "spec rows": [
+  "PA9.4 (\u00a79, paths draft 17: the hint is written when the path becomes Validated from Probing and when it is no longer Validated or Suspect; not at the step to Suspect or a return from it)"
+ ],
+ "what": "a lane-0 direct path: Validated, Suspect and back, Suspect, Probing, Validated, erased",
+ "required": "the hint written at 1 s, 10 s, 20 s and 30 s; not at 5 s, 5.5 s or 9 s",
+ "written at (ms)": [
+  1000,
+  10000,
+  20000,
+  30000
+ ],
+ "lines": [
+  "   1000 > PATH Probing -> Validated",
+  "   1000 > HINT WRITTEN 198.51.100.20:51820 (Probing -> Validated)",
+  "   5000 > PATH Validated -> Suspect",
+  "   5500 > PATH Suspect -> Validated",
+  "   9000 > PATH Validated -> Suspect",
+  "  10000 > PATH Suspect -> Probing",
+  "  10000 > HINT WRITTEN 198.51.100.20:51820 (Suspect -> Probing)",
+  "  20000 > PATH Probing -> Validated",
+  "  20000 > HINT WRITTEN 198.51.100.20:51820 (Probing -> Validated)",
+  "  30000 > PATH Validated -> erased",
+  "  30000 > HINT WRITTEN 198.51.100.20:51820 (Validated -> erased)"
+ ]
+}

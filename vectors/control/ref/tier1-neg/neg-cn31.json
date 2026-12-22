@@ -1,0 +1,81 @@
+{
+ "case": "NEG-CN31",
+ "spec": "8.1 (0x26, 0x27), 'Large entries'",
+ "what": "parts that must not be taken, and an announcement that must not be followed",
+ "provisional": {},
+ "variants": [
+  {
+   "expect": "dropped; nothing is written to disk ('nothing large is ever sent unasked')",
+   "n": 1,
+   "entry_length": 221017,
+   "parts": 7,
+   "entry_id": "386074b0e2c54ccdc29a0ac5ab143ef3881b1d5beaa9e1612cbc5bc99abff971",
+   "intact_verdict": "accepted at once",
+   "result": "dropped",
+   "log": [
+    "GET_PART offset 0",
+    "ENTRY_PART for an entry_id nothing was asked for: dropped, nothing written"
+   ],
+   "input: values made by hand": {
+    "the entry_id the part names, of no entry announced (32 bytes)": "7777777777777777777777777777777777777777777777777777777777777777"
+   }
+  },
+  {
+   "expect": "not taken as the part asked for; it is a miss against its sender (three misses: not asked for anything large for 600 seconds); the machine still wants offset 32,768",
+   "n": 2,
+   "result": "dropped",
+   "still_waiting_for": 32768,
+   "misses_after_three": 3,
+   "barred_for": 600,
+   "log": [
+    "GET_PART offset 0",
+    "GET_PART offset 32768",
+    "ENTRY_PART at offset 65536 while offset 32768 is asked: dropped, a miss against its sender (1); still waiting for 32768",
+    "ENTRY_PART at offset 65536 while offset 32768 is asked: dropped, a miss against its sender (2); still waiting for 32768",
+    "ENTRY_PART at offset 65536 while offset 32768 is asked: dropped, a miss against its sender (3); still waiting for 32768"
+   ]
+  },
+  {
+   "expect": "the joined bytes do not hash to entry_id: the whole is deleted, nothing is treated as an ENTRY, and the mismatch is counted against the sender (it is not asked for anything large for 600 seconds)",
+   "n": 3,
+   "result": "deleted",
+   "barred_for": 600,
+   "log": [
+    "GET_PART offset 0",
+    "GET_PART offset 32768",
+    "GET_PART offset 65536",
+    "GET_PART offset 98304",
+    "GET_PART offset 131072",
+    "GET_PART offset 163840",
+    "GET_PART offset 196608",
+    "the joined bytes do not hash to entry_id: deleted, nothing treated as an ENTRY, counted against the sender (no large asks for 600 s)"
+   ]
+  },
+  {
+   "expect": "the joined bytes DO hash to entry_id: it is treated as an ENTRY, and rejected there for its co-signature (4.3); the sender is not counted for a hash mismatch",
+   "n": 4,
+   "result": "entry",
+   "then_as_an_entry": "rejected",
+   "why": "Rejected: co-signature",
+   "barred_for": 0,
+   "log": [
+    "GET_PART offset 0",
+    "GET_PART offset 32768",
+    "GET_PART offset 65536",
+    "GET_PART offset 98304",
+    "GET_PART offset 131072",
+    "GET_PART offset 163840",
+    "GET_PART offset 196608",
+    "the joined bytes hash to entry_id: treated as an ENTRY"
+   ]
+  },
+  {
+   "expect": "not wanted: over the limit of 16,777,216; no GET_PART is sent",
+   "n": 5,
+   "result": "no GET_PART",
+   "log": [
+    "ENTRY_BIG of 17825792: over 16,777,216, not wanted; no GET_PART"
+   ]
+  }
+ ]
+}

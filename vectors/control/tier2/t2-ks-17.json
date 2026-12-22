@@ -1,0 +1,39 @@
+{
+ "id": "T2-KS-17",
+ "rows": "section 5.1 (draft 56)",
+ "what": "a signer that starts without its records: a machine's binding is refused from the network until 3,600 seconds of signer time after its start, then co-signed",
+ "note": "it counts every machine's last binding as made at its start. The refusal is SUBMIT_RESULT code 7, with no alarm: it is not a second binding",
+ "definitions": [
+  "HUB h1 behind",
+  "NHUBS 1",
+  "SIGNER p0 1000 s1",
+  "BODY ba p0 bind m01"
+ ],
+ "events": [
+  "START lost",
+  "HEADFROM h1",
+  "SUBMIT ba net",
+  "TICKS 3600",
+  "HEADFROM h1",
+  "SUBMIT ba net"
+ ],
+ "trace": [
+  "START lost",
+  "HEADFROM h1",
+  "> CAUGHTUP",
+  "SUBMIT ba net",
+  "> REFUSE ba",
+  "# 3600 TICK lines (one a second); in them 60 > HEARTBEAT line(s), and these others:",
+  "# (none)",
+  "HEADFROM h1",
+  "SUBMIT ba net",
+  "> COSIGN ba"
+ ],
+ "at the end": {
+  "head": "ba",
+  "signer time": 4600,
+  "caught up": true,
+  "holds (held re-roots)": [],
+  "hubs ignored": []
+ }
+}

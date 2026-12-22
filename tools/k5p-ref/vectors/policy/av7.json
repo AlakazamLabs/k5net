@@ -1,0 +1,23 @@
+{
+ "id": "AV7",
+ "input": "an IPv6 TCP SYN from A's /64 to B's, port 22, behind a destination-options header",
+ "required (\u00a78)": "allowed",
+ "steps": [
+  {
+   "t": 0,
+   "what": "an IPv6 TCP SYN from A's /64 to B's, port 22, behind a destination-options header",
+   "from": "A",
+   "to": "B",
+   "packet": "60000000001c3c40200100020000000a0000000000000001200100020000000b000000000000000106000104000000009c400016000003e8000000005002faf0d4960000",
+   "at A (out)": {
+    "verdict": "pass",
+    "by": "a rule (a new entry, opened by this machine)"
+   },
+   "at B (in)": {
+    "verdict": "pass",
+    "by": "a rule (a new entry, opened by the peer)"
+   }
+  }
+ ],
+ "world": "the \u00a78 world (world.json), unless the vector names other rules"
+}

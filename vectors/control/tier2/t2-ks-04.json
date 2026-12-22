@@ -1,0 +1,40 @@
+{
+ "id": "T2-KS-04",
+ "rows": "CN50",
+ "what": "every hub goes quiet after the catch-up: a network submission 151 seconds after the last HEAD is refused; the same entry typed at the console is co-signed; heartbeats continue throughout",
+ "note": "the network refusal is SUBMIT_RESULT code 8",
+ "definitions": [
+  "HUB h1 behind",
+  "NHUBS 1",
+  "SIGNER p0 1000 s1",
+  "BODY y1 p0 ord -"
+ ],
+ "events": [
+  "START clean",
+  "HEADFROM h1",
+  "TICKS 151",
+  "SUBMIT y1 net",
+  "SUBMIT y1 console",
+  "TICKS 120"
+ ],
+ "trace": [
+  "START clean",
+  "HEADFROM h1",
+  "> CAUGHTUP",
+  "# 151 TICK lines (one a second); in them 3 > HEARTBEAT line(s), and these others:",
+  "# (none)",
+  "SUBMIT y1 net",
+  "> REFUSE y1",
+  "SUBMIT y1 console",
+  "> COSIGN y1",
+  "# 120 TICK lines (one a second); in them 2 > HEARTBEAT line(s), and these others:",
+  "# (none)"
+ ],
+ "at the end": {
+  "head": "y1",
+  "signer time": 1271,
+  "caught up": true,
+  "holds (held re-roots)": [],
+  "hubs ignored": []
+ }
+}

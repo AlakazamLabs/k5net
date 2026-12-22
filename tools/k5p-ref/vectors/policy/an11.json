@@ -1,0 +1,65 @@
+{
+ "id": "AN11",
+ "input": "AV1's connection is open; A is suspended",
+ "required (\u00a78)": "the same, and the session goes (Control \u00a77); a segment from A after that is dropped unparsed and recorded with the reason 'not a member', with no protocol and no ports",
+ "steps": [
+  {
+   "t": 0,
+   "what": "AV1: SYN",
+   "from": "A",
+   "to": "B",
+   "packet": "45000028100000004006566d0a00005a0a00000a9c400016000003e8000000005002faf000500000",
+   "at A (out)": {
+    "verdict": "pass",
+    "by": "a rule (a new entry, opened by this machine)"
+   },
+   "at B (in)": {
+    "verdict": "pass",
+    "by": "a rule (a new entry, opened by the peer)"
+   }
+  },
+  {
+   "t": 0,
+   "what": "AV1: SYN+ACK",
+   "from": "B",
+   "to": "A",
+   "packet": "45000028100000004006566d0a00000a0a00005a00169c40000003e8000000005012faf000400000",
+   "at B (out)": {
+    "verdict": "pass",
+    "by": "the flow"
+   },
+   "at A (in)": {
+    "verdict": "pass",
+    "by": "the flow"
+   }
+  },
+  {
+   "t": 1,
+   "what": "A is suspended",
+   "B's entry": [],
+   "B's session with A": "gone (Control \u00a77; policy \u00a72 applied again)"
+  },
+  {
+   "t": 2,
+   "what": "a segment from A",
+   "at": "B (in, the session with A)",
+   "packet": "45000028100000004006566d0a00005a0a00000a9c400016000003e8000000005010faf000420000",
+   "verdict": {
+    "verdict": "drop",
+    "reason": "not a member",
+    "refusal record": "not a member"
+   }
+  }
+ ],
+ "B's refusal log, A's record": [
+  {
+   "t": 2,
+   "peer": "A",
+   "protocol": null,
+   "ports": null,
+   "direction": "in",
+   "reason": "not a member"
+  }
+ ],
+ "world": "the \u00a78 world (world.json), unless the vector names other rules"
+}

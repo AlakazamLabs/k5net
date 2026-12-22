@@ -1,0 +1,417 @@
+{
+ "record": "pn58-request-with-the-handshake",
+ "spec rows": [
+  "PN58 (paths draft 29, \u00a76: a request with the first INIT of a handshake with a hub it holds a session with)"
+ ],
+ "what": "M is a member behind a NAT, its interface 198.19.0.5:51820. Its hubs have public addresses: H (or H1) 198.18.1.1:51820 and H2 198.18.1.2:51820. M's normal session with each hub is Established, and its path to each hub's roster address is Validated, each with observed X1:p1 (198.18.0.10:40001), which is M's hub-reported address and each hub's path in use to M. Every packet is 1 ms on its way. The NAT begins to send M's packets from its new address at a given second; from then what a hub sends to X1:p1 is lost. The new address is X1:p2 (198.18.0.10:40002, the same IP) or X2:p2 (198.18.0.20:40002, another IP). PN58: as PN57, but M sends H no control frame at those times. At 1 s the NAT moves M to X1:p2. At 2 s M sends H a non-empty packet, the first since a packet from H last authenticated at M (the response of 0.002 s); H sends nothing in answer.",
+ "required (\u00a711)": "K5P's DEAD_AFTER fires at M at 17 s and M starts a handshake with H. With the first INIT, at 17 s, M sends a request of the smallest size on its path to H, sealed under the session it holds. H's response reaches M at 17.002 s with observed X:p2, and M's list is rebuilt and sent as in PN57. No request falls due at 25 s: the 25 seconds count from 17 s",
+ "readings": [
+  "Addresses: the row's X:p1 is X1:p1 (198.18.0.10:40001) and X:p2 is X1:p2 (198.18.0.10:40002), the same IP; PN60 and PN61's X1:p1 and X2:p2 are 198.18.0.10:40001 and 198.18.0.20:40002. M's host record (198.19.0.5:51820, behind the NAT) is in each list; what a hub does with it is not run, and no row rests on it",
+  "Every packet is 1 ms on its way; a relayed datagram is 1 ms from M to H, from H to P, from P to H and from H to M. Each hub's measurement of its path to M before 0 s is srtt 2 ms, rttvar 1 ms (\u00a76), so its rto there is 25 ms",
+  "A hub answers a request to its source (\u00a72), a control frame and a relayed datagram on its path in use (\u00a75); it takes no address from where a packet came from (\u00a77.1). It applies M's list at once: a listed address it holds no path to is validated by its own token round trip (\u00a73's schedule), and its path in use is probed (\u00a76, draft 29). A request unanswered at its rto makes a Validated path Suspect (\u00a74), and the path in use moves to a Validated path (\u00a75); a path M's list no longer names is erased when it fails, at max(3 x rto, 1 s) in Suspect",
+  "K5P's DEAD_AFTER is taken as 15 s after the first non-empty packet M sends since one authenticated from that hub (K5P \u00a75); a probe response, a hub's request, an answer and a RESP each count as authenticated there. The handshake's other packets are not carried; its RESP comes back to the INIT's source",
+  "PN59: the relayed path's history before 4.5 s is the row's; from 4.5 s its schedule is \u00a74's restart at its 1-second gap (5.5, 7.5, 11.5, 19.5, 35.5 s); a restart by \u00a79's rule is \u00a73's schedule from its first request (0, 0.3, 0.6 s, then gaps of 1, 2, 4 ... s). M's list goes to its hubs; its copy to P is not followed",
+  "No list is held back by \u00a77.1's 5 seconds: M's last list went before 0 s"
+ ],
+ "the run": {
+  "M's requests to hubs (t, hub, why)": [
+   [
+    17.0,
+    "H",
+    "(with the first INIT of a handshake with a hub it holds a session with, paths draft 29)"
+   ]
+  ],
+  "responses at M (t, hub, observed, verdict)": [
+   [
+    17.002,
+    "H",
+    "X1:p2",
+    "accepted"
+   ]
+  ],
+  "responses dropped and counted (t, hub, observed)": [],
+  "lists M sent (t, to, gen, records)": [
+   [
+    17.002,
+    "H",
+    2,
+    [
+     "198.19.0.5:51820",
+     "X1:p2"
+    ]
+   ]
+  ],
+  "handshakes M started (t)": [
+   17.0
+  ],
+  "what a hub sent to X1:p1 after the NAT moved (t, hub, frame)": [
+   [
+    2.002,
+    "H",
+    "ANSWER"
+   ],
+   [
+    17.003,
+    "H",
+    "HREQ"
+   ],
+   [
+    17.078,
+    "H",
+    "HREQ"
+   ],
+   [
+    17.128,
+    "H",
+    "HREQ"
+   ],
+   [
+    17.178,
+    "H",
+    "HREQ"
+   ],
+   [
+    17.228,
+    "H",
+    "HREQ"
+   ],
+   [
+    17.278,
+    "H",
+    "HREQ"
+   ],
+   [
+    17.328,
+    "H",
+    "HREQ"
+   ],
+   [
+    17.378,
+    "H",
+    "HREQ"
+   ],
+   [
+    17.428,
+    "H",
+    "HREQ"
+   ],
+   [
+    17.478,
+    "H",
+    "HREQ"
+   ],
+   [
+    17.528,
+    "H",
+    "HREQ"
+   ],
+   [
+    17.578,
+    "H",
+    "HREQ"
+   ],
+   [
+    17.628,
+    "H",
+    "HREQ"
+   ],
+   [
+    17.678,
+    "H",
+    "HREQ"
+   ],
+   [
+    17.728,
+    "H",
+    "HREQ"
+   ],
+   [
+    17.778,
+    "H",
+    "HREQ"
+   ],
+   [
+    17.828,
+    "H",
+    "HREQ"
+   ],
+   [
+    17.878,
+    "H",
+    "HREQ"
+   ],
+   [
+    17.928,
+    "H",
+    "HREQ"
+   ],
+   [
+    17.978,
+    "H",
+    "HREQ"
+   ]
+  ],
+  "M's hub-reported address at the end": "X1:p2",
+  "each hub's paths to M at the end (address, state)": {
+   "H": [
+    [
+     "X1:p2",
+     "Validated"
+    ]
+   ]
+  },
+  "each hub's path in use to M at the end": {
+   "H": "X1:p2"
+  },
+  "lines (t, who, what)": [
+   [
+    2.0,
+    "M",
+    "sends",
+    "H",
+    "a non-empty packet"
+   ],
+   [
+    17.0,
+    "M",
+    "DEAD_AFTER: starts a handshake with",
+    "H",
+    "(INIT)"
+   ],
+   [
+    17.0,
+    "M",
+    "REQUEST to",
+    "H",
+    "(with the first INIT of a handshake with a hub it holds a session with, paths draft 29)",
+    "(80 bytes)"
+   ],
+   [
+    17.002,
+    "M",
+    "RESP from",
+    "H",
+    ": the handshake goes on"
+   ],
+   [
+    17.002,
+    "M",
+    "RESPONSE from",
+    "H",
+    "observed",
+    "X1:p2",
+    ": accepted"
+   ],
+   [
+    17.002,
+    "M",
+    "hub-reported address:",
+    "X1:p2"
+   ],
+   [
+    17.002,
+    "M",
+    "H's report has changed"
+   ],
+   [
+    17.002,
+    "M",
+    "LIST gen",
+    "2",
+    "to",
+    "H",
+    ":",
+    "host 198.19.0.5:51820, reflexive X1:p2"
+   ],
+   [
+    17.003,
+    "H",
+    "applies M's list gen",
+    "2",
+    ":",
+    "X1:p2"
+   ],
+   [
+    17.003,
+    "H",
+    "REQUEST to",
+    "X1:p1",
+    "(its path in use, M's list having changed, \u00a76)"
+   ],
+   [
+    17.003,
+    "H",
+    "REQUEST to",
+    "X1:p2",
+    "(a listed address, validated by its own token round trip)"
+   ],
+   [
+    17.004,
+    "M",
+    "REQUEST from",
+    "H",
+    ": answered"
+   ],
+   [
+    17.005,
+    "H",
+    "path to",
+    "X1:p2",
+    "Validated (its own token round trip)"
+   ],
+   [
+    17.028,
+    "H",
+    "path to",
+    "X1:p1",
+    "Suspect (a request unanswered at its rto, 25 ms)"
+   ],
+   [
+    17.028,
+    "H",
+    "its path in use to M is now",
+    "X1:p2"
+   ],
+   [
+    17.078,
+    "H",
+    "REQUEST to",
+    "X1:p1",
+    "(Suspect)"
+   ],
+   [
+    17.128,
+    "H",
+    "REQUEST to",
+    "X1:p1",
+    "(Suspect)"
+   ],
+   [
+    17.178,
+    "H",
+    "REQUEST to",
+    "X1:p1",
+    "(Suspect)"
+   ],
+   [
+    17.228,
+    "H",
+    "REQUEST to",
+    "X1:p1",
+    "(Suspect)"
+   ],
+   [
+    17.278,
+    "H",
+    "REQUEST to",
+    "X1:p1",
+    "(Suspect)"
+   ],
+   [
+    17.328,
+    "H",
+    "REQUEST to",
+    "X1:p1",
+    "(Suspect)"
+   ],
+   [
+    17.378,
+    "H",
+    "REQUEST to",
+    "X1:p1",
+    "(Suspect)"
+   ],
+   [
+    17.428,
+    "H",
+    "REQUEST to",
+    "X1:p1",
+    "(Suspect)"
+   ],
+   [
+    17.478,
+    "H",
+    "REQUEST to",
+    "X1:p1",
+    "(Suspect)"
+   ],
+   [
+    17.528,
+    "H",
+    "REQUEST to",
+    "X1:p1",
+    "(Suspect)"
+   ],
+   [
+    17.578,
+    "H",
+    "REQUEST to",
+    "X1:p1",
+    "(Suspect)"
+   ],
+   [
+    17.628,
+    "H",
+    "REQUEST to",
+    "X1:p1",
+    "(Suspect)"
+   ],
+   [
+    17.678,
+    "H",
+    "REQUEST to",
+    "X1:p1",
+    "(Suspect)"
+   ],
+   [
+    17.728,
+    "H",
+    "REQUEST to",
+    "X1:p1",
+    "(Suspect)"
+   ],
+   [
+    17.778,
+    "H",
+    "REQUEST to",
+    "X1:p1",
+    "(Suspect)"
+   ],
+   [
+    17.828,
+    "H",
+    "REQUEST to",
+    "X1:p1",
+    "(Suspect)"
+   ],
+   [
+    17.878,
+    "H",
+    "REQUEST to",
+    "X1:p1",
+    "(Suspect)"
+   ],
+   [
+    17.928,
+    "H",
+    "REQUEST to",
+    "X1:p1",
+    "(Suspect)"
+   ],
+   [
+    17.978,
+    "H",
+    "REQUEST to",
+    "X1:p1",
+    "(Suspect)"
+   ],
+   [
+    18.028,
+    "H",
+    "path to",
+    "X1:p1",
+    "fails; M's list no longer names it: erased"
+   ]
+  ]
+ }
+}

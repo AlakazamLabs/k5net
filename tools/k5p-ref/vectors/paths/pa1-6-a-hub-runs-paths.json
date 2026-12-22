@@ -1,0 +1,29 @@
+{
+ "record": "pa1-6-a-hub-runs-paths",
+ "spec rows": [
+  "PA1.6 (\u00a71: a hub runs this file for its sessions with peers: it answers probes, takes each peer's list, validates the address it sends to; it sends no candidate list of its own and no reports)"
+ ],
+ "what": "a hub (198.18.0.10:5000): a member's probe request from 198.18.3.2:40000 at t=0; the member's list (one reflexive record, that address) at 10 ms; the hub's probe; the member's response at 50 ms",
+ "input: values made by hand": {
+  "M's request token (8 bytes)": "1111111111111111"
+ },
+ "required": "the hub answers the request; takes the list (a path in Probing); probes it and validates it on the response; and has no list and no report of its own to send, where a member has both",
+ "hub answers to": "198.18.3.2:40000",
+ "list": "applied",
+ "hub's path": "p1 Validated",
+ "a hub sends a list / reports": [
+  false,
+  false
+ ],
+ "a member sends a list / reports": [
+  true,
+  true
+ ],
+ "lines": [
+  "      0 > hub RESPONSE to 198.18.3.2:40000 from socket 0 (80 bytes on the wire) table pair",
+  "     10 > hub CAND_ACK 1 to M",
+  "     10 > hub PATH p1 M pair direct 198.18.3.2:40000 lane 0 Probing (a candidate record)",
+  "     10 > hub REQUEST on p1 to 198.18.3.2:40000 (80 bytes)",
+  "     50 > hub VALIDATED p1 (a token round trip)"
+ ]
+}

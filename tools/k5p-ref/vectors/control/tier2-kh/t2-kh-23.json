@@ -1,0 +1,40 @@
+{
+ "case": "T2-KH-23",
+ "rows": "CN140 (draft 61): more than half, on an even list",
+ "what": "four hubs, and the machine is one of them. What it holds itself and ONE other hub's whole answer are two of four: half, and nothing is applied. A second other hub's whole answer makes three of four: applied",
+ "trace agrees": true,
+ "m1's lines agree": true,
+ "at the end agrees": true,
+ "log": [
+  "CHECK m1",
+  "> SEND m1 h2 ASK 1",
+  "RECV h2 m1 ASK 1",
+  "> SEND h2 m1 HEAD",
+  "> SEND h2 m1 END 1 b0 - - -",
+  "RECV m1 h2 END 1 b0 - - -",
+  "> WHOLE m1 h2 1",
+  "> SEND m1 h3 ASK 1",
+  "RECV h3 m1 ASK 1",
+  "> SEND h3 m1 HEAD",
+  "> SEND h3 m1 END 1 b0 - - -",
+  "RECV m1 h3 END 1 b0 - - -",
+  "> WHOLE m1 h3 1",
+  "> APPLY m1 ht"
+ ],
+ "at the end": {
+  "applied": "ht",
+  "holds (held re-roots)": [],
+  "vetoed in force": [],
+  "objected keys": [],
+  "answers counted (hub, nonce)": [
+   [
+    "h2",
+    1
+   ],
+   [
+    "h3",
+    1
+   ]
+  ]
+ }
+}

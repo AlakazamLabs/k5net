@@ -1,0 +1,34 @@
+{
+ "id": "SL-CN23",
+ "rows": "CN23",
+ "from": "from the spec's text; no model part judges this case. The case decides the outcome, the reference decides the bytes; a disagreement is a question about the spec first",
+ "spec": "9.2 steps 3, 4; 8.1 (which frames a session carries)",
+ "world": "the world of CV8's invite case (tier1/cv8-invite.json): the network after CV2's entries, the hub of inputs.json at head e8, the invite inv1 issued by alpha for the name delta, the code and its derived values as there; a join in progress, JOIN_NONCE sent",
+ "what": "a reveal that does not open the commit; a second JOIN_WAITING; frames on the wrong kind of session",
+ "sequence": [
+  {
+   "step": 1,
+   "do": "the hub sends JOIN_REVEAL with n_J' (n_J with the lowest bit of its first byte flipped)",
+   "expect": "HASH('k5p check commit' || n_J' || proposed record) is not the commit of JOIN_WAITING: the CLI sends JOIN_DECISION no; no add entry is built"
+  },
+  {
+   "step": 2,
+   "do": "in a fresh run, after JOIN_NONCE, a second JOIN_WAITING for the same invite_id with another commit",
+   "expect": "alarm; JOIN_DECISION no"
+  },
+  {
+   "step": 3,
+   "do": "a J_HELLO (ctype 0x20) arrives on a MEMBER session",
+   "expect": "dropped and counted; the session stays; nothing else changes"
+  },
+  {
+   "step": 4,
+   "do": "a JOIN_NONCE (ctype 0x1C) arrives on a JOIN session",
+   "expect": "dropped and counted; the session stays; nothing else changes"
+  }
+ ],
+ "settled in draft 37": [
+  "steps 3 and 4: whether a wrong-range frame only is dropped or the session is closed"
+ ],
+ "open": []
+}

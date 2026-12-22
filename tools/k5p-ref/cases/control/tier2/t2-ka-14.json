@@ -1,0 +1,26 @@
+{
+ "id": "T2-KA-14",
+ "rows": "CN116 (draft 46), section 4.1",
+ "what": "two co-signed bodies on one parent, the second with an epoch that is not its parent's plus one: the machine keeps it and freezes; the member it would remove is still admitted (it is a proof half and no valid entry)",
+ "note": "the row's last clause (a two-token re-root with an epoch below the second body's is accepted) is not in this part's model, which has no re-root deliveries; k5-roster tests it. A body there with the right epoch is a valid entry, and whoever it removes is out (4.2)",
+ "definitions": [
+  "DEF e0 - 0 birth:alpha=ka,bravo=kb,charlie=kc ok",
+  "DEF e1 e0 1 bind:alpha=ka2 ok",
+  "DEF x1 e0 7 remove:bravo ok",
+  "BASE m1 e0",
+  "START m1 e0"
+ ],
+ "events": [
+  "DELIVER m1 e1",
+  "DELIVER m1 x1"
+ ],
+ "trace": [
+  "DELIVER m1 e1",
+  "> ACCEPT m1 e1",
+  "> STATE m1 e1 82f90f41 0 alpha,bravo,charlie",
+  "DELIVER m1 x1",
+  "> KEEP m1 x1",
+  "> FREEZE m1 e0",
+  "> STATE m1 e1 82f90f41 1 alpha,bravo,charlie"
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "case": "T2-KH-08",
+ "rows": "CN139 (drafts 59, 60 and 65)",
+ "what": "a HELD_END with a nonce the machine never sent: dropped, nothing applied",
+ "trace agrees": true,
+ "m1's lines agree": true,
+ "at the end agrees": true,
+ "log": [
+  "> SEND m1 h1 ASK 1",
+  "FORGE h1 m1",
+  "> SEND h1 m1 END 99 b0 - - -",
+  "RECV m1 h1 END 99 b0 - - -",
+  "> IGNORE m1 h1 99"
+ ],
+ "at the end": {
+  "applied": null,
+  "holds (held re-roots)": [
+   "ht"
+  ],
+  "vetoed in force": [],
+  "objected keys": [],
+  "answers counted (hub, nonce)": []
+ }
+}

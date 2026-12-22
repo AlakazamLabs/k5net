@@ -1,0 +1,530 @@
+{
+ "record": "node-rotation-withdrawn",
+ "rows": "CN194 (control draft 134, \u00a73.4 'Withdrawing a rotation')",
+ "what": "Member M holds the head E5 and its static keys K (s, S). It makes new static keys K' and submits its binding B (0x03): its record's counter plus one, K', built on the head it holds and signed with its device key; a hub carries it to the signer and the answer back, and the signer's entry to M, each in the second it is sent (the entry first, \u00a75.1). The hubs' HEADs reach the signer every 60 s from 0 s. One clock counts for M and for the signer, 0 at M's first submission. The signer answers by \u00a75.1 and \u00a78.1: the same body again, 0 with its stored co-signature; 8 when it has had no HEAD in 150 s; 1 when the body is not the next after its head; 7 when M's last binding it co-signed is younger than 3,600 s (with an alarm at its console); and otherwise it co-signs. M applies B when the entry reaches it; an answer of 0 applies nothing. CN194: (a) M makes K' at 0 s, but its device key cannot be had, so no body is signed or submitted; the operator withdraws the rotation at 10 s. (b) M submits B at 0 s; the signer co-signs it, and no answer reaches M, nor any answer to \u00a78's repeats; the operator withdraws the rotation at 30 s, and at 40 s a hub gives M the co-signed B. (c) as (b) to the withdrawal; at 35 s the operator asks for a second rotation, with other keys; nothing reaches M after. (d) as (b) to the withdrawal; nothing reaches M after; M stops at 31 s and starts again at 41 s, its head still E5.",
+ "required": "(a) the new private keys are erased at once, and a new rotation can begin at once. (b) M sends no SUBMIT after the withdrawal. It applies B: the new keys are its keys, its 86,400 seconds begin then and it keeps the old keys for them; nothing is erased by the withdrawal, and a new rotation can begin. (c) refused: the first has not ended. (d) after the restart M still holds the new keys, answers an INIT addressed to either key, submits nothing, and refuses a new rotation",
+ "readings": [
+  "The records are of names, not bytes: the rows ask when M builds, signs and submits, and what it answers, not what the bytes are. A body built again is signed again: B2 is other bytes than B1 with the same keys and counter",
+  "M's record's counter is 4, so B's is 5. The signer checks the same body again first (0, its stored co-signature, \u00a75.1), then 8, then 1, then the binding limit 7, as each case needs only one of them (\u00a75.1's order has 8 before 1); its alarm for a second binding inside 3,600 s is raised on each such refusal (\u00a75.1)",
+  "A co-signed entry goes to every hub first and then the SUBMIT_RESULT (\u00a75.1), so where both reach M in one second the entry comes first and M applies B before the answer",
+  "CN193 (a): 'restarts 3,000 seconds after the answer, having been off for 100 seconds' is read as: M stops 3,000 s after the answer, with 3,000 s of its wait run, and starts 100 s later, at 3,100 s; the time off does not count, so the 600 s left run from its start and it submits at 3,700 s, as the row says",
+  "CN194 (b) to (d): with no answer, the SUBMIT is sent again by \u00a78 at 1, 3 and 7 s, the same bytes, each co-signed already and answered 0 with the stored co-signature, and each answer lost; after them \u00a73.4's 'no answer at all' would submit again 60 s later, at 67 s, which the withdrawal at 30 s stops. In (c) and (d) the co-signed B never reaches M within the run, as the rows have nothing reach it",
+  "INIT answering and the key M initiates with are sampled at the seconds listed; K is kept 86,400 s after the binding is applied (\u00a73.4). After a removal M answers no INIT and initiates with nothing",
+  "Each case runs to 200 s, or to 3,700 s (CN192 (b)) and 3,800 s (CN193), so a submission the rules forbid would show"
+ ],
+ "cases": {
+  "(a)": {
+   "submissions (t, body, SUBMIT_RESULT)": [],
+   "M applied its binding at": null,
+   "its old keys kept until": null,
+   "INIT answered for, and the key it initiates with (t, keys, initiates with)": [
+    [
+     0,
+     [
+      "K",
+      "K'"
+     ],
+     "K"
+    ],
+    [
+     5,
+     [
+      "K",
+      "K'"
+     ],
+     "K"
+    ],
+    [
+     10,
+     [
+      "K"
+     ],
+     "K"
+    ],
+    [
+     11,
+     [
+      "K"
+     ],
+     "K"
+    ]
+   ],
+   "the signer's alarms (t)": [],
+   "M's chain from E5": [
+    "E5"
+   ],
+   "lines (t, who, what)": [
+    [
+     0,
+     "M",
+     "makes K' and keeps it on disk beside K"
+    ],
+    [
+     0,
+     "M",
+     "its device key cannot be had: no body is signed or submitted"
+    ],
+    [
+     10,
+     "M",
+     "the operator withdraws the rotation: nothing more is submitted; no body was built"
+    ],
+    [
+     10,
+     "M",
+     "the withdrawn rotation ends (no body built on E5 was submitted): K' erased, an INIT to K' no longer answered, the body dropped"
+    ],
+    [
+     10,
+     "M",
+     "may a new rotation begin:",
+     "True"
+    ]
+   ]
+  },
+  "(b)": {
+   "submissions (t, body, SUBMIT_RESULT)": [
+    [
+     0,
+     "B1 (on E5, counter 5, K')",
+     "no answer"
+    ],
+    [
+     1,
+     "B1 (on E5, counter 5, K')",
+     "no answer",
+     "a repeat (\u00a78)"
+    ],
+    [
+     3,
+     "B1 (on E5, counter 5, K')",
+     "no answer",
+     "a repeat (\u00a78)"
+    ],
+    [
+     7,
+     "B1 (on E5, counter 5, K')",
+     "no answer",
+     "a repeat (\u00a78)"
+    ]
+   ],
+   "M applied its binding at": 40,
+   "its old keys kept until": 86440,
+   "INIT answered for, and the key it initiates with (t, keys, initiates with)": [
+    [
+     0,
+     [
+      "K",
+      "K'"
+     ],
+     "K"
+    ],
+    [
+     29,
+     [
+      "K",
+      "K'"
+     ],
+     "K"
+    ],
+    [
+     31,
+     [
+      "K",
+      "K'"
+     ],
+     "K"
+    ],
+    [
+     39,
+     [
+      "K",
+      "K'"
+     ],
+     "K"
+    ],
+    [
+     40,
+     [
+      "K",
+      "K'"
+     ],
+     "K'"
+    ],
+    [
+     41,
+     [
+      "K",
+      "K'"
+     ],
+     "K'"
+    ]
+   ],
+   "the signer's alarms (t)": [],
+   "M's chain from E5": [
+    "E5",
+    "B1"
+   ],
+   "lines (t, who, what)": [
+    [
+     0,
+     "M",
+     "makes K' and keeps it on disk beside K"
+    ],
+    [
+     0,
+     "M",
+     "builds",
+     "B1 (on E5, counter 5, K')",
+     "and signs it with its device key"
+    ],
+    [
+     0,
+     "signer",
+     "co-signs",
+     "B1"
+    ],
+    [
+     0,
+     "M",
+     "submits",
+     "B1",
+     ": no answer reaches it"
+    ],
+    [
+     1,
+     "M",
+     "submits",
+     "B1",
+     "(again, the same bytes, \u00a78)",
+     ": no answer reaches it"
+    ],
+    [
+     3,
+     "M",
+     "submits",
+     "B1",
+     "(again, the same bytes, \u00a78)",
+     ": no answer reaches it"
+    ],
+    [
+     7,
+     "M",
+     "submits",
+     "B1",
+     "(again, the same bytes, \u00a78)",
+     ": no answer reaches it"
+    ],
+    [
+     30,
+     "M",
+     "the operator withdraws the rotation: nothing more is submitted; the body is marked withdrawn"
+    ],
+    [
+     30,
+     "M",
+     "K' is kept: a body built on E5 was submitted and can still be co-signed"
+    ],
+    [
+     40,
+     "M",
+     "applies",
+     "B1",
+     ": K' is its key; K kept until",
+     "86440",
+     "s; the rotation has happened, and the withdrawal erases nothing"
+    ],
+    [
+     41,
+     "M",
+     "may a new rotation begin:",
+     "True"
+    ]
+   ]
+  },
+  "(c)": {
+   "submissions (t, body, SUBMIT_RESULT)": [
+    [
+     0,
+     "B1 (on E5, counter 5, K')",
+     "no answer"
+    ],
+    [
+     1,
+     "B1 (on E5, counter 5, K')",
+     "no answer",
+     "a repeat (\u00a78)"
+    ],
+    [
+     3,
+     "B1 (on E5, counter 5, K')",
+     "no answer",
+     "a repeat (\u00a78)"
+    ],
+    [
+     7,
+     "B1 (on E5, counter 5, K')",
+     "no answer",
+     "a repeat (\u00a78)"
+    ]
+   ],
+   "M applied its binding at": null,
+   "its old keys kept until": null,
+   "INIT answered for, and the key it initiates with (t, keys, initiates with)": [
+    [
+     0,
+     [
+      "K",
+      "K'"
+     ],
+     "K"
+    ],
+    [
+     29,
+     [
+      "K",
+      "K'"
+     ],
+     "K"
+    ],
+    [
+     31,
+     [
+      "K",
+      "K'"
+     ],
+     "K"
+    ],
+    [
+     36,
+     [
+      "K",
+      "K'"
+     ],
+     "K"
+    ],
+    [
+     200,
+     [
+      "K",
+      "K'"
+     ],
+     "K"
+    ]
+   ],
+   "the signer's alarms (t)": [],
+   "M's chain from E5": [
+    "E5"
+   ],
+   "lines (t, who, what)": [
+    [
+     0,
+     "M",
+     "makes K' and keeps it on disk beside K"
+    ],
+    [
+     0,
+     "M",
+     "builds",
+     "B1 (on E5, counter 5, K')",
+     "and signs it with its device key"
+    ],
+    [
+     0,
+     "signer",
+     "co-signs",
+     "B1"
+    ],
+    [
+     0,
+     "M",
+     "submits",
+     "B1",
+     ": no answer reaches it"
+    ],
+    [
+     1,
+     "M",
+     "submits",
+     "B1",
+     "(again, the same bytes, \u00a78)",
+     ": no answer reaches it"
+    ],
+    [
+     3,
+     "M",
+     "submits",
+     "B1",
+     "(again, the same bytes, \u00a78)",
+     ": no answer reaches it"
+    ],
+    [
+     7,
+     "M",
+     "submits",
+     "B1",
+     "(again, the same bytes, \u00a78)",
+     ": no answer reaches it"
+    ],
+    [
+     30,
+     "M",
+     "the operator withdraws the rotation: nothing more is submitted; the body is marked withdrawn"
+    ],
+    [
+     30,
+     "M",
+     "K' is kept: a body built on E5 was submitted and can still be co-signed"
+    ],
+    [
+     35,
+     "M",
+     "a rotation asked: refused (a rotation has not ended; one at a time)"
+    ]
+   ]
+  },
+  "(d)": {
+   "submissions (t, body, SUBMIT_RESULT)": [
+    [
+     0,
+     "B1 (on E5, counter 5, K')",
+     "no answer"
+    ],
+    [
+     1,
+     "B1 (on E5, counter 5, K')",
+     "no answer",
+     "a repeat (\u00a78)"
+    ],
+    [
+     3,
+     "B1 (on E5, counter 5, K')",
+     "no answer",
+     "a repeat (\u00a78)"
+    ],
+    [
+     7,
+     "B1 (on E5, counter 5, K')",
+     "no answer",
+     "a repeat (\u00a78)"
+    ]
+   ],
+   "M applied its binding at": null,
+   "its old keys kept until": null,
+   "INIT answered for, and the key it initiates with (t, keys, initiates with)": [
+    [
+     0,
+     [
+      "K",
+      "K'"
+     ],
+     "K"
+    ],
+    [
+     29,
+     [
+      "K",
+      "K'"
+     ],
+     "K"
+    ],
+    [
+     42,
+     [
+      "K",
+      "K'"
+     ],
+     "K"
+    ],
+    [
+     200,
+     [
+      "K",
+      "K'"
+     ],
+     "K"
+    ]
+   ],
+   "the signer's alarms (t)": [],
+   "M's chain from E5": [
+    "E5"
+   ],
+   "lines (t, who, what)": [
+    [
+     0,
+     "M",
+     "makes K' and keeps it on disk beside K"
+    ],
+    [
+     0,
+     "M",
+     "builds",
+     "B1 (on E5, counter 5, K')",
+     "and signs it with its device key"
+    ],
+    [
+     0,
+     "signer",
+     "co-signs",
+     "B1"
+    ],
+    [
+     0,
+     "M",
+     "submits",
+     "B1",
+     ": no answer reaches it"
+    ],
+    [
+     1,
+     "M",
+     "submits",
+     "B1",
+     "(again, the same bytes, \u00a78)",
+     ": no answer reaches it"
+    ],
+    [
+     3,
+     "M",
+     "submits",
+     "B1",
+     "(again, the same bytes, \u00a78)",
+     ": no answer reaches it"
+    ],
+    [
+     7,
+     "M",
+     "submits",
+     "B1",
+     "(again, the same bytes, \u00a78)",
+     ": no answer reaches it"
+    ],
+    [
+     30,
+     "M",
+     "the operator withdraws the rotation: nothing more is submitted; the body is marked withdrawn"
+    ],
+    [
+     30,
+     "M",
+     "K' is kept: a body built on E5 was submitted and can still be co-signed"
+    ],
+    [
+     31,
+     "M",
+     "stops (the body, K', the answer, the withdrawn mark and how much of any wait has run are on its disk)"
+    ],
+    [
+     41,
+     "M",
+     "starts: holds K and K' and the body, marked withdrawn"
+    ],
+    [
+     100,
+     "M",
+     "a rotation asked: refused (a rotation has not ended; one at a time)"
+    ]
+   ]
+  }
+ }
+}

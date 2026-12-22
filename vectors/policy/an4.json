@@ -1,0 +1,41 @@
+{
+ "id": "AN4",
+ "input": "in A's session, a packet addressed to C, to a broadcast address, to a multicast address",
+ "required (\u00a78)": "dropped: bad destination",
+ "steps": [
+  {
+   "t": 0,
+   "what": "in A's session, a packet addressed to C",
+   "at": "B (in, the session with A)",
+   "packet": "4500001d100000004011561c0a00005a0a00005b9c40138d0009c35978",
+   "verdict": {
+    "verdict": "drop",
+    "reason": "bad destination",
+    "refusal record": "bad destination"
+   }
+  },
+  {
+   "t": 0,
+   "what": "in A's session, a packet to a broadcast address",
+   "at": "B (in, the session with A)",
+   "packet": "4500001d10000000401160770a00005affffffff9c40138d0009cdb478",
+   "verdict": {
+    "verdict": "drop",
+    "reason": "bad destination",
+    "refusal record": "bad destination"
+   }
+  },
+  {
+   "t": 0,
+   "what": "in A's session, a packet to a multicast address",
+   "at": "B (in, the session with A)",
+   "packet": "4500001d10000000401180750a00005ae00000019c40138d0009edb278",
+   "verdict": {
+    "verdict": "drop",
+    "reason": "bad destination",
+    "refusal record": "bad destination"
+   }
+  }
+ ],
+ "world": "the \u00a78 world (world.json), unless the vector names other rules"
+}

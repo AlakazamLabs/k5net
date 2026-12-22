@@ -1,0 +1,20 @@
+{
+ "record": "pa6-7-hub-size-probes",
+ "spec rows": [
+  "PA6.7 (\u00a76: a hub session counts as traffic for keepalives and probing only; size probing is the exception at the hub's end: a hub probes upward on its path to each member; a member does not size-probe its path to a hub)"
+ ],
+ "what": "a path that carries 1472 bytes, between a hub and a member, for 6 s: at the hub's end; at the member's end",
+ "required": "the hub's end climbs to 1472; the member's stays at 1232 and sends no size probe",
+ "hub's size": 1472,
+ "member's size": 1232,
+ "hub's lines": [
+  "      0 > CONFIRMED 1408 (a response with req_len 1408)",
+  "   1000 > CONFIRMED 1440 (a response with req_len 1440)",
+  "   2000 > CONFIRMED 1472 (a response with req_len 1472)",
+  "   3000 > TRY 4000 (1 of 3): unanswered",
+  "   4000 > TRY 4000 (2 of 3): unanswered",
+  "   5000 > TRY 4000 (3 of 3): unanswered",
+  "   5000 > BLOCK 4000 until 605000 (three tries unanswered: not tried again for 10 min)"
+ ],
+ "member's lines": []
+}

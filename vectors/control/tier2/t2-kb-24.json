@@ -1,0 +1,39 @@
+{
+ "id": "T2-KB-24",
+ "rows": "CN8 (its first two clauses)",
+ "what": "after a re-root that drops the token t3 and retires the signer key s2: a re-root approved by t3 and a current token is refused; one by two current tokens co-signed by s2 is refused; each with the conflict alarm (above the machine's own, refused under the four steps); one by two current tokens and the active key is applied",
+ "definitions": [
+  "DEF e0 0 - s1 t1,t2,t3 s1,s2",
+  "DEF own 5 t1,t2 s1 t1,t2,t4 s1,s5",
+  "DEF d3 9 t1,t3 s1 t1,t2,t4 s1,s5",
+  "DEF s2x 11 t1,t2 s2 t1,t2,t4 s2,s6",
+  "DEF good 13 t1,t2 s1 t1,t2,t4 s1,s5",
+  "BASE m1 e0"
+ ],
+ "events": [
+  "m1 DELIVER own",
+  "m1 DELIVER d3",
+  "m1 DELIVER s2x",
+  "m1 DELIVER good"
+ ],
+ "trace": [
+  "DELIVER m1 own",
+  "> APPLY m1 own",
+  "DELIVER m1 d3",
+  "> REFUSE m1 d3",
+  "> ALARM m1 conflict d3",
+  "DELIVER m1 s2x",
+  "> REFUSE m1 s2x",
+  "> ALARM m1 conflict s2x",
+  "DELIVER m1 good",
+  "> APPLY m1 good"
+ ],
+ "at the end": {
+  "m1": {
+   "last re-root": "good",
+   "head": "good",
+   "holds (held re-roots)": [],
+   "dropped for good": []
+  }
+ }
+}

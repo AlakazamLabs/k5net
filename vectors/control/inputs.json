@@ -1,0 +1,296 @@
+{
+ "about": "Fixed inputs for the control-plane vectors, as spec/k5p-control-v1.md section 12 names them (since draft 28; the cases follow draft 29) (the further inputs of that section are these files). A value {repeat: XX, len: n} is the byte XX repeated n times.",
+ "keys": {
+  "tokA": {
+   "kind": "token",
+   "alg": 1,
+   "ed25519_seed": {
+    "repeat": "21",
+    "len": 32
+   },
+   "status": "spec",
+   "note": "a token's Ed25519 seed is its RFC 8032 private key (section 12)"
+  },
+  "tokB": {
+   "kind": "token",
+   "alg": 1,
+   "ed25519_seed": {
+    "repeat": "22",
+    "len": 32
+   },
+   "status": "spec"
+  },
+  "tokC": {
+   "kind": "token",
+   "alg": 2,
+   "p256_scalar": {
+    "repeat": "23",
+    "len": 32
+   },
+   "status": "spec",
+   "note": "RFC 6979 with HMAC-SHA-256, the 32-byte digest in place of H(m); low-s (ruling B, draft 28)"
+  },
+  "tokD": {
+   "kind": "token",
+   "alg": 1,
+   "ed25519_seed": {
+    "repeat": "29",
+    "len": 32
+   },
+   "status": "spec",
+   "note": "not in entry 0; enters by a re-root"
+  },
+  "signer_active": {
+   "kind": "signer",
+   "status": "spec",
+   "seed": {
+    "repeat": "24",
+    "len": 32
+   },
+   "derive": "section 1: the Ed25519 private key is HKDF-Expand(HKDF-Extract(salt = '', ikm = seed), 'k5p ed25519', 32); the ML-DSA-65 key pair is FIPS 204 key generation from HKDF-Expand(HKDF-Extract(salt = '', ikm = seed), 'k5p ml-dsa', 32)"
+  },
+  "signer_standby": {
+   "kind": "signer",
+   "status": "spec",
+   "seed": {
+    "repeat": "25",
+    "len": 32
+   },
+   "derive": "section 1: the Ed25519 private key is HKDF-Expand(HKDF-Extract(salt = '', ikm = seed), 'k5p ed25519', 32); the ML-DSA-65 key pair is FIPS 204 key generation from HKDF-Expand(HKDF-Extract(salt = '', ikm = seed), 'k5p ml-dsa', 32)"
+  },
+  "dev_alpha": {
+   "kind": "device",
+   "status": "spec",
+   "seed": {
+    "repeat": "26",
+    "len": 32
+   },
+   "derive": "section 1: the Ed25519 private key is HKDF-Expand(HKDF-Extract(salt = '', ikm = seed), 'k5p ed25519', 32); the ML-DSA-65 key pair is FIPS 204 key generation from HKDF-Expand(HKDF-Extract(salt = '', ikm = seed), 'k5p ml-dsa', 32)"
+  },
+  "dev_bravo": {
+   "kind": "device",
+   "status": "spec",
+   "seed": {
+    "repeat": "27",
+    "len": 32
+   },
+   "derive": "section 1: the Ed25519 private key is HKDF-Expand(HKDF-Extract(salt = '', ikm = seed), 'k5p ed25519', 32); the ML-DSA-65 key pair is FIPS 204 key generation from HKDF-Expand(HKDF-Extract(salt = '', ikm = seed), 'k5p ml-dsa', 32)"
+  },
+  "dev_signer": {
+   "kind": "device",
+   "status": "spec",
+   "seed": {
+    "repeat": "28",
+    "len": 32
+   },
+   "derive": "section 1: the Ed25519 private key is HKDF-Expand(HKDF-Extract(salt = '', ikm = seed), 'k5p ed25519', 32); the ML-DSA-65 key pair is FIPS 204 key generation from HKDF-Expand(HKDF-Extract(salt = '', ikm = seed), 'k5p ml-dsa', 32)"
+  },
+  "dev_hub": {
+   "kind": "device",
+   "status": "spec",
+   "seed": {
+    "repeat": "2C",
+    "len": 32
+   },
+   "derive": "section 1: the Ed25519 private key is HKDF-Expand(HKDF-Extract(salt = '', ikm = seed), 'k5p ed25519', 32); the ML-DSA-65 key pair is FIPS 204 key generation from HKDF-Expand(HKDF-Extract(salt = '', ikm = seed), 'k5p ml-dsa', 32)"
+  },
+  "dev_charlie": {
+   "kind": "device",
+   "status": "spec",
+   "seed": {
+    "repeat": "2D",
+    "len": 32
+   },
+   "derive": "section 1: the Ed25519 private key is HKDF-Expand(HKDF-Extract(salt = '', ikm = seed), 'k5p ed25519', 32); the ML-DSA-65 key pair is FIPS 204 key generation from HKDF-Expand(HKDF-Extract(salt = '', ikm = seed), 'k5p ml-dsa', 32)"
+  },
+  "dev_charlie2": {
+   "kind": "device",
+   "status": "spec",
+   "note": "charlie's replacement device key (change 0x04)",
+   "seed": {
+    "repeat": "2E",
+    "len": 32
+   },
+   "derive": "section 1: the Ed25519 private key is HKDF-Expand(HKDF-Extract(salt = '', ikm = seed), 'k5p ed25519', 32); the ML-DSA-65 key pair is FIPS 204 key generation from HKDF-Expand(HKDF-Extract(salt = '', ikm = seed), 'k5p ml-dsa', 32)"
+  }
+ },
+ "static_keys": {
+  "about": "section 12: S is the X25519 public key of the secret given; ekS is ML-KEM-768 key generation from d || z (64 bytes).",
+  "alpha": {
+   "x25519_secret": {
+    "repeat": "36",
+    "len": 32
+   },
+   "mlkem768_dz": {
+    "repeat": "46",
+    "len": 64
+   }
+  },
+  "bravo": {
+   "x25519_secret": {
+    "repeat": "37",
+    "len": 32
+   },
+   "mlkem768_dz": {
+    "repeat": "47",
+    "len": 64
+   }
+  },
+  "signer": {
+   "x25519_secret": {
+    "repeat": "38",
+    "len": 32
+   },
+   "mlkem768_dz": {
+    "repeat": "48",
+    "len": 64
+   }
+  },
+  "hub": {
+   "x25519_secret": {
+    "repeat": "3C",
+    "len": 32
+   },
+   "mlkem768_dz": {
+    "repeat": "4C",
+    "len": 64
+   }
+  },
+  "charlie": {
+   "x25519_secret": {
+    "repeat": "3D",
+    "len": 32
+   },
+   "mlkem768_dz": {
+    "repeat": "4D",
+    "len": 64
+   }
+  },
+  "alpha_rotated": {
+   "x25519_secret": {
+    "repeat": "56",
+    "len": 32
+   },
+   "mlkem768_dz": {
+    "repeat": "66",
+    "len": 64
+   }
+  }
+ },
+ "signing": {
+  "mldsa": "ML-DSA-65 itself, empty context, over label || object bytes; in vectors rnd = 32 zero bytes (section 1, section 12; FIPS 204 Algorithm 2 line 5)",
+  "ed25519": "RFC 8032; the message is label || object bytes for a hybrid signature, the 32-byte digest for a token",
+  "p256": "RFC 6979 section 3.2 with HMAC-SHA-256, the 32-byte digest in place of H(m); s in the lower half; 64 bytes r || s (sections 1, 12)",
+  "hybrid": "Ed25519's 64 bytes, then ML-DSA's 3,309; a hybrid public key is 32 bytes, then 1,952 (section 1)"
+ },
+ "join": {
+  "code": "0123456789ABCDEFGHJK",
+  "status": "spec (K5P section 10)",
+  "n_J": {
+   "repeat": "2A",
+   "len": 32
+  },
+  "n_A": {
+   "repeat": "2B",
+   "len": 32
+  }
+ },
+ "world": {
+  "about": "The state of entry 0 (part of section 12 since draft 28).",
+  "header": {
+   "v4_net": "198.18.0.0",
+   "v4_len": 24,
+   "v6_prefix": "2001:2:0::/48"
+  },
+  "admin": {
+   "keys": [
+    "tokA",
+    "tokB",
+    "tokC"
+   ],
+   "order": "ascending by key record as byte strings (3.2). The generator computes the order and REPORTS which key has key_index 0, 1 and 2; every 'approvals' list in the cases names keys, and their order in an entry is ascending key_index."
+  },
+  "policy_of_approval": {
+   "routine_need": 2,
+   "remove_need": 1,
+   "hold_one": 86400,
+   "hold_with_recovery": 0,
+   "hold_recovery_alone": 0
+  },
+  "signer": {
+   "gen": 1,
+   "active": "signer_active",
+   "standby": "signer_standby"
+  },
+  "members": [
+   {
+    "name": "alpha",
+    "role": 1,
+    "v4": "198.18.0.1",
+    "v6": "2001:2:0:1::1",
+    "device": "dev_alpha",
+    "static": "alpha",
+    "counter": 0,
+    "suites": 1
+   },
+   {
+    "name": "bravo",
+    "role": 2,
+    "v4": "198.18.0.2",
+    "v6": "2001:2:0:2::1",
+    "device": "dev_bravo",
+    "static": "bravo",
+    "counter": 0,
+    "suites": 1
+   },
+   {
+    "name": "signer",
+    "role": 5,
+    "v4": "198.18.0.3",
+    "v6": "2001:2:0:3::1",
+    "device": "dev_signer",
+    "static": "signer",
+    "counter": 0,
+    "suites": 1
+   }
+  ],
+  "hubs": [
+   {
+    "device": "dev_hub",
+    "static": "hub",
+    "counter": 0,
+    "suites": 1,
+    "addr4": "198.19.0.1",
+    "port4": 5000,
+    "addr6": "2001:2:0:ffff::1",
+    "port6": 5000
+   }
+  ],
+  "leases": [
+   86400,
+   86400,
+   86400,
+   900,
+   86400,
+   604800
+  ],
+  "removed": [],
+  "lifted": [],
+  "access_rules": [
+   {
+    "from_kind": 1,
+    "from_role": 1,
+    "to_kind": 0,
+    "proto": 6,
+    "port_lo": 22,
+    "port_hi": 22
+   }
+  ]
+ },
+ "encoding": {
+  "addresses": "network byte order: 198.18.0.1 is C6 12 00 01 (3.1, draft 30)",
+  "integers": "little-endian, ports too",
+  "change_0x06": "the whole policy block of 3.6: n[2], then the rules",
+  "ed25519_keys": "every Ed25519 public key in a state is the canonical encoding of its point and not of small order, or the state is malformed (section 1, draft 30)"
+ }
+}

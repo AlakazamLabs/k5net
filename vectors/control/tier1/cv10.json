@@ -1,0 +1,63 @@
+{
+ "id": "CV10 (its objects only; the sequences are tier 2: t2-kb-14 and its neighbours)",
+ "spec": "section 12 CV10; 4.3 step 3, 5.4 (the objection of draft 65: version 2, by approving key), 3.2",
+ "what": "a re-root naming a brand-new signer key, and two signer objections to it",
+ "build": [
+  {
+   "object": "entry",
+   "name": "rn",
+   "change_type": "0x0D",
+   "what": "a two-token re-root on e8 whose state names a brand-new active signer key",
+   "prev": "@CV2.e8.entry_id",
+   "epoch": "2^40 + 20",
+   "change": {
+    "flags": 0,
+    "time": 1000,
+    "base_epoch": 0,
+    "state": "the state after CV2's e8 with the active signer key replaced by the key `n1` (a hybrid pair made by section 1 from the seed of the byte 4A repeated, 32 bytes: the re-root cases' `n1`) and `gen` 2 (3.2: it goes up by one whenever the active key changes); the standby key and everything else unchanged"
+   },
+   "approvals": [
+    "tokA",
+    "tokB"
+   ],
+   "approval_form": "98 bytes each: the key record and sig over HASH('k5r reroot' || body), ascending by key record",
+   "cosign": "n1 (the key its own state names as active, 2.1)",
+   "why": "n1 is in no state before this one: a machine holds rn for 86,400 seconds and drops it on an objection (4.3 step 3, 5.4)"
+  },
+  {
+   "object": "objection",
+   "name": "o1",
+   "type": "0x14",
+   "version": 2,
+   "network_id": "@CV1.network_id",
+   "entry_id": "@rn.entry_id",
+   "keys": "the two key records that approved rn (tokA's and tokB's, 34 bytes each), in strictly ascending order as byte strings: 68 bytes (5.4, draft 65)",
+   "signer_ed": "signer_active's Ed25519 public key",
+   "sig": "hybrid, label 'k5r object', over bytes 0..166 (every byte before the signature), by signer_active",
+   "length": 3539
+  },
+  {
+   "object": "objection",
+   "name": "o2",
+   "type": "0x14",
+   "version": 2,
+   "network_id": "@CV1.network_id",
+   "entry_id": "@rn.entry_id",
+   "keys": "the two key records that approved rn (tokA's and tokB's, 34 bytes each), in strictly ascending order as byte strings: 68 bytes (5.4, draft 65)",
+   "signer_ed": "signer_standby's Ed25519 public key",
+   "sig": "hybrid, label 'k5r object', over bytes 0..166 (every byte before the signature), by signer_standby",
+   "length": 3539
+  }
+ ],
+ "bytes_wanted": [
+  "for rn: the body, entry_id, the approval digest, each approval, what the co-signature covers, the co-signature, the signed entry, the state and its hash",
+  "for each objection: bytes 0..166, the Ed25519 and ML-DSA halves of the signature, the whole 3,539 bytes"
+ ],
+ "expect": {
+  "a machine at e8 given rn": "holds it for 86,400 seconds and shows the alarm; it is not applied",
+  "the same machine, holding rn, given o1": "drops rn for good",
+  "the same machine, holding rn, given o2 in place of o1": "drops rn for good (the standby key of the base may object too)",
+  "o1 with its entry_id changed by one bit": "its signature does not verify; nothing changes"
+ },
+ "open": []
+}

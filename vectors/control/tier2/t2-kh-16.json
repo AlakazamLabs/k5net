@@ -1,0 +1,70 @@
+{
+ "id": "T2-KH-16",
+ "rows": "CN140 (draft 61)",
+ "what": "the same two answers with the two HELD_ENDs arriving in the other order: the same end",
+ "definitions": [
+  "HUBLIST h1",
+  "PARTY m1 b0 -",
+  "PARTY h1 b0 -",
+  "HELD m1 ht t3 one over",
+  "HUBHAS h1 held far"
+ ],
+ "events": [
+  "ASK h1",
+  "RECV m1 h1 ASK 1",
+  "LOSE h1 m1 RR far",
+  "ASK h1",
+  "PUBLISH 0",
+  "LOSE h1 m1 VETO t9",
+  "RECV m1 h1 ASK 2",
+  "LOSE h1 m1 VETO t9",
+  "LOSE h1 m1 RR far",
+  "RECV h1 m1 END 2",
+  "RECV h1 m1 END 1",
+  "RECV m1 h1 GET far",
+  "RECV h1 m1 RR far"
+ ],
+ "trace": [
+  "> SEND m1 h1 ASK 1",
+  "RECV h1 m1 ASK 1",
+  "> SEND h1 m1 RR far",
+  "> SEND h1 m1 HEAD",
+  "> SEND h1 m1 END 1 b0 - - far",
+  "LOSE h1 m1 RR far",
+  "> SEND m1 h1 ASK 2",
+  "PUBLISH h1 t9",
+  "> SEND h1 m1 VETO t9 b0",
+  "LOSE h1 m1 VETO t9 b0",
+  "RECV h1 m1 ASK 2",
+  "> SEND h1 m1 VETO t9 b0",
+  "> SEND h1 m1 RR far",
+  "> SEND h1 m1 HEAD",
+  "> SEND h1 m1 END 2 b0 t9 - far",
+  "LOSE h1 m1 VETO t9 b0",
+  "LOSE h1 m1 RR far",
+  "RECV m1 h1 END 2 b0 t9 - far",
+  "> SEND m1 h1 GET far",
+  "> SEND m1 h1 ASK 3",
+  "RECV m1 h1 END 1 b0 - - far",
+  "RECV h1 m1 GET far",
+  "> SEND h1 m1 RR far",
+  "RECV m1 h1 RR far",
+  "> GIVEN m1 far",
+  "> WHOLE m1 h1 1",
+  "> APPLY m1 ht"
+ ],
+ "at the end": {
+  "m1": {
+   "applied": "ht",
+   "holds (held re-roots)": [],
+   "vetoed in force": [],
+   "objected keys": [],
+   "answers counted (hub, nonce)": [
+    [
+     "h1",
+     1
+    ]
+   ]
+  }
+ }
+}

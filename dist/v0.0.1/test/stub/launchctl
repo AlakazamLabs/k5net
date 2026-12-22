@@ -1,0 +1,65 @@
+#!/bin/sh
+# A stand-in for launchctl, for the install tests only (test/script-test.sh): it knows one
+# job, dev.k5net.daemon, and runs the installed daemon as the property list's
+# ProgramArguments would, with every path under $K5NET_TEST_ROOT and its output appended
+# to the log the property list names (which launchd itself creates). Its own state is
+# kept beside the root, in "$K5NET_TEST_ROOT.stub".
+set -eu
+R="${K5NET_TEST_ROOT:?the stand-in launchctl runs only under K5NET_TEST_ROOT}"
+S="$R.stub"
+mkdir -p "$S"
+PLIST="$R/Library/LaunchDaemons/dev.k5net.daemon.plist"
+echo "launchctl $*" >>"$S/calls"
+
+alive() { [ -f "$S/pid" ] && kill -0 "$(cat "$S/pid")" 2>/dev/null; }
+start() {
+    "$R/usr/local/bin/k5net" run --config "$R/etc/k5net/k5net.conf" </dev/null >>"$R/var/log/k5net.log" 2>&1 &
+    echo $! >"$S/pid"
+}
+stop() {
+    alive || { rm -f "$S/pid"; return 0; }
+    pid=$(cat "$S/pid")
+    kill -TERM "$pid" 2>/dev/null || true
+    i=0
+    while kill -0 "$pid" 2>/dev/null && [ "$i" -lt 150 ]; do
+        sleep 0.1
+        i=$((i + 1))
+    done
+    kill -0 "$pid" 2>/dev/null && kill -KILL "$pid" 2>/dev/null || true
+    rm -f "$S/pid"
+}
+
+case "${1:-} ${2:-}" in
+"bootstrap system")
+    [ "${3:-}" = "$PLIST" ] || { echo "Bootstrap failed: 5: Input/output error (not $PLIST)" >&2; exit 5; }
+    [ -f "$PLIST" ] || { echo "Bootstrap failed: 2: No such file or directory" >&2; exit 2; }
+    [ ! -f "$S/loaded" ] || { echo "Bootstrap failed: 5: Input/output error (already loaded)" >&2; exit 5; }
+    touch "$S/loaded"
+    start
+    ;;
+"bootout system/dev.k5net.daemon")
+    [ -f "$S/loaded" ] || { echo "Boot-out failed: 3: No such process" >&2; exit 3; }
+    stop
+    rm -f "$S/loaded"
+    ;;
+"print system/dev.k5net.daemon")
+    [ -f "$S/loaded" ] || { echo "Could not find service \"dev.k5net.daemon\" in domain for system" >&2; exit 113; }
+    echo "system/dev.k5net.daemon = {"
+    if alive; then
+        echo "	state = running"
+        echo "	pid = $(cat "$S/pid")"
+    else
+        echo "	state = not running"
+    fi
+    echo "}"
+    ;;
+"kickstart -k")
+    [ "${3:-}" = system/dev.k5net.daemon ] && [ -f "$S/loaded" ] || { echo "Could not find service" >&2; exit 113; }
+    stop
+    start
+    ;;
+*)
+    echo "stand-in launchctl: not handled: $*" >&2
+    exit 1
+    ;;
+esac

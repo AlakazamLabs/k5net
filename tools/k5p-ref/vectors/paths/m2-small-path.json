@@ -1,0 +1,25 @@
+{
+ "record": "m2-small-path",
+ "spec rows": [
+  "PA8.8 (\u00a78: K5P's small_path set when 1408 has been tried and not confirmed, cleared when it is)"
+ ],
+ "what": "a path that carries 1300 bytes, then 1500 from 300 s",
+ "required": "small_path set after 1408's third unanswered try; cleared when 1408 is confirmed (at its next try, 10 minutes later)",
+ "set at (ms)": 2000,
+ "cleared at (ms)": 602000,
+ "lines": [
+  "      0 > TRY 1408 (1 of 3): unanswered",
+  "   1000 > TRY 1408 (2 of 3): unanswered",
+  "   2000 > TRY 1408 (3 of 3): unanswered",
+  "   2000 > BLOCK 1408 until 602000 (three tries unanswered: not tried again for 10 min)",
+  "   2000 > small_path SET (1408 tried and not confirmed)",
+  " 602000 > CONFIRMED 1408 (a response with req_len 1408)",
+  " 602000 > small_path CLEARED (1408 confirmed)",
+  " 603000 > CONFIRMED 1440 (a response with req_len 1440)",
+  " 604000 > CONFIRMED 1472 (a response with req_len 1472)",
+  " 605000 > TRY 4000 (1 of 3): unanswered",
+  " 606000 > TRY 4000 (2 of 3): unanswered",
+  " 607000 > TRY 4000 (3 of 3): unanswered",
+  " 607000 > BLOCK 4000 until 1207000 (three tries unanswered: not tried again for 10 min)"
+ ]
+}

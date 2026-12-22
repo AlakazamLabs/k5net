@@ -1,0 +1,281 @@
+#!/bin/sh
+# Removes everything k5net put on this machine (dist/v0.1/FOOTPRINT.md), in one command,
+# and checks that nothing is left: the run sheet's F1 (and T8 on the signer's host).
+#
+#   sudo sh k5net-remove           says what is there, removes nothing (exit 2)
+#   sudo sh k5net-remove --yes     removes it all, then checks (exit 0: nothing left)
+#   sudo sh k5net-remove --check   checks only, removes nothing (exit 0: nothing left)
+#
+# Linux: the services k5net.service and k5net-signer.service (stopped, disabled, their
+# unit files, and the signer's drop-in k5net-signer.service.d), the log's journal
+# namespace (journald@k5net.conf and its journal files), the program, /etc/k5net,
+# /etc/k5net-signer and the sealed signer key's /etc/k5net-signer-credstore (T1, T2), the
+# state directories (the keys, the
+# roster and the desk with them), the run directories, and the signer's user
+# k5net-signer. A hub is a k5net.service like any machine: the same items.
+# macOS: the LaunchDaemon dev.k5net.daemon (booted out, its property list in
+# /Library/LaunchDaemons, and the copy staged beside each version of the program, which
+# B1 leaves there and D1 installs from), the rotation entry /etc/newsyslog.d/k5net.conf, the program, /etc/k5net, /var/db/k5net,
+# /var/log/k5net, the run directories, and the user and group _k5net.
+# The machines' names block in /etc/hosts (between k5net's markers) is taken
+# out by the program before it is removed (`k5net hosts-remove`); every other line stays.
+# Kept on purpose: the approver directory /var/db/k5net-approver (a Mac approver's
+# Secure Enclave key blobs, `k5net approver enroll`). Deleting it deletes this Mac's
+# approval keys, and the network then lacks an approver until a re-root lists a new key;
+# so it is left, and every run names it and says why (FOOTPRINT.md). On the Mac that
+# holds the network's standby signer key (`k5net standby create`), its sealed file
+# standby.key is in that directory too, and named apart: deleting it destroys the
+# standby key, and the network then has none until a re-root lists a new one.
+# Both: stopping the daemon takes its interface and routes away (it removes them and
+# checks them gone); a k5net process still running after its service stopped is sent
+# SIGTERM, never SIGKILL, and waited for. Then the check: any item still there is a
+# line `LEFT …` and exit 1. Every item is removed only if it is there, so a second run
+# finds nothing to do. **The keys go with the state: the network is gone for this
+# machine** (a new one is made from the run sheet's step B).
+#
+# For the tests only (dist/v0.1/test/remove-destdir-test.sh): K5NET_REMOVE_ROOT=<dir>
+# puts every path under <dir>, and then K5NET_REMOVE_STUBS=<dir> must name the commands
+# it runs in place of the system's (systemctl, launchctl, dscl, id, userdel, ip, pgrep,
+# pkill), and K5NET_REMOVE_OS=linux|macos may say which layout. Neither is ever set to
+# remove a real installation.
+set -u
+
+ROOT=${K5NET_REMOVE_ROOT:-}
+STUBS=${K5NET_REMOVE_STUBS:-}
+WAIT=${K5NET_REMOVE_WAIT:-20}
+me=k5net-remove
+die() { echo "$me: $*" >&2; exit 2; }
+
+if [ -n "$ROOT" ]; then
+    [ -d "$ROOT" ] && [ "$ROOT" != / ] || die "K5NET_REMOVE_ROOT must be a directory other than /"
+    [ -n "$STUBS" ] && [ -d "$STUBS" ] || die "K5NET_REMOVE_ROOT needs K5NET_REMOVE_STUBS"
+    os=${K5NET_REMOVE_OS:-}
+else
+    [ -z "$STUBS" ] || die "K5NET_REMOVE_STUBS is for the tests, with K5NET_REMOVE_ROOT"
+    [ -z "${K5NET_REMOVE_OS:-}" ] || die "K5NET_REMOVE_OS is for the tests, with K5NET_REMOVE_ROOT"
+    [ "$(id -u)" = 0 ] || die "run as root: sudo sh k5net-remove ${1:-}"
+    os=
+fi
+if [ -z "$os" ]; then
+    case "$(uname -s)" in
+    Linux) os=linux ;;
+    Darwin) os=macos ;;
+    *) die "Linux or macOS only" ;;
+    esac
+fi
+case "$os" in linux | macos) ;; *) die "K5NET_REMOVE_OS: linux or macos" ;; esac
+
+mode=list
+case "${1:-}" in
+"") ;;
+--yes) mode=remove ;;
+--check) mode=check ;;
+*) die "usage: sudo sh k5net-remove [--yes | --check]" ;;
+esac
+[ $# -le 1 ] || die "usage: sudo sh k5net-remove [--yes | --check]"
+
+# A system command, or the test's stand-in for it.
+sys() {
+    c=$1
+    shift
+    if [ -n "$STUBS" ]; then "$STUBS/$c" "$@"; else "$c" "$@"; fi
+}
+
+failed=0
+fail() { echo "$me: FAILED: $*" >&2; failed=1; }
+
+# The paths, as the footprint lists them (without the root prefix).
+if [ "$os" = linux ]; then
+    UNITS="k5net.service k5net-signer.service k5net-hosts.path k5net-hosts.service"
+    FILES="/usr/local/bin/k5net /etc/systemd/journald@k5net.conf"
+    DIRS="/etc/k5net /etc/k5net-signer /etc/k5net-signer-credstore /etc/systemd/system/k5net-signer.service.d /var/lib/k5net /var/lib/k5net-signer /run/k5net /run/k5net-app /run/k5net-signer /usr/local/lib/k5net /var/log/k5net"
+    JOURNALS="/var/log/journal /run/log/journal"
+    JUNITS="systemd-journald@k5net.service systemd-journald@k5net.socket systemd-journald-varlink@k5net.socket"
+else
+    FILES="/Library/LaunchDaemons/dev.k5net.daemon.plist /etc/newsyslog.d/k5net.conf /usr/local/bin/k5net"
+    DIRS="/etc/k5net /var/db/k5net /var/log/k5net /var/run/k5net /var/run/k5net-app /usr/local/lib/k5net"
+fi
+
+there() { [ -e "$ROOT$1" ] || [ -L "$ROOT$1" ]; }
+
+# macOS: the property list staged in each version directory of the program (B1, `k5net
+# upgrade`), each on a line; never through the links `current` and `previous`.
+staged_plists() {
+    for d in "$ROOT/usr/local/lib/k5net"/*; do
+        if [ -d "$d" ] && [ ! -L "$d" ] && [ -f "$d/dev.k5net.daemon.plist" ]; then
+            echo "${d#"$ROOT"}/dev.k5net.daemon.plist"
+        fi
+    done
+}
+
+# The machines' names block in the hosts file, between k5net's markers.
+NAMES_BEGIN="# BEGIN k5net (managed by k5net: do not edit between these lines)"
+names_there() { [ -f "$ROOT/etc/hosts" ] && grep -qxF "$NAMES_BEGIN" "$ROOT/etc/hosts"; }
+
+# The journal namespace's directories (`<machine-id>.k5net`), each on a line.
+journals() {
+    for j in $JOURNALS; do
+        for d in "$ROOT$j"/*.k5net; do
+            if [ -e "$d" ]; then echo "${d#"$ROOT"}"; fi
+        done
+    done
+}
+
+unit_there() {
+    there "/etc/systemd/system/$1" || there "/etc/systemd/system/multi-user.target.wants/$1"
+}
+
+job_loaded() { sys launchctl print system/dev.k5net.daemon >/dev/null 2>&1; }
+user_there() { sys id "$1" >/dev/null 2>&1; }
+dscl_there() { sys dscl . -read "$1" >/dev/null 2>&1; }
+running() { sys pgrep -x k5net >/dev/null 2>&1; }
+
+# Everything of k5net's on this machine, one line each; empty if nothing is.
+inventory() {
+    if [ "$os" = linux ]; then
+        for u in $UNITS; do
+            if unit_there "$u"; then echo "the service $u"; fi
+        done
+        journals
+        if user_there k5net-signer; then echo "the user k5net-signer"; fi
+        if sys ip link show k5net0 >/dev/null 2>&1; then echo "the interface k5net0"; fi
+    else
+        if job_loaded; then echo "the LaunchDaemon system/dev.k5net.daemon"; fi
+        if dscl_there /Users/_k5net; then echo "the user _k5net"; fi
+        if dscl_there /Groups/_k5net; then echo "the group _k5net"; fi
+        staged_plists
+    fi
+    for f in $FILES $DIRS; do
+        if there "$f"; then echo "$f"; fi
+    done
+    if names_there; then echo "the names block in /etc/hosts"; fi
+    if running; then echo "a k5net process"; fi
+}
+
+# Waits up to WAIT seconds for no k5net process; true if none is left.
+none_running() {
+    n=0
+    while running; do
+        [ "$n" -lt "$WAIT" ] || return 1
+        sleep 1
+        n=$((n + 1))
+    done
+    return 0
+}
+
+remove_path() {
+    if there "$1"; then
+        if rm -rf "$ROOT$1"; then echo "removed: $1"; else fail "rm $1"; fi
+    fi
+}
+
+remove() {
+    if [ "$os" = linux ]; then
+        reload=0
+        for u in $UNITS; do
+            if unit_there "$u"; then
+                sys systemctl disable --now "$u" || fail "systemctl disable --now $u"
+                remove_path "/etc/systemd/system/$u"
+                remove_path "/etc/systemd/system/multi-user.target.wants/$u"
+                echo "stopped and removed: the service $u"
+                reload=1
+            fi
+        done
+        if [ "$reload" = 1 ]; then sys systemctl daemon-reload || fail "systemctl daemon-reload"; fi
+    else
+        if job_loaded; then
+            sys launchctl bootout system/dev.k5net.daemon || fail "launchctl bootout system/dev.k5net.daemon"
+            echo "stopped: the LaunchDaemon system/dev.k5net.daemon"
+        fi
+    fi
+    # The daemon takes its interface and routes away as it stops. One still running
+    # (started by hand, or a service that did not stop) gets SIGTERM, and is waited for.
+    if ! none_running; then
+        echo "a k5net process is still running: SIGTERM"
+        sys pkill -TERM -x k5net
+        none_running || fail "a k5net process did not stop in ${WAIT} s after SIGTERM"
+    fi
+    if [ "$os" = linux ]; then
+        if there /etc/systemd/journald@k5net.conf || [ -n "$(journals)" ]; then
+            for j in $JUNITS; do
+                # 5: the unit is not loaded (journald never started it): nothing to stop.
+                sys systemctl stop "$j"
+                rc=$?
+                [ "$rc" = 0 ] || [ "$rc" = 5 ] || fail "systemctl stop $j (exit $rc)"
+            done
+            for d in $(journals); do remove_path "$d"; done
+        fi
+    fi
+    # The names block, before the program goes: the program takes it out, every other
+    # byte of the hosts file kept, by an atomic rename that keeps its mode and owner.
+    if names_there; then
+        if [ -x "$ROOT/usr/local/bin/k5net" ] &&
+            "$ROOT/usr/local/bin/k5net" hosts-remove --hosts "$ROOT/etc/hosts"; then
+            echo "removed: k5net's names block in /etc/hosts"
+        else
+            fail "k5net's names block in /etc/hosts (take out the lines from '# BEGIN k5net' to '# END k5net' by hand)"
+        fi
+    fi
+    if [ "$os" = macos ]; then
+        for f in $(staged_plists); do remove_path "$f"; done
+    fi
+    for f in $FILES $DIRS; do remove_path "$f"; done
+    if [ "$os" = linux ]; then
+        if user_there k5net-signer; then
+            if sys userdel k5net-signer; then echo "removed: the user k5net-signer"; else fail "userdel k5net-signer"; fi
+        fi
+    else
+        if dscl_there /Users/_k5net; then
+            if sys dscl . -delete /Users/_k5net; then echo "removed: the user _k5net"; else fail "dscl . -delete /Users/_k5net"; fi
+        fi
+        if dscl_there /Groups/_k5net; then
+            if sys dscl . -delete /Groups/_k5net; then echo "removed: the group _k5net"; else fail "dscl . -delete /Groups/_k5net"; fi
+        fi
+    fi
+}
+
+# The approver directory, kept (see the top): named, with the reason.
+APPROVER_DIR=/var/db/k5net-approver
+kept_note() {
+    if [ -e "$ROOT$APPROVER_DIR" ]; then
+        echo "$me: kept $APPROVER_DIR: this Mac's approver keys (Secure Enclave blobs); deleting it takes this Mac out of the network's approvers until a re-root lists a new key. Delete it by hand only once the network no longer lists them: sudo rm -rf $APPROVER_DIR"
+        if [ -e "$ROOT$APPROVER_DIR/standby.key" ]; then
+            echo "$me: kept $APPROVER_DIR/standby.key: the network's standby signer key, sealed to this Mac's Secure Enclave; deleting it destroys the standby key, and the network then has none until a re-root lists a new one. Delete it only once the network is gone or a re-root has changed its standby"
+        fi
+    fi
+}
+
+check() {
+    kept_note
+    left=$(inventory)
+    if [ -n "$left" ]; then
+        printf '%s\n' "$left" | sed 's/^/LEFT /'
+        echo "$me: FAILED: something of k5net is left"
+        exit 1
+    fi
+    if [ "$os" = macos ]; then
+        echo "$me: nothing of k5net left (a utun is another program's: k5net's goes with its daemon)"
+    else
+        echo "$me: nothing of k5net left"
+    fi
+}
+
+case "$mode" in
+list)
+    kept_note
+    left=$(inventory)
+    if [ -z "$left" ]; then
+        echo "$me: nothing of k5net here"
+        exit 0
+    fi
+    echo "k5net-remove would remove (nothing removed; run with --yes):"
+    printf '%s\n' "$left" | sed 's/^/  /'
+    exit 2
+    ;;
+check) check ;;
+remove)
+    remove
+    check
+    [ "$failed" = 0 ] || exit 1
+    ;;
+esac

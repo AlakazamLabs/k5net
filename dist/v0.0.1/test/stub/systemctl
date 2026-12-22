@@ -1,0 +1,93 @@
+#!/bin/sh
+# A stand-in for systemctl, for the install tests only (test/script-test.sh,
+# test/ns-test.sh): it knows one unit, k5net.service, and runs the installed daemon as the
+# unit's ExecStart would, with every path under $K5NET_TEST_ROOT. Its own state (the
+# daemon's pid, its log, the calls made) is kept beside the root, in
+# "$K5NET_TEST_ROOT.stub", so the root's tree holds only what the install script made.
+set -eu
+R="${K5NET_TEST_ROOT:?the stand-in systemctl runs only under K5NET_TEST_ROOT}"
+S="$R.stub"
+mkdir -p "$S"
+UNIT="$R/etc/systemd/system/k5net.service"
+WANT="$R/etc/systemd/system/multi-user.target.wants/k5net.service"
+echo "systemctl $*" >>"$S/calls"
+
+alive() { [ -f "$S/pid" ] && kill -0 "$(cat "$S/pid")" 2>/dev/null; }
+start() {
+    [ -f "$UNIT" ] || { echo "Unit k5net.service not found." >&2; exit 5; }
+    alive && return 0
+    # The unit's ExecStart, under the test root.
+    "$R/usr/local/bin/k5net" run --config "$R/etc/k5net/k5net.conf" </dev/null >>"$S/journal" 2>&1 &
+    echo $! >"$S/pid"
+}
+stop() {
+    alive || { rm -f "$S/pid"; return 0; }
+    pid=$(cat "$S/pid")
+    kill -TERM "$pid" 2>/dev/null || true
+    i=0
+    while kill -0 "$pid" 2>/dev/null && [ "$i" -lt 150 ]; do
+        sleep 0.1
+        i=$((i + 1))
+    done
+    if kill -0 "$pid" 2>/dev/null; then
+        echo "stand-in systemctl: k5net did not stop in 15 s: SIGKILL" >>"$S/journal"
+        kill -KILL "$pid" 2>/dev/null || true
+    fi
+    rm -f "$S/pid"
+}
+
+now=no
+quiet=no
+args=""
+for a in "$@"; do
+    case "$a" in
+    --now) now=yes ;;
+    --quiet) quiet=yes ;;
+    --no-legend | --no-pager) ;;
+    *) args="$args $a" ;;
+    esac
+done
+set -- $args
+verb="${1:-}"
+case "$verb" in
+daemon-reload | reset-failed) ;;
+enable)
+    [ -f "$UNIT" ] || { echo "Unit k5net.service not found." >&2; exit 5; }
+    ln -sf /etc/systemd/system/k5net.service "$WANT"
+    echo "Created symlink $WANT → /etc/systemd/system/k5net.service."
+    [ "$now" = no ] || start
+    ;;
+disable)
+    [ "$now" = no ] || stop
+    if [ -L "$WANT" ]; then
+        rm -f "$WANT"
+        echo "Removed \"$WANT\"."
+    fi
+    ;;
+start) start ;;
+stop) stop ;;
+restart) stop; start ;;
+is-active)
+    if alive; then
+        [ "$quiet" = yes ] || echo active
+        exit 0
+    fi
+    [ "$quiet" = yes ] || echo inactive
+    exit 3
+    ;;
+is-enabled)
+    if [ -L "$WANT" ]; then echo enabled; exit 0; fi
+    if [ -f "$UNIT" ]; then echo disabled; exit 1; fi
+    echo "Failed to get unit file state for k5net.service: No such file or directory" >&2
+    exit 1
+    ;;
+list-unit-files)
+    if [ -f "$UNIT" ]; then
+        if [ -L "$WANT" ]; then echo "k5net.service enabled enabled"; else echo "k5net.service disabled enabled"; fi
+    fi
+    ;;
+*)
+    echo "stand-in systemctl: not handled: $*" >&2
+    exit 1
+    ;;
+esac

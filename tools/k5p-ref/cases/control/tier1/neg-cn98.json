@@ -1,0 +1,21 @@
+{
+ "id": "NEG-CN98",
+ "rows": "CN98",
+ "from": "tier 1 kind: bytes. From the spec's text; no model part judges this case. The case names the object to build and the one thing wrong with it; the reference builds the bytes and reports its verdict. A disagreement is a question about the spec first",
+ "spec": "1 (P-256 records), 3.2",
+ "world": "the network after CV2's e1 (tier1/cv2.json); the machine under test holds that chain",
+ "what": "an admin list holding a P-256 record that is not a point",
+ "variants": [
+  {
+   "n": 1,
+   "build": "a two-token re-root on e1 whose admin list holds an alg 2 record whose 33 bytes are 02 followed by an x with no y on the curve (the reference finds the smallest x >= 1 for which x^3 - 3x + b is not a square mod p, and reports it)",
+   "expect": "malformed: rejected; the head and the state do not change"
+  },
+  {
+   "n": 2,
+   "build": "the same with a record whose first byte is 04 (then 32 bytes of the real key's x)",
+   "expect": "malformed: rejected; the head and the state do not change"
+  }
+ ],
+ "open": []
+}

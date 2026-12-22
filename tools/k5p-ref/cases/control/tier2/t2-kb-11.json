@@ -1,0 +1,46 @@
+{
+ "id": "T2-KB-11",
+ "rows": "CN62, CN63, C18",
+ "what": "a base of two tokens and a recovery key that allows 'one token and the recovery key' and 'the recovery key alone', and not 'one token': a one-token re-root is refused; the recovery key's is held; a veto of the recovery key by a token drops it",
+ "note": "the re-root by t1 and the recovery key is refused too once the recovery key is vetoed",
+ "definitions": [
+  "DEF e0 0 - s1 t1,t2,rk s1,s2",
+  "DEF alone 10 rk s1 t7,t8 s1,s2",
+  "DEF with 20 t1,rk s1 t1,t9 s1,s2",
+  "DEF one 30 t2 s1 t2,t9 s1,s2",
+  "FORMS alone with",
+  "BASE m1 e0"
+ ],
+ "events": [
+  "m1 DELIVER one",
+  "m1 DELIVER alone",
+  "m1 TICKS 3600",
+  "m1 VETO rk@e0@t1",
+  "m1 DELIVER with"
+ ],
+ "trace": [
+  "DELIVER m1 one",
+  "> REFUSE m1 one",
+  "> ALARM m1 conflict one",
+  "DELIVER m1 alone",
+  "> HOLD m1 alone",
+  "> ALARM m1 held alone",
+  "# 3600 TICK m1 lines (one a second), and in them:",
+  "# (nothing)",
+  "VETO m1 rk@e0@t1",
+  "> DROP m1 alone",
+  "DELIVER m1 with",
+  "> REFUSE m1 with"
+ ],
+ "at the end": {
+  "m1": {
+   "last re-root": "e0",
+   "head": "e0",
+   "holds (held re-roots)": [],
+   "dropped for good": [
+    "alone",
+    "with"
+   ]
+  }
+ }
+}

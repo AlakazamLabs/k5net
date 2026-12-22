@@ -1,0 +1,56 @@
+{
+ "record": "pa5-11-any-path",
+ "spec rows": [
+  "PA5.11 (\u00a75: a receiver accepts an authenticated packet on any path, whatever its state)"
+ ],
+ "what": "B has four paths to A: Validated, Probing, Suspect, kept; A's IP packets (V3's test packet, set 2's chain run normal session) arrive on each, and from an address with no path",
+ "required": "each is delivered; no path is made from the last",
+ "cases": [
+  {
+   "case": "on a Validated path",
+   "from": "198.18.2.1:40000",
+   "packet": "06000005252627280700000000000000f30f11b845ae6b53742a2399767f500fad076d7c29549f69ce44d9b9d89e54ec58ddb8d46c7305326ed4e5a38e157caf",
+   "K5P": "ip",
+   "delivered": true,
+   "paths": "delivered (on p1)"
+  },
+  {
+   "case": "on a path in Probing",
+   "from": "198.18.2.2:40000",
+   "packet": "0600000525262728080000000000000018e42be58aa797c55c7e289c67c806f3de96bae116c5a64b1ec301a77c578c84414ea0a2acc7649566609c6158badd29",
+   "K5P": "ip",
+   "delivered": true,
+   "paths": "delivered (on p2)"
+  },
+  {
+   "case": "on a Suspect path",
+   "from": "198.18.2.3:40000",
+   "packet": "060000052526272809000000000000006bf36d5390b2a88777e3a4e38d7f7df8d3fcc3bff1e8b01aa76695e8f1d32e94af31d00a4d686f133f804d14ee67a53d",
+   "K5P": "ip",
+   "delivered": true,
+   "paths": "delivered (on p3)"
+  },
+  {
+   "case": "on a kept path",
+   "from": "198.18.2.4:40000",
+   "packet": "06000005252627280a0000000000000026e9e6141e52a75d4449a730158d88344b2e43ab8d69c9fea4b9fe5fa910ba7fbf8301936c90aa3fb8fdf66f371c745c",
+   "K5P": "ip",
+   "delivered": true,
+   "paths": "delivered (on p4)"
+  },
+  {
+   "case": "from an address with no path",
+   "from": "198.18.2.9:40000",
+   "packet": "06000005252627280b00000000000000a5ae9db5249d6805bd4b20db7a6827c3536543804689fe94698f8f3a82eaecc19a66e70aaeb27ea2a9122c4aef48bba3",
+   "K5P": "ip",
+   "delivered": true,
+   "paths": "delivered (no path from its address)"
+  }
+ ],
+ "lines": [
+  "      0 > B PATH p1 A pair direct 198.18.2.1:40000 lane 0 Probing (a candidate record)",
+  "      0 > B PATH p2 A pair direct 198.18.2.2:40000 lane 0 Probing (a candidate record)",
+  "      0 > B PATH p3 A pair direct 198.18.2.3:40000 lane 0 Probing (a candidate record)",
+  "      0 > B PATH p4 A pair direct 198.18.2.4:40000 lane 0 Probing (a candidate record)"
+ ]
+}

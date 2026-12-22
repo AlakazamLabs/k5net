@@ -1,0 +1,41 @@
+{
+ "id": "T2-KS-10",
+ "rows": "section 5.1",
+ "what": "the signer saved a body's id for a position and stopped before signing; started again, it refuses another body for that position and co-signs the saved one",
+ "definitions": [
+  "HUB h1 behind",
+  "NHUBS 1",
+  "SIGNER p0 1000 s1",
+  "BODY y1 p0 ord -",
+  "BODY y2 p0 ord -"
+ ],
+ "events": [
+  "START clean",
+  "HEADFROM h1",
+  "PREPARE y1",
+  "START clean",
+  "HEADFROM h1",
+  "SUBMIT y2 net",
+  "SUBMIT y1 net"
+ ],
+ "trace": [
+  "START clean",
+  "HEADFROM h1",
+  "> CAUGHTUP",
+  "PREPARE y1",
+  "START clean",
+  "HEADFROM h1",
+  "> CAUGHTUP",
+  "SUBMIT y2 net",
+  "> REFUSE y2",
+  "SUBMIT y1 net",
+  "> COSIGN y1"
+ ],
+ "at the end": {
+  "head": "y1",
+  "signer time": 1000,
+  "caught up": true,
+  "holds (held re-roots)": [],
+  "hubs ignored": []
+ }
+}

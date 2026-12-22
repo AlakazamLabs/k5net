@@ -1,0 +1,43 @@
+{
+ "id": "T2-KB-26",
+ "rows": "section 4.3 (the audit of 2026-11-26)",
+ "what": "a veto of a key; a re-root that drops that key (the veto ends); a re-root that lists it again (the veto does not come back); a one-token re-root by that key is then held, and applied after its hold",
+ "note": "this is the spec's own way to use a vetoed key again: drop it and list it again. (The veto given again after `back` would be for a base that is no longer the machine's and would change nothing; a case has no line for an event that changes nothing, so it is not in the events)",
+ "definitions": [
+  "DEF e0 0 - s1 t1,t2,t3 s1,s2",
+  "DEF drop 50 t1,t2 s1 t1,t2,t4 s1,s2",
+  "DEF back 60 t1,t2 s1 t1,t2,t3 s1,s2 drop",
+  "DEF held 200 t3 s1 t3,tx s1,s2 back",
+  "BASE m1 e0"
+ ],
+ "events": [
+  "m1 VETO t3@e0@t1",
+  "m1 DELIVER drop",
+  "m1 DELIVER back",
+  "m1 DELIVER held",
+  "m1 TICKS 86400",
+  "m1 HUBS"
+ ],
+ "trace": [
+  "VETO m1 t3@e0@t1",
+  "DELIVER m1 drop",
+  "> APPLY m1 drop",
+  "DELIVER m1 back",
+  "> APPLY m1 back",
+  "DELIVER m1 held",
+  "> HOLD m1 held",
+  "> ALARM m1 held held",
+  "# 86400 TICK m1 lines (one a second), and in them:",
+  "# (nothing)",
+  "HUBS m1",
+  "> APPLY m1 held"
+ ],
+ "at the end": {
+  "m1": {
+   "last re-root": "held",
+   "head": "held",
+   "holds (held re-roots)": [],
+   "dropped for good": []
+  }
+ }
+}

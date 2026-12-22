@@ -1,0 +1,487 @@
+{
+ "record": "pn59-relaying-starts-again",
+ "spec rows": [
+  "PN59 (paths draft 29, \u00a79: the first request from a hub after a new list restarts the relayed paths' schedule)"
+ ],
+ "what": "M is a member behind a NAT, its interface 198.19.0.5:51820. Its hubs have public addresses: H (or H1) 198.18.1.1:51820 and H2 198.18.1.2:51820. M's normal session with each hub is Established, and its path to each hub's roster address is Validated, each with observed X1:p1 (198.18.0.10:40001), which is M's hub-reported address and each hub's path in use to M. Every packet is 1 ms on its way. The NAT begins to send M's packets from its new address at a given second; from then what a hub sends to X1:p1 is lost. The new address is X1:p2 (198.18.0.10:40002, the same IP) or X2:p2 (198.18.0.20:40002, another IP). PN59: as PN57 with its request at 0 s, but M sends H nothing non-empty before 25 s, and the NAT moves M to X1:p2 at 2 s. M has a normal session with a member P, with traffic, and one path to P: the relayed path through H. Its requests after 2 s went unanswered and it went to Probing at 4.5 s, so its schedule has requests due at 5.5, 7.5, 11.5, 19.5 and 35.5 s. P answers each request that reaches it.",
+ "required (\u00a711)": "M's request to H at 25 s is answered at 25.002 s; M sends H its new list, which reaches H at 25.003 s. H applies it and probes X:p2; that request reaches M at 25.004 s and M answers it. It is the first request from H since M sent the list: the relayed path's schedule starts again, with requests at 25.004, 25.304 and 25.604 s, then at gaps of 1, 2, 4 ... seconds, until one is answered. The path is Validated by the first of them whose response H sends to X:p2, which is every one from the moment H's path to X:p1 is Suspect or gone",
+ "readings": [
+  "Addresses: the row's X:p1 is X1:p1 (198.18.0.10:40001) and X:p2 is X1:p2 (198.18.0.10:40002), the same IP; PN60 and PN61's X1:p1 and X2:p2 are 198.18.0.10:40001 and 198.18.0.20:40002. M's host record (198.19.0.5:51820, behind the NAT) is in each list; what a hub does with it is not run, and no row rests on it",
+  "Every packet is 1 ms on its way; a relayed datagram is 1 ms from M to H, from H to P, from P to H and from H to M. Each hub's measurement of its path to M before 0 s is srtt 2 ms, rttvar 1 ms (\u00a76), so its rto there is 25 ms",
+  "A hub answers a request to its source (\u00a72), a control frame and a relayed datagram on its path in use (\u00a75); it takes no address from where a packet came from (\u00a77.1). It applies M's list at once: a listed address it holds no path to is validated by its own token round trip (\u00a73's schedule), and its path in use is probed (\u00a76, draft 29). A request unanswered at its rto makes a Validated path Suspect (\u00a74), and the path in use moves to a Validated path (\u00a75); a path M's list no longer names is erased when it fails, at max(3 x rto, 1 s) in Suspect",
+  "K5P's DEAD_AFTER is taken as 15 s after the first non-empty packet M sends since one authenticated from that hub (K5P \u00a75); a probe response, a hub's request, an answer and a RESP each count as authenticated there. The handshake's other packets are not carried; its RESP comes back to the INIT's source",
+  "PN59: the relayed path's history before 4.5 s is the row's; from 4.5 s its schedule is \u00a74's restart at its 1-second gap (5.5, 7.5, 11.5, 19.5, 35.5 s); a restart by \u00a79's rule is \u00a73's schedule from its first request (0, 0.3, 0.6 s, then gaps of 1, 2, 4 ... s). M's list goes to its hubs; its copy to P is not followed",
+  "No list is held back by \u00a77.1's 5 seconds: M's last list went before 0 s",
+  "\u00a78's sizes are outside the run: no size is modelled on any path here, and the row gives no hub's figure (Relay \u00a75). The relayed path to P has the size of the hub's figure, at least 1232; what M sends on it by \u00a78 once it is Validated again at 25.308 s (a measurement, or a probe of another size) is not run, and the record lists only the probing schedule's requests"
+ ],
+ "the run": {
+  "M's requests to hubs (t, hub, why)": [
+   [
+    25.0,
+    "H",
+    "(none on this path for 25 s, paths draft 29)"
+   ]
+  ],
+  "responses at M (t, hub, observed, verdict)": [
+   [
+    25.002,
+    "H",
+    "X1:p2",
+    "accepted"
+   ]
+  ],
+  "responses dropped and counted (t, hub, observed)": [],
+  "lists M sent (t, to, gen, records)": [
+   [
+    25.002,
+    "H",
+    2,
+    [
+     "198.19.0.5:51820",
+     "X1:p2"
+    ]
+   ]
+  ],
+  "handshakes M started (t)": [],
+  "what a hub sent to X1:p1 after the NAT moved (t, hub, frame)": [
+   [
+    25.003,
+    "H",
+    "HREQ"
+   ],
+   [
+    25.007,
+    "H",
+    "RELAYED-RESP"
+   ],
+   [
+    25.078,
+    "H",
+    "HREQ"
+   ],
+   [
+    25.128,
+    "H",
+    "HREQ"
+   ],
+   [
+    25.178,
+    "H",
+    "HREQ"
+   ],
+   [
+    25.228,
+    "H",
+    "HREQ"
+   ],
+   [
+    25.278,
+    "H",
+    "HREQ"
+   ],
+   [
+    25.328,
+    "H",
+    "HREQ"
+   ],
+   [
+    25.378,
+    "H",
+    "HREQ"
+   ],
+   [
+    25.428,
+    "H",
+    "HREQ"
+   ],
+   [
+    25.478,
+    "H",
+    "HREQ"
+   ],
+   [
+    25.528,
+    "H",
+    "HREQ"
+   ],
+   [
+    25.578,
+    "H",
+    "HREQ"
+   ],
+   [
+    25.628,
+    "H",
+    "HREQ"
+   ],
+   [
+    25.678,
+    "H",
+    "HREQ"
+   ],
+   [
+    25.728,
+    "H",
+    "HREQ"
+   ],
+   [
+    25.778,
+    "H",
+    "HREQ"
+   ],
+   [
+    25.828,
+    "H",
+    "HREQ"
+   ],
+   [
+    25.878,
+    "H",
+    "HREQ"
+   ],
+   [
+    25.928,
+    "H",
+    "HREQ"
+   ],
+   [
+    25.978,
+    "H",
+    "HREQ"
+   ]
+  ],
+  "M's hub-reported address at the end": "X1:p2",
+  "each hub's paths to M at the end (address, state)": {
+   "H": [
+    [
+     "X1:p2",
+     "Validated"
+    ]
+   ]
+  },
+  "each hub's path in use to M at the end": {
+   "H": "X1:p2"
+  },
+  "the relayed path to P: requests (t)": [
+   5.5,
+   7.5,
+   11.5,
+   19.5,
+   25.004,
+   25.304
+  ],
+  "the relayed path to P: Validated at": 25.308,
+  "lines (t, who, what)": [
+   [
+    4.5,
+    "M",
+    "the relayed path to P through H goes to Probing (its requests since 2 s unanswered)"
+   ],
+   [
+    5.5,
+    "M",
+    "REQUEST on the relayed path to P",
+    "(the schedule)"
+   ],
+   [
+    5.501,
+    "H",
+    "drops a relayed datagram from",
+    "X1:p2",
+    "(not a validated address of M's)"
+   ],
+   [
+    7.5,
+    "M",
+    "REQUEST on the relayed path to P",
+    "(the schedule)"
+   ],
+   [
+    7.501,
+    "H",
+    "drops a relayed datagram from",
+    "X1:p2",
+    "(not a validated address of M's)"
+   ],
+   [
+    11.5,
+    "M",
+    "REQUEST on the relayed path to P",
+    "(the schedule)"
+   ],
+   [
+    11.501,
+    "H",
+    "drops a relayed datagram from",
+    "X1:p2",
+    "(not a validated address of M's)"
+   ],
+   [
+    19.5,
+    "M",
+    "REQUEST on the relayed path to P",
+    "(the schedule)"
+   ],
+   [
+    19.501,
+    "H",
+    "drops a relayed datagram from",
+    "X1:p2",
+    "(not a validated address of M's)"
+   ],
+   [
+    25.0,
+    "M",
+    "REQUEST to",
+    "H",
+    "(none on this path for 25 s, paths draft 29)",
+    "(80 bytes)"
+   ],
+   [
+    25.002,
+    "M",
+    "RESPONSE from",
+    "H",
+    "observed",
+    "X1:p2",
+    ": accepted"
+   ],
+   [
+    25.002,
+    "M",
+    "hub-reported address:",
+    "X1:p2"
+   ],
+   [
+    25.002,
+    "M",
+    "H's report has changed"
+   ],
+   [
+    25.002,
+    "M",
+    "LIST gen",
+    "2",
+    "to",
+    "H",
+    ":",
+    "host 198.19.0.5:51820, reflexive X1:p2"
+   ],
+   [
+    25.003,
+    "H",
+    "applies M's list gen",
+    "2",
+    ":",
+    "X1:p2"
+   ],
+   [
+    25.003,
+    "H",
+    "REQUEST to",
+    "X1:p1",
+    "(its path in use, M's list having changed, \u00a76)"
+   ],
+   [
+    25.003,
+    "H",
+    "REQUEST to",
+    "X1:p2",
+    "(a listed address, validated by its own token round trip)"
+   ],
+   [
+    25.004,
+    "M",
+    "REQUEST from",
+    "H",
+    ": answered"
+   ],
+   [
+    25.004,
+    "M",
+    "the first request from",
+    "H",
+    "since its new list: the relayed path's schedule starts again"
+   ],
+   [
+    25.004,
+    "M",
+    "REQUEST on the relayed path to P",
+    "(the schedule, from its first request)"
+   ],
+   [
+    25.005,
+    "H",
+    "path to",
+    "X1:p2",
+    "Validated (its own token round trip)"
+   ],
+   [
+    25.028,
+    "H",
+    "path to",
+    "X1:p1",
+    "Suspect (a request unanswered at its rto, 25 ms)"
+   ],
+   [
+    25.028,
+    "H",
+    "its path in use to M is now",
+    "X1:p2"
+   ],
+   [
+    25.078,
+    "H",
+    "REQUEST to",
+    "X1:p1",
+    "(Suspect)"
+   ],
+   [
+    25.128,
+    "H",
+    "REQUEST to",
+    "X1:p1",
+    "(Suspect)"
+   ],
+   [
+    25.178,
+    "H",
+    "REQUEST to",
+    "X1:p1",
+    "(Suspect)"
+   ],
+   [
+    25.228,
+    "H",
+    "REQUEST to",
+    "X1:p1",
+    "(Suspect)"
+   ],
+   [
+    25.278,
+    "H",
+    "REQUEST to",
+    "X1:p1",
+    "(Suspect)"
+   ],
+   [
+    25.304,
+    "M",
+    "REQUEST on the relayed path to P",
+    "(the schedule)"
+   ],
+   [
+    25.308,
+    "M",
+    "the relayed path to P through",
+    "H",
+    "is Validated (a response through H)"
+   ],
+   [
+    25.328,
+    "H",
+    "REQUEST to",
+    "X1:p1",
+    "(Suspect)"
+   ],
+   [
+    25.378,
+    "H",
+    "REQUEST to",
+    "X1:p1",
+    "(Suspect)"
+   ],
+   [
+    25.428,
+    "H",
+    "REQUEST to",
+    "X1:p1",
+    "(Suspect)"
+   ],
+   [
+    25.478,
+    "H",
+    "REQUEST to",
+    "X1:p1",
+    "(Suspect)"
+   ],
+   [
+    25.528,
+    "H",
+    "REQUEST to",
+    "X1:p1",
+    "(Suspect)"
+   ],
+   [
+    25.578,
+    "H",
+    "REQUEST to",
+    "X1:p1",
+    "(Suspect)"
+   ],
+   [
+    25.628,
+    "H",
+    "REQUEST to",
+    "X1:p1",
+    "(Suspect)"
+   ],
+   [
+    25.678,
+    "H",
+    "REQUEST to",
+    "X1:p1",
+    "(Suspect)"
+   ],
+   [
+    25.728,
+    "H",
+    "REQUEST to",
+    "X1:p1",
+    "(Suspect)"
+   ],
+   [
+    25.778,
+    "H",
+    "REQUEST to",
+    "X1:p1",
+    "(Suspect)"
+   ],
+   [
+    25.828,
+    "H",
+    "REQUEST to",
+    "X1:p1",
+    "(Suspect)"
+   ],
+   [
+    25.878,
+    "H",
+    "REQUEST to",
+    "X1:p1",
+    "(Suspect)"
+   ],
+   [
+    25.928,
+    "H",
+    "REQUEST to",
+    "X1:p1",
+    "(Suspect)"
+   ],
+   [
+    25.978,
+    "H",
+    "REQUEST to",
+    "X1:p1",
+    "(Suspect)"
+   ],
+   [
+    26.028,
+    "H",
+    "path to",
+    "X1:p1",
+    "fails; M's list no longer names it: erased"
+   ]
+  ]
+ }
+}

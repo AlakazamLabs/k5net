@@ -1,0 +1,99 @@
+{
+ "record": "node-held-clocked",
+ "rows": "CN170 (control draft 102, \u00a78 L534-538); draft 97's table: GET_HELD when a hold has ended; \u00a74.3",
+ "what": "m1 holds a re-root R whose hold ends at 100 s; three hubs ha, hb and hc, so R is applied on whole answers from two. Each hub holds R. ha answers at once. hb answers every GET_HELD, but its frames to m1 are lost until 160 s. hc answers nothing. HEADs come from ha and hb at 160 s and from hc at 170 and 220 s",
+ "required": "at 100 s m1 asks each hub (nonce 1). ha's whole answer counts at once. To hb and hc, with no whole answer, GET_HELD again at 101, 103 and 107 s, each with a new nonce (2, 3, 4), then nothing until a HEAD from that hub (never by m1's own clock): hb's HEAD at 160 s starts a new ask (nonce 5), whose whole answer is the second, and R is applied at 160 s. ha's HEAD asks nothing (its answer counted). hc's HEADs at 170 and 220 s ask nothing: the hold's end no longer waits",
+ "GET_HELD sent (second, nonce), by hub": {
+  "ha": [
+   [
+    100,
+    1
+   ]
+  ],
+  "hb": [
+   [
+    100,
+    1
+   ],
+   [
+    101,
+    2
+   ],
+   [
+    103,
+    3
+   ],
+   [
+    107,
+    4
+   ],
+   [
+    160,
+    5
+   ]
+  ],
+  "hc": [
+   [
+    100,
+    1
+   ],
+   [
+    101,
+    2
+   ],
+   [
+    103,
+    3
+   ],
+   [
+    107,
+    4
+   ]
+  ]
+ },
+ "applied at": 160,
+ "log": [
+  "  100 > HOLDEND m1 R",
+  "  100 > ASK m1 ha (the hold ended)",
+  "  100 > SEND m1 ha GET_HELD nonce=1",
+  "  100 > RECV m1 ha HELD_END nonce=1",
+  "  100 > WHOLE m1 ha 1",
+  "  100 > ASK m1 hb (the hold ended)",
+  "  100 > SEND m1 hb GET_HELD nonce=1",
+  "  100 > LOST hb m1 RR",
+  "  100 > LOST hb m1 HEAD",
+  "  100 > LOST hb m1 HELD_END nonce=1",
+  "  100 > ASK m1 hc (the hold ended)",
+  "  100 > SEND m1 hc GET_HELD nonce=1",
+  "  101 > ASK m1 hb (no whole answer: \u00a78's resend, a new nonce)",
+  "  101 > SEND m1 hb GET_HELD nonce=2",
+  "  101 > LOST hb m1 RR",
+  "  101 > LOST hb m1 HEAD",
+  "  101 > LOST hb m1 HELD_END nonce=2",
+  "  101 > ASK m1 hc (no whole answer: \u00a78's resend, a new nonce)",
+  "  101 > SEND m1 hc GET_HELD nonce=2",
+  "  103 > ASK m1 hb (no whole answer: \u00a78's resend, a new nonce)",
+  "  103 > SEND m1 hb GET_HELD nonce=3",
+  "  103 > LOST hb m1 RR",
+  "  103 > LOST hb m1 HEAD",
+  "  103 > LOST hb m1 HELD_END nonce=3",
+  "  103 > ASK m1 hc (no whole answer: \u00a78's resend, a new nonce)",
+  "  103 > SEND m1 hc GET_HELD nonce=3",
+  "  107 > ASK m1 hb (no whole answer: \u00a78's resend, a new nonce)",
+  "  107 > SEND m1 hb GET_HELD nonce=4",
+  "  107 > LOST hb m1 RR",
+  "  107 > LOST hb m1 HEAD",
+  "  107 > LOST hb m1 HELD_END nonce=4",
+  "  107 > ASK m1 hc (no whole answer: \u00a78's resend, a new nonce)",
+  "  107 > SEND m1 hc GET_HELD nonce=4",
+  "  160 > RECV m1 ha HEAD",
+  "  160 > RECV m1 hb HEAD",
+  "  160 > ASK m1 hb (a HEAD from that hub, the hold's end still waits for it (draft 102))",
+  "  160 > SEND m1 hb GET_HELD nonce=5",
+  "  160 > RECV m1 hb HELD_END nonce=5",
+  "  160 > WHOLE m1 hb 5",
+  "  160 > APPLY m1 R",
+  "  170 > RECV m1 hc HEAD",
+  "  220 > RECV m1 hc HEAD"
+ ]
+}

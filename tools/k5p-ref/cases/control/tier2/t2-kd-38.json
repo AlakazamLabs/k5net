@@ -1,0 +1,54 @@
+{
+ "id": "T2-KD-38",
+ "rows": "section 7 (draft 40), section 10",
+ "what": "a restart: a notice kept for a re-root that has not come is lost, and a pass in force ends; the pass given again is refused (its id is remembered); when the re-root comes the lost notice is not acted on; given again after the re-root, it is",
+ "note": "kept notices are in memory only (a peer gives them again); a pass runs until its time, a restart or a re-root, and its id is on disk",
+ "definitions": [
+  "ROOT e1 0 - tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 -",
+  "ROOT r1 5 e1 tokA,tokB alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 tokA,tokB",
+  "NOTICE nk bravo 5 tokA",
+  "PASS pa 0 alpha tokA,tokB charlie 3600",
+  "MACHINE charlie e1"
+ ],
+ "events": [
+  "GIVE nk s1",
+  "GIVE pa alpha",
+  "RESTART",
+  "GIVE pa alpha",
+  "GIVE r1 s1",
+  "GIVE nk s1"
+ ],
+ "trace": [
+  "GIVE charlie nk s1",
+  "> KEEP charlie nk",
+  "> OUT charlie -",
+  "GIVE charlie pa alpha",
+  "> PASSED charlie pa",
+  "> OUT charlie -",
+  "RESTART charlie",
+  "> PASSEND charlie pa",
+  "> OUT charlie -",
+  "GIVE charlie pa alpha",
+  "> REFUSE charlie pa",
+  "> OUT charlie -",
+  "GIVE charlie r1 s1",
+  "> APPLY charlie r1",
+  "> OUT charlie -",
+  "GIVE charlie nk s1",
+  "> ACT charlie nk",
+  "> PASSON charlie nk",
+  "> OUT charlie bravo"
+ ],
+ "at the end": {
+  "last re-root": "r1",
+  "entries since": [],
+  "in force": [
+   "nk"
+  ],
+  "kept": [],
+  "admits nothing from": [
+   "bravo"
+  ],
+  "passes honoured": []
+ }
+}

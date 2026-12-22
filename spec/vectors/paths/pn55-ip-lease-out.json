@@ -1,0 +1,309 @@
+{
+ "record": "pn55-ip-lease-out",
+ "spec rows": [
+  "PN55 (paths draft 24, \u00a75: what arrives is taken as data only while admit for that kind of path is yes)"
+ ],
+ "what": "A and B are members with a normal session (K5P's V1 handshake, suite 1, here normal at both ends), a Validated direct path (A at 198.18.0.1:51820, B at 198.18.0.2:51820) and a Validated relayed path (through a hub H). Times are in ms of a common clock. At 0 ms B's direct-path lease for A goes out and its relayed-path lease holds; A's clock is 2 seconds behind, so A's direct lease for B goes out at 2,000 ms. At 100 ms A sends an IP packet on the direct path, and the same packet is delivered again at 150 ms (a copy); at 200 ms a HEAD; at 300 ms a path probe request. At 400 ms B has an IP packet for A. At 1,000 ms B sends A a REPORT. At 2,500 ms A has another IP packet for B. (b) A run in which A's first IP packet comes from 198.18.0.9:51820, an address for which B's table holds no path. (c) A run in which B's direct lease for A holds again at 1,500 ms (A's still holds), and A sends an IP packet on the direct path at 1,600 ms.",
+ "input: values made by hand": {
+  "the IP packet A and B send (28 bytes)": "4500001c000000004011000000000000000000000000000000000000",
+  "the probe request's token (8 bytes)": "5656565656565656"
+ },
+ "input: frames given by hand": [
+  {
+   "at (ms)": 200,
+   "by": "A",
+   "ctype": "0x10 HEAD",
+   "on": "its session with B (V1's), on the direct path",
+   "body (hex)": "0100000000000000484848484848484848484848484848484848484848484848484848484848484800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "case": "(a)",
+   "msg no": 0,
+   "frame (hex)": "004b3543100000000000010059000100000000000000484848484848484848484848484848484848484848484848484848484848484800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "at (ms)": 200,
+   "by": "A",
+   "ctype": "0x10 HEAD",
+   "on": "its session with B (V1's), on the direct path",
+   "body (hex)": "0100000000000000484848484848484848484848484848484848484848484848484848484848484800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "case": "(b)",
+   "msg no": 0,
+   "frame (hex)": "004b3543100000000000010059000100000000000000484848484848484848484848484848484848484848484848484848484848484800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "at (ms)": 200,
+   "by": "A",
+   "ctype": "0x10 HEAD",
+   "on": "its session with B (V1's), on the direct path",
+   "body (hex)": "0100000000000000484848484848484848484848484848484848484848484848484848484848484800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "case": "(c)",
+   "msg no": 0,
+   "frame (hex)": "004b3543100000000000010059000100000000000000484848484848484848484848484848484848484848484848484848484848484800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  }
+ ],
+ "required (\u00a711)": "(a) A's first IP packet authenticates at B and is dropped and counted: nothing reaches B's TUN; its counter is taken (the copy is a replay), the direct path is marked alive and the packet is in rx_packets for that path's tag in B's next REPORT. The HEAD is delivered and the probe is answered on the direct path. B's own IP packet goes on the relayed path and is delivered at A. A's second IP packet goes on the relayed path and is delivered; A never ranks the direct path down for it. (b) dropped and counted the same; no path is created for that address. (c) delivered",
+ "readings": [
+  "B's counts for A's tag of the direct path are from 0 ms here (B first saw the tag in the probes that validated the path, before 0 ms); a probe is not in rx_packets (\u00a77.3: non-probe)",
+  "K5P's session is V1's, made normal at both ends: on a restricted one K5P \u00a76 drops IP already"
+ ],
+ "(a)": {
+  "100 ms: A's IP packet, sent on": "p1",
+  "100 ms: at B": "dropped and counted",
+  "150 ms: the same bytes again, at B": "never arrived (K5P: 6/replay: replay)",
+  "200 ms: A's HEAD at B": [
+   "delivered (on p1)",
+   "control"
+  ],
+  "300 ms: A's probe request at B": [
+   "delivered (on p1)",
+   "probe",
+   "answered to 198.18.0.1:51820"
+  ],
+  "400 ms: B's IP packet, sent on": "p2",
+  "400 ms: at A": "delivered (on p2)",
+  "1,000 ms: B's REPORT for A's tag of the direct path (tag, rx_packets, rx_bytes)": [
+   "55555555",
+   2,
+   208
+  ],
+  "1,000 ms: the REPORT (bytes)": "01000000555555550200000000000000d00000000000000000000000",
+  "1,000 ms: at A: the record, non-probe packets A sent on the direct path, ranked down": [
+   "taken",
+   2,
+   false
+  ],
+  "2,500 ms: A's second IP packet, sent on": "p2",
+  "2,500 ms: at B": "delivered (on p2)",
+  "IP packets at B's TUN (t, peer, kind, path)": [
+   [
+    2500,
+    "A",
+    "relayed",
+    "p2"
+   ]
+  ],
+  "IP packets at A's TUN (t, peer, kind, path)": [
+   [
+    400,
+    "B",
+    "relayed",
+    "p2"
+   ]
+  ],
+  "B's counters": {
+   "IP on a direct path whose lease is out: dropped after it authenticated": 1
+  },
+  "B's paths to A (id, kind, remote, state)": [
+   [
+    "p1",
+    "direct",
+    "198.18.0.1:51820",
+    "Validated"
+   ],
+   [
+    "p2",
+    "relayed",
+    "relayed via H",
+    "Validated"
+   ]
+  ],
+  "B's direct path to A last heard (ms)": 300,
+  "lines at A": [
+   "      0 > A PATH p1 B pair direct 198.18.0.2:51820 lane 0 Probing (a candidate record)",
+   "      0 > A PATH p2 B pair relayed relayed via H lane 0 Probing (a relayed grant)",
+   "      0 > A VALIDATED p1 (a token round trip)",
+   "      0 > A VALIDATED p2 (a token round trip)",
+   "    100 > A SEND data on p1",
+   "    200 > A SEND control on p1",
+   "    300 > A SEND probe on p1",
+   "    400 > A TUN IP from B on p2",
+   "   2000 > A LEASE direct for B out; relayed holds",
+   "   2500 > A SEND data on p2"
+  ],
+  "lines at B": [
+   "      0 > B PATH p1 A pair direct 198.18.0.1:51820 lane 0 Probing (a candidate record)",
+   "      0 > B PATH p2 A pair relayed relayed via H lane 0 Probing (a relayed grant)",
+   "      0 > B VALIDATED p1 (a token round trip)",
+   "      0 > B VALIDATED p2 (a token round trip)",
+   "      0 > B LEASE direct for A out; relayed holds",
+   "    100 > B DROP IP from A on p1 (paths \u00a75: its direct lease is out here; authenticated, counted)",
+   "    150 > B NEVER ARRIVED (K5P drops it: 6/replay: replay)",
+   "    300 > B RESPONSE to 198.18.0.1:51820 from socket s0 (80 bytes on the wire) table pair",
+   "    400 > B SEND data on p2",
+   "   2500 > B TUN IP from A on p2"
+  ]
+ },
+ "(b) A's first IP packet from an address with no path": {
+  "100 ms: A's IP packet, sent on": "p1",
+  "100 ms: at B": "dropped and counted",
+  "150 ms: the same bytes again, at B": "never arrived (K5P: 6/replay: replay)",
+  "200 ms: A's HEAD at B": [
+   "delivered (on p1)",
+   "control"
+  ],
+  "300 ms: A's probe request at B": [
+   "delivered (on p1)",
+   "probe",
+   "answered to 198.18.0.1:51820"
+  ],
+  "400 ms: B's IP packet, sent on": "p2",
+  "400 ms: at A": "delivered (on p2)",
+  "1,000 ms: B's REPORT for A's tag of the direct path (tag, rx_packets, rx_bytes)": [
+   "55555555",
+   1,
+   144
+  ],
+  "1,000 ms: the REPORT (bytes)": "01000000555555550100000000000000900000000000000000000000",
+  "1,000 ms: at A: the record, non-probe packets A sent on the direct path, ranked down": [
+   "taken",
+   2,
+   false
+  ],
+  "2,500 ms: A's second IP packet, sent on": "p2",
+  "2,500 ms: at B": "delivered (on p2)",
+  "IP packets at B's TUN (t, peer, kind, path)": [
+   [
+    2500,
+    "A",
+    "relayed",
+    "p2"
+   ]
+  ],
+  "IP packets at A's TUN (t, peer, kind, path)": [
+   [
+    400,
+    "B",
+    "relayed",
+    "p2"
+   ]
+  ],
+  "B's counters": {
+   "IP on a direct path whose lease is out: dropped after it authenticated": 1
+  },
+  "B's paths to A (id, kind, remote, state)": [
+   [
+    "p1",
+    "direct",
+    "198.18.0.1:51820",
+    "Validated"
+   ],
+   [
+    "p2",
+    "relayed",
+    "relayed via H",
+    "Validated"
+   ]
+  ],
+  "B's direct path to A last heard (ms)": 300,
+  "lines at A": [
+   "      0 > A PATH p1 B pair direct 198.18.0.2:51820 lane 0 Probing (a candidate record)",
+   "      0 > A PATH p2 B pair relayed relayed via H lane 0 Probing (a relayed grant)",
+   "      0 > A VALIDATED p1 (a token round trip)",
+   "      0 > A VALIDATED p2 (a token round trip)",
+   "    100 > A SEND data on p1",
+   "    200 > A SEND control on p1",
+   "    300 > A SEND probe on p1",
+   "    400 > A TUN IP from B on p2",
+   "   2000 > A LEASE direct for B out; relayed holds",
+   "   2500 > A SEND data on p2"
+  ],
+  "lines at B": [
+   "      0 > B PATH p1 A pair direct 198.18.0.1:51820 lane 0 Probing (a candidate record)",
+   "      0 > B PATH p2 A pair relayed relayed via H lane 0 Probing (a relayed grant)",
+   "      0 > B VALIDATED p1 (a token round trip)",
+   "      0 > B VALIDATED p2 (a token round trip)",
+   "      0 > B LEASE direct for A out; relayed holds",
+   "    100 > B DROP IP from A on 198.18.0.9:51820 (no path) (paths \u00a75: its direct lease is out here; authenticated, counted)",
+   "    150 > B NEVER ARRIVED (K5P drops it: 6/replay: replay)",
+   "    300 > B RESPONSE to 198.18.0.1:51820 from socket s0 (80 bytes on the wire) table pair",
+   "    400 > B SEND data on p2",
+   "   2500 > B TUN IP from A on p2"
+  ]
+ },
+ "(c) B's direct lease holds again": {
+  "100 ms: A's IP packet, sent on": "p1",
+  "100 ms: at B": "dropped and counted",
+  "150 ms: the same bytes again, at B": "never arrived (K5P: 6/replay: replay)",
+  "200 ms: A's HEAD at B": [
+   "delivered (on p1)",
+   "control"
+  ],
+  "300 ms: A's probe request at B": [
+   "delivered (on p1)",
+   "probe",
+   "answered to 198.18.0.1:51820"
+  ],
+  "400 ms: B's IP packet, sent on": "p2",
+  "400 ms: at A": "delivered (on p2)",
+  "1,000 ms: B's REPORT for A's tag of the direct path (tag, rx_packets, rx_bytes)": [
+   "55555555",
+   2,
+   208
+  ],
+  "1,000 ms: the REPORT (bytes)": "01000000555555550200000000000000d00000000000000000000000",
+  "1,000 ms: at A: the record, non-probe packets A sent on the direct path, ranked down": [
+   "taken",
+   2,
+   false
+  ],
+  "1,600 ms: A's IP packet, sent on": "p1",
+  "1,600 ms: at B": "delivered (on p1)",
+  "IP packets at B's TUN (t, peer, kind, path)": [
+   [
+    1600,
+    "A",
+    "direct",
+    "p1"
+   ]
+  ],
+  "IP packets at A's TUN (t, peer, kind, path)": [
+   [
+    400,
+    "B",
+    "relayed",
+    "p2"
+   ]
+  ],
+  "B's counters": {
+   "IP on a direct path whose lease is out: dropped after it authenticated": 1
+  },
+  "B's paths to A (id, kind, remote, state)": [
+   [
+    "p1",
+    "direct",
+    "198.18.0.1:51820",
+    "Validated"
+   ],
+   [
+    "p2",
+    "relayed",
+    "relayed via H",
+    "Validated"
+   ]
+  ],
+  "B's direct path to A last heard (ms)": 1600,
+  "lines at A": [
+   "      0 > A PATH p1 B pair direct 198.18.0.2:51820 lane 0 Probing (a candidate record)",
+   "      0 > A PATH p2 B pair relayed relayed via H lane 0 Probing (a relayed grant)",
+   "      0 > A VALIDATED p1 (a token round trip)",
+   "      0 > A VALIDATED p2 (a token round trip)",
+   "    100 > A SEND data on p1",
+   "    200 > A SEND control on p1",
+   "    300 > A SEND probe on p1",
+   "    400 > A TUN IP from B on p2",
+   "   1600 > A SEND data on p1"
+  ],
+  "lines at B": [
+   "      0 > B PATH p1 A pair direct 198.18.0.1:51820 lane 0 Probing (a candidate record)",
+   "      0 > B PATH p2 A pair relayed relayed via H lane 0 Probing (a relayed grant)",
+   "      0 > B VALIDATED p1 (a token round trip)",
+   "      0 > B VALIDATED p2 (a token round trip)",
+   "      0 > B LEASE direct for A out; relayed holds",
+   "    100 > B DROP IP from A on p1 (paths \u00a75: its direct lease is out here; authenticated, counted)",
+   "    150 > B NEVER ARRIVED (K5P drops it: 6/replay: replay)",
+   "    300 > B RESPONSE to 198.18.0.1:51820 from socket s0 (80 bytes on the wire) table pair",
+   "    400 > B SEND data on p2",
+   "   1500 > B LEASE direct for A holds again",
+   "   1600 > B TUN IP from A on p1"
+  ]
+ }
+}

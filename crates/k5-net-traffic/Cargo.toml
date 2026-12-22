@@ -1,0 +1,23 @@
+[package]
+name = "k5-net-traffic"
+description = "The send side's traffic logic for k5net: flows, the latency queue, bursts, pacing on evidence, ECN."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage = "https://github.com/AlakazamLabs/k5net/tree/main/crates/k5-net-traffic"
+documentation = "https://docs.rs/k5-net-traffic"
+readme = "README.md"
+keywords = ["k5net", "queue", "pacing", "ecn", "latency"]
+categories = ["network-programming"]
+include.workspace = true
+# Not released yet. Releases are made only by the release owner.
+publish = false
+
+[lib]
+name = "k5net_traffic"
+path = "src/lib.rs"
+
+[lints]
+workspace = true

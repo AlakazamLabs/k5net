@@ -1,0 +1,32 @@
+{
+ "record": "n1-roaming",
+ "spec rows": [
+  "PA9.1 (\u00a79: a local address changes: erase, create to every record of the list in force and to each hub, probe the hubs, rebuild the list)",
+  "PA9.3 (relayed paths follow the hub's own path to the machine)",
+  "PA4.11 (the local address gone: erase)"
+ ],
+ "what": "a machine's address changes from 192.0.2.1 to 192.0.2.77",
+ "required": "every path from the old address erased; a path from the new one to each record of the peer's list in force and to each hub; the list rebuilt when the hubs answer; the hub validates the new address before it sends there",
+ "machine's lines": [
+  "      0 > M PATH p1 Q pair direct 198.51.100.30:4000 lane 0 Probing (a candidate record)",
+  "      0 > M PATH p2 Q pair direct 198.51.100.31:4000 lane 0 Probing (a candidate record)",
+  "      0 > M PATH p3 hA pair direct 198.18.5.1:5000 lane 0 Probing (a hub's roster address)",
+  "      0 > M PATH p4 hB pair direct 198.18.5.2:5000 lane 0 Probing (a hub's roster address)",
+  "  10000 > M LOCAL ADDRESS 192.0.2.1 gone; 192.0.2.77 appears",
+  "  10000 > M ERASE p1 (its local address is gone)",
+  "  10000 > M ERASE p2 (its local address is gone)",
+  "  10000 > M ERASE p3 (its local address is gone)",
+  "  10000 > M ERASE p4 (its local address is gone)",
+  "  10000 > M PATH p5 Q pair direct 198.51.100.30:4000 lane 0 Probing (a record of the list in force, from the new address)",
+  "  10000 > M PATH p6 Q pair direct 198.51.100.31:4000 lane 0 Probing (a record of the list in force, from the new address)",
+  "  10000 > M PATH p7 hA pair direct 198.18.5.1:5000 lane 0 Probing (a hub's roster address, from the new address)",
+  "  10000 > M PATH p8 hB pair direct 198.18.5.2:5000 lane 0 Probing (a hub's roster address, from the new address)",
+  "  10040 > M the hubs answer from the new address: the list is rebuilt and sent to every peer"
+ ],
+ "hub's lines": [
+  "      0 > hA PATH p1 M pair direct 192.0.2.1:51820 lane 0 Probing (M's list)",
+  "      0 > hA VALIDATED p1 (a token round trip)",
+  "  10050 > hA PATH p2 M pair direct 192.0.2.77:51820 lane 0 Probing (M's new list (its new address))",
+  "  10060 > hA VALIDATED p2 (a token round trip)"
+ ]
+}

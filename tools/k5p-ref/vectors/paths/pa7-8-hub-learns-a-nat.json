@@ -1,0 +1,24 @@
+{
+ "record": "pa7-8-hub-learns-a-nat",
+ "spec rows": [
+  "PA7.8 (\u00a77.1: how a hub learns where to send to a machine behind a NAT, in four steps)"
+ ],
+ "what": "M at 198.18.5.2:40000 behind a NAT that maps it to 198.19.0.7:61000; the hub at 198.18.0.10:5000. (1) M probes the roster address at 0; (2) the hub answers at 20 ms, observed 198.19.0.7:61000; (3) M's path is Validated at 40 ms and M lists that address to the hub as a reflexive candidate (CAND at 60 ms); (4) the hub probes it and validates it at 100 ms",
+ "required": "the hub's answer goes to where the request came from, and the hub has no path to M until the CAND: none is made from the request's source; after step 4 the hub has one Validated path, to 198.19.0.7:61000",
+ "hub's paths to M before the CAND": 0,
+ "M's list to the hub (reflexive)": [
+  "198.19.0.7:61000"
+ ],
+ "hub's path after step 4": "p1 Validated to 198.19.0.7:61000",
+ "lines": [
+  "      0 > M PATH p1 H pair direct 198.18.0.10:5000 lane 0 Probing (a hub's roster address)",
+  "      0 > M REQUEST on p1 to 198.18.0.10:5000 (80 bytes)",
+  "     20 > H RESPONSE to 198.19.0.7:61000 from socket 0 (80 bytes on the wire) table pair",
+  "     40 > M HUB-REPORTED 198.19.0.7:61000",
+  "     40 > M VALIDATED p1 (a token round trip)",
+  "     60 > H CAND_ACK 1 to M",
+  "     60 > H PATH p1 M pair direct 198.19.0.7:61000 lane 0 Probing (a candidate record)",
+  "     60 > H REQUEST on p1 to 198.19.0.7:61000 (80 bytes)",
+  "    100 > H VALIDATED p1 (a token round trip)"
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "id": "T2-KS-12",
+ "rows": "CV12, CN24 (reports from one hub of two)",
+ "what": "the signer's time at a restart with two hubs: one report only: no move (one is not more than half of two); the second hub's report as well: the time moves to the lower of the two candidates",
+ "note": "a hub's candidate is its est, capped at 604,800 above the issued of the heartbeat it reports: here 1500 and 1300, both above the signer's 1000; the lowest of all the candidates is adopted",
+ "definitions": [
+  "HUB h1 behind",
+  "HUB h2 behind",
+  "NHUBS 2",
+  "SIGNER p0 1000 s1",
+  "REPORTDEF h1 s1 990 1500",
+  "REPORTDEF h2 s1 995 1300"
+ ],
+ "events": [
+  "START clean",
+  "REPORT h1",
+  "EVAL",
+  "REPORT h2",
+  "EVAL"
+ ],
+ "trace": [
+  "START clean",
+  "REPORT h1",
+  "EVAL",
+  "REPORT h2",
+  "EVAL",
+  "> TIMESET 1300"
+ ],
+ "at the end": {
+  "head": "p0",
+  "signer time": 1300,
+  "caught up": false,
+  "holds (held re-roots)": [],
+  "hubs ignored": []
+ }
+}

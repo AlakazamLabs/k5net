@@ -1,0 +1,49 @@
+{
+ "id": "CV6 (its objects only; the sequence is tier 2)",
+ "spec": "section 12 CV6; 7",
+ "what": "a one-token suspension notice, and a two-token notice against a hub",
+ "build": [
+  {
+   "object": "notice",
+   "name": "n1",
+   "network_id": "@CV1.network_id",
+   "notice_id": {
+    "repeat": "61",
+    "len": 8
+   },
+   "peer_id": "bravo",
+   "epoch": 0,
+   "approvals": [
+    "tokA"
+   ],
+   "length": 165
+  },
+  {
+   "object": "notice",
+   "name": "n2",
+   "network_id": "@CV1.network_id",
+   "notice_id": {
+    "repeat": "62",
+    "len": 8
+   },
+   "peer_id": "the hub",
+   "epoch": 0,
+   "approvals": [
+    "tokA",
+    "tokC"
+   ],
+   "length": 263,
+   "order": "ascending by key record: the generator sorts and says which came first"
+  }
+ ],
+ "bytes_wanted": [
+  "bytes 0..66",
+  "the digest HASH('k5r suspend' || bytes 0..66)",
+  "each approval (key record and sig)",
+  "the whole notice"
+ ],
+ "expect": {
+  "a machine at e0": "acts on n1 (bravo out) and on n2 (the hub out)"
+ },
+ "open": []
+}

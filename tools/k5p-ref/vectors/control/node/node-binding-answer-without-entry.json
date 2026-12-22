@@ -1,0 +1,149 @@
+{
+ "record": "node-binding-answer-without-entry",
+ "rows": "CN195 (control draft 134, \u00a73.4 'Code 0')",
+ "what": "Member M holds the head E5 and its static keys K (s, S). It makes new static keys K' and submits its binding B (0x03): its record's counter plus one, K', built on the head it holds and signed with its device key; a hub carries it to the signer and the answer back, and the signer's entry to M, each in the second it is sent (the entry first, \u00a75.1). The hubs' HEADs reach the signer every 60 s from 0 s. One clock counts for M and for the signer, 0 at M's first submission. The signer answers by \u00a75.1 and \u00a78.1: the same body again, 0 with its stored co-signature; 8 when it has had no HEAD in 150 s; 1 when the body is not the next after its head; 7 when M's last binding it co-signed is younger than 3,600 s (with an alarm at its console); and otherwise it co-signs. M applies B when the entry reaches it; an answer of 0 applies nothing. CN195: M submits B at 0 s; a hub answers SUBMIT_RESULT 0 for it and never passes the SUBMIT on. At 100 s the signer has co-signed E6, another machine's entry, and a hub gives it to M.",
+ "required": "until E6, M submits nothing more. When it has applied E6 it builds B again on E6 with the same keys and the same counter, signs it again and submits it; it is co-signed and M applies it",
+ "readings": [
+  "The records are of names, not bytes: the rows ask when M builds, signs and submits, and what it answers, not what the bytes are. A body built again is signed again: B2 is other bytes than B1 with the same keys and counter",
+  "M's record's counter is 4, so B's is 5. The signer checks the same body again first (0, its stored co-signature, \u00a75.1), then 8, then 1, then the binding limit 7, as each case needs only one of them (\u00a75.1's order has 8 before 1); its alarm for a second binding inside 3,600 s is raised on each such refusal (\u00a75.1)",
+  "A co-signed entry goes to every hub first and then the SUBMIT_RESULT (\u00a75.1), so where both reach M in one second the entry comes first and M applies B before the answer",
+  "CN193 (a): 'restarts 3,000 seconds after the answer, having been off for 100 seconds' is read as: M stops 3,000 s after the answer, with 3,000 s of its wait run, and starts 100 s later, at 3,100 s; the time off does not count, so the 600 s left run from its start and it submits at 3,700 s, as the row says",
+  "CN194 (b) to (d): with no answer, the SUBMIT is sent again by \u00a78 at 1, 3 and 7 s, the same bytes, each co-signed already and answered 0 with the stored co-signature, and each answer lost; after them \u00a73.4's 'no answer at all' would submit again 60 s later, at 67 s, which the withdrawal at 30 s stops. In (c) and (d) the co-signed B never reaches M within the run, as the rows have nothing reach it",
+  "INIT answering and the key M initiates with are sampled at the seconds listed; K is kept 86,400 s after the binding is applied (\u00a73.4). After a removal M answers no INIT and initiates with nothing",
+  "Each case runs to 200 s, or to 3,700 s (CN192 (b)) and 3,800 s (CN193), so a submission the rules forbid would show"
+ ],
+ "cases": {
+  "the run": {
+   "submissions (t, body, SUBMIT_RESULT)": [
+    [
+     0,
+     "B1 (on E5, counter 5, K')",
+     0
+    ],
+    [
+     100,
+     "B2 (on E6, counter 5, K')",
+     0
+    ]
+   ],
+   "M applied its binding at": 100,
+   "its old keys kept until": 86500,
+   "INIT answered for, and the key it initiates with (t, keys, initiates with)": [
+    [
+     0,
+     [
+      "K",
+      "K'"
+     ],
+     "K"
+    ],
+    [
+     99,
+     [
+      "K",
+      "K'"
+     ],
+     "K"
+    ],
+    [
+     100,
+     [
+      "K",
+      "K'"
+     ],
+     "K'"
+    ],
+    [
+     101,
+     [
+      "K",
+      "K'"
+     ],
+     "K'"
+    ]
+   ],
+   "the signer's alarms (t)": [],
+   "M's chain from E5": [
+    "E5",
+    "E6",
+    "B2"
+   ],
+   "lines (t, who, what)": [
+    [
+     0,
+     "M",
+     "makes K' and keeps it on disk beside K"
+    ],
+    [
+     0,
+     "M",
+     "builds",
+     "B1 (on E5, counter 5, K')",
+     "and signs it with its device key"
+    ],
+    [
+     0,
+     "hub",
+     "answers SUBMIT_RESULT 0 for",
+     "B1",
+     "and never passes the SUBMIT on"
+    ],
+    [
+     0,
+     "M",
+     "submits",
+     "B1",
+     ": SUBMIT_RESULT 0"
+    ],
+    [
+     0,
+     "M",
+     "submits nothing more while its head is",
+     "E5",
+     "(an answer of 0 ends nothing by itself)"
+    ],
+    [
+     100,
+     "signer",
+     "has co-signed E6 (another machine's entry)"
+    ],
+    [
+     100,
+     "M",
+     "applies",
+     "E6",
+     "(another machine's entry, from a hub)"
+    ],
+    [
+     100,
+     "M",
+     "builds",
+     "B2 (on E6, counter 5, K')",
+     "and signs it with its device key"
+    ],
+    [
+     100,
+     "signer",
+     "co-signs",
+     "B2"
+    ],
+    [
+     100,
+     "M",
+     "applies",
+     "B2",
+     ": K' is its key; K kept until",
+     "86500",
+     "s"
+    ],
+    [
+     100,
+     "M",
+     "submits",
+     "B2",
+     ": SUBMIT_RESULT 0"
+    ]
+   ]
+  }
+ }
+}

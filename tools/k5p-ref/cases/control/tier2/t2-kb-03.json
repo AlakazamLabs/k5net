@@ -1,0 +1,42 @@
+{
+ "id": "T2-KB-03",
+ "rows": "CN67",
+ "what": "a veto during the hold drops the held re-root; the same re-root offered again is refused, at once and after a restart",
+ "definitions": [
+  "DEF e0 0 - s1 t1,t2,t3 s1,s2",
+  "DEF thief 9 t3 s1 t3,tx s1,s2",
+  "BASE m1 e0"
+ ],
+ "events": [
+  "m1 DELIVER thief",
+  "m1 TICKS 3600",
+  "m1 VETO t3@e0@t1",
+  "m1 DELIVER thief",
+  "m1 RESTART",
+  "m1 DELIVER thief"
+ ],
+ "trace": [
+  "DELIVER m1 thief",
+  "> HOLD m1 thief",
+  "> ALARM m1 held thief",
+  "# 3600 TICK m1 lines (one a second), and in them:",
+  "# (nothing)",
+  "VETO m1 t3@e0@t1",
+  "> DROP m1 thief",
+  "DELIVER m1 thief",
+  "> REFUSE m1 thief",
+  "RESTART m1",
+  "DELIVER m1 thief",
+  "> REFUSE m1 thief"
+ ],
+ "at the end": {
+  "m1": {
+   "last re-root": "e0",
+   "head": "e0",
+   "holds (held re-roots)": [],
+   "dropped for good": [
+    "thief"
+   ]
+  }
+ }
+}

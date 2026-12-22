@@ -1,0 +1,37 @@
+{
+ "id": "T2-KA-11",
+ "rows": "CN3",
+ "what": "an entry co-signed by another signer key that no state names, and one co-signed by the standby key, each properly approved and with a signature that verifies under that key: rejected, by frame and from a file; an entry by the active key is accepted",
+ "definitions": [
+  "DEF e0 - 0 birth:alpha=ka,bravo=kb,charlie=kc ok",
+  "DEF o1 e0 1 add:xray=kx oldgen",
+  "DEF b1 e0 1 add:yoke=ky standby",
+  "DEF e1 e0 1 remove:charlie ok",
+  "BASE m1 e0",
+  "START m1 e0"
+ ],
+ "events": [
+  "DELIVER m1 o1",
+  "DELIVER m1 b1",
+  "DELIVER m1 o1 file",
+  "DELIVER m1 b1 file",
+  "DELIVER m1 e1"
+ ],
+ "trace": [
+  "DELIVER m1 o1",
+  "> REJECT m1 o1",
+  "> STATE m1 e0 3cddaa27 0 alpha,bravo,charlie",
+  "DELIVER m1 b1",
+  "> REJECT m1 b1",
+  "> STATE m1 e0 3cddaa27 0 alpha,bravo,charlie",
+  "DELIVER m1 o1 file",
+  "> REJECT m1 o1",
+  "> STATE m1 e0 3cddaa27 0 alpha,bravo,charlie",
+  "DELIVER m1 b1 file",
+  "> REJECT m1 b1",
+  "> STATE m1 e0 3cddaa27 0 alpha,bravo,charlie",
+  "DELIVER m1 e1",
+  "> ACCEPT m1 e1",
+  "> STATE m1 e1 20361413 0 alpha,bravo"
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "id": "T2-KC-20",
+ "rows": "CN132",
+ "what": "a re-root is applied, the machine restarts, and every hub hands it a heartbeat of the new key whose issued equals the re-root's time (no re-arm); a heartbeat above it is accepted",
+ "note": "control draft 53, §6.3 rule 7. The spec's numbers; nothing is scaled. `HUBGIVE <heartbeat> <hub>`: that hub of the machine's list hands it the heartbeat on its session; `GIVE`: it comes any other way",
+ "definitions": [
+  "HUBS 3",
+  "RR r1 5 13600 0 s2",
+  "HB n13600 s2 13600 5 on",
+  "HB n13700 s2 13700 5 on",
+  "MACHINE M s1 saved 1000 1000"
+ ],
+ "events": [
+  "GIVE r1",
+  "RESTART",
+  "HUBGIVE n13600 ha",
+  "HUBGIVE n13600 hb",
+  "HUBGIVE n13600 hc",
+  "GIVE n13700"
+ ],
+ "trace": [
+  "GIVE M r1",
+  "> APPLY M r1",
+  "> TIME M 13600 13600",
+  "> LEASE M no",
+  "RESTART M",
+  "> TIME M 13600 13600",
+  "> LEASE M no",
+  "HUBGIVE M n13600 ha",
+  "> REFUSE M n13600",
+  "> TIME M 13600 13600",
+  "> LEASE M no",
+  "HUBGIVE M n13600 hb",
+  "> REFUSE M n13600",
+  "> TIME M 13600 13600",
+  "> LEASE M no",
+  "HUBGIVE M n13600 hc",
+  "> REFUSE M n13600",
+  "> TIME M 13600 13600",
+  "> LEASE M no",
+  "GIVE M n13700",
+  "> ACCEPT M n13700",
+  "> TIME M 13700 13700",
+  "> LEASE M yes"
+ ],
+ "at the end": {
+  "top": 13700,
+  "est": 13700,
+  "time_epoch": 5,
+  "active signer key": "s2",
+  "lease holds": true
+ }
+}

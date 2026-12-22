@@ -1,0 +1,75 @@
+{
+ "record": "pa7-2-what-a-machine-lists",
+ "spec rows": [
+  "PA7.2 (\u00a77.1: 'What a machine lists')"
+ ],
+ "what": "a machine with two LAN addresses, loopback, two link-local addresses, its tunnel, another tunnel and a point-to-point interface; two lanes; a hub-reported address; an address one peer observed for it",
+ "required (\u00a711)": "host candidates for each lane's port on the two LAN addresses only; the hub-reported address; the peer's observed address, to that peer only; nothing else",
+ "interfaces": [
+  {
+   "address": "192.0.2.1",
+   "kind": "lan"
+  },
+  {
+   "address": "2001:db8:0:1::5",
+   "kind": "lan"
+  },
+  {
+   "address": "127.0.0.1",
+   "kind": "loopback"
+  },
+  {
+   "address": "169.254.3.4",
+   "kind": "lan"
+  },
+  {
+   "address": "fe80::5",
+   "kind": "lan"
+  },
+  {
+   "address": "198.18.200.1",
+   "kind": "tunnel"
+  },
+  {
+   "address": "198.18.201.1",
+   "kind": "other-tunnel"
+  },
+  {
+   "address": "198.18.202.1",
+   "kind": "point-to-point"
+  }
+ ],
+ "the list (kind, lane, address)": [
+  [
+   1,
+   0,
+   "192.0.2.1:51820"
+  ],
+  [
+   1,
+   1,
+   "192.0.2.1:51821"
+  ],
+  [
+   1,
+   0,
+   "2001:db8:0:1::5:51820"
+  ],
+  [
+   1,
+   1,
+   "2001:db8:0:1::5:51821"
+  ],
+  [
+   2,
+   0,
+   "198.51.100.7:40000"
+  ],
+  [
+   2,
+   0,
+   "203.0.113.50:9000"
+  ]
+ ],
+ "CAND body (gen 1)": "0100000006000000010000000000000000000000ffffc00002016cca010100000000000000000000ffffc00002016dca010020010db80000000100000000000000056cca010120010db80000000100000000000000056dca020000000000000000000000ffffc6336407409c020000000000000000000000ffffcb0071322823"
+}

@@ -1,0 +1,32 @@
+{
+ "id": "T2-KA-04",
+ "rows": "CV13, section 4.1",
+ "what": "a walk back from a head: a HEAD frame names an entry three back on another branch; the machine asks for it and for each parent in turn until it meets its own chain, and holds a proof",
+ "definitions": [
+  "DEF e0 - 0 birth:alpha=ka,bravo=kb,charlie=kc ok",
+  "DEF e1 e0 1 bind:alpha=ka2 ok",
+  "DEF e2 e1 2 remove:charlie ok",
+  "DEF f2 e1 2 remove:bravo ok",
+  "DEF f3 f2 3 add:xray=kx ok",
+  "BASE m1 e0",
+  "START m1 e2"
+ ],
+ "events": [
+  "HEAD m1 f3",
+  "DELIVER m1 f3",
+  "DELIVER m1 f2"
+ ],
+ "trace": [
+  "HEAD m1 f3",
+  "> WANT m1 f3",
+  "> STATE m1 e2 7a352bec 0 alpha,bravo",
+  "DELIVER m1 f3",
+  "> KEEP m1 f3",
+  "> WANT m1 f2",
+  "> STATE m1 e2 7a352bec 0 alpha,bravo",
+  "DELIVER m1 f2",
+  "> KEEP m1 f2",
+  "> FREEZE m1 e1",
+  "> STATE m1 e2 7a352bec 1 alpha"
+ ]
+}

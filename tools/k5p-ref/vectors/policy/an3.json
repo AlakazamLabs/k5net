@@ -1,0 +1,19 @@
+{
+ "id": "AN3",
+ "input": "in A's session, a packet whose source is C's address",
+ "required (\u00a78)": "dropped: bad source",
+ "steps": [
+  {
+   "t": 0,
+   "what": "in A's session, a packet whose source is C's address",
+   "at": "B (in, the session with A)",
+   "packet": "45000028100000004006566c0a00005b0a00000a9c400016000003e8000000005002faf0004f0000",
+   "verdict": {
+    "verdict": "drop",
+    "reason": "bad source",
+    "refusal record": "bad source"
+   }
+  }
+ ],
+ "world": "the \u00a78 world (world.json), unless the vector names other rules"
+}

@@ -1,0 +1,36 @@
+{
+ "id": "NEG-CN32",
+ "rows": "CN32",
+ "from": "tier 1 kind: bytes and frames. From the spec's text; no model part judges this case. The reference builds the bytes and reports its verdict. A disagreement is a question about the spec first",
+ "spec": "4.1 'Limits on what is kept'; 4.3",
+ "world": "the network after CV2's e1; every entry named is validly approved and co-signed (a signer key that signs many bodies, as a compromised one would)",
+ "what": "what a machine keeps when it is given more than the limits allow, and that a re-root is still accepted",
+ "variants": [
+  {
+   "n": 1,
+   "build": "three different valid bodies for the position after e1, delivered in turn",
+   "expect": "the first becomes the head; the second is kept (a fork proof: the machine freezes); the third is NOT kept: at most 2 bodies for one position"
+  },
+  {
+   "n": 2,
+   "build": "in a fresh run: nine branches above e1, one entry each on nine different valid bodies that each extend a different earlier entry (the reference says how it builds nine branches inside the 2-bodies-a-position limit)",
+   "expect": "at most 8 branches are kept; beyond that the machine keeps its own chain and every removal entry of every branch, drops the rest, and raises an alarm"
+  },
+  {
+   "n": 3,
+   "build": "in a fresh run: 5,000 valid entries on one other branch",
+   "expect": "the first 4,096 are kept on that branch; an alarm"
+  },
+  {
+   "n": 4,
+   "build": "after each of variants 2 and 3: a two-token re-root of the base, above the machine's head",
+   "expect": "accepted; the freeze ends"
+  }
+ ],
+ "open": [
+  "variant 2: with at most 2 bodies kept for any one position, nine BRANCHES need forks at several positions; the row does not say how they are laid out, and the reference's layout becomes the vector"
+ ],
+ "settled": [
+  "of a branch longer than 4,096 entries the FIRST 4,096 are kept: they connect to the chain (K5net's ruling, for draft 37)"
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "id": "T2-KB-28",
+ "rows": "CN115 (draft 46)",
+ "what": "two machines; one is given a veto of t3 and the other never is. A two-token re-root that LISTS the veto: on both, a held re-root by t3 is refused. A second two-token re-root that keeps both keys and does NOT list it: on both, a held re-root by t3 is held",
+ "note": "the list is authoritative: the veto object m1 still has on disk after `kn` changes nothing, and m2, which never saw the object, refuses `hk` all the same",
+ "definitions": [
+  "DEF e0 0 - s1 t1,t2,t3 s1,s2",
+  "DEF kl 50 t1,t2 s1 t1,t2,t3 s1,s2",
+  "DEF hk 90 t3 s1 t3,tx s1,s2 kl",
+  "DEF kn 60 t1,t2 s1 t1,t2,t3 s1,s2 kl",
+  "DEF ht 100 t3 s1 t3,tx s1,s2 kn",
+  "CARRIES kl t3@t1",
+  "BASE m1 e0",
+  "BASE m2 e0"
+ ],
+ "events": [
+  "m1 VETO t3@e0@t1",
+  "m1 DELIVER kl",
+  "m2 DELIVER kl",
+  "m1 DELIVER hk",
+  "m2 DELIVER hk",
+  "m1 DELIVER kn",
+  "m2 DELIVER kn",
+  "m1 DELIVER ht",
+  "m2 DELIVER ht"
+ ],
+ "trace": [
+  "VETO m1 t3@e0@t1",
+  "DELIVER m1 kl",
+  "> APPLY m1 kl",
+  "DELIVER m2 kl",
+  "> APPLY m2 kl",
+  "DELIVER m1 hk",
+  "> REFUSE m1 hk",
+  "DELIVER m2 hk",
+  "> REFUSE m2 hk",
+  "DELIVER m1 kn",
+  "> APPLY m1 kn",
+  "DELIVER m2 kn",
+  "> APPLY m2 kn",
+  "DELIVER m1 ht",
+  "> HOLD m1 ht",
+  "> ALARM m1 held ht",
+  "DELIVER m2 ht",
+  "> HOLD m2 ht",
+  "> ALARM m2 held ht"
+ ],
+ "at the end": {
+  "m1": {
+   "last re-root": "kn",
+   "head": "kn",
+   "holds (held re-roots)": [
+    "ht"
+   ],
+   "dropped for good": []
+  },
+  "m2": {
+   "last re-root": "kn",
+   "head": "kn",
+   "holds (held re-roots)": [
+    "ht"
+   ],
+   "dropped for good": []
+  }
+ }
+}

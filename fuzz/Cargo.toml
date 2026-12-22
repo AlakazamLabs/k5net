@@ -1,0 +1,42 @@
+[package]
+name = "k5-p-fuzz"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.99"
+publish = false
+description = "Fuzz targets for k5-p, k5-control, k5-enclave, k5-roster, k5-signer, k5-net-io, k5-net, k5-net-ctl, k5-net-path and k5-net-traffic, and a mutational driver with no dependency outside this workspace. Never shipped."
+
+[lib]
+name = "k5p_fuzz"
+path = "src/lib.rs"
+
+[[bin]]
+name = "k5p-fuzz"
+path = "src/main.rs"
+
+[dependencies]
+# A second verifier for the signature targets: what this workspace accepts, AWS-LC must
+# accept too. Never shipped, like everything here.
+aws-lc-rs = { version = "=1.19.0", default-features = false, features = ["aws-lc-sys"] }
+k5-control = { path = "../crates/k5-control" }
+# The Mac approver's helper frame (target 44): plain Rust on every system, no dependency.
+k5-enclave = { path = "../crates/k5-enclave" }
+k5-net = { path = "../crates/k5-net" }
+k5-net-ctl = { path = "../crates/k5-net-ctl" }
+k5-net-io = { path = "../crates/k5-net-io" }
+k5-net-path = { path = "../crates/k5-net-path" }
+k5-net-relay = { path = "../crates/k5-net-relay" }
+k5-net-traffic = { path = "../crates/k5-net-traffic" }
+k5-p = { path = "../crates/k5-p" }
+k5-p-crypto = { path = "../crates/k5-p-crypto", features = ["dev-provider"] }
+k5-roster = { path = "../crates/k5-roster" }
+k5-signer = { path = "../crates/k5-signer" }
+# The thread's CPU clock for the slow check (`driver::thread_cpu`). Already in the lock
+# at this version (k5-net-io); MIT OR Apache-2.0.
+libc = "=0.2.191"
+
+[lints.rust]
+missing_docs = "warn"
+
+[lints.clippy]
+undocumented_unsafe_blocks = "deny"

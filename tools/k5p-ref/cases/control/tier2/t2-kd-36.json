@@ -1,0 +1,41 @@
+{
+ "id": "T2-KD-36",
+ "rows": "sections 4.1, 4.2 and 4.3 (the audit of 2026-11-26)",
+ "what": "a machine accepts an entry, and is then given another valid body for the same position, a removal: it KEEPS it and freezes; the member it removes is out from then; a two-token re-root whose state still lists that member ends the freeze, and the member stays out",
+ "note": "the kept entry and the machine's own entry at that position are a fork proof. The re-root was built without knowing of the removal; the member is on the machine's carried-removal list for good",
+ "definitions": [
+  "ROOT e1 0 - tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 -",
+  "ADD a1 e1 delta member tokA,tokB",
+  "REMOVE rb e1 bravo tokC",
+  "ROOT rr 5 e1 tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 tokA,tokB",
+  "MACHINE charlie e1"
+ ],
+ "events": [
+  "GIVE a1 s1",
+  "GIVE rb s1",
+  "GIVE rr s1"
+ ],
+ "trace": [
+  "GIVE charlie a1 s1",
+  "> ACCEPT charlie a1",
+  "> OUT charlie -",
+  "GIVE charlie rb s1",
+  "> KEPT charlie rb",
+  "> FREEZE charlie e1",
+  "> OUT charlie bravo",
+  "GIVE charlie rr s1",
+  "> APPLY charlie rr",
+  "> OUT charlie bravo,delta"
+ ],
+ "at the end": {
+  "last re-root": "rr",
+  "entries since": [],
+  "in force": [],
+  "kept": [],
+  "admits nothing from": [
+   "bravo",
+   "delta"
+  ],
+  "passes honoured": []
+ }
+}

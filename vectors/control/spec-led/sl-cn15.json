@@ -1,0 +1,35 @@
+{
+ "id": "SL-CN15",
+ "rows": "CN15",
+ "from": "from the spec's text; no model part judges this case. The case decides the outcome, the reference decides the bytes; a disagreement is a question about the spec first",
+ "spec": "9.1 (what a hub accepts as an INVITE)",
+ "world": "the world of CV8's invite case (tier1/cv8-invite.json): the network after CV2's entries, the hub of inputs.json at head e8, the invite inv1 issued by alpha for the name delta, the code and its derived values as there",
+ "what": "three INVITE frames a hub must refuse, and the good one after them",
+ "sequence": [
+  {
+   "step": 1,
+   "do": "charlie (a member at e8, role 4: not the issuer, not an admin) sends INVITE(inv1, join_psk) to the hub on its member session",
+   "expect": "refused: INVITE_RESULT code 1; nothing held"
+  },
+  {
+   "step": 2,
+   "do": "alpha sends INVITE(inv1, join_psk') where join_psk' is join_psk with the lowest bit of its first byte flipped",
+   "expect": "refused: INVITE_RESULT code 3; nothing held, and the nonce is not remembered"
+  },
+  {
+   "step": 3,
+   "do": "alpha sends INVITE(inv1, join_psk)",
+   "expect": "held: INVITE_RESULT code 0"
+  },
+  {
+   "step": 4,
+   "do": "alpha sends the same INVITE again (the same nonce)",
+   "expect": "refused: INVITE_RESULT code 5; the first stays held, its lifetime unchanged"
+  }
+ ],
+ "settled in draft 37": [
+  "9.1 names no answer frame for a refused INVITE except the 65th ('the issuer's tool says so'): what, if anything, the hub sends back in steps 1, 2 and 4 is not written",
+  "step 2: whether a refused INVITE's nonce is remembered. 9.1 says it is not for the 65th; for a bad psk the text is silent. This case assumes NOT (step 3 succeeds with the same nonce)"
+ ],
+ "open": []
+}

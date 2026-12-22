@@ -1,0 +1,37 @@
+{
+ "record": "pa7-28-reports-not-acked",
+ "spec rows": [
+  "PA7.28 (\u00a77.3: reports are not acknowledged and not resent; a REPORT on a limited session is dropped; an unknown tag is r1-tags-reports)"
+ ],
+ "what": "a REPORT on a normal, restricted, control-only and join session; a sender whose REPORT at 500 ms is lost",
+ "required": "on the normal session it is taken and nothing is sent back; on each limited session it is dropped; the lost report is not resent: the next goes at 1,000 ms as it would have",
+ "received": [
+  {
+   "session": "normal",
+   "taken": true,
+   "sent back": []
+  },
+  {
+   "session": "restricted",
+   "taken": false,
+   "dropped": "a REPORT on a limited session"
+  },
+  {
+   "session": "control-only",
+   "taken": false,
+   "dropped": "a REPORT on a limited session"
+  },
+  {
+   "session": "join",
+   "taken": false,
+   "dropped": "a REPORT on a limited session"
+  }
+ ],
+ "REPORTs sent (ms)": [
+  0,
+  500,
+  1000,
+  1500,
+  2000
+ ]
+}

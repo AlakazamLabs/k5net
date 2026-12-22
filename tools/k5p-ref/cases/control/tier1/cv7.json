@@ -1,0 +1,41 @@
+{
+ "id": "CV7",
+ "spec": "section 12 CV7; 10",
+ "what": "a pass",
+ "build": [
+  {
+   "object": "pass",
+   "name": "p1",
+   "network_id": "@CV1.network_id",
+   "pass_id": {
+    "repeat": "71",
+    "len": 8
+   },
+   "epoch": 0,
+   "head": "@CV2.e8.entry_id",
+   "holder": "alpha",
+   "dur": 3600,
+   "targets": [
+    "charlie (its second peer_id)"
+   ],
+   "heartbeat": "@CV4.hb1",
+   "approvals": [
+    "tokA",
+    "tokB"
+   ],
+   "approval_form": "65 bytes each: key_index and sig over HASH('k5r pass' || every byte before the approvals)"
+  }
+ ],
+ "bytes_wanted": [
+  "every byte before the approvals",
+  "the digest",
+  "each approval",
+  "the whole pass"
+ ],
+ "expect": {
+  "charlie's machine at e8, its lease for alpha out, the pass presented by alpha on a session with a pair key": "accepts; Passed for 3600 s"
+ },
+ "open": [
+  "the pass is made at e8, before CV2's re-root e9: after e9 its epoch would have to be e9's"
+ ]
+}

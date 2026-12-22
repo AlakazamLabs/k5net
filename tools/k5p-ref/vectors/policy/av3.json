@@ -1,0 +1,38 @@
+{
+ "id": "AV3",
+ "input": "A pings B",
+ "required (\u00a78)": "R3; the echo reply passes",
+ "steps": [
+  {
+   "t": 0,
+   "what": "A pings B (echo request)",
+   "from": "A",
+   "to": "B",
+   "packet": "45000020100000004001567a0a00005a0a00000a080006fa1234000170696e67",
+   "at A (out)": {
+    "verdict": "pass",
+    "by": "a rule (a new entry, opened by this machine)"
+   },
+   "at B (in)": {
+    "verdict": "pass",
+    "by": "a rule (a new entry, opened by the peer)"
+   }
+  },
+  {
+   "t": 0,
+   "what": "B's echo reply",
+   "from": "B",
+   "to": "A",
+   "packet": "45000020100000004001567a0a00000a0a00005a00000efa1234000170696e67",
+   "at B (out)": {
+    "verdict": "pass",
+    "by": "the flow"
+   },
+   "at A (in)": {
+    "verdict": "pass",
+    "by": "the flow"
+   }
+  }
+ ],
+ "world": "the \u00a78 world (world.json), unless the vector names other rules"
+}

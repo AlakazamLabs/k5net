@@ -1,0 +1,27 @@
+{
+ "record": "pn4-pn13-handshake",
+ "spec rows": [
+  "PN4",
+  "PN13",
+  "\u00a73 (the handshake validates no path; before validation only probes)",
+  "\u00a71 (the initiator's path to the RESP's address, in Probing)"
+ ],
+ "what": "a session-creating CONF from a forged address; then the initiator's path to the RESP's address",
+ "input: values made by hand": {
+  "the machine's random bytes, draw 1 (8 bytes)": "4141414141414141"
+ },
+ "required (\u00a711)": "the session is created; K5P's ACK goes to that address; no path to it, nothing else sent there; an IP packet on the Probing path refused by the sender's own check; data after the path is Validated",
+ "responder's lines": [
+  "      0 > R SESSION I (its CONF came from 203.0.113.66:12345; K5P's ACK goes there; no path is made from it)"
+ ],
+ "initiator's lines": [
+  "      0 > I PATH p1 R pair direct 198.18.9.9:51820 lane 0 Probing (the address the accepted RESP came from)",
+  "      1 > I REFUSE data on p1 (Probing: only probes)",
+  "      1 > I REQUEST on p1 to 198.18.9.9:51820 (80 bytes)",
+  "     30 > I VALIDATED p1 (a token round trip)",
+  "     31 > I SEND data on p1"
+ ],
+ "initiator's counters": {
+  "refused by its own check: not a probe on a path not yet Validated": 1
+ }
+}

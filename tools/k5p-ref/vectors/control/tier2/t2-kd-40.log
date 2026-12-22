@@ -1,0 +1,19 @@
+ROOT e1 0 - tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 -
+REKEY kb e1 bravo bravo2 tokA,tokB
+ROOT rr 5 e1 tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 tokA,tokB
+NOTICE nb bravo 5 tokA
+NOTICE na alpha 5 tokA
+MACHINE charlie e1
+GIVE charlie kb s1
+> ACCEPT charlie kb
+> OUT charlie bravo
+GIVE charlie rr s1
+> APPLY charlie rr
+> OUT charlie bravo,bravo2
+GIVE charlie nb s1
+> REFUSE charlie nb
+> OUT charlie bravo,bravo2
+GIVE charlie na s1
+> ACT charlie na
+> PASSON charlie na
+> OUT charlie alpha,bravo,bravo2

@@ -1,0 +1,71 @@
+# cargo-deny for the app's graph (its own workspace: app/Cargo.toml). The Kessel
+# release review's condition: every target the app's code may ever
+# build for, phones included, and the company allowlist, with Tauri's five MPL-2.0
+# crates the only exception.
+# Run, in app/: cargo deny check licenses bans sources
+
+[graph]
+targets = [
+    "x86_64-unknown-linux-gnu",
+    "aarch64-unknown-linux-gnu",
+    "aarch64-apple-darwin",
+    "aarch64-apple-ios",
+    "aarch64-linux-android",
+]
+
+[licenses]
+version = 2
+confidence-threshold = 0.95
+# The company list, as the daemon workspace's deny.toml.
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "Unicode-3.0",
+    "BSL-1.0",
+    "0BSD",
+    # On the licence allowlist since 11-08 (the release review, job 38): target-lexicon, a build
+    # script's dependency of the gtk crates on Linux.
+    "Apache-2.0 WITH LLVM-exception",
+]
+
+# Tauri's five MPL-2.0 crates: the owner's recorded exception, by name and unmodified (the
+# release review's ruling on Tauri). Any other MPL crate goes back to the release review: it is
+# not listed here, so it fails.
+[[licenses.exceptions]]
+crate = "cssparser"
+allow = ["MPL-2.0"]
+[[licenses.exceptions]]
+crate = "cssparser-macros"
+allow = ["MPL-2.0"]
+[[licenses.exceptions]]
+crate = "selectors"
+allow = ["MPL-2.0"]
+[[licenses.exceptions]]
+crate = "dtoa-short"
+allow = ["MPL-2.0"]
+[[licenses.exceptions]]
+crate = "option-ext"
+allow = ["MPL-2.0"]
+
+# The app's own crates are publish = false and carry the workspace's licence.
+[licenses.private]
+ignore = true
+
+[bans]
+# The release review's rulings: no updater until its signing is designed; no shell or file
+# system plugin (broad scopes).
+deny = [
+    { name = "tauri-plugin-updater" },
+    { name = "tauri-plugin-shell" },
+    { name = "tauri-plugin-fs" },
+    { name = "tauri-plugin-http" },
+]
+multiple-versions = "allow"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

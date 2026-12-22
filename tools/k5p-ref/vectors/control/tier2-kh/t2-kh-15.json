@@ -1,0 +1,50 @@
+{
+ "case": "T2-KH-15",
+ "rows": "CN140 (draft 61)",
+ "what": "two answers of one hub. The first names a re-root the machine was never given (its frame is lost); the machine asks again. A veto of another key reaches the hub; the second answer names that key too, and both of the veto's frames are lost. The re-root is given: the FIRST answer is whole, and the held re-root is applied",
+ "trace agrees": true,
+ "m1's lines agree": true,
+ "at the end agrees": true,
+ "log": [
+  "> SEND m1 h1 ASK 1",
+  "RECV h1 m1 ASK 1",
+  "> SEND h1 m1 RR far",
+  "> SEND h1 m1 HEAD",
+  "> SEND h1 m1 END 1 b0 - - far",
+  "LOSE h1 m1 RR far",
+  "RECV m1 h1 HEAD",
+  "RECV m1 h1 END 1 b0 - - far",
+  "> SEND m1 h1 GET far",
+  "> SEND m1 h1 ASK 2",
+  "PUBLISH h1 t9",
+  "> SEND h1 m1 VETO t9 b0",
+  "LOSE h1 m1 VETO t9 b0",
+  "RECV h1 m1 ASK 2",
+  "> SEND h1 m1 VETO t9 b0",
+  "> SEND h1 m1 RR far",
+  "> SEND h1 m1 HEAD",
+  "> SEND h1 m1 END 2 b0 t9 - far",
+  "LOSE h1 m1 VETO t9 b0",
+  "LOSE h1 m1 RR far",
+  "RECV m1 h1 END 2 b0 t9 - far",
+  "> SEND m1 h1 ASK 3",
+  "RECV h1 m1 GET far",
+  "> SEND h1 m1 RR far",
+  "RECV m1 h1 RR far",
+  "> GIVEN m1 far",
+  "> WHOLE m1 h1 1",
+  "> APPLY m1 ht"
+ ],
+ "at the end": {
+  "applied": "ht",
+  "holds (held re-roots)": [],
+  "vetoed in force": [],
+  "objected keys": [],
+  "answers counted (hub, nonce)": [
+   [
+    "h1",
+    1
+   ]
+  ]
+ }
+}

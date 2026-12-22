@@ -1,0 +1,28 @@
+{
+ "record": "pa7-17-reports-twice-a-second",
+ "spec rows": [
+  "PA7.17 (\u00a77.3: while a normal session has traffic each side sends a REPORT twice a second; the body length exact is r1-tags-reports)"
+ ],
+ "what": "a session with traffic from 0 to 3 s, none from then to 70 s, and traffic from 70 s",
+ "required": "a REPORT every 500 ms while there is traffic and none while there is none",
+ "REPORTs at (ms)": [
+  0,
+  500,
+  1000,
+  1500,
+  2000,
+  2500,
+  3000,
+  70000,
+  70500,
+  71000,
+  71500,
+  72000,
+  72500,
+  73000,
+  73500,
+  74000,
+  74500,
+  75000
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "id": "T2-KB-04",
+ "rows": "CN69",
+ "what": "a machine that received a held re-root and heard nothing for the hold: at the end it asks the hubs, receives the veto, and drops the re-root",
+ "definitions": [
+  "DEF e0 0 - s1 t1,t2,t3 s1,s2",
+  "DEF thief 9 t3 s1 t3,tx s1,s2",
+  "BASE m1 e0"
+ ],
+ "events": [
+  "m1 DELIVER thief",
+  "m1 TICKS 86400",
+  "PUBLISH t3@e0@t1",
+  "m1 HUBS"
+ ],
+ "trace": [
+  "DELIVER m1 thief",
+  "> HOLD m1 thief",
+  "> ALARM m1 held thief",
+  "# 86400 TICK m1 lines (one a second), and in them:",
+  "# (nothing)",
+  "PUBLISH t3@e0@t1",
+  "HUBS m1",
+  "> DROP m1 thief"
+ ],
+ "at the end": {
+  "m1": {
+   "last re-root": "e0",
+   "head": "e0",
+   "holds (held re-roots)": [],
+   "dropped for good": [
+    "thief"
+   ]
+  }
+ }
+}

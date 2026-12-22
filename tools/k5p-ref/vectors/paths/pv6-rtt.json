@@ -1,0 +1,153 @@
+{
+ "record": "pv6-rtt",
+ "spec rows": [
+  "PV6",
+  "\u00a76: srtt, rttvar and rto, the arithmetic fixed"
+ ],
+ "what": "srtt, rttvar and rto for a scripted series of samples, including ones that give less than 25 ms",
+ "required": "\u00a76's integer arithmetic; rto rounded up to a whole ms, at least 25 ms and at most 3 s",
+ "rows": [
+  {
+   "series": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    10
+   ],
+   "sample ms": 10,
+   "srtt us": 10000,
+   "rttvar us": 5000,
+   "srtt + 4 rttvar, us": 30000,
+   "rto ms": 30
+  },
+  {
+   "series": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    10
+   ],
+   "sample ms": 10,
+   "srtt us": 10000,
+   "rttvar us": 3750,
+   "srtt + 4 rttvar, us": 25000,
+   "rto ms": 25
+  },
+  {
+   "series": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    10
+   ],
+   "sample ms": 10,
+   "srtt us": 10000,
+   "rttvar us": 2812,
+   "srtt + 4 rttvar, us": 21248,
+   "rto ms": 25
+  },
+  {
+   "series": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    10
+   ],
+   "sample ms": 10,
+   "srtt us": 10000,
+   "rttvar us": 2109,
+   "srtt + 4 rttvar, us": 18436,
+   "rto ms": 25
+  },
+  {
+   "series": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    10
+   ],
+   "sample ms": 10,
+   "srtt us": 10000,
+   "rttvar us": 1581,
+   "srtt + 4 rttvar, us": 16324,
+   "rto ms": 25
+  },
+  {
+   "series": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    10
+   ],
+   "sample ms": 10,
+   "srtt us": 10000,
+   "rttvar us": 1185,
+   "srtt + 4 rttvar, us": 14740,
+   "rto ms": 25
+  },
+  {
+   "series": [
+    100,
+    120,
+    80,
+    3500
+   ],
+   "sample ms": 100,
+   "srtt us": 100000,
+   "rttvar us": 50000,
+   "srtt + 4 rttvar, us": 300000,
+   "rto ms": 300
+  },
+  {
+   "series": [
+    100,
+    120,
+    80,
+    3500
+   ],
+   "sample ms": 120,
+   "srtt us": 102500,
+   "rttvar us": 42500,
+   "srtt + 4 rttvar, us": 272500,
+   "rto ms": 273
+  },
+  {
+   "series": [
+    100,
+    120,
+    80,
+    3500
+   ],
+   "sample ms": 80,
+   "srtt us": 99687,
+   "rttvar us": 37500,
+   "srtt + 4 rttvar, us": 249687,
+   "rto ms": 250
+  },
+  {
+   "series": [
+    100,
+    120,
+    80,
+    3500
+   ],
+   "sample ms": 3500,
+   "srtt us": 524726,
+   "rttvar us": 878203,
+   "srtt + 4 rttvar, us": 4037538,
+   "rto ms": 3000
+  }
+ ]
+}

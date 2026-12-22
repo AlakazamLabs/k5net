@@ -1,0 +1,22 @@
+{
+ "record": "h2-hint-use",
+ "spec rows": [
+  "PA9.5 (\u00a79: an INIT to the hint if it is less than 10 minutes old, or if there is no relayed path)",
+  "PA9.6 (every hub unreachable: the hint for 30 days)",
+  "PN15",
+  "PN16 (two machines that never had a session, every hub unreachable: no handshake to any address)"
+ ],
+ "what": "a hint used at 5 minutes, 5 days and 31 days, with and without a relayed path; erased when the peer leaves the roster; a pair with no hint and no hub",
+ "required": "used at 5 minutes; at 5 days only with no relayed path; never at 31 days; gone when the peer leaves; no handshake with no hint and no hub",
+ "used?": {
+  "5 minutes old, a relayed path exists": true,
+  "5 days old, a relayed path exists (PN15)": false,
+  "5 days old, no relayed path (no hub reachable)": true,
+  "31 days old (PN15)": false
+ },
+ "PN16: a pair with no hint, no hub": "no handshake to any address",
+ "lines": [
+  "      0 > HINT WRITTEN 198.51.100.20:51820 (Probing -> Validated)",
+  "2764800000 > HINT ERASED (the peer left the roster (PN15))"
+ ]
+}

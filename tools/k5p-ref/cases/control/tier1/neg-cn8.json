@@ -1,0 +1,30 @@
+{
+ "id": "NEG-CN8",
+ "rows": "CN8 (its state and type clauses)",
+ "from": "tier 1 kind: bytes. From the spec's text; no model part judges this case. The case names the object to build and the one thing wrong with it; the reference builds the bytes and reports its verdict. A disagreement is a question about the spec first",
+ "spec": "3.2, 4.3 step 4, 2.3",
+ "world": "the network after CV2's e1 (tier1/cv2.json); the machine under test holds that chain",
+ "what": "a re-root whose state is not well formed, and entry types that do not exist",
+ "note": "the row says 'whose state has two token keys': since draft 12 two tokens are the minimum and are WELL formed; the malformed case is fewer than two. See 'open'",
+ "variants": [
+  {
+   "n": 1,
+   "build": "a two-token re-root on e1 whose state has an admin list of ONE token key",
+   "expect": "malformed: rejected; the head and the state do not change"
+  },
+  {
+   "n": 2,
+   "build": "a two-token re-root on e1 whose state has no standby signer key (the standby field all zeros)",
+   "expect": "malformed: rejected; the head and the state do not change"
+  },
+  {
+   "n": 3,
+   "build": "an ordinary entry on e1 with change type 0x09; the same with 0x0A, 0x0B, 0x0C; each approved by tokA and tokB and co-signed",
+   "expect": "rejected; the head and the state do not change"
+  }
+ ],
+ "open": [
+  "the row's 'whose state has two token keys' reads as a leftover: two is allowed (3.2, 'at least two are tokens'). This case uses ONE. For the next draft",
+  "the row's first three clauses (a dropped token, a replaced signer key, an epoch not above an entry held) are verdicts, not bytes: T2-KB-09 has the third; the first two are in the model's worlds and in no case yet"
+ ]
+}

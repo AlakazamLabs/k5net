@@ -1,0 +1,51 @@
+{
+ "id": "T2-KD-39",
+ "rows": "CN124 (draft 50; the round-2 audit)",
+ "what": "frozen: a machine holds, kept beside its chain, a removal of a member that the state at its own head still lists; a new notice against that member is REFUSED and takes none of its key's 64 places; a notice against another member is acted on",
+ "note": "section 7 asks that the target be a member or hub in the machine's WORKING state, and section 4.2's working state treats as removed whoever any valid entry the machine holds removes. A machine that looks at the state at its head alone acts on nb: both first implementations and the model did",
+ "definitions": [
+  "ROOT e1 0 - tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 -",
+  "ADD a1 e1 delta member tokA,tokB",
+  "REMOVE rb e1 bravo tokC",
+  "NOTICE nb bravo 0 tokA",
+  "NOTICE na alpha 0 tokA",
+  "MACHINE charlie e1"
+ ],
+ "events": [
+  "GIVE a1 s1",
+  "GIVE rb s1",
+  "GIVE nb s1",
+  "GIVE na s1"
+ ],
+ "trace": [
+  "GIVE charlie a1 s1",
+  "> ACCEPT charlie a1",
+  "> OUT charlie -",
+  "GIVE charlie rb s1",
+  "> KEPT charlie rb",
+  "> FREEZE charlie e1",
+  "> OUT charlie bravo",
+  "GIVE charlie nb s1",
+  "> REFUSE charlie nb",
+  "> OUT charlie bravo",
+  "GIVE charlie na s1",
+  "> ACT charlie na",
+  "> PASSON charlie na",
+  "> OUT charlie alpha,bravo"
+ ],
+ "at the end": {
+  "last re-root": "e1",
+  "entries since": [
+   "a1"
+  ],
+  "in force": [
+   "na"
+  ],
+  "kept": [],
+  "admits nothing from": [
+   "alpha",
+   "bravo"
+  ],
+  "passes honoured": []
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "id": "T2-KC-13",
+ "rows": "CN58 (its first clause), section 1",
+ "what": "a two-token re-root whose time is exactly 2^61 - 604,800: refused, and est, top and time_epoch do not move; one whose time is one second below that: applied; a heartbeat above it is accepted",
+ "note": "section 1: a re-root's time MUST be below 2^61 - 604,800 (and a heartbeat's issued below 2^61), so after any re-root a week of heartbeats still fits above top",
+ "definitions": [
+  "RR rbig 5 2305843009213089152 0 s2",
+  "RR rok 9 2305843009213089151 0 s2",
+  "HB hnext s2 2305843009213089152 9 on",
+  "MACHINE M s1 saved 1000 1000"
+ ],
+ "events": [
+  "GIVE rbig",
+  "GIVE rok",
+  "GIVE hnext"
+ ],
+ "trace": [
+  "GIVE M rbig",
+  "> REFUSE M rbig",
+  "> TIME M 1000 1000",
+  "> LEASE M no",
+  "GIVE M rok",
+  "> APPLY M rok",
+  "> TIME M 2305843009213089151 2305843009213089151",
+  "> LEASE M no",
+  "GIVE M hnext",
+  "> ACCEPT M hnext",
+  "> TIME M 2305843009213089152 2305843009213089152",
+  "> LEASE M yes"
+ ],
+ "at the end": {
+  "top": 2305843009213089152,
+  "est": 2305843009213089152,
+  "time_epoch": 9,
+  "active signer key": "s2",
+  "lease holds": true
+ }
+}

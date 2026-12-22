@@ -1,0 +1,552 @@
+{
+ "record": "node-door-back",
+ "rows": "CN168 (control draft 100, \u00a77 \"Back through the door\"; K5P draft 72; control draft 104: notices behind the door)",
+ "what": "a hub and a member M; a notice against M in force at both; M holds H0 and a session with the hub made at 0 s, the door at both ends. (a) at 30 s the hub applies a reinstate listing the notice (head H1); its HEAD of that instant reaches M. (b) the same, that HEAD lost. (c) at 30 s the hub applies an entry that adds another machine (head H1); and a second run in which the hub's head never changes",
+ "required": "(draft 104) M gives the notice against itself on each new session: the hub drops it as a repeat while it holds it in force, and refuses it once it holds it lifted; the first time, on the session of 0 s, M handshakes with the hub at once (the session of 0 s is replaced in its slot at both ends), and never again for that reason. (a) the hub sends HEAD H1 on the session and erases it; M remembers H1, asks nothing there, handshakes at 30 s; normal at the hub, the door at M; the HEAD there names H1; M asks once, is answered with the reinstate, applies it, erases that session and handshakes at once: normal at both. (b) nothing until M's own handshake at 120 s; HEAD H1 there is a first time: no ask, a handshake at once; it asks on the session that makes, and from there as (a). (c) HEAD H1 at 60 s: a handshake at 60 s, no ask on the old session; on the new one the notice and HEAD; GET_ENTRIES at 0, 1, 3 and 7 s, each dropped and counted, no fifth; the renewals at 180 and 300 s the same four, no other handshake; M stays suspended. Second run: no GET_ENTRIES, no handshake but the renewals",
+ "readings": "A hub and a member M; a notice against M is in force at both; M holds head H0 and a session with the hub made at 0 s, the door at both ends. Readings: a handshake takes no time (the session is Established at both ends at the instant it starts); each session's HEAD frames follow \u00a74.1 rule 1 (one at Established, then every 60 s of that session's own, from the hub; M's own HEADs are not shown, the hub reads none of them here); M renews its current session with the hub REKEY_AFTER (120 s) after it became Established (K5P \u00a75); the hub sends its HEAD rounds on its newest session with M; the back-off holds nothing here (no handshake gives up); GET_ENTRIES is sent again by \u00a78's rule at 1, 3 and 7 s. Control draft 104: M gives the notice against itself on each new session while it holds it in force, and the first time it sends it to the hub (on the session of 0 s) it handshakes with the hub at once; a newer door replaces an older one in its slot at each end (K5P \u00a75); M's first GET_ENTRIES of an ask goes the moment M decides it (a handshake it starts at that instant replaces nothing before it).",
+ "(a)": {
+  "handshakes by M (t, why)": [
+   [
+    0,
+    "draft 104: its own notice first sent to the hub"
+   ],
+   [
+    30,
+    "rule 2: a head first named"
+   ],
+   [
+    30,
+    "rule 1 / K5P \u00a72: the suspension ended at M"
+   ]
+  ],
+  "sessions (id, made at, the hub's end, M's end)": [
+   [
+    1,
+    0,
+    "door",
+    "door"
+   ],
+   [
+    2,
+    0,
+    "door",
+    "door"
+   ],
+   [
+    3,
+    30,
+    "normal",
+    "door"
+   ],
+   [
+    4,
+    30,
+    "normal",
+    "normal"
+   ]
+  ],
+  "GET_ENTRIES sent (t, on session, n)": [
+   [
+    30,
+    3,
+    0
+   ]
+  ],
+  "dropped and counted at the hub": 0,
+  "notices M gave on new sessions (t, on session, at the hub)": [
+   [
+    0,
+    1,
+    "dropped as a repeat"
+   ],
+   [
+    0,
+    2,
+    "dropped as a repeat"
+   ],
+   [
+    30,
+    3,
+    "refused: the hub holds it lifted (\u00a73.6)"
+   ]
+  ],
+  "M at the end (holds, suspended)": [
+   "H1",
+   false
+  ],
+  "log": [
+   "    0 SESSION 1 (the session of 0 s): the hub's end door, M's end door",
+   "    0 HUB > M on 1: SUSPENSION (the notice against M)",
+   "    0 HUB > M on 1: HEAD H0 (Established)",
+   "    0 M > HUB on 1: SUSPENSION (the notice against M, given to a new session)",
+   "    0 HUB: the notice on 1 dropped as a repeat",
+   "    0 M HANDSHAKE (draft 104: its own notice first sent to the hub)",
+   "    0 HUB: 2 replaces 1 in its slot (K5P \u00a75)",
+   "    0 M: 2 replaces 1 in its slot (K5P \u00a75)",
+   "    0 SESSION 2 (draft 104: its own notice first sent to the hub): the hub's end door, M's end door",
+   "    0 HUB > M on 2: SUSPENSION (the notice against M)",
+   "    0 HUB > M on 2: HEAD H0 (Established)",
+   "    0 M > HUB on 2: SUSPENSION (the notice against M, given to a new session)",
+   "    0 HUB: the notice on 2 dropped as a repeat",
+   "   30 HUB applies the reinstate: head H1",
+   "   30 HUB > M on 2: HEAD H1 (rule 3: the suspension ended)",
+   "   30 HUB erases its end of 2 (rule 3)",
+   "   30 M remembers H1 for the hub (a first time, on 2)",
+   "   30 M HANDSHAKE (rule 2: a head first named)",
+   "   30 M: 3 replaces 2 in its slot (K5P \u00a75)",
+   "   30 SESSION 3 (rule 2: a head first named): the hub's end normal, M's end door",
+   "   30 HUB > M on 3: HEAD H1 (Established)",
+   "   30 M > HUB on 3: SUSPENSION (the notice against M, given to a new session)",
+   "   30 HUB: the notice on 3 refused: the hub holds it lifted (\u00a73.6)",
+   "   30 M > HUB on 3: GET_ENTRIES (first)",
+   "   30 HUB > M on 3: ENTRY the reinstate",
+   "   30 M applies the reinstate: holds H1; the notice is ended (rule 1)",
+   "   30 M erases 3",
+   "   30 M HANDSHAKE (rule 1 / K5P \u00a72: the suspension ended at M)",
+   "   30 SESSION 4 (rule 1 / K5P \u00a72: the suspension ended at M): the hub's end normal, M's end normal",
+   "   30 HUB > M on 4: HEAD H1 (Established)"
+  ]
+ },
+ "(b) the hub's HEAD at 30 s lost": {
+  "handshakes by M (t, why)": [
+   [
+    0,
+    "draft 104: its own notice first sent to the hub"
+   ],
+   [
+    120,
+    "REKEY_AFTER"
+   ],
+   [
+    120,
+    "rule 2: a head first named"
+   ],
+   [
+    120,
+    "rule 1 / K5P \u00a72: the suspension ended at M"
+   ]
+  ],
+  "sessions (id, made at, the hub's end, M's end)": [
+   [
+    1,
+    0,
+    "door",
+    "door"
+   ],
+   [
+    2,
+    0,
+    "door",
+    "door"
+   ],
+   [
+    3,
+    120,
+    "normal",
+    "door"
+   ],
+   [
+    4,
+    120,
+    "normal",
+    "door"
+   ],
+   [
+    5,
+    120,
+    "normal",
+    "normal"
+   ]
+  ],
+  "GET_ENTRIES sent (t, on session, n)": [
+   [
+    120,
+    4,
+    0
+   ]
+  ],
+  "dropped and counted at the hub": 0,
+  "notices M gave on new sessions (t, on session, at the hub)": [
+   [
+    0,
+    1,
+    "dropped as a repeat"
+   ],
+   [
+    0,
+    2,
+    "dropped as a repeat"
+   ],
+   [
+    120,
+    3,
+    "refused: the hub holds it lifted (\u00a73.6)"
+   ],
+   [
+    120,
+    4,
+    "refused: the hub holds it lifted (\u00a73.6)"
+   ]
+  ],
+  "M at the end (holds, suspended)": [
+   "H1",
+   false
+  ],
+  "log": [
+   "    0 SESSION 1 (the session of 0 s): the hub's end door, M's end door",
+   "    0 HUB > M on 1: SUSPENSION (the notice against M)",
+   "    0 HUB > M on 1: HEAD H0 (Established)",
+   "    0 M > HUB on 1: SUSPENSION (the notice against M, given to a new session)",
+   "    0 HUB: the notice on 1 dropped as a repeat",
+   "    0 M HANDSHAKE (draft 104: its own notice first sent to the hub)",
+   "    0 HUB: 2 replaces 1 in its slot (K5P \u00a75)",
+   "    0 M: 2 replaces 1 in its slot (K5P \u00a75)",
+   "    0 SESSION 2 (draft 104: its own notice first sent to the hub): the hub's end door, M's end door",
+   "    0 HUB > M on 2: SUSPENSION (the notice against M)",
+   "    0 HUB > M on 2: HEAD H0 (Established)",
+   "    0 M > HUB on 2: SUSPENSION (the notice against M, given to a new session)",
+   "    0 HUB: the notice on 2 dropped as a repeat",
+   "   30 HUB applies the reinstate: head H1",
+   "   30 HUB > M on 2: HEAD H1 (rule 3: the suspension ended) LOST",
+   "   30 HUB erases its end of 2 (rule 3)",
+   "  120 M HANDSHAKE (REKEY_AFTER)",
+   "  120 M: 3 replaces 2 in its slot (K5P \u00a75)",
+   "  120 SESSION 3 (REKEY_AFTER): the hub's end normal, M's end door",
+   "  120 HUB > M on 3: HEAD H1 (Established)",
+   "  120 M > HUB on 3: SUSPENSION (the notice against M, given to a new session)",
+   "  120 HUB: the notice on 3 refused: the hub holds it lifted (\u00a73.6)",
+   "  120 M remembers H1 for the hub (a first time, on 3)",
+   "  120 M HANDSHAKE (rule 2: a head first named)",
+   "  120 M: 4 replaces 3 in its slot (K5P \u00a75)",
+   "  120 SESSION 4 (rule 2: a head first named): the hub's end normal, M's end door",
+   "  120 HUB > M on 4: HEAD H1 (Established)",
+   "  120 M > HUB on 4: SUSPENSION (the notice against M, given to a new session)",
+   "  120 HUB: the notice on 4 refused: the hub holds it lifted (\u00a73.6)",
+   "  120 M > HUB on 4: GET_ENTRIES (first)",
+   "  120 HUB > M on 4: ENTRY the reinstate",
+   "  120 M applies the reinstate: holds H1; the notice is ended (rule 1)",
+   "  120 M erases 4",
+   "  120 M HANDSHAKE (rule 1 / K5P \u00a72: the suspension ended at M)",
+   "  120 SESSION 5 (rule 1 / K5P \u00a72: the suspension ended at M): the hub's end normal, M's end normal",
+   "  120 HUB > M on 5: HEAD H1 (Established)"
+  ]
+ },
+ "(c)": {
+  "handshakes by M (t, why)": [
+   [
+    0,
+    "draft 104: its own notice first sent to the hub"
+   ],
+   [
+    60,
+    "rule 2: a head first named"
+   ],
+   [
+    180,
+    "REKEY_AFTER"
+   ],
+   [
+    300,
+    "REKEY_AFTER"
+   ]
+  ],
+  "sessions (id, made at, the hub's end, M's end)": [
+   [
+    1,
+    0,
+    "door",
+    "door"
+   ],
+   [
+    2,
+    0,
+    "door",
+    "door"
+   ],
+   [
+    3,
+    60,
+    "door",
+    "door"
+   ],
+   [
+    4,
+    180,
+    "door",
+    "door"
+   ],
+   [
+    5,
+    300,
+    "door",
+    "door"
+   ]
+  ],
+  "GET_ENTRIES sent (t, on session, n)": [
+   [
+    60,
+    3,
+    0
+   ],
+   [
+    61,
+    3,
+    1
+   ],
+   [
+    63,
+    3,
+    2
+   ],
+   [
+    67,
+    3,
+    3
+   ],
+   [
+    180,
+    4,
+    0
+   ],
+   [
+    181,
+    4,
+    1
+   ],
+   [
+    183,
+    4,
+    2
+   ],
+   [
+    187,
+    4,
+    3
+   ],
+   [
+    300,
+    5,
+    0
+   ],
+   [
+    301,
+    5,
+    1
+   ],
+   [
+    303,
+    5,
+    2
+   ],
+   [
+    307,
+    5,
+    3
+   ]
+  ],
+  "dropped and counted at the hub": 12,
+  "notices M gave on new sessions (t, on session, at the hub)": [
+   [
+    0,
+    1,
+    "dropped as a repeat"
+   ],
+   [
+    0,
+    2,
+    "dropped as a repeat"
+   ],
+   [
+    60,
+    3,
+    "dropped as a repeat"
+   ],
+   [
+    180,
+    4,
+    "dropped as a repeat"
+   ],
+   [
+    300,
+    5,
+    "dropped as a repeat"
+   ]
+  ],
+  "M at the end (holds, suspended)": [
+   "H0",
+   true
+  ],
+  "log": [
+   "    0 SESSION 1 (the session of 0 s): the hub's end door, M's end door",
+   "    0 HUB > M on 1: SUSPENSION (the notice against M)",
+   "    0 HUB > M on 1: HEAD H0 (Established)",
+   "    0 M > HUB on 1: SUSPENSION (the notice against M, given to a new session)",
+   "    0 HUB: the notice on 1 dropped as a repeat",
+   "    0 M HANDSHAKE (draft 104: its own notice first sent to the hub)",
+   "    0 HUB: 2 replaces 1 in its slot (K5P \u00a75)",
+   "    0 M: 2 replaces 1 in its slot (K5P \u00a75)",
+   "    0 SESSION 2 (draft 104: its own notice first sent to the hub): the hub's end door, M's end door",
+   "    0 HUB > M on 2: SUSPENSION (the notice against M)",
+   "    0 HUB > M on 2: HEAD H0 (Established)",
+   "    0 M > HUB on 2: SUSPENSION (the notice against M, given to a new session)",
+   "    0 HUB: the notice on 2 dropped as a repeat",
+   "   30 HUB applies an entry that adds another machine: head H1",
+   "   60 HUB > M on 2: HEAD H1 (its 60-second round)",
+   "   60 M remembers H1 for the hub (a first time, on 2)",
+   "   60 M HANDSHAKE (rule 2: a head first named)",
+   "   60 HUB: 3 replaces 2 in its slot (K5P \u00a75)",
+   "   60 M: 3 replaces 2 in its slot (K5P \u00a75)",
+   "   60 SESSION 3 (rule 2: a head first named): the hub's end door, M's end door",
+   "   60 HUB > M on 3: SUSPENSION (the notice against M)",
+   "   60 HUB > M on 3: HEAD H1 (Established)",
+   "   60 M > HUB on 3: SUSPENSION (the notice against M, given to a new session)",
+   "   60 HUB: the notice on 3 dropped as a repeat",
+   "   60 M > HUB on 3: GET_ENTRIES (first)",
+   "   60 HUB drops GET_ENTRIES on the door 3 (counted: 1)",
+   "   61 M > HUB on 3: GET_ENTRIES (again, 1)",
+   "   61 HUB drops GET_ENTRIES on the door 3 (counted: 2)",
+   "   63 M > HUB on 3: GET_ENTRIES (again, 2)",
+   "   63 HUB drops GET_ENTRIES on the door 3 (counted: 3)",
+   "   67 M > HUB on 3: GET_ENTRIES (again, 3)",
+   "   67 HUB drops GET_ENTRIES on the door 3 (counted: 4)",
+   "  120 HUB > M on 3: HEAD H1 (its 60-second round)",
+   "  180 M HANDSHAKE (REKEY_AFTER)",
+   "  180 HUB: 4 replaces 3 in its slot (K5P \u00a75)",
+   "  180 M: 4 replaces 3 in its slot (K5P \u00a75)",
+   "  180 SESSION 4 (REKEY_AFTER): the hub's end door, M's end door",
+   "  180 HUB > M on 4: SUSPENSION (the notice against M)",
+   "  180 HUB > M on 4: HEAD H1 (Established)",
+   "  180 M > HUB on 4: SUSPENSION (the notice against M, given to a new session)",
+   "  180 HUB: the notice on 4 dropped as a repeat",
+   "  180 M > HUB on 4: GET_ENTRIES (first)",
+   "  180 HUB drops GET_ENTRIES on the door 4 (counted: 5)",
+   "  181 M > HUB on 4: GET_ENTRIES (again, 1)",
+   "  181 HUB drops GET_ENTRIES on the door 4 (counted: 6)",
+   "  183 M > HUB on 4: GET_ENTRIES (again, 2)",
+   "  183 HUB drops GET_ENTRIES on the door 4 (counted: 7)",
+   "  187 M > HUB on 4: GET_ENTRIES (again, 3)",
+   "  187 HUB drops GET_ENTRIES on the door 4 (counted: 8)",
+   "  240 HUB > M on 4: HEAD H1 (its 60-second round)",
+   "  300 M HANDSHAKE (REKEY_AFTER)",
+   "  300 HUB: 5 replaces 4 in its slot (K5P \u00a75)",
+   "  300 M: 5 replaces 4 in its slot (K5P \u00a75)",
+   "  300 SESSION 5 (REKEY_AFTER): the hub's end door, M's end door",
+   "  300 HUB > M on 5: SUSPENSION (the notice against M)",
+   "  300 HUB > M on 5: HEAD H1 (Established)",
+   "  300 M > HUB on 5: SUSPENSION (the notice against M, given to a new session)",
+   "  300 HUB: the notice on 5 dropped as a repeat",
+   "  300 M > HUB on 5: GET_ENTRIES (first)",
+   "  300 HUB drops GET_ENTRIES on the door 5 (counted: 9)",
+   "  301 M > HUB on 5: GET_ENTRIES (again, 1)",
+   "  301 HUB drops GET_ENTRIES on the door 5 (counted: 10)",
+   "  303 M > HUB on 5: GET_ENTRIES (again, 2)",
+   "  303 HUB drops GET_ENTRIES on the door 5 (counted: 11)",
+   "  307 M > HUB on 5: GET_ENTRIES (again, 3)",
+   "  307 HUB drops GET_ENTRIES on the door 5 (counted: 12)"
+  ]
+ },
+ "(c) the hub's head never changes": {
+  "handshakes by M (t, why)": [
+   [
+    0,
+    "draft 104: its own notice first sent to the hub"
+   ],
+   [
+    120,
+    "REKEY_AFTER"
+   ],
+   [
+    240,
+    "REKEY_AFTER"
+   ]
+  ],
+  "sessions (id, made at, the hub's end, M's end)": [
+   [
+    1,
+    0,
+    "door",
+    "door"
+   ],
+   [
+    2,
+    0,
+    "door",
+    "door"
+   ],
+   [
+    3,
+    120,
+    "door",
+    "door"
+   ],
+   [
+    4,
+    240,
+    "door",
+    "door"
+   ]
+  ],
+  "GET_ENTRIES sent (t, on session, n)": [],
+  "dropped and counted at the hub": 0,
+  "notices M gave on new sessions (t, on session, at the hub)": [
+   [
+    0,
+    1,
+    "dropped as a repeat"
+   ],
+   [
+    0,
+    2,
+    "dropped as a repeat"
+   ],
+   [
+    120,
+    3,
+    "dropped as a repeat"
+   ],
+   [
+    240,
+    4,
+    "dropped as a repeat"
+   ]
+  ],
+  "M at the end (holds, suspended)": [
+   "H0",
+   true
+  ],
+  "log": [
+   "    0 SESSION 1 (the session of 0 s): the hub's end door, M's end door",
+   "    0 HUB > M on 1: SUSPENSION (the notice against M)",
+   "    0 HUB > M on 1: HEAD H0 (Established)",
+   "    0 M > HUB on 1: SUSPENSION (the notice against M, given to a new session)",
+   "    0 HUB: the notice on 1 dropped as a repeat",
+   "    0 M HANDSHAKE (draft 104: its own notice first sent to the hub)",
+   "    0 HUB: 2 replaces 1 in its slot (K5P \u00a75)",
+   "    0 M: 2 replaces 1 in its slot (K5P \u00a75)",
+   "    0 SESSION 2 (draft 104: its own notice first sent to the hub): the hub's end door, M's end door",
+   "    0 HUB > M on 2: SUSPENSION (the notice against M)",
+   "    0 HUB > M on 2: HEAD H0 (Established)",
+   "    0 M > HUB on 2: SUSPENSION (the notice against M, given to a new session)",
+   "    0 HUB: the notice on 2 dropped as a repeat",
+   "   60 HUB > M on 2: HEAD H0 (its 60-second round)",
+   "  120 M HANDSHAKE (REKEY_AFTER)",
+   "  120 HUB: 3 replaces 2 in its slot (K5P \u00a75)",
+   "  120 M: 3 replaces 2 in its slot (K5P \u00a75)",
+   "  120 SESSION 3 (REKEY_AFTER): the hub's end door, M's end door",
+   "  120 HUB > M on 3: SUSPENSION (the notice against M)",
+   "  120 HUB > M on 3: HEAD H0 (Established)",
+   "  120 M > HUB on 3: SUSPENSION (the notice against M, given to a new session)",
+   "  120 HUB: the notice on 3 dropped as a repeat",
+   "  180 HUB > M on 3: HEAD H0 (its 60-second round)",
+   "  240 M HANDSHAKE (REKEY_AFTER)",
+   "  240 HUB: 4 replaces 3 in its slot (K5P \u00a75)",
+   "  240 M: 4 replaces 3 in its slot (K5P \u00a75)",
+   "  240 SESSION 4 (REKEY_AFTER): the hub's end door, M's end door",
+   "  240 HUB > M on 4: SUSPENSION (the notice against M)",
+   "  240 HUB > M on 4: HEAD H0 (Established)",
+   "  240 M > HUB on 4: SUSPENSION (the notice against M, given to a new session)",
+   "  240 HUB: the notice on 4 dropped as a repeat",
+   "  300 HUB > M on 4: HEAD H0 (its 60-second round)"
+  ]
+ }
+}

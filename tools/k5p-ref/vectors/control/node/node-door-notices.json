@@ -1,0 +1,1079 @@
+{
+ "record": "node-door-notices",
+ "rows": "CN172 (control drafts 104, 105 and 107, \u00a77, \u00a78.2; K5P drafts 75 and 76, \u00a72, \u00a75)",
+ "what": "A member M and two hubs H1 and H2. The K5P side is the reference's clocked machines, one per peer as the reference has them: M toward H1 and M toward H2 are two machines on two clocks, run in step (each instant on both, H1's first); each hub machine is answered as K5P \u00a72 says (a hub at which M is suspended answers it with the door). Every packet takes 1 ms; a handshake completes in 3 ms. Above them, the control plane's part of \u00a77 for notices: each machine holds the notices in force; M acts on a notice it lacks and passes it on to each hub but the one it came from, on the session K5P \u00a75 names, and gives every notice it holds to each new session; a hub that holds a notice drops a repeat, and one that lacks it acts on it (for a notice against M: every session with M erased at once, the pair key kept, K5P \u00a72). The first time M sends the notice against itself to a hub it starts a handshake with that hub at once, once per hub, in memory. A notice is a SUSPENSION frame (0x15) whose body is a stand-in naming the machine it is against (the K5P machine reads none of it).  (a) M holds a session with H1 (made at 0 s) and none with H2; at 5 s a notice against M is given to M as a file; at 10 s M starts a handshake with H2. A second after each handshake M starts or makes for the notice, M is given a GET_HELD to send to that hub; the run ends at 15 s (M's session of 0 s with H1, which has no other end from 5 s, is found dead by DEAD_AFTER at 20 s, K5P \u00a75, outside this case). (b) The notice against M is in force at H1 and H2 from 0 s and at M from 0.5 s; M handshakes with each hub at 1 s. At 10 s a notice against another member X is given to M as a file; neither hub holds it. At 20 s M starts a handshake with H2; in a second run H2 restarts at 15 s from an older disk (its sessions gone, both notices lost). (c) The notice against M is in force at H1 from 0 s, and M handshakes at 1 s (H1 answers with the door); at 10 s the notice is given to M as a file; at 11 s M is given a GET_HELD to send. (d) The notice against M is in force at H1 from 0 s; M and H2 do not hold it. M handshakes with H2 at 1 s and with H1 at 5 s (H1 answers with the door); at 6 s H1 sends M the notice on that session (at its door a hub sends the notice in force against that machine).",
+ "input: values made by hand": {
+  "the pair key the two machines hold at the start: current and Idle, made at 0 s (32 bytes)": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a"
+ },
+ "input: frames given by hand": [
+  {
+   "at (s)": 5.0,
+   "by": "M, to H1",
+   "ctype": "0x15 SUSPENSION",
+   "on": "the session K5P \u00a75 picks",
+   "body (hex)": "4e4f544943452d414741494e53542d4d",
+   "body as text": "NOTICE-AGAINST-M",
+   "note": "the notice against M passed on (a stand-in)",
+   "case": "(a)"
+  },
+  {
+   "at (s)": 5.004,
+   "by": "M, to H1",
+   "ctype": "0x15 SUSPENSION",
+   "on": "M's new session with H1",
+   "body (hex)": "4e4f544943452d414741494e53542d4d",
+   "body as text": "NOTICE-AGAINST-M",
+   "note": "the notice against M given to a new session (a stand-in)",
+   "case": "(a)"
+  },
+  {
+   "at (s)": 6.0,
+   "by": "M, to H1",
+   "ctype": "0x25 GET_HELD",
+   "on": "the session K5P \u00a75 picks",
+   "body (hex)": "",
+   "case": "(a)"
+  },
+  {
+   "at (s)": 10.004,
+   "by": "M, to H2",
+   "ctype": "0x15 SUSPENSION",
+   "on": "M's new session with H2",
+   "body (hex)": "4e4f544943452d414741494e53542d4d",
+   "body as text": "NOTICE-AGAINST-M",
+   "note": "the notice against M given to a new session (a stand-in)",
+   "case": "(a)"
+  },
+  {
+   "at (s)": 10.008,
+   "by": "M, to H2",
+   "ctype": "0x15 SUSPENSION",
+   "on": "M's new session with H2",
+   "body (hex)": "4e4f544943452d414741494e53542d4d",
+   "body as text": "NOTICE-AGAINST-M",
+   "note": "the notice against M given to a new session (a stand-in)",
+   "case": "(a)"
+  },
+  {
+   "at (s)": 11.0,
+   "by": "M, to H2",
+   "ctype": "0x25 GET_HELD",
+   "on": "the session K5P \u00a75 picks",
+   "body (hex)": "",
+   "case": "(a)"
+  },
+  {
+   "at (s)": 1.004,
+   "by": "M, to H1",
+   "ctype": "0x15 SUSPENSION",
+   "on": "M's new session with H1",
+   "body (hex)": "4e4f544943452d414741494e53542d4d",
+   "body as text": "NOTICE-AGAINST-M",
+   "note": "the notice against M given to a new session (a stand-in)",
+   "case": "(b)"
+  },
+  {
+   "at (s)": 1.004,
+   "by": "M, to H2",
+   "ctype": "0x15 SUSPENSION",
+   "on": "M's new session with H2",
+   "body (hex)": "4e4f544943452d414741494e53542d4d",
+   "body as text": "NOTICE-AGAINST-M",
+   "note": "the notice against M given to a new session (a stand-in)",
+   "case": "(b)"
+  },
+  {
+   "at (s)": 1.008,
+   "by": "M, to H1",
+   "ctype": "0x15 SUSPENSION",
+   "on": "M's new session with H1",
+   "body (hex)": "4e4f544943452d414741494e53542d4d",
+   "body as text": "NOTICE-AGAINST-M",
+   "note": "the notice against M given to a new session (a stand-in)",
+   "case": "(b)"
+  },
+  {
+   "at (s)": 1.008,
+   "by": "M, to H2",
+   "ctype": "0x15 SUSPENSION",
+   "on": "M's new session with H2",
+   "body (hex)": "4e4f544943452d414741494e53542d4d",
+   "body as text": "NOTICE-AGAINST-M",
+   "note": "the notice against M given to a new session (a stand-in)",
+   "case": "(b)"
+  },
+  {
+   "at (s)": 10.0,
+   "by": "M, to H1",
+   "ctype": "0x15 SUSPENSION",
+   "on": "the session K5P \u00a75 picks",
+   "body (hex)": "4e4f544943452d414741494e53542d58",
+   "body as text": "NOTICE-AGAINST-X",
+   "note": "the notice against X passed on (a stand-in)",
+   "case": "(b)"
+  },
+  {
+   "at (s)": 10.0,
+   "by": "M, to H2",
+   "ctype": "0x15 SUSPENSION",
+   "on": "the session K5P \u00a75 picks",
+   "body (hex)": "4e4f544943452d414741494e53542d58",
+   "body as text": "NOTICE-AGAINST-X",
+   "note": "the notice against X passed on (a stand-in)",
+   "case": "(b)"
+  },
+  {
+   "at (s)": 20.004,
+   "by": "M, to H2",
+   "ctype": "0x15 SUSPENSION",
+   "on": "M's new session with H2",
+   "body (hex)": "4e4f544943452d414741494e53542d58",
+   "body as text": "NOTICE-AGAINST-X",
+   "note": "the notice against X given to a new session (a stand-in)",
+   "case": "(b)"
+  },
+  {
+   "at (s)": 20.004,
+   "by": "M, to H2",
+   "ctype": "0x15 SUSPENSION",
+   "on": "M's new session with H2",
+   "body (hex)": "4e4f544943452d414741494e53542d4d",
+   "body as text": "NOTICE-AGAINST-M",
+   "note": "the notice against M given to a new session (a stand-in)",
+   "case": "(b)"
+  },
+  {
+   "at (s)": 1.004,
+   "by": "M, to H1",
+   "ctype": "0x15 SUSPENSION",
+   "on": "M's new session with H1",
+   "body (hex)": "4e4f544943452d414741494e53542d4d",
+   "body as text": "NOTICE-AGAINST-M",
+   "note": "the notice against M given to a new session (a stand-in)",
+   "case": "(b) second run"
+  },
+  {
+   "at (s)": 1.004,
+   "by": "M, to H2",
+   "ctype": "0x15 SUSPENSION",
+   "on": "M's new session with H2",
+   "body (hex)": "4e4f544943452d414741494e53542d4d",
+   "body as text": "NOTICE-AGAINST-M",
+   "note": "the notice against M given to a new session (a stand-in)",
+   "case": "(b) second run"
+  },
+  {
+   "at (s)": 1.008,
+   "by": "M, to H1",
+   "ctype": "0x15 SUSPENSION",
+   "on": "M's new session with H1",
+   "body (hex)": "4e4f544943452d414741494e53542d4d",
+   "body as text": "NOTICE-AGAINST-M",
+   "note": "the notice against M given to a new session (a stand-in)",
+   "case": "(b) second run"
+  },
+  {
+   "at (s)": 1.008,
+   "by": "M, to H2",
+   "ctype": "0x15 SUSPENSION",
+   "on": "M's new session with H2",
+   "body (hex)": "4e4f544943452d414741494e53542d4d",
+   "body as text": "NOTICE-AGAINST-M",
+   "note": "the notice against M given to a new session (a stand-in)",
+   "case": "(b) second run"
+  },
+  {
+   "at (s)": 10.0,
+   "by": "M, to H1",
+   "ctype": "0x15 SUSPENSION",
+   "on": "the session K5P \u00a75 picks",
+   "body (hex)": "4e4f544943452d414741494e53542d58",
+   "body as text": "NOTICE-AGAINST-X",
+   "note": "the notice against X passed on (a stand-in)",
+   "case": "(b) second run"
+  },
+  {
+   "at (s)": 10.0,
+   "by": "M, to H2",
+   "ctype": "0x15 SUSPENSION",
+   "on": "the session K5P \u00a75 picks",
+   "body (hex)": "4e4f544943452d414741494e53542d58",
+   "body as text": "NOTICE-AGAINST-X",
+   "note": "the notice against X passed on (a stand-in)",
+   "case": "(b) second run"
+  },
+  {
+   "at (s)": 20.004,
+   "by": "M, to H2",
+   "ctype": "0x15 SUSPENSION",
+   "on": "M's new session with H2",
+   "body (hex)": "4e4f544943452d414741494e53542d58",
+   "body as text": "NOTICE-AGAINST-X",
+   "note": "the notice against X given to a new session (a stand-in)",
+   "case": "(b) second run"
+  },
+  {
+   "at (s)": 20.004,
+   "by": "M, to H2",
+   "ctype": "0x15 SUSPENSION",
+   "on": "M's new session with H2",
+   "body (hex)": "4e4f544943452d414741494e53542d4d",
+   "body as text": "NOTICE-AGAINST-M",
+   "note": "the notice against M given to a new session (a stand-in)",
+   "case": "(b) second run"
+  },
+  {
+   "at (s)": 10.0,
+   "by": "M, to H1",
+   "ctype": "0x15 SUSPENSION",
+   "on": "the session K5P \u00a75 picks",
+   "body (hex)": "4e4f544943452d414741494e53542d4d",
+   "body as text": "NOTICE-AGAINST-M",
+   "note": "the notice against M passed on (a stand-in)",
+   "case": "(c)"
+  },
+  {
+   "at (s)": 10.004,
+   "by": "M, to H1",
+   "ctype": "0x15 SUSPENSION",
+   "on": "M's new session with H1",
+   "body (hex)": "4e4f544943452d414741494e53542d4d",
+   "body as text": "NOTICE-AGAINST-M",
+   "note": "the notice against M given to a new session (a stand-in)",
+   "case": "(c)"
+  },
+  {
+   "at (s)": 11.0,
+   "by": "M, to H1",
+   "ctype": "0x25 GET_HELD",
+   "on": "the session K5P \u00a75 picks",
+   "body (hex)": "",
+   "case": "(c)"
+  },
+  {
+   "at (s)": 6.0,
+   "by": "H1, to M",
+   "ctype": "0x15 SUSPENSION",
+   "on": "the session K5P \u00a75 picks (the door)",
+   "body (hex)": "4e4f544943452d414741494e53542d4d",
+   "body as text": "NOTICE-AGAINST-M",
+   "note": "the notice against M, sent at its door (a stand-in)",
+   "case": "(d)"
+  },
+  {
+   "at (s)": 6.001,
+   "by": "M, to H2",
+   "ctype": "0x15 SUSPENSION",
+   "on": "the session K5P \u00a75 picks",
+   "body (hex)": "4e4f544943452d414741494e53542d4d",
+   "body as text": "NOTICE-AGAINST-M",
+   "note": "the notice against M passed on (a stand-in)",
+   "case": "(d)"
+  },
+  {
+   "at (s)": 6.005,
+   "by": "M, to H2",
+   "ctype": "0x15 SUSPENSION",
+   "on": "M's new session with H2",
+   "body (hex)": "4e4f544943452d414741494e53542d4d",
+   "body as text": "NOTICE-AGAINST-M",
+   "note": "the notice against M given to a new session (a stand-in)",
+   "case": "(d)"
+  }
+ ],
+ "required": "(a) M sends the notice to H1 on the session it holds and starts a handshake with H1 at once; H1 acts on it (the session it came on erased) and answers with the door; M's GET_HELD goes on that session and is delivered. On its new session with H2 M gives the notice and starts a handshake with H2 at once; H2 acts, erases that session, answers with the door; M's GET_HELD is delivered. No further handshake for this reason. (b) M acts on the notice against X and passes it on to H1 and to H2 alike, on its session with each (a file came on no session); each hub acts on it and passes it on. On the new session M gives H2 both notices it holds, the one against X first and the one against itself last; H2 drops each as a repeat, and in the second run acts on each. (c) H1 drops the repeat; M still starts its one handshake with H1, answered with the door; M's GET_HELD is delivered. (d) M acts on the notice and passes it on to H2 and not back to H1, the hub it came from (\u00a78.2); it starts a handshake with H2 at once and none with H1, to which it has sent nothing; H2 acts on the notice, erases the session it came on and answers the handshake with the door",
+ "(a) a file at M; H1 and H2 lack the notice": {
+  "notices M sent (t, hub, against, M's index, why)": [
+   [
+    5.0,
+    "H1",
+    "M",
+    "0a0b0c0d",
+    "passed on"
+   ],
+   [
+    5.004,
+    "H1",
+    "M",
+    "21222324",
+    "given to a new session"
+   ],
+   [
+    10.004,
+    "H2",
+    "M",
+    "0a0b0c0d",
+    "given to a new session"
+   ],
+   [
+    10.008,
+    "H2",
+    "M",
+    "21222324",
+    "given to a new session"
+   ]
+  ],
+  "what the hubs did (t, hub, against, what)": [
+   [
+    5.001,
+    "H1",
+    "M",
+    "acted on it: M suspended, the session it came on erased"
+   ],
+   [
+    5.005,
+    "H1",
+    "M",
+    "dropped as a repeat"
+   ],
+   [
+    10.005,
+    "H2",
+    "M",
+    "acted on it: M suspended, the session it came on erased"
+   ],
+   [
+    10.009,
+    "H2",
+    "M",
+    "dropped as a repeat"
+   ]
+  ],
+  "handshakes M started for its own notice (t, hub)": [
+   [
+    5.0,
+    "H1"
+   ],
+   [
+    10.004,
+    "H2"
+   ]
+  ],
+  "M's INITs to H1 (t)": [
+   0.0,
+   5.0
+  ],
+  "H1's sessions with M (index, kind, Established at, erased)": [
+   [
+    "0e0f1011",
+    "normal",
+    0.003,
+    true
+   ],
+   [
+    "25262728",
+    "control-only",
+    5.003,
+    false
+   ]
+  ],
+  "M's sessions with H1 (index, kind, Established at, erased)": [
+   [
+    "0a0b0c0d",
+    "normal",
+    0.004,
+    false
+   ],
+   [
+    "21222324",
+    "control-only",
+    5.004,
+    false
+   ]
+  ],
+  "GET_HELD taken at H1 (t, on)": [
+   [
+    6.001,
+    "25262728"
+   ]
+  ],
+  "M's INITs to H2 (t)": [
+   10.0,
+   10.004
+  ],
+  "H2's sessions with M (index, kind, Established at, erased)": [
+   [
+    "0e0f1011",
+    "normal",
+    10.003,
+    true
+   ],
+   [
+    "25262728",
+    "control-only",
+    10.007,
+    false
+   ]
+  ],
+  "M's sessions with H2 (index, kind, Established at, erased)": [
+   [
+    "0a0b0c0d",
+    "control-only",
+    10.004,
+    true
+   ],
+   [
+    "21222324",
+    "control-only",
+    10.008,
+    false
+   ]
+  ],
+  "GET_HELD taken at H2 (t, on)": [
+   [
+    11.001,
+    "25262728"
+   ]
+  ],
+  "lines": [
+   "  5.000 > M acts on the notice against M",
+   "  5.000 > M passes the notice against M on to H1 on 0a0b0c0d",
+   "  5.000 > M starts a handshake with H1: the first time it sent it the notice against itself",
+   "  5.000 > M holds no session with H2: the notice against M goes at its next session",
+   "  5.001 > H1 acts on the notice against M (on 0e0f1011)",
+   "  5.004 > M gives M on its new session 21222324 with H1",
+   "  5.005 > H1 drops the notice against M: a repeat",
+   "  6.000 > M is given a GET_HELD for H1: it goes on 21222324",
+   " 10.004 > M gives M on its new session 0a0b0c0d with H2",
+   " 10.004 > M starts a handshake with H2: the first time it sent it the notice against itself",
+   " 10.005 > H2 acts on the notice against M (on 0e0f1011)",
+   " 10.008 > M gives M on its new session 21222324 with H2",
+   " 10.009 > H2 drops the notice against M: a repeat",
+   " 11.000 > M is given a GET_HELD for H2: it goes on 21222324"
+  ]
+ },
+ "(b) a notice against X given to M as a file": {
+  "notices M sent (t, hub, against, M's index, why)": [
+   [
+    1.004,
+    "H1",
+    "M",
+    "0a0b0c0d",
+    "given to a new session"
+   ],
+   [
+    1.004,
+    "H2",
+    "M",
+    "0a0b0c0d",
+    "given to a new session"
+   ],
+   [
+    1.008,
+    "H1",
+    "M",
+    "21222324",
+    "given to a new session"
+   ],
+   [
+    1.008,
+    "H2",
+    "M",
+    "21222324",
+    "given to a new session"
+   ],
+   [
+    10.0,
+    "H1",
+    "X",
+    "21222324",
+    "passed on"
+   ],
+   [
+    10.0,
+    "H2",
+    "X",
+    "21222324",
+    "passed on"
+   ],
+   [
+    20.004,
+    "H2",
+    "X",
+    "93939393",
+    "given to a new session"
+   ],
+   [
+    20.004,
+    "H2",
+    "M",
+    "93939393",
+    "given to a new session"
+   ]
+  ],
+  "what the hubs did (t, hub, against, what)": [
+   [
+    1.005,
+    "H1",
+    "M",
+    "dropped as a repeat"
+   ],
+   [
+    1.005,
+    "H2",
+    "M",
+    "dropped as a repeat"
+   ],
+   [
+    1.009,
+    "H1",
+    "M",
+    "dropped as a repeat"
+   ],
+   [
+    1.009,
+    "H2",
+    "M",
+    "dropped as a repeat"
+   ],
+   [
+    10.001,
+    "H1",
+    "X",
+    "acted on it, and passes it on to its sessions but M's"
+   ],
+   [
+    10.001,
+    "H2",
+    "X",
+    "acted on it, and passes it on to its sessions but M's"
+   ],
+   [
+    20.005,
+    "H2",
+    "X",
+    "dropped as a repeat"
+   ],
+   [
+    20.005,
+    "H2",
+    "M",
+    "dropped as a repeat"
+   ]
+  ],
+  "handshakes M started for its own notice (t, hub)": [
+   [
+    1.004,
+    "H1"
+   ],
+   [
+    1.004,
+    "H2"
+   ]
+  ],
+  "M's INITs to H1 (t)": [
+   1.0,
+   1.004
+  ],
+  "H1's sessions with M (index, kind, Established at, erased)": [
+   [
+    "0e0f1011",
+    "control-only",
+    1.003,
+    true
+   ],
+   [
+    "25262728",
+    "control-only",
+    1.007,
+    false
+   ]
+  ],
+  "M's sessions with H1 (index, kind, Established at, erased)": [
+   [
+    "0a0b0c0d",
+    "control-only",
+    1.004,
+    true
+   ],
+   [
+    "21222324",
+    "control-only",
+    1.008,
+    false
+   ]
+  ],
+  "GET_HELD taken at H1 (t, on)": [],
+  "M's INITs to H2 (t)": [
+   1.0,
+   1.004,
+   20.0
+  ],
+  "H2's sessions with M (index, kind, Established at, erased)": [
+   [
+    "0e0f1011",
+    "control-only",
+    1.003,
+    true
+   ],
+   [
+    "25262728",
+    "control-only",
+    1.007,
+    true
+   ],
+   [
+    "a3a3a3a3",
+    "control-only",
+    20.003,
+    false
+   ]
+  ],
+  "M's sessions with H2 (index, kind, Established at, erased)": [
+   [
+    "0a0b0c0d",
+    "control-only",
+    1.004,
+    true
+   ],
+   [
+    "21222324",
+    "control-only",
+    1.008,
+    true
+   ],
+   [
+    "93939393",
+    "control-only",
+    20.004,
+    false
+   ]
+  ],
+  "GET_HELD taken at H2 (t, on)": [],
+  "lines": [
+   "  0.500 > M acts on the notice against M",
+   "  0.500 > M holds no session with H1: the notice against M goes at its next session",
+   "  0.500 > M holds no session with H2: the notice against M goes at its next session",
+   "  1.004 > M gives M on its new session 0a0b0c0d with H1",
+   "  1.004 > M starts a handshake with H1: the first time it sent it the notice against itself",
+   "  1.004 > M gives M on its new session 0a0b0c0d with H2",
+   "  1.004 > M starts a handshake with H2: the first time it sent it the notice against itself",
+   "  1.005 > H1 drops the notice against M: a repeat",
+   "  1.005 > H2 drops the notice against M: a repeat",
+   "  1.008 > M gives M on its new session 21222324 with H1",
+   "  1.008 > M gives M on its new session 21222324 with H2",
+   "  1.009 > H1 drops the notice against M: a repeat",
+   "  1.009 > H2 drops the notice against M: a repeat",
+   " 10.000 > M acts on the notice against X",
+   " 10.000 > M passes the notice against X on to H1 on 21222324",
+   " 10.000 > M passes the notice against X on to H2 on 21222324",
+   " 10.001 > H1 acts on the notice against X (on 25262728)",
+   " 10.001 > H2 acts on the notice against X (on 25262728)",
+   " 20.004 > M gives X, M on its new session 93939393 with H2",
+   " 20.005 > H2 drops the notice against X: a repeat",
+   " 20.005 > H2 drops the notice against M: a repeat"
+  ]
+ },
+ "(b) second run: H2 restarted from an older disk at 15 s": {
+  "notices M sent (t, hub, against, M's index, why)": [
+   [
+    1.004,
+    "H1",
+    "M",
+    "0a0b0c0d",
+    "given to a new session"
+   ],
+   [
+    1.004,
+    "H2",
+    "M",
+    "0a0b0c0d",
+    "given to a new session"
+   ],
+   [
+    1.008,
+    "H1",
+    "M",
+    "21222324",
+    "given to a new session"
+   ],
+   [
+    1.008,
+    "H2",
+    "M",
+    "21222324",
+    "given to a new session"
+   ],
+   [
+    10.0,
+    "H1",
+    "X",
+    "21222324",
+    "passed on"
+   ],
+   [
+    10.0,
+    "H2",
+    "X",
+    "21222324",
+    "passed on"
+   ],
+   [
+    20.004,
+    "H2",
+    "X",
+    "93939393",
+    "given to a new session"
+   ],
+   [
+    20.004,
+    "H2",
+    "M",
+    "93939393",
+    "given to a new session"
+   ]
+  ],
+  "what the hubs did (t, hub, against, what)": [
+   [
+    1.005,
+    "H1",
+    "M",
+    "dropped as a repeat"
+   ],
+   [
+    1.005,
+    "H2",
+    "M",
+    "dropped as a repeat"
+   ],
+   [
+    1.009,
+    "H1",
+    "M",
+    "dropped as a repeat"
+   ],
+   [
+    1.009,
+    "H2",
+    "M",
+    "dropped as a repeat"
+   ],
+   [
+    10.001,
+    "H1",
+    "X",
+    "acted on it, and passes it on to its sessions but M's"
+   ],
+   [
+    10.001,
+    "H2",
+    "X",
+    "acted on it, and passes it on to its sessions but M's"
+   ],
+   [
+    20.005,
+    "H2",
+    "X",
+    "acted on it, and passes it on to its sessions but M's"
+   ],
+   [
+    20.005,
+    "H2",
+    "M",
+    "acted on it: M suspended, the session it came on erased"
+   ]
+  ],
+  "handshakes M started for its own notice (t, hub)": [
+   [
+    1.004,
+    "H1"
+   ],
+   [
+    1.004,
+    "H2"
+   ]
+  ],
+  "M's INITs to H1 (t)": [
+   1.0,
+   1.004
+  ],
+  "H1's sessions with M (index, kind, Established at, erased)": [
+   [
+    "0e0f1011",
+    "control-only",
+    1.003,
+    true
+   ],
+   [
+    "25262728",
+    "control-only",
+    1.007,
+    false
+   ]
+  ],
+  "M's sessions with H1 (index, kind, Established at, erased)": [
+   [
+    "0a0b0c0d",
+    "control-only",
+    1.004,
+    true
+   ],
+   [
+    "21222324",
+    "control-only",
+    1.008,
+    false
+   ]
+  ],
+  "GET_HELD taken at H1 (t, on)": [],
+  "M's INITs to H2 (t)": [
+   1.0,
+   1.004,
+   20.0
+  ],
+  "H2's sessions with M (index, kind, Established at, erased)": [
+   [
+    "0e0f1011",
+    "control-only",
+    1.003,
+    true
+   ],
+   [
+    "25262728",
+    "control-only",
+    1.007,
+    true
+   ],
+   [
+    "a3a3a3a3",
+    "normal",
+    20.003,
+    true
+   ]
+  ],
+  "M's sessions with H2 (index, kind, Established at, erased)": [
+   [
+    "0a0b0c0d",
+    "control-only",
+    1.004,
+    true
+   ],
+   [
+    "21222324",
+    "control-only",
+    1.008,
+    true
+   ],
+   [
+    "93939393",
+    "control-only",
+    20.004,
+    false
+   ]
+  ],
+  "GET_HELD taken at H2 (t, on)": [],
+  "lines": [
+   "  0.500 > M acts on the notice against M",
+   "  0.500 > M holds no session with H1: the notice against M goes at its next session",
+   "  0.500 > M holds no session with H2: the notice against M goes at its next session",
+   "  1.004 > M gives M on its new session 0a0b0c0d with H1",
+   "  1.004 > M starts a handshake with H1: the first time it sent it the notice against itself",
+   "  1.004 > M gives M on its new session 0a0b0c0d with H2",
+   "  1.004 > M starts a handshake with H2: the first time it sent it the notice against itself",
+   "  1.005 > H1 drops the notice against M: a repeat",
+   "  1.005 > H2 drops the notice against M: a repeat",
+   "  1.008 > M gives M on its new session 21222324 with H1",
+   "  1.008 > M gives M on its new session 21222324 with H2",
+   "  1.009 > H1 drops the notice against M: a repeat",
+   "  1.009 > H2 drops the notice against M: a repeat",
+   " 10.000 > M acts on the notice against X",
+   " 10.000 > M passes the notice against X on to H1 on 21222324",
+   " 10.000 > M passes the notice against X on to H2 on 21222324",
+   " 10.001 > H1 acts on the notice against X (on 25262728)",
+   " 10.001 > H2 acts on the notice against X (on 25262728)",
+   " 15.000 > H2 restarts from an older disk: its sessions and both notices gone",
+   " 20.004 > M gives X, M on its new session 93939393 with H2",
+   " 20.005 > H2 acts on the notice against X (on a3a3a3a3)",
+   " 20.005 > H2 acts on the notice against M (on a3a3a3a3)"
+  ]
+ },
+ "(c) H1 held it, M did not": {
+  "notices M sent (t, hub, against, M's index, why)": [
+   [
+    10.0,
+    "H1",
+    "M",
+    "0a0b0c0d",
+    "passed on"
+   ],
+   [
+    10.004,
+    "H1",
+    "M",
+    "21222324",
+    "given to a new session"
+   ]
+  ],
+  "what the hubs did (t, hub, against, what)": [
+   [
+    10.001,
+    "H1",
+    "M",
+    "dropped as a repeat"
+   ],
+   [
+    10.005,
+    "H1",
+    "M",
+    "dropped as a repeat"
+   ]
+  ],
+  "handshakes M started for its own notice (t, hub)": [
+   [
+    10.0,
+    "H1"
+   ]
+  ],
+  "M's INITs to H1 (t)": [
+   1.0,
+   10.0
+  ],
+  "H1's sessions with M (index, kind, Established at, erased)": [
+   [
+    "0e0f1011",
+    "control-only",
+    1.003,
+    true
+   ],
+   [
+    "25262728",
+    "control-only",
+    10.003,
+    false
+   ]
+  ],
+  "M's sessions with H1 (index, kind, Established at, erased)": [
+   [
+    "0a0b0c0d",
+    "normal",
+    1.004,
+    false
+   ],
+   [
+    "21222324",
+    "control-only",
+    10.004,
+    false
+   ]
+  ],
+  "GET_HELD taken at H1 (t, on)": [
+   [
+    11.001,
+    "25262728"
+   ]
+  ],
+  "M's INITs to H2 (t)": [],
+  "H2's sessions with M (index, kind, Established at, erased)": [],
+  "M's sessions with H2 (index, kind, Established at, erased)": [],
+  "GET_HELD taken at H2 (t, on)": [],
+  "lines": [
+   " 10.000 > M acts on the notice against M",
+   " 10.000 > M passes the notice against M on to H1 on 0a0b0c0d",
+   " 10.000 > M starts a handshake with H1: the first time it sent it the notice against itself",
+   " 10.000 > M holds no session with H2: the notice against M goes at its next session",
+   " 10.001 > H1 drops the notice against M: a repeat",
+   " 10.004 > M gives M on its new session 21222324 with H1",
+   " 10.005 > H1 drops the notice against M: a repeat",
+   " 11.000 > M is given a GET_HELD for H1: it goes on 21222324"
+  ]
+ },
+ "(d) H1 sends M the notice at its door; H2 lacks it": {
+  "notices M sent (t, hub, against, M's index, why)": [
+   [
+    6.001,
+    "H2",
+    "M",
+    "0a0b0c0d",
+    "passed on"
+   ],
+   [
+    6.005,
+    "H2",
+    "M",
+    "21222324",
+    "given to a new session"
+   ]
+  ],
+  "what the hubs did (t, hub, against, what)": [
+   [
+    6.002,
+    "H2",
+    "M",
+    "acted on it: M suspended, the session it came on erased"
+   ],
+   [
+    6.006,
+    "H2",
+    "M",
+    "dropped as a repeat"
+   ]
+  ],
+  "handshakes M started for its own notice (t, hub)": [
+   [
+    6.001,
+    "H2"
+   ]
+  ],
+  "M's INITs to H1 (t)": [
+   5.0
+  ],
+  "H1's sessions with M (index, kind, Established at, erased)": [
+   [
+    "0e0f1011",
+    "control-only",
+    5.003,
+    false
+   ]
+  ],
+  "M's sessions with H1 (index, kind, Established at, erased)": [
+   [
+    "0a0b0c0d",
+    "normal",
+    5.004,
+    false
+   ]
+  ],
+  "GET_HELD taken at H1 (t, on)": [],
+  "M's INITs to H2 (t)": [
+   1.0,
+   6.001
+  ],
+  "H2's sessions with M (index, kind, Established at, erased)": [
+   [
+    "0e0f1011",
+    "normal",
+    1.003,
+    true
+   ],
+   [
+    "25262728",
+    "control-only",
+    6.004,
+    false
+   ]
+  ],
+  "M's sessions with H2 (index, kind, Established at, erased)": [
+   [
+    "0a0b0c0d",
+    "normal",
+    1.004,
+    false
+   ],
+   [
+    "21222324",
+    "control-only",
+    6.005,
+    false
+   ]
+  ],
+  "GET_HELD taken at H2 (t, on)": [],
+  "lines": [
+   "  6.001 > M acts on the notice against M (from H1)",
+   "  6.001 > M passes the notice against M on to H2 on 0a0b0c0d",
+   "  6.001 > M starts a handshake with H2: the first time it sent it the notice against itself",
+   "  6.002 > H2 acts on the notice against M (on 0e0f1011)",
+   "  6.005 > M gives M on its new session 21222324 with H2",
+   "  6.006 > H2 drops the notice against M: a repeat"
+  ]
+ }
+}

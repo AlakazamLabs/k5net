@@ -1,0 +1,61 @@
+{
+ "id": "T2-KH-17",
+ "rows": "CN140 (draft 61)",
+ "what": "two holds one after the other, and a veto of the first's key. The answer to an ask sent between the two ends arrives after the first re-root was dropped: its ask went out before the second's hold ended, so it counts for nothing that is held and is ignored. The answer to an ask sent since the second hold ended counts for the second, which is applied",
+ "definitions": [
+  "HUBLIST h1",
+  "PARTY m1 b0 -",
+  "PARTY h1 b0 -",
+  "HELD m1 ht t3 one over",
+  "HELD m1 h2r t2 one running"
+ ],
+ "events": [
+  "ASK h1",
+  "RECV m1 h1 ASK 1",
+  "PUBLISH 0",
+  "HOLDEND h2r",
+  "RECV h1 m1 VETO",
+  "RECV h1 m1 END 1",
+  "ASK h1",
+  "RECV m1 h1 ASK 2",
+  "RECV h1 m1 END 2"
+ ],
+ "trace": [
+  "> SEND m1 h1 ASK 1",
+  "RECV h1 m1 ASK 1",
+  "> SEND h1 m1 HEAD",
+  "> SEND h1 m1 END 1 b0 - - -",
+  "PUBLISH h1 t3",
+  "> SEND h1 m1 VETO t3 b0",
+  "HOLDEND m1 h2r",
+  "RECV m1 h1 VETO t3 b0",
+  "> VETOED m1 t3",
+  "> DROP m1 ht",
+  "RECV m1 h1 END 1 b0 - - -",
+  "> IGNORE m1 h1 1",
+  "> SEND m1 h1 ASK 2",
+  "RECV h1 m1 ASK 2",
+  "> SEND h1 m1 VETO t3 b0",
+  "> SEND h1 m1 HEAD",
+  "> SEND h1 m1 END 2 b0 t3 - -",
+  "RECV m1 h1 END 2 b0 t3 - -",
+  "> WHOLE m1 h1 2",
+  "> APPLY m1 h2r"
+ ],
+ "at the end": {
+  "m1": {
+   "applied": "h2r",
+   "holds (held re-roots)": [],
+   "vetoed in force": [
+    "t3"
+   ],
+   "objected keys": [],
+   "answers counted (hub, nonce)": [
+    [
+     "h1",
+     2
+    ]
+   ]
+  }
+ }
+}

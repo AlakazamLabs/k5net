@@ -1,0 +1,23 @@
+{
+ "id": "AV4",
+ "input": "A to B, UDP 5005",
+ "required (\u00a78)": "R4",
+ "steps": [
+  {
+   "t": 0,
+   "what": "A to B, UDP 5005",
+   "from": "A",
+   "to": "B",
+   "packet": "4500001d100000004011566d0a00005a0a00000a9c41138d0009c3a978",
+   "at A (out)": {
+    "verdict": "pass",
+    "by": "a rule (a new entry, opened by this machine)"
+   },
+   "at B (in)": {
+    "verdict": "pass",
+    "by": "a rule (a new entry, opened by the peer)"
+   }
+  }
+ ],
+ "world": "the \u00a78 world (world.json), unless the vector names other rules"
+}

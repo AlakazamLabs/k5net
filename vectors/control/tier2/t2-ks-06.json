@@ -1,0 +1,38 @@
+{
+ "id": "T2-KS-06",
+ "rows": "CN24, CN91, section 5.2",
+ "what": "the signer's time at a restart with three hubs: one reports an est far ahead, one honest hub's candidate is below the signer's own time: no move; with the third hub's report as well: still no move (the lowest candidate is below its own)",
+ "definitions": [
+  "HUB h1 behind",
+  "HUB h2 behind",
+  "HUB h3 behind",
+  "NHUBS 3",
+  "SIGNER p0 1000 s1",
+  "REPORTDEF h1 s1 900 950",
+  "REPORTDEF h2 s1 990 9000000",
+  "REPORTDEF h3 s1 990 1200"
+ ],
+ "events": [
+  "START clean",
+  "REPORT h1",
+  "REPORT h2",
+  "EVAL",
+  "REPORT h3",
+  "EVAL"
+ ],
+ "trace": [
+  "START clean",
+  "REPORT h1",
+  "REPORT h2",
+  "EVAL",
+  "REPORT h3",
+  "EVAL"
+ ],
+ "at the end": {
+  "head": "p0",
+  "signer time": 1000,
+  "caught up": false,
+  "holds (held re-roots)": [],
+  "hubs ignored": []
+ }
+}

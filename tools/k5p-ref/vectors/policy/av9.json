@@ -1,0 +1,171 @@
+{
+ "id": "AV9",
+ "input": "the entry lifetimes for a scripted TCP connection",
+ "required (\u00a78)": "opening, open, closing",
+ "steps": [
+  {
+   "t": 0,
+   "what": "SYN",
+   "from": "A",
+   "to": "B",
+   "packet": "45000028100000004006566d0a00005a0a00000a9c400016000003e8000000005002faf000500000",
+   "at A (out)": {
+    "verdict": "pass",
+    "by": "a rule (a new entry, opened by this machine)"
+   },
+   "at B (in)": {
+    "verdict": "pass",
+    "by": "a rule (a new entry, opened by the peer)"
+   },
+   "B's entry after": [
+    {
+     "state": "opening",
+     "openers": [
+      "peer"
+     ],
+     "life": 30
+    }
+   ]
+  },
+  {
+   "t": 1,
+   "what": "SYN+ACK",
+   "from": "B",
+   "to": "A",
+   "packet": "45000028100000004006566d0a00000a0a00005a00169c40000003e8000000005012faf000400000",
+   "at B (out)": {
+    "verdict": "pass",
+    "by": "the flow"
+   },
+   "at A (in)": {
+    "verdict": "pass",
+    "by": "the flow"
+   },
+   "B's entry after": [
+    {
+     "state": "open",
+     "openers": [
+      "peer"
+     ],
+     "life": 7440
+    }
+   ]
+  },
+  {
+   "t": 2,
+   "what": "ACK",
+   "from": "A",
+   "to": "B",
+   "packet": "45000028100000004006566d0a00005a0a00000a9c400016000003e8000000005010faf000420000",
+   "at A (out)": {
+    "verdict": "pass",
+    "by": "the flow"
+   },
+   "at B (in)": {
+    "verdict": "pass",
+    "by": "the flow"
+   },
+   "B's entry after": [
+    {
+     "state": "open",
+     "openers": [
+      "peer"
+     ],
+     "life": 7440
+    }
+   ]
+  },
+  {
+   "t": 3,
+   "what": "data",
+   "from": "A",
+   "to": "B",
+   "packet": "45000028100000004006566d0a00005a0a00000a9c400016000003e8000000005018faf0003a0000",
+   "at A (out)": {
+    "verdict": "pass",
+    "by": "the flow"
+   },
+   "at B (in)": {
+    "verdict": "pass",
+    "by": "the flow"
+   },
+   "B's entry after": [
+    {
+     "state": "open",
+     "openers": [
+      "peer"
+     ],
+     "life": 7440
+    }
+   ]
+  },
+  {
+   "t": 10,
+   "what": "FIN from A",
+   "from": "A",
+   "to": "B",
+   "packet": "45000028100000004006566d0a00005a0a00000a9c400016000003e8000000005011faf000410000",
+   "at A (out)": {
+    "verdict": "pass",
+    "by": "the flow"
+   },
+   "at B (in)": {
+    "verdict": "pass",
+    "by": "the flow"
+   },
+   "B's entry after": [
+    {
+     "state": "open",
+     "openers": [
+      "peer"
+     ],
+     "life": 7440
+    }
+   ]
+  },
+  {
+   "t": 11,
+   "what": "FIN from B",
+   "from": "B",
+   "to": "A",
+   "packet": "45000028100000004006566d0a00000a0a00005a00169c40000003e8000000005011faf000410000",
+   "at B (out)": {
+    "verdict": "pass",
+    "by": "the flow"
+   },
+   "at A (in)": {
+    "verdict": "pass",
+    "by": "the flow"
+   },
+   "B's entry after": [
+    {
+     "state": "closing",
+     "openers": [
+      "peer"
+     ],
+     "life": 10
+    }
+   ]
+  },
+  {
+   "t": 22,
+   "what": "B, 11 s after the closing state began",
+   "from": "B",
+   "to": "A",
+   "packet": "45000028100000004006566d0a00000a0a00005a00169c40000003e8000000005010faf000420000",
+   "at B (out)": {
+    "verdict": "drop",
+    "reason": "no rule",
+    "refusal record": "no rule",
+    "answer": "ICMP administratively prohibited to the local sender, from the peer's address"
+   },
+   "B's entry after": []
+  }
+ ],
+ "lifetimes (s)": {
+  "opening": 30,
+  "open": 7440,
+  "closing": 10
+ },
+ "world": "the \u00a78 world (world.json), unless the vector names other rules"
+}

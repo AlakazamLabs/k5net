@@ -1,0 +1,48 @@
+[package]
+name = "k5-node"
+description = "One k5net machine's control plane: given what happened, what to do. No socket, clock, disk, thread, key or randomness of its own."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage = "https://github.com/AlakazamLabs/k5net/tree/main/crates/k5-node"
+documentation = "https://docs.rs/k5-node"
+readme = "README.md"
+keywords = ["k5net", "control", "roster", "node"]
+categories = ["network-programming", "cryptography"]
+include.workspace = true
+# Not released yet. Releases are made only by the release owner.
+publish = false
+
+[lib]
+name = "k5node"
+path = "src/lib.rs"
+
+[dependencies]
+k5-control = { path = "../k5-control", version = "0.0.0" }
+k5-p-crypto = { path = "../k5-p-crypto", version = "0.0.1" }
+k5-roster = { path = "../k5-roster", version = "0.0.0" }
+# The signer's role only (interface §9): what it co-signs and when is `k5-signer`'s.
+k5-signer = { path = "../k5-signer", version = "0.0.0" }
+
+[features]
+default = []
+# TEST ONLY: `Node::next_nonce`, which sets the next nonce the node uses (the reference's
+# records have fixed nonces). Off by default, and a build without debug assertions (a
+# release build) refuses to compile with it: see src/lib.rs.
+test-nonce = []
+
+[dev-dependencies]
+k5-node = { path = ".", features = ["test-nonce"] }
+k5-p-crypto = { path = "../k5-p-crypto", version = "0.0.1", features = ["dev-provider"] }
+# Everything below is for the test harness, which is k5-roster's (tests/judge/): it
+# BUILDS the objects of the vector cases with fixed TEST keys. None of it is in what
+# ships; scripts/check.sh proves p256's `ecdsa` feature is off in every shipped graph.
+ed25519-dalek = { version = "=3.0.0", default-features = false }
+p256 = { version = "=0.14.0", default-features = false, features = ["arithmetic", "ecdsa"] }
+aws-lc-rs = { version = "=1.19.0", default-features = false, features = ["aws-lc-sys"] }
+blake2 = { version = "0.11.0", default-features = false }
+
+[lints]
+workspace = true

@@ -1,0 +1,342 @@
+{
+ "record": "node-not-in-its-roster",
+ "rows": "CN198 (control draft 139, \u00a76.3 rule 6, \u00a72.4)",
+ "what": "(a) Member M with its hub H; and, a second run, M with a member Q, M also holding a hint for Q (its last address). At 1 s M applies the entry that removes it (0x02); H and Q apply it at 1.5 s. At 1.2 s, before it has applied it, Q starts a handshake with M by hand. At 2 s M has an IP packet for its peer. (b) As (a) with H, the cause being CN196 (c)'s: a 0x04 replaces M's device key by one M does not hold, with \u00a73.4's alarm. (c) As (a), but the machine removed is a hub G: G with another hub H, and G with a member Q. (d) After (a)'s run with H: at 3 s M, with a new device key, is given an invite and starts its join handshake with H (K5P \u00a74.9); at 4 s M holds a roster that lists it (\u00a79.2 step 7). Each run goes to 5 s.",
+ "required": "(a) in the step that applies the entry M erases every session, pair key and hint it holds, with H as with Q, and admit is no at M for every peer; it says once that it is removed and admits no one. From then M starts no handshake with H or with Q and answers none. H and Q erase theirs with M in their own step (\u00a72.4), so nothing is left at one end only. (b) the same at M, with \u00a73.4's alarm. (c) G erases every session, pair key and hint, with H as with Q, starts no handshake and answers none: a removed hub is under the rule as a member is. (d) M's handshake with H is the invite's (K5P \u00a74.9): it needs no place in the roster, and H answers it. Once \u00a79.2 step 7's check has passed it holds a roster that lists it, and it admits its hubs and its peers as any member does. CN162 and CN164 are unchanged",
+ "readings": [
+  "each run is the removed machine and one peer, on the reference's two-machine K5P clock; (a) and (c) are two runs each, one per peer; K5P's machines carry no roster bytes, so the removal is applied as the control plane tells K5P (the removed machine: removed_from_roster; its peer: the peer removed, \u00a72)",
+  "the hint is the paths' hint for Q (its last address, paths \u00a79), held beside the pair key and erased with it",
+  "(d): K5P sees a join handshake and the invite; the new device key and peer_id are the control plane's; the record ends with the roster that lists M (its admit for H yes); a member handshake under its new peer_id is \u00a79.2 step 8's, CN162's and CN164's, unchanged"
+ ],
+ "input: values made by hand": {
+  "the pair key the two machines hold at the start: current and Idle, made at 0 s (32 bytes)": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a"
+ },
+ "cases": {
+  "(a) M and its hub H": {
+   "INITs (t, by, what, dropped at the receiver)": [
+    [
+     0.0,
+     "removed",
+     "INIT"
+    ]
+   ],
+   "the removed machine's sessions (index, kind, Established at, erased by the end)": [
+    [
+     "0a0b0c0d",
+     "normal",
+     0.004,
+     true
+    ]
+   ],
+   "its peer's sessions (index, kind, Established at, erased by the end)": [
+    [
+     "0e0f1011",
+     "normal",
+     0.003,
+     true
+    ]
+   ],
+   "the removed machine at the end: pair key, hint": [
+    false,
+    null
+   ],
+   "its peer at the end: pair key": false,
+   "the removed machine's admit for its peer (t, answer)": [
+    [
+     2.5,
+     "no"
+    ]
+   ],
+   "alarms at the removed machine": [],
+   "the removed machine's lines": [
+    "t=1 it is removed from the roster it holds (an entry removes it (0x02)): it admits no one, a hub included (control \u00a76.3 rule 6, draft 139)",
+    "t=1 erased the normal session 0a0b0c0d: this machine is removed (\u00a72.4)",
+    "t=1 erased its pair keys and its hint with the peer (\u00a72.4)",
+    "t=2 no handshake (something to send, no session): this machine is not in the roster it holds (control \u00a76.3 rule 6, draft 139)"
+   ],
+   "its peer's lines": [
+    "t=1.5 erased the normal session 0e0f1011: the peer is removed (\u00a72)",
+    "t=1.5 erased the pair keys (\u00a79: a roster update that removes or suspends a peer)"
+   ]
+  },
+  "(a) M and a member Q": {
+   "INITs (t, by, what, dropped at the receiver)": [
+    [
+     0.0,
+     "removed",
+     "INIT"
+    ],
+    [
+     1.2,
+     "peer",
+     "INIT",
+     "dropped: 4.1/6 (admit says no)"
+    ]
+   ],
+   "the removed machine's sessions (index, kind, Established at, erased by the end)": [
+    [
+     "0a0b0c0d",
+     "normal",
+     0.004,
+     true
+    ]
+   ],
+   "its peer's sessions (index, kind, Established at, erased by the end)": [
+    [
+     "0e0f1011",
+     "normal",
+     0.003,
+     true
+    ]
+   ],
+   "the removed machine at the end: pair key, hint": [
+    false,
+    null
+   ],
+   "its peer at the end: pair key": false,
+   "the removed machine's admit for its peer (t, answer)": [
+    [
+     2.5,
+     "no"
+    ]
+   ],
+   "alarms at the removed machine": [],
+   "the removed machine's lines": [
+    "t=1 it is removed from the roster it holds (an entry removes it (0x02)): it admits no one, a hub included (control \u00a76.3 rule 6, draft 139)",
+    "t=1 erased the normal session 0a0b0c0d: this machine is removed (\u00a72.4)",
+    "t=1 erased its pair keys and its hint with the peer (\u00a72.4)",
+    "t=2 no handshake (something to send, no session): this machine is not in the roster it holds (control \u00a76.3 rule 6, draft 139)"
+   ],
+   "its peer's lines": [
+    "t=1.5 erased the normal session 0e0f1011: the peer is removed (\u00a72)",
+    "t=1.5 erased the handshake 21222324 (admit(peer) is no, \u00a79.1)",
+    "t=1.5 erased the pair keys (\u00a79: a roster update that removes or suspends a peer)"
+   ]
+  },
+  "(b) M and its hub H: a 0x04 names a key M does not hold": {
+   "INITs (t, by, what, dropped at the receiver)": [
+    [
+     0.0,
+     "removed",
+     "INIT"
+    ]
+   ],
+   "the removed machine's sessions (index, kind, Established at, erased by the end)": [
+    [
+     "0a0b0c0d",
+     "normal",
+     0.004,
+     true
+    ]
+   ],
+   "its peer's sessions (index, kind, Established at, erased by the end)": [
+    [
+     "0e0f1011",
+     "normal",
+     0.003,
+     true
+    ]
+   ],
+   "the removed machine at the end: pair key, hint": [
+    false,
+    null
+   ],
+   "its peer at the end: pair key": false,
+   "the removed machine's admit for its peer (t, answer)": [
+    [
+     2.5,
+     "no"
+    ]
+   ],
+   "alarms at the removed machine": [
+    "an entry replaced its key with one it does not hold"
+   ],
+   "the removed machine's lines": [
+    "t=1 it is removed from the roster it holds (a 0x04 replaces its device key by one it does not hold (control \u00a73.4)): it admits no one, a hub included (control \u00a76.3 rule 6, draft 139)",
+    "t=1 erased the normal session 0a0b0c0d: this machine is removed (\u00a72.4)",
+    "t=1 erased its pair keys and its hint with the peer (\u00a72.4)",
+    "t=2 no handshake (something to send, no session): this machine is not in the roster it holds (control \u00a76.3 rule 6, draft 139)"
+   ],
+   "its peer's lines": [
+    "t=1.5 erased the normal session 0e0f1011: the peer is removed (\u00a72)",
+    "t=1.5 erased the pair keys (\u00a79: a roster update that removes or suspends a peer)"
+   ]
+  },
+  "(c) a hub G and another hub H": {
+   "INITs (t, by, what, dropped at the receiver)": [
+    [
+     0.0,
+     "removed",
+     "INIT"
+    ],
+    [
+     1.2,
+     "peer",
+     "INIT",
+     "dropped: 4.1/6 (admit says no)"
+    ]
+   ],
+   "the removed machine's sessions (index, kind, Established at, erased by the end)": [
+    [
+     "0a0b0c0d",
+     "normal",
+     0.004,
+     true
+    ]
+   ],
+   "its peer's sessions (index, kind, Established at, erased by the end)": [
+    [
+     "0e0f1011",
+     "normal",
+     0.003,
+     true
+    ]
+   ],
+   "the removed machine at the end: pair key, hint": [
+    false,
+    null
+   ],
+   "its peer at the end: pair key": false,
+   "the removed machine's admit for its peer (t, answer)": [
+    [
+     2.5,
+     "no"
+    ]
+   ],
+   "alarms at the removed machine": [],
+   "the removed machine's lines": [
+    "t=1 it is removed from the roster it holds (an entry removes it (0x02)): it admits no one, a hub included (control \u00a76.3 rule 6, draft 139)",
+    "t=1 erased the normal session 0a0b0c0d: this machine is removed (\u00a72.4)",
+    "t=1 erased its pair keys and its hint with the peer (\u00a72.4)",
+    "t=2 no handshake (something to send, no session): this machine is not in the roster it holds (control \u00a76.3 rule 6, draft 139)"
+   ],
+   "its peer's lines": [
+    "t=1.5 erased the normal session 0e0f1011: the peer is removed (\u00a72)",
+    "t=1.5 erased the handshake 21222324 (admit(peer) is no, \u00a79.1)",
+    "t=1.5 erased the pair keys (\u00a79: a roster update that removes or suspends a peer)"
+   ]
+  },
+  "(c) a hub G and a member Q": {
+   "INITs (t, by, what, dropped at the receiver)": [
+    [
+     0.0,
+     "removed",
+     "INIT"
+    ],
+    [
+     1.2,
+     "peer",
+     "INIT",
+     "dropped: 4.1/6 (admit says no)"
+    ]
+   ],
+   "the removed machine's sessions (index, kind, Established at, erased by the end)": [
+    [
+     "0a0b0c0d",
+     "normal",
+     0.004,
+     true
+    ]
+   ],
+   "its peer's sessions (index, kind, Established at, erased by the end)": [
+    [
+     "0e0f1011",
+     "normal",
+     0.003,
+     true
+    ]
+   ],
+   "the removed machine at the end: pair key, hint": [
+    false,
+    null
+   ],
+   "its peer at the end: pair key": false,
+   "the removed machine's admit for its peer (t, answer)": [
+    [
+     2.5,
+     "no"
+    ]
+   ],
+   "alarms at the removed machine": [],
+   "the removed machine's lines": [
+    "t=1 it is removed from the roster it holds (an entry removes it (0x02)): it admits no one, a hub included (control \u00a76.3 rule 6, draft 139)",
+    "t=1 erased the normal session 0a0b0c0d: this machine is removed (\u00a72.4)",
+    "t=1 erased its pair keys and its hint with the peer (\u00a72.4)",
+    "t=2 no handshake (something to send, no session): this machine is not in the roster it holds (control \u00a76.3 rule 6, draft 139)"
+   ],
+   "its peer's lines": [
+    "t=1.5 erased the normal session 0e0f1011: the peer is removed (\u00a72)",
+    "t=1.5 erased the handshake 21222324 (admit(peer) is no, \u00a79.1)",
+    "t=1.5 erased the pair keys (\u00a79: a roster update that removes or suspends a peer)"
+   ]
+  },
+  "(d) after (a): M joins again": {
+   "INITs (t, by, what, dropped at the receiver)": [
+    [
+     0.0,
+     "removed",
+     "INIT"
+    ],
+    [
+     3.0,
+     "removed",
+     "INIT"
+    ]
+   ],
+   "the removed machine's sessions (index, kind, Established at, erased by the end)": [
+    [
+     "0a0b0c0d",
+     "normal",
+     0.004,
+     true
+    ],
+    [
+     "21222324",
+     "join",
+     3.004,
+     false
+    ]
+   ],
+   "its peer's sessions (index, kind, Established at, erased by the end)": [
+    [
+     "0e0f1011",
+     "normal",
+     0.003,
+     true
+    ],
+    [
+     "25262728",
+     "join",
+     3.003,
+     false
+    ]
+   ],
+   "the removed machine at the end: pair key, hint": [
+    false,
+    null
+   ],
+   "its peer at the end: pair key": false,
+   "the removed machine's admit for its peer (t, answer)": [
+    [
+     2.5,
+     "no"
+    ],
+    [
+     4.5,
+     "yes"
+    ]
+   ],
+   "alarms at the removed machine": [],
+   "the removed machine's lines": [
+    "t=1 it is removed from the roster it holds (an entry removes it (0x02)): it admits no one, a hub included (control \u00a76.3 rule 6, draft 139)",
+    "t=1 erased the normal session 0a0b0c0d: this machine is removed (\u00a72.4)",
+    "t=1 erased its pair keys and its hint with the peer (\u00a72.4)",
+    "t=2 no handshake (something to send, no session): this machine is not in the roster it holds (control \u00a76.3 rule 6, draft 139)"
+   ],
+   "its peer's lines": [
+    "t=1.5 erased the normal session 0e0f1011: the peer is removed (\u00a72)",
+    "t=1.5 erased the pair keys (\u00a79: a roster update that removes or suspends a peer)"
+   ]
+  }
+ }
+}

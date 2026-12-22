@@ -1,0 +1,34 @@
+{
+ "id": "T2-KA-05",
+ "rows": "CN20, CV13",
+ "what": "a fork below the machine's last re-root: an alarm, no freeze, nothing changes; a fork above it: the machine freezes",
+ "note": "the machine's last re-root is e1 (BASE m1 e1): `old` forks at e0, below it",
+ "definitions": [
+  "DEF e0 - 0 birth:alpha=ka,bravo=kb,charlie=kc ok",
+  "DEF e1 e0 1 bind:alpha=ka2 ok",
+  "DEF e2 e1 2 remove:charlie ok",
+  "DEF old e0 1 remove:bravo ok",
+  "DEF f3 e2 3 add:xray=kx ok",
+  "DEF e3 e2 3 add:delta=kd ok",
+  "BASE m1 e1",
+  "START m1 e2"
+ ],
+ "events": [
+  "DELIVER m1 old",
+  "DELIVER m1 e3",
+  "DELIVER m1 f3"
+ ],
+ "trace": [
+  "DELIVER m1 old",
+  "> KEEP m1 old",
+  "> ALARM m1 old-proof e0",
+  "> STATE m1 e2 7a352bec 0 alpha,bravo",
+  "DELIVER m1 e3",
+  "> ACCEPT m1 e3",
+  "> STATE m1 e3 30b7a960 0 alpha,bravo,delta",
+  "DELIVER m1 f3",
+  "> KEEP m1 f3",
+  "> FREEZE m1 e2",
+  "> STATE m1 e3 30b7a960 1 alpha,bravo,delta"
+ ]
+}

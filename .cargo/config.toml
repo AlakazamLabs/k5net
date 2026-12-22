@@ -1,0 +1,9 @@
+# libcrux's build scripts (libcrux-ml-kem, libcrux-sha3, libcrux-intrinsics) turn their
+# SIMD code on for every x86-64 and aarch64 build, whatever Cargo features are chosen.
+# k5-p-crypto calls only the portable ML-KEM functions, so that code is never called;
+# these two variables keep it out of what this workspace builds at all.
+# This file does not travel with a published crate: a build made elsewhere must set
+# them itself.
+[env]
+LIBCRUX_DISABLE_SIMD128 = "1"
+LIBCRUX_DISABLE_SIMD256 = "1"

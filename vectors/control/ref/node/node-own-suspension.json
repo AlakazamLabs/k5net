@@ -1,0 +1,301 @@
+{
+ "record": "node-own-suspension",
+ "rows": "CN171 (control drafts 103, 114 and 115, \u00a76.4, \u00a77; K5P draft 75 N79, \u00a75; paths draft 22)",
+ "what": "M holds a normal session and a pair key with a hub H, and a normal session, a pair key and a hint with a member P that is not a hub (V1, V8 and V2 at 0 s with each; every packet takes 1 ms); P is Fresh at M. At 5 s a notice against M is given to M as a file (\u00a75.1), and to no other machine. At 10 s M has an IP packet for P, and P starts a handshake with M. At 30 s M applies a reinstate that lists the notice. At 31 s M has an IP packet for P again.  With H (draft 114; \u00a77, \"Behind the door a machine carries notices\"; CN172 (a)): at 5 s M passes the notice against itself on to H on the session it holds (K5P \u00a75's), and starts a handshake with H at once, the first time it sends H that notice. The notice is a SUSPENSION frame (0x15) whose body is a stand-in naming M (the K5P machine reads none of it, as in CN172). H lacks it, acts on it (K5P \u00a72: every session with M erased, the pair key kept) and answers the handshake with the door. Draft 115: the session of 0 s is still M's current session, so 15 s after the notice went on it DEAD_AFTER has M handshake with H again (K5P \u00a75); that door session takes the place of the one of 5 s.  The K5P side is the reference's clocked machines (k5pref.clock), one per peer as the reference has them: M toward H and M toward P are two machines, each told of the notice at 5 s and of its end at 30 s. The hint is paths' Hint (k5pref.pathsrest), written at 0 s. The lease state per peer is \u00a76.4's table, driven here by the heartbeats M accepts (est is M's clock in seconds, top the issued time of the newest heartbeat accepted, the direct-path lease 60 s, \u00a76.3 rule 4: it holds while est - top <= 60). Two runs: (i) M accepted a heartbeat issued at 0 s at 1 s, so at 30 s the lease still holds; (ii) the heartbeat M accepted at 1 s was issued at -35 s, so the lease still holds at 25 s and is out at 26 s, while P is gone, and none is accepted after (a heartbeat does not pass M's door, K5P \u00a72).",
+ "input: frames given by hand": [
+  {
+   "at (s)": 5.0,
+   "by": "M",
+   "ctype": "0x15 SUSPENSION",
+   "on": "the session K5P \u00a75 picks (M's with H)",
+   "body (hex)": "4e4f544943452d414741494e53542d4d",
+   "body as text": "NOTICE-AGAINST-M",
+   "case": "(i)",
+   "note": "a stand-in for the notice against M, passed on to H"
+  },
+  {
+   "at (s)": 5.0,
+   "by": "M",
+   "ctype": "0x15 SUSPENSION",
+   "on": "the session K5P \u00a75 picks (M's with H)",
+   "body (hex)": "4e4f544943452d414741494e53542d4d",
+   "body as text": "NOTICE-AGAINST-M",
+   "case": "(ii)",
+   "note": "a stand-in for the notice against M, passed on to H"
+  }
+ ],
+ "required": "at 5 s P is gone at M: sessions, pair key and hint for P erased, admit(P) no. M's pair key with H is kept; M passes the notice on to H on the session it holds and starts a handshake with H at once; H, which lacked the notice, acts on it, erases its end of that session and answers the handshake with the door, and from then what M holds with H is that session, until 20 s: M's session of 0 s is still its current session and has no other end, and the notice went on it at 5 s, so at 20 s DEAD_AFTER has M start a handshake with H again (K5P \u00a75); H answers with the door, and from then what M holds with H is the door session of 20 s, which took the place of the one of 5 s. At 10 s M starts no handshake with P and answers none of P's INITs (a cookie request gets its cookie reply, K5P \u00a74.7). At 30 s P is back at M with no session, no pair key and no hint, in the state the heartbeats M has accepted give ((i) Fresh, (ii) Expired: the lease still held at 25 s and was out at 26 s); M erases its sessions with H and starts a handshake with H. At 31 s M's handshake with P is a first contact (restricted)",
+ "readings": [
+  "K5P \u00a75's DEAD_AFTER (CQ-114-1, ruled by K5net: this reading stands): it applies to the current session only (K5P L422), and a normal session that came under the door's limits is a normal session (L412), so the session of 0 s stays M's current normal session, and the SUSPENSION M sends on it at 5 s is the first non-empty packet since one last authenticated there. H erased its end at 5.001 s, so nothing authenticates on it again, DEAD_AFTER fires at 20 s and M starts a handshake, which H answers with the door: M's INITs to H are at 5, 20 and 30 s. The door session of 20 s takes the control-only slot at both ends, so the one of 5 s is erased at 20.004 s; at 29 s M holds the session of 0 s (no other end) and the door session of 20 s, which carries its frames (Established last, K5P \u00a75). The row's 'from then what M holds with H is that session' holds from 5 s to 20 s"
+ ],
+ "(i) the lease holds at 30 s": {
+  "P at M at 2 s": "Fresh",
+  "at 5 s, with P": {
+   "M's sessions with P live": 0,
+   "M's pair key with P": false,
+   "M's hint for P": null,
+   "admit(P) at M": "no"
+  },
+  "at 5 s, with H: the notice passed on (t, M's index)": [
+   5.0,
+   "21222324"
+  ],
+  "what H did": [
+   [
+    5.001,
+    "25262728",
+    "H acts on the notice against M: the session it came on erased"
+   ]
+  ],
+  "at 19 s, with H: the session M's frames go on (index, kind at M, Established at)": [
+   "93939393",
+   "control-only",
+   5.004
+  ],
+  "at 29 s, with H": {
+   "M's sessions with H (index, kind at M, Established at, live at M, H's end: kind, live)": [
+    [
+     "0a0b0c0d",
+     "restricted",
+     0.004,
+     false,
+     "restricted",
+     false
+    ],
+    [
+     "21222324",
+     "normal",
+     0.01,
+     true,
+     "normal",
+     false
+    ],
+    [
+     "93939393",
+     "control-only",
+     5.004,
+     false,
+     "control-only",
+     false
+    ],
+    [
+     "94949494",
+     "control-only",
+     20.004,
+     true,
+     "control-only",
+     true
+    ]
+   ],
+   "the session M's frames go on (K5P \u00a75)": "94949494",
+   "M's pair key with H": true
+  },
+  "at 10 s: what M sent P (t, what)": [
+   [
+    11.001,
+    "cookie reply"
+   ]
+  ],
+  "at 10 s to 30 s: P's INITs (t sent) and how M took each": [
+   [
+    10.0,
+    "2/suspended (a suspension is in force at this machine and the peer is not a hub)"
+   ],
+   [
+    11.0,
+    "2/suspended (a suspension is in force at this machine and the peer is not a hub)"
+   ],
+   [
+    11.002,
+    "fragment kept"
+   ],
+   [
+    11.002,
+    "2/suspended (a suspension is in force at this machine and the peer is not a hub (the INIT its fragments complete))"
+   ],
+   [
+    13.0,
+    "fragment kept"
+   ],
+   [
+    13.0,
+    "fragment kept"
+   ],
+   [
+    13.0,
+    "fragment kept"
+   ],
+   [
+    13.0,
+    "2/suspended (a suspension is in force at this machine and the peer is not a hub (the INIT its fragments complete))"
+   ]
+  ],
+  "at 30 s, with P": {
+   "P's state at M": "Fresh",
+   "admit(P) at M": "yes",
+   "M's sessions with P live": 0,
+   "M's pair key with P": false,
+   "M's hint for P": null
+  },
+  "at 30 s, with H: M's sessions made before 30 s still live": [],
+  "M's INITs to H (t)": [
+   5.0,
+   20.0,
+   30.0
+  ],
+  "from 31 s: M's first session with P after the notice (made at, kind at M)": [
+   [
+    31.004,
+    "restricted"
+   ]
+  ],
+  "M's INITs to P from 30 s (t)": [
+   31.0
+  ],
+  "P's INITs from 10 s to 30 s": 8,
+  "lease lines": [
+   "1.000 > HEARTBEAT accepted, issued 0: P is Fresh",
+   "5.000 > a notice against M is in force at M: P is gone (admit no)",
+   "30.000 > the notice ends at M: P is back, Fresh"
+  ],
+  "hint lines": [
+   "      0 > HINT WRITTEN 198.51.100.20:51820 (Probing -> Validated)",
+   "   5000 > HINT ERASED (this machine is suspended and the peer is not a hub: erased with the pair key (paths draft 22))"
+  ]
+ },
+ "(ii) the lease out from 26 s": {
+  "P at M at 2 s": "Fresh",
+  "at 5 s, with P": {
+   "M's sessions with P live": 0,
+   "M's pair key with P": false,
+   "M's hint for P": null,
+   "admit(P) at M": "no"
+  },
+  "at 5 s, with H: the notice passed on (t, M's index)": [
+   5.0,
+   "21222324"
+  ],
+  "what H did": [
+   [
+    5.001,
+    "25262728",
+    "H acts on the notice against M: the session it came on erased"
+   ]
+  ],
+  "at 19 s, with H: the session M's frames go on (index, kind at M, Established at)": [
+   "93939393",
+   "control-only",
+   5.004
+  ],
+  "at 29 s, with H": {
+   "M's sessions with H (index, kind at M, Established at, live at M, H's end: kind, live)": [
+    [
+     "0a0b0c0d",
+     "restricted",
+     0.004,
+     false,
+     "restricted",
+     false
+    ],
+    [
+     "21222324",
+     "normal",
+     0.01,
+     true,
+     "normal",
+     false
+    ],
+    [
+     "93939393",
+     "control-only",
+     5.004,
+     false,
+     "control-only",
+     false
+    ],
+    [
+     "94949494",
+     "control-only",
+     20.004,
+     true,
+     "control-only",
+     true
+    ]
+   ],
+   "the session M's frames go on (K5P \u00a75)": "94949494",
+   "M's pair key with H": true
+  },
+  "at 10 s: what M sent P (t, what)": [
+   [
+    11.001,
+    "cookie reply"
+   ]
+  ],
+  "at 10 s to 30 s: P's INITs (t sent) and how M took each": [
+   [
+    10.0,
+    "2/suspended (a suspension is in force at this machine and the peer is not a hub)"
+   ],
+   [
+    11.0,
+    "2/suspended (a suspension is in force at this machine and the peer is not a hub)"
+   ],
+   [
+    11.002,
+    "fragment kept"
+   ],
+   [
+    11.002,
+    "2/suspended (a suspension is in force at this machine and the peer is not a hub (the INIT its fragments complete))"
+   ],
+   [
+    13.0,
+    "fragment kept"
+   ],
+   [
+    13.0,
+    "fragment kept"
+   ],
+   [
+    13.0,
+    "fragment kept"
+   ],
+   [
+    13.0,
+    "2/suspended (a suspension is in force at this machine and the peer is not a hub (the INIT its fragments complete))"
+   ]
+  ],
+  "at 30 s, with P": {
+   "P's state at M": "Expired",
+   "admit(P) at M": "control-only",
+   "M's sessions with P live": 0,
+   "M's pair key with P": false,
+   "M's hint for P": null
+  },
+  "at 30 s, with H: M's sessions made before 30 s still live": [],
+  "M's INITs to H (t)": [
+   5.0,
+   20.0,
+   30.0
+  ],
+  "from 31 s: M's first session with P after the notice (made at, kind at M)": [
+   [
+    31.004,
+    "restricted"
+   ]
+  ],
+  "M's INITs to P from 30 s (t)": [
+   31.0
+  ],
+  "P's INITs from 10 s to 30 s": 8,
+  "lease lines": [
+   "1.000 > HEARTBEAT accepted, issued -35: P is Fresh",
+   "5.000 > a notice against M is in force at M: P is gone (admit no)",
+   "30.000 > the notice ends at M: P is back, Expired"
+  ],
+  "hint lines": [
+   "      0 > HINT WRITTEN 198.51.100.20:51820 (Probing -> Validated)",
+   "   5000 > HINT ERASED (this machine is suspended and the peer is not a hub: erased with the pair key (paths draft 22))"
+  ]
+ }
+}

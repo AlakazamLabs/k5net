@@ -1,0 +1,446 @@
+HUBLIST h1
+PARTY m1 b0 -
+PARTY h1 b0 -
+HELD m1 ht t3 one over
+HUBHAS h1 veto t3
+> SEND m1 h1 ASK 1
+OWNHEAD h1 m1
+> SEND h1 m1 HEAD
+RECV m1 h1 HEAD
+RECV h1 m1 ASK 1
+> SEND h1 m1 VETO t3 b0
+> SEND h1 m1 HEAD
+> SEND h1 m1 END 1 b0 t3 - -
+RECV m1 h1 VETO t3 b0
+> VETOED m1 t3
+> DROP m1 ht
+RECV m1 h1 HEAD
+RECV m1 h1 END 1 b0 t3 - -
+> IGNORE m1 h1 1
+RESET
+HUBLIST h1
+PARTY m1 b0 -
+PARTY h1 b0 -
+HELD m1 ht t3 one over
+> SEND m1 h1 ASK 1
+OWNHEAD h1 m1
+> SEND h1 m1 HEAD
+RECV m1 h1 HEAD
+RECV h1 m1 ASK 1
+> SEND h1 m1 HEAD
+> SEND h1 m1 END 1 b0 - - -
+RECV m1 h1 HEAD
+RECV m1 h1 END 1 b0 - - -
+> WHOLE m1 h1 1
+> APPLY m1 ht
+RESET
+HUBLIST h1
+PARTY m1 b0 -
+PARTY h1 b0 -
+HELD m1 ht t3 one over
+HUBHAS h1 veto t3
+> SEND m1 h1 ASK 1
+RECV h1 m1 ASK 1
+> SEND h1 m1 VETO t3 b0
+> SEND h1 m1 HEAD
+> SEND h1 m1 END 1 b0 t3 - -
+LOSE h1 m1 VETO t3 b0
+RECV m1 h1 HEAD
+RECV m1 h1 END 1 b0 t3 - -
+> SEND m1 h1 ASK 2
+RECV h1 m1 ASK 2
+> SEND h1 m1 VETO t3 b0
+> SEND h1 m1 HEAD
+> SEND h1 m1 END 2 b0 t3 - -
+RECV m1 h1 VETO t3 b0
+> VETOED m1 t3
+> DROP m1 ht
+RECV m1 h1 END 2 b0 t3 - -
+> IGNORE m1 h1 2
+RESET
+HUBLIST h1
+PARTY m1 b0 -
+PARTY h1 b0 -
+HELD m1 ht t3 one over
+HUBHAS h1 veto t3
+> SEND m1 h1 ASK 1
+RECV h1 m1 ASK 1
+> SEND h1 m1 VETO t3 b0
+> SEND h1 m1 HEAD
+> SEND h1 m1 END 1 b0 t3 - -
+RECV m1 h1 END 1 b0 t3 - -
+> SEND m1 h1 ASK 2
+RECV m1 h1 HEAD
+RECV m1 h1 VETO t3 b0
+> VETOED m1 t3
+> DROP m1 ht
+RESET
+HUBLIST h1
+PARTY m1 b0 -
+PARTY h1 ht -
+HELD m1 ht t3 one over
+HUBHAS h1 veto t3
+> SEND m1 h1 ASK 1
+RECV h1 m1 ASK 1
+> SEND h1 m1 VETO t3 ht
+> SEND h1 m1 HEAD
+> SEND h1 m1 END 1 ht t3 - -
+RECV m1 h1 END 1 ht t3 - -
+> WHOLE m1 h1 1
+> APPLY m1 ht
+RESET
+HUBLIST h1
+PARTY m1 b0 t3
+PARTY h1 b0 t3
+HELD m1 h2r t2 one over
+> SEND m1 h1 ASK 1
+RECV h1 m1 ASK 1
+> SEND h1 m1 HEAD
+> SEND h1 m1 END 1 b0 t3 - -
+RECV m1 h1 END 1 b0 t3 - -
+> WHOLE m1 h1 1
+> APPLY m1 h2r
+RESET
+HUBLIST h1
+PARTY m1 b0 -
+PARTY h1 b0 -
+HELD m1 ht t3 one over
+> GIVEN m1 bad
+HUBHAS h1 held bad
+HUBHAS h1 held far
+> SEND m1 h1 ASK 1
+RECV h1 m1 ASK 1
+> SEND h1 m1 RR bad
+> SEND h1 m1 RR far
+> SEND h1 m1 HEAD
+> SEND h1 m1 END 1 b0 - - bad,far
+LOSE h1 m1 RR bad
+LOSE h1 m1 RR far
+RECV m1 h1 END 1 b0 - - bad,far
+> SEND m1 h1 GET far
+> SEND m1 h1 ASK 2
+RECV h1 m1 GET far
+> SEND h1 m1 RR far
+RECV m1 h1 RR far
+> GIVEN m1 far
+> WHOLE m1 h1 1
+> APPLY m1 ht
+RESET
+HUBLIST h1
+PARTY m1 b0 -
+PARTY h1 b0 -
+HOSTILE h1 withholds
+HELD m1 ht t3 one over
+> SEND m1 h1 ASK 1
+FORGE h1 m1
+> SEND h1 m1 END 99 b0 - - -
+RECV m1 h1 END 99 b0 - - -
+> IGNORE m1 h1 99
+RESET
+HUBLIST h1
+PARTY m1 b0 -
+PARTY h1 b0 -
+HELD m1 ht t3 one over
+HELD m1 h2r t2 one running
+> SEND m1 h1 ASK 1
+HOLDEND m1 h2r
+RECV h1 m1 ASK 1
+> SEND h1 m1 HEAD
+> SEND h1 m1 END 1 b0 - - -
+RECV m1 h1 END 1 b0 - - -
+> WHOLE m1 h1 1
+> APPLY m1 ht
+> DROP m1 h2r
+RESET
+HUBLIST h1
+PARTY m1 b0 -
+PARTY h1 b0 -
+HELD m1 ht t3 one over
+HUBHAS h1 obj x1 t4,t5
+HUBHAS h1 obj x2 t5,t6
+> SEND m1 h1 ASK 1
+RECV h1 m1 ASK 1
+> SEND h1 m1 OBJ x1 t4,t5 b0
+> SEND h1 m1 OBJ x2 t5,t6 b0
+> SEND h1 m1 HEAD
+> SEND h1 m1 END 1 b0 - t4,t5,t6 -
+RECV m1 h1 END 1 b0 - t4,t5,t6 -
+> WHOLE m1 h1 1
+> APPLY m1 ht
+RESET
+HUBLIST h1
+PARTY m1 b0 -
+PARTY h1 b0 -
+HELD m1 sn t1,t2 new over
+HUBHAS h1 obj sn t1,t2
+> SEND m1 h1 ASK 1
+RECV h1 m1 ASK 1
+> SEND h1 m1 OBJ sn t1,t2 b0
+> SEND h1 m1 HEAD
+> SEND h1 m1 END 1 b0 - t1,t2 -
+RECV m1 h1 END 1 b0 - t1,t2 -
+> SEND m1 h1 ASK 2
+RECV m1 h1 OBJ sn t1,t2 b0
+> OBJECTED m1 t1
+> OBJECTED m1 t2
+> DROP m1 sn
+RESET
+HUBLIST m1,h2,h3
+PARTY m1 b0 -
+PARTY h2 b0 -
+PARTY h3 b0 -
+HELD m1 ht t3 one over
+HUBHAS h2 veto t3
+CHECK m1
+> SEND m1 h3 ASK 1
+RECV h3 m1 ASK 1
+> SEND h3 m1 HEAD
+> SEND h3 m1 END 1 b0 - - -
+RECV m1 h3 END 1 b0 - - -
+> WHOLE m1 h3 1
+> APPLY m1 ht
+RESET
+HUBLIST m1,h2,h3
+PARTY m1 b0 -
+PARTY h2 b0 -
+PARTY h3 b0 -
+HELD m1 ht t3 one over
+HUBHAS h2 veto t3
+CHECK m1
+> SEND m1 h2 ASK 1
+RECV h2 m1 ASK 1
+> SEND h2 m1 VETO t3 b0
+> SEND h2 m1 HEAD
+> SEND h2 m1 END 1 b0 t3 - -
+RECV m1 h2 VETO t3 b0
+> VETOED m1 t3
+> DROP m1 ht
+RECV m1 h2 END 1 b0 t3 - -
+> IGNORE m1 h2 1
+RESET
+HUBLIST m1
+PARTY m1 b0 -
+HELD m1 ht t3 one over
+CHECK m1
+> APPLY m1 ht
+RESET
+HUBLIST h1
+PARTY m1 b0 -
+PARTY h1 b0 -
+HELD m1 ht t3 one over
+HUBHAS h1 held far
+> SEND m1 h1 ASK 1
+RECV h1 m1 ASK 1
+> SEND h1 m1 RR far
+> SEND h1 m1 HEAD
+> SEND h1 m1 END 1 b0 - - far
+LOSE h1 m1 RR far
+RECV m1 h1 HEAD
+RECV m1 h1 END 1 b0 - - far
+> SEND m1 h1 GET far
+> SEND m1 h1 ASK 2
+PUBLISH h1 t9
+> SEND h1 m1 VETO t9 b0
+LOSE h1 m1 VETO t9 b0
+RECV h1 m1 ASK 2
+> SEND h1 m1 VETO t9 b0
+> SEND h1 m1 RR far
+> SEND h1 m1 HEAD
+> SEND h1 m1 END 2 b0 t9 - far
+LOSE h1 m1 VETO t9 b0
+LOSE h1 m1 RR far
+RECV m1 h1 END 2 b0 t9 - far
+> SEND m1 h1 ASK 3
+RECV h1 m1 GET far
+> SEND h1 m1 RR far
+RECV m1 h1 RR far
+> GIVEN m1 far
+> WHOLE m1 h1 1
+> APPLY m1 ht
+RESET
+HUBLIST h1
+PARTY m1 b0 -
+PARTY h1 b0 -
+HELD m1 ht t3 one over
+HUBHAS h1 held far
+> SEND m1 h1 ASK 1
+RECV h1 m1 ASK 1
+> SEND h1 m1 RR far
+> SEND h1 m1 HEAD
+> SEND h1 m1 END 1 b0 - - far
+LOSE h1 m1 RR far
+> SEND m1 h1 ASK 2
+PUBLISH h1 t9
+> SEND h1 m1 VETO t9 b0
+LOSE h1 m1 VETO t9 b0
+RECV h1 m1 ASK 2
+> SEND h1 m1 VETO t9 b0
+> SEND h1 m1 RR far
+> SEND h1 m1 HEAD
+> SEND h1 m1 END 2 b0 t9 - far
+LOSE h1 m1 VETO t9 b0
+LOSE h1 m1 RR far
+RECV m1 h1 END 2 b0 t9 - far
+> SEND m1 h1 GET far
+> SEND m1 h1 ASK 3
+RECV m1 h1 END 1 b0 - - far
+RECV h1 m1 GET far
+> SEND h1 m1 RR far
+RECV m1 h1 RR far
+> GIVEN m1 far
+> WHOLE m1 h1 1
+> APPLY m1 ht
+RESET
+HUBLIST h1
+PARTY m1 b0 -
+PARTY h1 b0 -
+HELD m1 ht t3 one over
+HELD m1 h2r t2 one running
+> SEND m1 h1 ASK 1
+RECV h1 m1 ASK 1
+> SEND h1 m1 HEAD
+> SEND h1 m1 END 1 b0 - - -
+PUBLISH h1 t3
+> SEND h1 m1 VETO t3 b0
+HOLDEND m1 h2r
+RECV m1 h1 VETO t3 b0
+> VETOED m1 t3
+> DROP m1 ht
+RECV m1 h1 END 1 b0 - - -
+> IGNORE m1 h1 1
+> SEND m1 h1 ASK 2
+RECV h1 m1 ASK 2
+> SEND h1 m1 VETO t3 b0
+> SEND h1 m1 HEAD
+> SEND h1 m1 END 2 b0 t3 - -
+RECV m1 h1 END 2 b0 t3 - -
+> WHOLE m1 h1 2
+> APPLY m1 h2r
+RESET
+HUBLIST h1
+PARTY m1 b0 -
+PARTY h1 b0 -
+HELD m1 ht t3 one running
+> SEND m1 h1 ASK 1
+RECV h1 m1 ASK 1
+> SEND h1 m1 HEAD
+> SEND h1 m1 END 1 b0 - - -
+PUBLISH h1 t3
+> SEND h1 m1 VETO t3 b0
+LOSE h1 m1 VETO t3 b0
+HOLDEND m1 ht
+RECV m1 h1 END 1 b0 - - -
+> IGNORE m1 h1 1
+> SEND m1 h1 ASK 2
+RECV h1 m1 ASK 2
+> SEND h1 m1 VETO t3 b0
+> SEND h1 m1 HEAD
+> SEND h1 m1 END 2 b0 t3 - -
+RECV m1 h1 VETO t3 b0
+> VETOED m1 t3
+> DROP m1 ht
+RECV m1 h1 END 2 b0 t3 - -
+> IGNORE m1 h1 2
+RESET
+HUBLIST m1,h2,h3
+PARTY m1 b0 -
+PARTY h2 b0 -
+PARTY h3 b0 -
+HELD m1 ht t3 one over
+HUBHAS h2 veto t3
+CHECK m1
+RESET
+HUBLIST h1
+PARTY m1 b0 -
+PARTY h1 b0 -
+HELD m1 sn t1,t2 new over
+HUBHAS h1 obj sn t1,t2
+FEED h1 sn2 t1,t2
+FEED h1 sn3 t1,t2
+> SEND m1 h1 ASK 1
+RECV h1 m1 ASK 1
+> SEND h1 m1 OBJ sn t1,t2 b0
+> SEND h1 m1 HEAD
+> SEND h1 m1 END 1 b0 - t1,t2 -
+LOSE h1 m1 OBJ sn t1,t2 b0
+RECV m1 h1 HEAD
+RECV m1 h1 END 1 b0 - t1,t2 -
+> SEND m1 h1 ASK 2
+RECV h1 m1 ASK 2
+> SEND h1 m1 OBJ sn t1,t2 b0
+> SEND h1 m1 HEAD
+> SEND h1 m1 END 2 b0 - t1,t2 -
+RECV m1 h1 OBJ sn t1,t2 b0
+> OBJECTED m1 t1
+> OBJECTED m1 t2
+> DROP m1 sn
+RECV m1 h1 END 2 b0 - t1,t2 -
+> IGNORE m1 h1 2
+RESET
+HUBLIST h1
+PARTY m1 b0 -
+PARTY h1 b0 -
+HELD m1 ht t3 one over
+HUBHAS h1 obj x1 t3,t4
+> SEND m1 h1 ASK 1
+RECV h1 m1 ASK 1
+> SEND h1 m1 OBJ x1 t3,t4 b0
+> SEND h1 m1 HEAD
+> SEND h1 m1 END 1 b0 - t3,t4 -
+RECV m1 h1 END 1 b0 - t3,t4 -
+> WHOLE m1 h1 1
+> APPLY m1 ht
+RESET
+HUBLIST h1,h2
+PARTY m1 b0 -
+PARTY h1 b0 -
+PARTY h2 b0 -
+HELD m1 ht t3 one over
+> SEND m1 h1 ASK 1
+RECV h1 m1 ASK 1
+> SEND h1 m1 HEAD
+> SEND h1 m1 END 1 b0 - - -
+RECV m1 h1 END 1 b0 - - -
+> WHOLE m1 h1 1
+> SEND m1 h2 ASK 1
+RECV h2 m1 ASK 1
+> SEND h2 m1 HEAD
+> SEND h2 m1 END 1 b0 - - -
+RECV m1 h2 END 1 b0 - - -
+> WHOLE m1 h2 1
+> APPLY m1 ht
+RESET
+HUBLIST m1,h2,h3,h4
+PARTY m1 b0 -
+PARTY h2 b0 -
+PARTY h3 b0 -
+PARTY h4 b0 -
+HELD m1 ht t3 one over
+CHECK m1
+> SEND m1 h2 ASK 1
+RECV h2 m1 ASK 1
+> SEND h2 m1 HEAD
+> SEND h2 m1 END 1 b0 - - -
+RECV m1 h2 END 1 b0 - - -
+> WHOLE m1 h2 1
+> SEND m1 h3 ASK 1
+RECV h3 m1 ASK 1
+> SEND h3 m1 HEAD
+> SEND h3 m1 END 1 b0 - - -
+RECV m1 h3 END 1 b0 - - -
+> WHOLE m1 h3 1
+> APPLY m1 ht
+RESET
+HUBLIST m1,h2
+PARTY m1 b0 -
+PARTY h2 b0 -
+HELD m1 ht t3 one over
+CHECK m1
+> SEND m1 h2 ASK 1
+RECV h2 m1 ASK 1
+> SEND h2 m1 HEAD
+> SEND h2 m1 END 1 b0 - - -
+RECV m1 h2 END 1 b0 - - -
+> WHOLE m1 h2 1
+> APPLY m1 ht
+RESET

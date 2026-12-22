@@ -1,0 +1,34 @@
+{
+ "record": "m3-sizes",
+ "spec rows": [
+  "PV7 (the inner size for 1232, 1408, 1472, 8944, and each datagram on a relayed path)",
+  "PA8.5, PA8.6, PA8.7, PN14",
+  "PA8.1 (\u00a78: a relayed path starts at the size Relay \u00a75 gives; its datagram is 10 bytes more)"
+ ],
+ "what": "inner sizes; packets too big for their path; the floor; the hub's figure for relayed paths",
+ "required": "inner = s - 32; datagram +10 relayed; too big: dropped with ICMP at most 10 a second, or fragmented without DF; inner up to 1280 always sent; a relayed path starts at Relay \u00a75's figure",
+ "inner": {
+  "1232": 1200,
+  "1408": 1376,
+  "1472": 1440,
+  "8944": 8912
+ },
+ "relayed datagram": {
+  "1232": 1242,
+  "1408": 1418,
+  "1472": 1482,
+  "8944": 8954
+ },
+ "too big": {
+  "PN14: an inner IPv6 packet of 1400 on a path of 1408": "dropped; ICMP packet too big with 1376",
+  "the 11th in one second": "dropped (no answer: 10 this second already)",
+  "IPv4 with DF, 1400 on 1408": "dropped; ICMP fragmentation needed with 1376",
+  "IPv4 without DF, 1400 on 1408": "fragmented to 1376",
+  "the floor: 1280 inner on a path confirmed at 1232": "sent"
+ },
+ "relayed path's starting size (Relay \u00a75)": {
+  "both legs 1472": 1440,
+  "legs 1472 and 1408": 1232,
+  "legs 1240 and 1472": 1232
+ }
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- From K2's src-tauri/entitlements.plist at v0.46.19 (MIT, app/NOTICE-K2.md), cut
+	     to what k5net's app needs under the hardened runtime: WKWebView's JIT. Not K2's
+	     library-validation, microphone or camera entitlements: this app loads no other
+	     team's libraries and uses no device. Unsigned builds ignore the file; it is for
+	     the signed release (k5net's own keys, later). -->
+	<key>com.apple.security.cs.allow-jit</key>
+	<true/>
+</dict>
+</plist>

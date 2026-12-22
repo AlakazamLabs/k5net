@@ -1,0 +1,1207 @@
+ROOT e1 0 - tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 -
+NOTICE nbig bravo 2305843009213693952 tokA
+MACHINE charlie e1
+GIVE charlie nbig s1
+> KEEP charlie nbig
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> OUT charlie -
+TICK charlie
+> DROPKEPT charlie nbig
+> OUT charlie -

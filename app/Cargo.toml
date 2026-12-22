@@ -1,0 +1,19 @@
+# The k5net app: its own Cargo workspace, kept out of the daemon's (the release review's
+# condition: no tauri, wry, tao, webkit or webview crate in any daemon or protocol graph;
+# scripts/check.sh checks it). Its own Cargo.lock; nothing here is published.
+[workspace]
+resolver = "2"
+members = ["src-tauri"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+publish = false
+
+[profile.release]
+codegen-units = 1
+lto = true
+panic = "abort"
+strip = "debuginfo"

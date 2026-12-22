@@ -1,0 +1,44 @@
+{
+ "id": "T2-KS-03",
+ "rows": "CN44",
+ "what": "a signer started from an old disk: it signs nothing until a hub has shown it the head; it applies what the hub delivers; a submission for the position already used is refused; the next one is co-signed",
+ "note": "before the hub answers there is no heartbeat in 120 seconds and the submission is refused; the refusal of `other` after the catch-up is code 1",
+ "definitions": [
+  "HUB h1 true",
+  "NHUBS 1",
+  "SIGNER p0 1000 s1",
+  "BODY real p0 ord -",
+  "TRUE real",
+  "BODY other p0 ord -",
+  "BODY next real ord -"
+ ],
+ "events": [
+  "START lost",
+  "SUBMIT other net",
+  "TICKS 120",
+  "HEADFROM h1",
+  "SUBMIT other net",
+  "SUBMIT next net"
+ ],
+ "trace": [
+  "START lost",
+  "SUBMIT other net",
+  "> REFUSE other",
+  "# 120 TICK lines (one a second); in them 0 > HEARTBEAT line(s), and these others:",
+  "# (none)",
+  "HEADFROM h1",
+  "> APPLY real",
+  "> CAUGHTUP",
+  "SUBMIT other net",
+  "> REFUSE other",
+  "SUBMIT next net",
+  "> COSIGN next"
+ ],
+ "at the end": {
+  "head": "next",
+  "signer time": 1120,
+  "caught up": true,
+  "holds (held re-roots)": [],
+  "hubs ignored": []
+ }
+}

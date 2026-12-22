@@ -1,0 +1,56 @@
+{
+ "id": "T2-KS-01",
+ "rows": "CN43 (its first two parts), C17, section 2.3",
+ "what": "three one-token removals by one token key in a day are co-signed; a fourth by that key is refused; one by another key is co-signed; after 86,400 seconds of signer time the first key's next is co-signed",
+ "note": "the refusal of x4 is SUBMIT_RESULT code 7",
+ "definitions": [
+  "HUB h1 behind",
+  "NHUBS 1",
+  "SIGNER p0 1000 s1",
+  "BODY x1 p0 remove1 tokC",
+  "BODY x2 x1 remove1 tokC",
+  "BODY x3 x2 remove1 tokC",
+  "BODY x4 x3 remove1 tokC",
+  "BODY y1 x3 remove1 tokA",
+  "BODY x5 y1 remove1 tokC"
+ ],
+ "events": [
+  "START clean",
+  "HEADFROM h1",
+  "SUBMIT x1 net",
+  "SUBMIT x2 net",
+  "SUBMIT x3 net",
+  "SUBMIT x4 net",
+  "SUBMIT y1 net",
+  "TICKS 86400",
+  "HEADFROM h1",
+  "SUBMIT x5 net"
+ ],
+ "trace": [
+  "START clean",
+  "HEADFROM h1",
+  "> CAUGHTUP",
+  "SUBMIT x1 net",
+  "> COSIGN x1",
+  "SUBMIT x2 net",
+  "> COSIGN x2",
+  "SUBMIT x3 net",
+  "> COSIGN x3",
+  "SUBMIT x4 net",
+  "> REFUSE x4",
+  "SUBMIT y1 net",
+  "> COSIGN y1",
+  "# 86400 TICK lines (one a second); in them 1440 > HEARTBEAT line(s), and these others:",
+  "# (none)",
+  "HEADFROM h1",
+  "SUBMIT x5 net",
+  "> COSIGN x5"
+ ],
+ "at the end": {
+  "head": "x5",
+  "signer time": 87400,
+  "caught up": true,
+  "holds (held re-roots)": [],
+  "hubs ignored": []
+ }
+}

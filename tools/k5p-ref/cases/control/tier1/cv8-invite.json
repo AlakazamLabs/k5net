@@ -1,0 +1,52 @@
+{
+ "id": "CV8 (the invite and check_key only; the frames are tier 3)",
+ "spec": "section 12 CV8; 9.1",
+ "what": "an invite and the three values derived from the code",
+ "build": [
+  {
+   "object": "derive",
+   "from": "inputs.join.code",
+   "wanted": [
+    "invite_id (K5P 4.9)",
+    "join_psk (K5P 4.9)",
+    "check_key = HKDF-Expand(HKDF-Extract(salt = network_id, ikm = code), 'k5p check key' || invite_id, 32)"
+   ]
+  },
+  {
+   "object": "invite",
+   "name": "inv1",
+   "network_id": "@CV1.network_id",
+   "invite_id": "as derived",
+   "psk_commit": "HASH('k5p join commit' || join_psk)",
+   "name_field": "delta",
+   "role": 4,
+   "v4": "198.18.0.5",
+   "v6": "2001:2:0:5::1",
+   "life": 600,
+   "epoch": 8,
+   "nonce": {
+    "repeat": "81",
+    "len": 16
+   },
+   "issuer": "alpha",
+   "approval": "tokA, over HASH('k5r invite' || bytes 0..169)",
+   "signer": "signer_active, label 'k5r invite', over bytes 0..234"
+  }
+ ],
+ "bytes_wanted": [
+  "invite_id",
+  "join_psk",
+  "check_key",
+  "psk_commit",
+  "bytes 0..169",
+  "the approval record",
+  "all 3,607 bytes"
+ ],
+ "expect": {
+  "the hub at e8 given INVITE (the invite and join_psk) by alpha": "holds it"
+ },
+ "open": [],
+ "settled_in_draft_28": [
+  "the invite's approval record is section 1's: key_index and sig, 65 bytes"
+ ]
+}

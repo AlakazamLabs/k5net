@@ -1,0 +1,152 @@
+{
+ "record": "pn52-promotion",
+ "spec rows": [
+  "PN52 (paths drafts 19, 21 and 23, \u00a71: a control-only session becomes normal; PA4)"
+ ],
+ "what": "B (interfaces 192.0.2.1) holds a session with A and no normal one. Both of B's leases for A are out (K5P \u00a72), so B holds no relayed path to A. B started that session's handshake and sent its INIT to a direct address (its hint, \u00a79); its limited table has one path, the direct path P to 198.51.100.20:51820 on lane 0, the address the RESP came from (\u00a71, cause 3: between two members no list comes on a limited session, \u00a77.1), Validated, round-trip time 20 ms; B's pair table for A is empty (in (b) it holds P's address in Probing). In (d) the session is a hub's with a suspended member and P is a candidate the member listed to the hub (\u00a77.1). The session's change is given at t = 10,000 ms. Randomness is fixed (the tags, the tokens).",
+ "required": "(a) at that instant the pair table holds P, Validated, 20 ms, with no tag (draft 21), and nothing else: no relayed path is part of the move (draft 23); P's next request carries zeros, the response to it gives P its tag, and a request with that tag follows at once; no probe because of the move; an IP packet for A then goes on P; the limited table is gone; the hint is not written until P's next answered request; B sends A its list. (b) an older normal session's pair table holds P's address in Probing: it takes Validated and 20 ms; nothing else of the pair table changes; that path has no tag until its next accepted response, and in a second run in which it had one of its own it keeps it. (c) a restricted session's table, (d) a door's: nothing moves; the table goes with its session",
+ "readings": [
+  "the instant of P's next request after the move (15,000 ms, in (a) and (b)) is this driver's: the spec fixes none (\u00a71 L45, paths draft 25: a path that moved keeps its schedule of requests as it is, 'its keepalive, \u00a76, at the latest'), and the record asserts the order only: that request carries zeros, the response to it gives P its tag, and the request with that tag follows at once"
+ ],
+ "(a) as stated": {
+  "P's tag in the limited table": null,
+  "at the instant": {
+   "paths": [
+    [
+     "p1",
+     "pair",
+     "direct",
+     "198.51.100.20:51820",
+     "Validated",
+     20,
+     null
+    ]
+   ],
+   "probes sent by the move": [],
+   "an IP packet for A at that instant goes on": "p1",
+   "hint writes so far": [],
+   "lists sent": [
+    [
+     10000,
+     "A",
+     "a normal session with the peer became Established (\u00a77.1): the promotion"
+    ]
+   ]
+  },
+  "requests on P after the move (t, tag carried)": [
+   [
+    15000,
+    "00000000"
+   ],
+   [
+    15020,
+    "52020000"
+   ]
+  ],
+  "P's tag after its next accepted response": "52020000",
+  "hint writes after P's next answered request": [
+   [
+    15020,
+    "A",
+    "198.51.100.20:51820"
+   ]
+  ],
+  "log": [
+   "   1000 > B PATH p1 A control-only direct 198.51.100.20:51820 lane 0 Probing (the address the RESP came from: B started the handshake, its INIT to its hint (\u00a71 cause 3))",
+   "   1000 > B VALIDATED p1 (a token round trip)",
+   "  10000 > B MOVE p1 into the pair table Validated (paths draft 19, \u00a71)",
+   "  10000 > B SEND CAND A (\u00a77.1: the promotion counts as a normal session becoming Established)",
+   "  15000 > B REQUEST on p1 to 198.51.100.20:51820 (80 bytes)",
+   "  15020 > B TAG p1 52020000 (its next accepted response after the move; a request with it at once)",
+   "  15020 > B REQUEST on p1 to 198.51.100.20:51820 (80 bytes)",
+   "  15020 > B HINT A 198.51.100.20:51820 (the next token round trip on a path a promotion moved in (paths draft 19, \u00a71))"
+  ]
+ },
+ "(b) the pair table holds P's address, not Validated": {
+  "pair table before": [
+   [
+    "p2",
+    "Probing",
+    null
+   ]
+  ],
+  "paths after": [
+   [
+    "p2",
+    "pair",
+    "direct",
+    "198.51.100.20:51820",
+    "Validated",
+    20,
+    null
+   ]
+  ],
+  "the pair path's tag before, after": [
+   null,
+   null
+  ],
+  "log": [
+   "   1000 > B PATH p1 A control-only direct 198.51.100.20:51820 lane 0 Probing (the address the RESP came from: B started the handshake, its INIT to its hint (\u00a71 cause 3))",
+   "   1000 > B VALIDATED p1 (a token round trip)",
+   "    500 > B PATH p2 A pair direct 198.51.100.20:51820 lane 0 Probing (a candidate on an older normal session)",
+   "  10000 > B TAKE p2 Validated from p1 (paths draft 19, \u00a71)",
+   "  10000 > B SEND CAND A (\u00a77.1: the promotion counts as a normal session becoming Established)",
+   "  15000 > B REQUEST on p2 to 198.51.100.20:51820 (80 bytes)",
+   "  15010 > B TAG p2 52020000 (its next accepted response after the move; a request with it at once)",
+   "  15010 > B REQUEST on p2 to 198.51.100.20:51820 (80 bytes)"
+  ],
+  "its tag after its next accepted response": "52020000"
+ },
+ "(b) a second run: that path had a tag of its own": {
+  "pair table before": [
+   [
+    "p2",
+    "Probing",
+    null
+   ]
+  ],
+  "paths after": [
+   [
+    "p2",
+    "pair",
+    "direct",
+    "198.51.100.20:51820",
+    "Validated",
+    20,
+    "52010000"
+   ]
+  ],
+  "the pair path's tag before, after": [
+   "52010000",
+   "52010000"
+  ],
+  "log": [
+   "   1000 > B PATH p1 A control-only direct 198.51.100.20:51820 lane 0 Probing (the address the RESP came from: B started the handshake, its INIT to its hint (\u00a71 cause 3))",
+   "   1000 > B VALIDATED p1 (a token round trip)",
+   "    500 > B PATH p2 A pair direct 198.51.100.20:51820 lane 0 Probing (a candidate on an older normal session)",
+   "    600 > B VALIDATED p2 (a token round trip)",
+   "  10000 > B TAKE p2 Validated from p1 (paths draft 19, \u00a71)",
+   "  10000 > B SEND CAND A (\u00a77.1: the promotion counts as a normal session becoming Established)"
+  ]
+ },
+ "(c) a restricted session (a normal one becomes Established)": {
+  "the session": "restricted",
+  "paths after": [],
+  "lists sent": [],
+  "log": [
+   "   1000 > B PATH p1 A restricted direct 198.51.100.20:51820 lane 0 Probing (the address the RESP came from: B started the handshake, its INIT to its hint (\u00a71 cause 3))",
+   "   1000 > B VALIDATED p1 (a token round trip)",
+   "  10000 > B ERASE p1 (the restricted session's table is never taken: it goes with its session)"
+  ]
+ },
+ "(d) a hub's session with a suspended member (the suspension ends)": {
+  "the session": "the door",
+  "paths after": [],
+  "lists sent": [],
+  "log": [
+   "   1000 > B PATH p1 A door direct 198.51.100.20:51820 lane 0 Probing (a candidate the member listed to the hub (\u00a77.1))",
+   "   1000 > B VALIDATED p1 (a token round trip)",
+   "  10000 > B ERASE p1 (the door session's table is never taken: it goes with its session)"
+  ]
+ }
+}

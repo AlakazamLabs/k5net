@@ -1,0 +1,51 @@
+{
+ "id": "T2-KD-17",
+ "rows": "CN12, CN13",
+ "what": "passes: two approvals of which one is by a key not in the admin list (refused at step 3); from a session not with the holder (refused); a good one (honoured); the same again (refused); the holder is removed (the pass ends)",
+ "note": "p1 decodes: it has the two approval records section 10 fixes, and fails step 3 (tokD is not a token of the admin list)",
+ "definitions": [
+  "ROOT e1 0 - tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 -",
+  "RULE bravo charlie",
+  "PASS p1 0 bravo tokA,tokD charlie 3600",
+  "PASS p2 0 bravo tokA,tokB charlie 3600",
+  "REMOVE rb e1 bravo tokC",
+  "MACHINE charlie e1"
+ ],
+ "events": [
+  "GIVE p1 bravo",
+  "GIVE p2 alpha",
+  "GIVE p2 bravo",
+  "GIVE p2 bravo",
+  "GIVE rb s1"
+ ],
+ "trace": [
+  "GIVE charlie p1 bravo",
+  "> REFUSE charlie p1",
+  "> OUT charlie -",
+  "GIVE charlie p2 alpha",
+  "> REFUSE charlie p2",
+  "> OUT charlie -",
+  "GIVE charlie p2 bravo",
+  "> PASSED charlie p2",
+  "> OUT charlie -",
+  "GIVE charlie p2 bravo",
+  "> REFUSE charlie p2",
+  "> OUT charlie -",
+  "GIVE charlie rb s1",
+  "> ACCEPT charlie rb",
+  "> PASSEND charlie p2",
+  "> OUT charlie bravo"
+ ],
+ "at the end": {
+  "last re-root": "e1",
+  "entries since": [
+   "rb"
+  ],
+  "in force": [],
+  "kept": [],
+  "admits nothing from": [
+   "bravo"
+  ],
+  "passes honoured": []
+ }
+}

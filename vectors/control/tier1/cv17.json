@@ -1,0 +1,81 @@
+{
+ "id": "CV17 (a veto, its objects only; the sequences are tier 2: t2-kb-03 and its neighbours)",
+ "spec": "4.3 'The veto'; section 12 gets the row CV17 in the next control draft",
+ "what": "two vetoes for the base entry 0: one signed by an Ed25519 token, one by the P-256 token",
+ "build": [
+  {
+   "object": "veto",
+   "name": "v1",
+   "type": "0x17",
+   "version": 2,
+   "network_id": "@CV1.network_id",
+   "base": "@CV1.e0.entry_id (no re-root: entry 0's)",
+   "vetoed": "tokC's key record",
+   "by": "tokA's key record",
+   "sig": "tokA (Ed25519) over HASH('k5r object' || bytes 0..134)",
+   "length": 198
+  },
+  {
+   "object": "veto",
+   "name": "v2",
+   "type": "0x17",
+   "version": 2,
+   "network_id": "@CV1.network_id",
+   "base": "@CV1.e0.entry_id",
+   "vetoed": "tokA's key record",
+   "by": "tokC's key record",
+   "sig": "tokC (ECDSA P-256, RFC 6979, the digest as the message hash, s in the lower half, 64 bytes r || s) over HASH('k5r object' || bytes 0..134)",
+   "length": 198
+  },
+  {
+   "object": "entry",
+   "name": "h1",
+   "helper": "not an object of the case: it is what the expect lines act on",
+   "change_type": "0x0D",
+   "what": "a one-token re-root on entry 0, approved by the VETOED key alone (for v1: tokC; for v2: tokA)",
+   "prev": "@CV1.e0.entry_id",
+   "epoch": "2^40 + 1031",
+   "change": {
+    "flags": 0,
+    "time": 1001,
+    "base_epoch": 0,
+    "state": "the state of entry 0, unchanged"
+   },
+   "approvals": [
+    "the vetoed key"
+   ],
+   "cosign": "signer_active",
+   "why": "one token alone: held for hold_one (86,400 s) at a machine whose base is entry 0"
+  },
+  {
+   "object": "entry",
+   "name": "h2",
+   "helper": "not an object of the case",
+   "change_type": "0x0D",
+   "what": "a second one-token re-root on entry 0 by the same key",
+   "prev": "@CV1.e0.entry_id",
+   "epoch": "2^40 + 1032",
+   "change": {
+    "flags": 0,
+    "time": 1002,
+    "base_epoch": 0,
+    "state": "the state of entry 0, unchanged"
+   },
+   "approvals": [
+    "the vetoed key"
+   ],
+   "cosign": "signer_active"
+  }
+ ],
+ "bytes_wanted": [
+  "for each veto: bytes 0..134, the digest, the signature, the whole 198 bytes"
+ ],
+ "expect": {
+  "a machine whose base is entry 0, holding h1 (approved by tokC), given v1": "saves v1; drops h1 for good; h2 (approved by tokC), given afterwards, is refused",
+  "a machine whose base is entry 0, holding h1 (approved by tokA), given v2": "saves v2; drops h1 for good; h2 (approved by tokA), given afterwards, is refused",
+  "v2 with s replaced by n - s": "its signature is refused (section 1: s in the upper half); nothing is saved",
+  "v1 with `vetoed` equal to `by` (tokA's record in both, signed again by tokA over its own bytes)": "malformed: a key does not veto itself; refused before the signature; nothing is saved"
+ },
+ "note": "a veto of a recovery key's record is in tier 2 already (t2-kb-11) and is left out here. The helper re-roots h1 and h2 are as the reference first built them (k5p-ref e236230), fixed here so that nothing in a vector is one implementation's own choice",
+ "open": []
+}

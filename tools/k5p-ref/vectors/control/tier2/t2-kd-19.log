@@ -1,0 +1,14 @@
+ROOT e1 0 - tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 1 -
+REKEY k1 e1 bravo bravo2 tokC
+REKEY ka e1 alpha alpha2 tokC
+REKEY k2 e1 bravo bravo2 tokA,tokB
+MACHINE charlie e1
+GIVE charlie k1 s1
+> REFUSE charlie k1
+> OUT charlie alpha2,bravo2
+GIVE charlie ka s1
+> REFUSE charlie ka
+> OUT charlie alpha2,bravo2
+GIVE charlie k2 s1
+> ACCEPT charlie k2
+> OUT charlie alpha2,bravo

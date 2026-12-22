@@ -1,0 +1,43 @@
+# cargo-deny configuration for the k5net workspace.
+# Run: cargo deny --all-features check licenses
+#
+# The allowlist is the company list. Anything outside it fails the check and
+# is reported, never silently excepted. A crate-scoped exception below must
+# carry a comment saying why it is there and who approved it.
+
+[graph]
+targets = [
+    "x86_64-unknown-linux-gnu",
+    "aarch64-unknown-linux-gnu",
+    "aarch64-apple-darwin",
+]
+all-features = true
+
+[licenses]
+version = 2
+confidence-threshold = 0.95
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "Unicode-3.0",
+    "BSL-1.0",
+    "0BSD",
+]
+
+# Workspace crates are publish = false and carry no licence of their own.
+[licenses.private]
+ignore = true
+
+[advisories]
+# RUSTSEC-2026-0173: proc-macro-error2 is unmaintained (informational, no vulnerability).
+# It is in Cargo.lock only through hax-lib-macros, a dependency libcrux declares under
+# cfg(hax), the configuration its authors use to run their proofs. No build of this
+# workspace sets that configuration, so the crate is never compiled here; cargo-deny
+# cannot evaluate a custom cfg and so sees it. Remove this when libcrux drops it.
+ignore = [
+    { id = "RUSTSEC-2026-0173", reason = "reached only through libcrux's cfg(hax) proof dependencies, never built here" },
+]

@@ -1,0 +1,87 @@
+{
+ "source": "https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Algorithm-Validation-Program/documents/mac/gcmtestvectors.zip (gcmEncryptExtIV256.rsp, gcmDecrypt256.rsp)",
+ "encrypt": [
+  {
+   "Keylen": 256,
+   "IVlen": 96,
+   "PTlen": 0,
+   "AADlen": 0,
+   "Taglen": 128,
+   "Key": "b52c505a37d78eda5dd34f20c22540ea1b58963cf8e5bf8ffa85f9f2492505b4",
+   "IV": "516c33929df5a3284ff463d7",
+   "PT": "",
+   "AAD": "",
+   "CT": "",
+   "Tag": "bdc1ac884d332457a1d2664f168c76f0"
+  },
+  {
+   "Keylen": 256,
+   "IVlen": 96,
+   "PTlen": 128,
+   "AADlen": 128,
+   "Taglen": 128,
+   "Key": "92e11dcdaa866f5ce790fd24501f92509aacf4cb8b1339d50c9c1240935dd08b",
+   "IV": "ac93a1a6145299bde902f21a",
+   "PT": "2d71bcfa914e4ac045b2aa60955fad24",
+   "AAD": "1e0889016f67601c8ebea4943bc23ad6",
+   "CT": "8995ae2e6df3dbf96fac7b7137bae67f",
+   "Tag": "eca5aa77d51d4a0a14d9c51e1da474ab"
+  },
+  {
+   "Keylen": 256,
+   "IVlen": 96,
+   "PTlen": 408,
+   "AADlen": 160,
+   "Taglen": 128,
+   "Key": "24501ad384e473963d476edcfe08205237acfd49b5b8f33857f8114e863fec7f",
+   "IV": "9ff18563b978ec281b3f2794",
+   "PT": "27f348f9cdc0c5bd5e66b1ccb63ad920ff2219d14e8d631b3872265cf117ee86757accb158bd9abb3868fdc0d0b074b5f01b2c",
+   "AAD": "adb5ec720ccf9898500028bf34afccbcaca126ef",
+   "CT": "eb7cb754c824e8d96f7c6d9b76c7d26fb874ffbf1d65c6f64a698d839b0b06145dae82057ad55994cf59ad7f67c0fa5e85fab8",
+   "Tag": "bc95c532fecc594c36d1550286a7a3f0"
+  },
+  {
+   "Keylen": 256,
+   "IVlen": 96,
+   "PTlen": 256,
+   "AADlen": 720,
+   "Taglen": 128,
+   "Key": "26bf255bee60ef0f653769e7034db95b8c791752754e575c761059e9ee8dcf78",
+   "IV": "cecd97ab07ce57c1612744f5",
+   "PT": "96983917a036650763aca2b4e927d95ffc74339519ed40c4336dba91edfbf9ad",
+   "AAD": "afebbe9f260f8c118e52b84d8880a34622675faef334cdb41be9385b7d059b79c0f8a432d25f8b71e781b177fce4d4c57ac5734543e85d7513f96382ff4b2d4b95b2f1fdbaf9e78bbd1db13a7dd26e8a4ac83a3e8ab42d1d545f",
+   "CT": "e34b1540a769f7913331d66796e00bdc3ee0f258cf244eb7663375cc5ad6c658",
+   "Tag": "3841f02beb7a7fca7e578922d0a2f80c"
+  }
+ ],
+ "decrypt_fail": [
+  {
+   "Keylen": 256,
+   "IVlen": 96,
+   "PTlen": 408,
+   "AADlen": 0,
+   "Taglen": 128,
+   "Key": "28ae911ee685872d906de12d7696351df8ef2234a74a95efa4ea15b327338fe0",
+   "IV": "2fe6a815d4865181fade5fac",
+   "CT": "1168442ef64656ef6577fb42c1919c84aae856388e4db9945bb8c9b8412bbe6458bc400444d5d2bf2630f83468f66f9e46e790",
+   "AAD": "",
+   "Tag": "b75f616fd1a3d6563b62b899e5a7e522",
+   "FAIL": true
+  }
+ ],
+ "decrypt_ok": [
+  {
+   "Keylen": 256,
+   "IVlen": 96,
+   "PTlen": 408,
+   "AADlen": 720,
+   "Taglen": 128,
+   "Key": "5f72046245d3f4a0877e50a86554bfd57d1c5e073d1ed3b5451f6d0fc2a8507a",
+   "IV": "ea6f5b391e44b751b26bce6f",
+   "CT": "0e6e0b2114c40769c15958d965a14dcf50b680e0185a4409d77d894ca15b1e698dd83b3536b18c05d8cd0873d1edce8150ecb5",
+   "AAD": "9b3a68c941d42744673fb60fea49075eae77322e7e70e34502c115b6495ebfc796d6290807653c6b53cd84281bd0311656d0013f44619d2748177e99e8f8347c989a7b59f9d8dcf00f31db0684a4a83e037e8777bae55f799b0d",
+   "Tag": "fdaaff86ceb937502cd9012d03585800",
+   "PT": "b0a881b751cc1eb0c912a4cf9bd971983707dbd2411725664503455c55db25cdb19bc669c2654a3a8011de6bf7eff3f9f07834"
+  }
+ ]
+}

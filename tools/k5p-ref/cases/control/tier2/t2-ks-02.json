@@ -1,0 +1,47 @@
+{
+ "id": "T2-KS-02",
+ "rows": "CN60",
+ "what": "a signer that starts with no record of its removal counts: a one-token removal in its first 86,400 seconds is refused for every key; an ordinary entry is co-signed; after that time the removal is co-signed",
+ "definitions": [
+  "HUB h1 behind",
+  "NHUBS 1",
+  "SIGNER p0 1000 s1",
+  "BODY x1 p0 remove1 tokC",
+  "BODY x1a p0 remove1 tokA",
+  "BODY y1 p0 ord -",
+  "BODY x2 y1 remove1 tokC"
+ ],
+ "events": [
+  "START lost",
+  "HEADFROM h1",
+  "SUBMIT x1 net",
+  "SUBMIT x1a net",
+  "SUBMIT y1 net",
+  "TICKS 86400",
+  "HEADFROM h1",
+  "SUBMIT x2 net"
+ ],
+ "trace": [
+  "START lost",
+  "HEADFROM h1",
+  "> CAUGHTUP",
+  "SUBMIT x1 net",
+  "> REFUSE x1",
+  "SUBMIT x1a net",
+  "> REFUSE x1a",
+  "SUBMIT y1 net",
+  "> COSIGN y1",
+  "# 86400 TICK lines (one a second); in them 1440 > HEARTBEAT line(s), and these others:",
+  "# (none)",
+  "HEADFROM h1",
+  "SUBMIT x2 net",
+  "> COSIGN x2"
+ ],
+ "at the end": {
+  "head": "x2",
+  "signer time": 87400,
+  "caught up": true,
+  "holds (held re-roots)": [],
+  "hubs ignored": []
+ }
+}

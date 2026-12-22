@@ -1,0 +1,13 @@
+# k5net names, Linux: when the daemon writes its names block to
+# /run/k5net/hosts.block, the root oneshot k5net-hosts.service judges it and puts it in
+# /etc/hosts. The daemon's own unit can't write /etc (ProtectSystem=strict); the oneshot
+# can, and does nothing else.
+[Unit]
+Description=k5net names: the daemon's block to /etc/hosts when it changes
+
+[Path]
+PathChanged=/run/k5net/hosts.block
+Unit=k5net-hosts.service
+
+[Install]
+WantedBy=multi-user.target

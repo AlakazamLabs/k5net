@@ -1,0 +1,102 @@
+{
+ "record": "pa7-6-cand-sending",
+ "spec rows": [
+  "PA7.6 (\u00a77.1: a CAND once Established, again whenever the list changes, at most once every 5 s; resent 1, 3 and 7 s after sending, then every 60 s while the session has traffic, until a CAND_ACK with that gen)"
+ ],
+ "what": "seconds: Established at 0 (gen 1), no CAND_ACK for it; the list changes at 130 (gen 2, acked at 140), at 150 (gen 3) and at 152 (gen 4, acked at 156); traffic ends at 200; the list changes at 210 (gen 5, never acked)",
+ "required": "gen 1 at 0, resent at 1, 3, 7, 67 and 127; gen 2 at 130, resent 131, 133, 137, then no more (acked); gen 3 at 150, resent 151, 153; gen 4 waits to 155 (5 s after 150), acked at 156; gen 5 at 210, resent 211, 213, 217, and no 60-s resend without traffic",
+ "sends (s, gen)": [
+  [
+   0,
+   1
+  ],
+  [
+   1,
+   1
+  ],
+  [
+   3,
+   1
+  ],
+  [
+   7,
+   1
+  ],
+  [
+   67,
+   1
+  ],
+  [
+   127,
+   1
+  ],
+  [
+   130,
+   2
+  ],
+  [
+   131,
+   2
+  ],
+  [
+   133,
+   2
+  ],
+  [
+   137,
+   2
+  ],
+  [
+   150,
+   3
+  ],
+  [
+   151,
+   3
+  ],
+  [
+   153,
+   3
+  ],
+  [
+   155,
+   4
+  ],
+  [
+   210,
+   5
+  ],
+  [
+   211,
+   5
+  ],
+  [
+   213,
+   5
+  ],
+  [
+   217,
+   5
+  ]
+ ],
+ "lines": [
+  "   0 s > CAND gen 1 (a new list)",
+  "   1 s > CAND gen 1 (resent)",
+  "   3 s > CAND gen 1 (resent)",
+  "   7 s > CAND gen 1 (resent)",
+  "  67 s > CAND gen 1 (resent)",
+  " 127 s > CAND gen 1 (resent)",
+  " 130 s > CAND gen 2 (a new list)",
+  " 131 s > CAND gen 2 (resent)",
+  " 133 s > CAND gen 2 (resent)",
+  " 137 s > CAND gen 2 (resent)",
+  " 150 s > CAND gen 3 (a new list)",
+  " 151 s > CAND gen 3 (resent)",
+  " 153 s > CAND gen 3 (resent)",
+  " 155 s > CAND gen 4 (a new list)",
+  " 210 s > CAND gen 5 (a new list)",
+  " 211 s > CAND gen 5 (resent)",
+  " 213 s > CAND gen 5 (resent)",
+  " 217 s > CAND gen 5 (resent)"
+ ]
+}

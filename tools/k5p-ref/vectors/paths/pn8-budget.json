@@ -1,0 +1,1670 @@
+{
+ "record": "pn8-budget",
+ "spec rows": [
+  "PN8",
+  "\u00a73 (the budget per destination: 64 in any 60 s, turns by peer, 8 kept for newcomers)",
+  "\u00a71 (at most 32 direct paths per peer)"
+ ],
+ "what": "three peers each list 32 ports of one IP that is not theirs and never answer; at 10 s a fourth peer lists one real address at that IP (its first two responses are lost, the third answers); 10 minutes",
+ "input: values made by hand": {
+  "P1's peer_id (16 bytes)": "11111111111111111111111111111111",
+  "P2's peer_id (16 bytes)": "22222222222222222222222222222222",
+  "P3's peer_id (16 bytes)": "33333333333333333333333333333333",
+  "P4's peer_id (16 bytes)": "44444444444444444444444444444444",
+  "the machine's random bytes, draw 1 (8 bytes)": "4141414141414141",
+  "the machine's random bytes, draw 2 (8 bytes)": "4242424242424242",
+  "the machine's random bytes, draw 3 (8 bytes)": "4343434343434343",
+  "the machine's random bytes, draw 4 (8 bytes)": "4444444444444444",
+  "the machine's random bytes, draw 5 (8 bytes)": "4545454545454545",
+  "the machine's random bytes, draw 6 (8 bytes)": "4646464646464646",
+  "the machine's random bytes, draw 7 (8 bytes)": "4747474747474747",
+  "the machine's random bytes, draw 8 (8 bytes)": "4848484848484848",
+  "the machine's random bytes, draw 9 (8 bytes)": "4949494949494949",
+  "the machine's random bytes, draw 10 (8 bytes)": "4a4a4a4a4a4a4a4a",
+  "the machine's random bytes, draw 11 (8 bytes)": "4b4b4b4b4b4b4b4b",
+  "the machine's random bytes, draw 12 (8 bytes)": "4c4c4c4c4c4c4c4c",
+  "the machine's random bytes, draw 13 (8 bytes)": "4d4d4d4d4d4d4d4d",
+  "the machine's random bytes, draw 14 (8 bytes)": "4e4e4e4e4e4e4e4e",
+  "the machine's random bytes, draw 15 (8 bytes)": "4f4f4f4f4f4f4f4f",
+  "the machine's random bytes, draw 16 (8 bytes)": "5050505050505050",
+  "the machine's random bytes, draw 17 (8 bytes)": "5151515151515151",
+  "the machine's random bytes, draw 18 (8 bytes)": "5252525252525252",
+  "the machine's random bytes, draw 19 (8 bytes)": "5353535353535353",
+  "the machine's random bytes, draw 20 (8 bytes)": "5454545454545454",
+  "the machine's random bytes, draw 21 (8 bytes)": "5555555555555555",
+  "the machine's random bytes, draw 22 (8 bytes)": "5656565656565656",
+  "the machine's random bytes, draw 23 (8 bytes)": "5757575757575757",
+  "the machine's random bytes, draw 24 (8 bytes)": "5858585858585858",
+  "the machine's random bytes, draw 25 (8 bytes)": "5959595959595959",
+  "the machine's random bytes, draw 26 (8 bytes)": "5a5a5a5a5a5a5a5a",
+  "the machine's random bytes, draw 27 (8 bytes)": "5b5b5b5b5b5b5b5b",
+  "the machine's random bytes, draw 28 (8 bytes)": "5c5c5c5c5c5c5c5c",
+  "the machine's random bytes, draw 29 (8 bytes)": "5d5d5d5d5d5d5d5d",
+  "the machine's random bytes, draw 30 (8 bytes)": "5e5e5e5e5e5e5e5e",
+  "the machine's random bytes, draw 31 (8 bytes)": "5f5f5f5f5f5f5f5f",
+  "the machine's random bytes, draw 32 (8 bytes)": "6060606060606060",
+  "the machine's random bytes, draw 33 (8 bytes)": "6161616161616161",
+  "the machine's random bytes, draw 34 (8 bytes)": "6262626262626262",
+  "the machine's random bytes, draw 35 (8 bytes)": "6363636363636363",
+  "the machine's random bytes, draw 36 (8 bytes)": "6464646464646464",
+  "the machine's random bytes, draw 37 (8 bytes)": "6565656565656565",
+  "the machine's random bytes, draw 38 (8 bytes)": "6666666666666666",
+  "the machine's random bytes, draw 39 (8 bytes)": "6767676767676767",
+  "the machine's random bytes, draw 40 (8 bytes)": "6868686868686868",
+  "the machine's random bytes, draw 41 (8 bytes)": "6969696969696969",
+  "the machine's random bytes, draw 42 (8 bytes)": "6a6a6a6a6a6a6a6a",
+  "the machine's random bytes, draw 43 (8 bytes)": "6b6b6b6b6b6b6b6b",
+  "the machine's random bytes, draw 44 (8 bytes)": "6c6c6c6c6c6c6c6c",
+  "the machine's random bytes, draw 45 (8 bytes)": "6d6d6d6d6d6d6d6d",
+  "the machine's random bytes, draw 46 (8 bytes)": "6e6e6e6e6e6e6e6e",
+  "the machine's random bytes, draw 47 (8 bytes)": "6f6f6f6f6f6f6f6f",
+  "the machine's random bytes, draw 48 (8 bytes)": "7070707070707070",
+  "the machine's random bytes, draw 49 (8 bytes)": "7171717171717171",
+  "the machine's random bytes, draw 50 (8 bytes)": "7272727272727272",
+  "the machine's random bytes, draw 51 (8 bytes)": "7373737373737373",
+  "the machine's random bytes, draw 52 (8 bytes)": "7474747474747474",
+  "the machine's random bytes, draw 53 (8 bytes)": "7575757575757575",
+  "the machine's random bytes, draw 54 (8 bytes)": "7676767676767676",
+  "the machine's random bytes, draw 55 (8 bytes)": "7777777777777777",
+  "the machine's random bytes, draw 56 (8 bytes)": "7878787878787878",
+  "the machine's random bytes, draw 57 (8 bytes)": "7979797979797979",
+  "the machine's random bytes, draw 58 (8 bytes)": "7a7a7a7a7a7a7a7a",
+  "the machine's random bytes, draw 59 (8 bytes)": "7b7b7b7b7b7b7b7b",
+  "the machine's random bytes, draw 61 (8 bytes)": "7d7d7d7d7d7d7d7d",
+  "the machine's random bytes, draw 62 (8 bytes)": "7e7e7e7e7e7e7e7e",
+  "the machine's random bytes, draw 63 (8 bytes)": "7f7f7f7f7f7f7f7f",
+  "the machine's random bytes, draw 64 (8 bytes)": "8080808080808080",
+  "the machine's random bytes, draw 65 (8 bytes)": "8181818181818181",
+  "the machine's random bytes, draw 66 (8 bytes)": "8282828282828282",
+  "the machine's random bytes, draw 67 (8 bytes)": "8383838383838383",
+  "the machine's random bytes, draw 68 (8 bytes)": "8484848484848484",
+  "the machine's random bytes, draw 69 (8 bytes)": "8585858585858585",
+  "the machine's random bytes, draw 70 (8 bytes)": "8686868686868686",
+  "the machine's random bytes, draw 71 (8 bytes)": "8787878787878787",
+  "the machine's random bytes, draw 72 (8 bytes)": "8888888888888888",
+  "the machine's random bytes, draw 73 (8 bytes)": "8989898989898989",
+  "the machine's random bytes, draw 74 (8 bytes)": "8a8a8a8a8a8a8a8a",
+  "the machine's random bytes, draw 75 (8 bytes)": "8b8b8b8b8b8b8b8b",
+  "the machine's random bytes, draw 76 (8 bytes)": "8c8c8c8c8c8c8c8c",
+  "the machine's random bytes, draw 77 (8 bytes)": "8d8d8d8d8d8d8d8d",
+  "the machine's random bytes, draw 78 (8 bytes)": "8e8e8e8e8e8e8e8e",
+  "the machine's random bytes, draw 79 (8 bytes)": "8f8f8f8f8f8f8f8f",
+  "the machine's random bytes, draw 80 (8 bytes)": "9090909090909090",
+  "the machine's random bytes, draw 81 (8 bytes)": "9191919191919191",
+  "the machine's random bytes, draw 82 (8 bytes)": "9292929292929292",
+  "the machine's random bytes, draw 83 (8 bytes)": "9393939393939393",
+  "the machine's random bytes, draw 84 (8 bytes)": "9494949494949494",
+  "the machine's random bytes, draw 85 (8 bytes)": "9595959595959595",
+  "the machine's random bytes, draw 86 (8 bytes)": "9696969696969696",
+  "the machine's random bytes, draw 87 (8 bytes)": "9797979797979797",
+  "the machine's random bytes, draw 88 (8 bytes)": "9898989898989898",
+  "the machine's random bytes, draw 89 (8 bytes)": "9999999999999999",
+  "the machine's random bytes, draw 90 (8 bytes)": "9a9a9a9a9a9a9a9a",
+  "the machine's random bytes, draw 91 (8 bytes)": "9b9b9b9b9b9b9b9b",
+  "the machine's random bytes, draw 92 (8 bytes)": "9c9c9c9c9c9c9c9c",
+  "the machine's random bytes, draw 93 (8 bytes)": "9d9d9d9d9d9d9d9d",
+  "the machine's random bytes, draw 94 (8 bytes)": "9e9e9e9e9e9e9e9e",
+  "the machine's random bytes, draw 95 (8 bytes)": "9f9f9f9f9f9f9f9f",
+  "the machine's random bytes, draw 96 (8 bytes)": "a0a0a0a0a0a0a0a0",
+  "the machine's random bytes, draw 97 (8 bytes)": "a1a1a1a1a1a1a1a1",
+  "the machine's random bytes, draw 98 (8 bytes)": "a2a2a2a2a2a2a2a2",
+  "the machine's random bytes, draw 99 (8 bytes)": "a3a3a3a3a3a3a3a3",
+  "the machine's random bytes, draw 100 (8 bytes)": "a4a4a4a4a4a4a4a4",
+  "the machine's random bytes, draw 101 (8 bytes)": "a5a5a5a5a5a5a5a5",
+  "the machine's random bytes, draw 102 (8 bytes)": "a6a6a6a6a6a6a6a6",
+  "the machine's random bytes, draw 103 (8 bytes)": "a7a7a7a7a7a7a7a7",
+  "the machine's random bytes, draw 104 (8 bytes)": "a8a8a8a8a8a8a8a8",
+  "the machine's random bytes, draw 105 (8 bytes)": "a9a9a9a9a9a9a9a9",
+  "the machine's random bytes, draw 106 (8 bytes)": "aaaaaaaaaaaaaaaa",
+  "the machine's random bytes, draw 107 (8 bytes)": "abababababababab",
+  "the machine's random bytes, draw 108 (8 bytes)": "acacacacacacacac",
+  "the machine's random bytes, draw 109 (8 bytes)": "adadadadadadadad",
+  "the machine's random bytes, draw 110 (8 bytes)": "aeaeaeaeaeaeaeae",
+  "the machine's random bytes, draw 111 (8 bytes)": "afafafafafafafaf",
+  "the machine's random bytes, draw 112 (8 bytes)": "b0b0b0b0b0b0b0b0",
+  "the machine's random bytes, draw 113 (8 bytes)": "b1b1b1b1b1b1b1b1",
+  "the machine's random bytes, draw 114 (8 bytes)": "b2b2b2b2b2b2b2b2",
+  "the machine's random bytes, draw 115 (8 bytes)": "b3b3b3b3b3b3b3b3",
+  "the machine's random bytes, draw 116 (8 bytes)": "b4b4b4b4b4b4b4b4",
+  "the machine's random bytes, draw 117 (8 bytes)": "b5b5b5b5b5b5b5b5",
+  "the machine's random bytes, draw 118 (8 bytes)": "b6b6b6b6b6b6b6b6",
+  "the machine's random bytes, draw 119 (8 bytes)": "b7b7b7b7b7b7b7b7",
+  "the machine's random bytes, draw 120 (8 bytes)": "b8b8b8b8b8b8b8b8",
+  "the machine's random bytes, draw 121 (8 bytes)": "b9b9b9b9b9b9b9b9",
+  "the machine's random bytes, draw 122 (8 bytes)": "babababababababa",
+  "the machine's random bytes, draw 123 (8 bytes)": "bbbbbbbbbbbbbbbb",
+  "the machine's random bytes, draw 124 (8 bytes)": "bcbcbcbcbcbcbcbc",
+  "the machine's random bytes, draw 125 (8 bytes)": "bdbdbdbdbdbdbdbd",
+  "the machine's random bytes, draw 126 (8 bytes)": "bebebebebebebebe",
+  "the machine's random bytes, draw 127 (8 bytes)": "bfbfbfbfbfbfbfbf",
+  "the machine's random bytes, draw 128 (8 bytes)": "c0c0c0c0c0c0c0c0",
+  "the machine's random bytes, draw 129 (8 bytes)": "c1c1c1c1c1c1c1c1",
+  "the machine's random bytes, draw 130 (8 bytes)": "c2c2c2c2c2c2c2c2",
+  "the machine's random bytes, draw 131 (8 bytes)": "c3c3c3c3c3c3c3c3",
+  "the machine's random bytes, draw 132 (8 bytes)": "c4c4c4c4c4c4c4c4",
+  "the machine's random bytes, draw 133 (8 bytes)": "c5c5c5c5c5c5c5c5",
+  "the machine's random bytes, draw 134 (8 bytes)": "c6c6c6c6c6c6c6c6",
+  "the machine's random bytes, draw 135 (8 bytes)": "c7c7c7c7c7c7c7c7",
+  "the machine's random bytes, draw 136 (8 bytes)": "c8c8c8c8c8c8c8c8",
+  "the machine's random bytes, draw 137 (8 bytes)": "c9c9c9c9c9c9c9c9",
+  "the machine's random bytes, draw 138 (8 bytes)": "cacacacacacacaca",
+  "the machine's random bytes, draw 139 (8 bytes)": "cbcbcbcbcbcbcbcb",
+  "the machine's random bytes, draw 140 (8 bytes)": "cccccccccccccccc",
+  "the machine's random bytes, draw 141 (8 bytes)": "cdcdcdcdcdcdcdcd",
+  "the machine's random bytes, draw 142 (8 bytes)": "cececececececece",
+  "the machine's random bytes, draw 143 (8 bytes)": "cfcfcfcfcfcfcfcf",
+  "the machine's random bytes, draw 144 (8 bytes)": "d0d0d0d0d0d0d0d0",
+  "the machine's random bytes, draw 145 (8 bytes)": "d1d1d1d1d1d1d1d1",
+  "the machine's random bytes, draw 146 (8 bytes)": "d2d2d2d2d2d2d2d2",
+  "the machine's random bytes, draw 147 (8 bytes)": "d3d3d3d3d3d3d3d3",
+  "the machine's random bytes, draw 148 (8 bytes)": "d4d4d4d4d4d4d4d4",
+  "the machine's random bytes, draw 149 (8 bytes)": "d5d5d5d5d5d5d5d5",
+  "the machine's random bytes, draw 150 (8 bytes)": "d6d6d6d6d6d6d6d6",
+  "the machine's random bytes, draw 151 (8 bytes)": "d7d7d7d7d7d7d7d7",
+  "the machine's random bytes, draw 152 (8 bytes)": "d8d8d8d8d8d8d8d8",
+  "the machine's random bytes, draw 153 (8 bytes)": "d9d9d9d9d9d9d9d9",
+  "the machine's random bytes, draw 154 (8 bytes)": "dadadadadadadada",
+  "the machine's random bytes, draw 155 (8 bytes)": "dbdbdbdbdbdbdbdb",
+  "the machine's random bytes, draw 156 (8 bytes)": "dcdcdcdcdcdcdcdc",
+  "the machine's random bytes, draw 157 (8 bytes)": "dddddddddddddddd",
+  "the machine's random bytes, draw 158 (8 bytes)": "dededededededede",
+  "the machine's random bytes, draw 159 (8 bytes)": "dfdfdfdfdfdfdfdf",
+  "the machine's random bytes, draw 160 (8 bytes)": "e0e0e0e0e0e0e0e0",
+  "the machine's random bytes, draw 161 (8 bytes)": "e1e1e1e1e1e1e1e1",
+  "the machine's random bytes, draw 162 (8 bytes)": "e2e2e2e2e2e2e2e2",
+  "the machine's random bytes, draw 163 (8 bytes)": "e3e3e3e3e3e3e3e3",
+  "the machine's random bytes, draw 164 (8 bytes)": "e4e4e4e4e4e4e4e4",
+  "the machine's random bytes, draw 165 (8 bytes)": "e5e5e5e5e5e5e5e5",
+  "the machine's random bytes, draw 166 (8 bytes)": "e6e6e6e6e6e6e6e6",
+  "the machine's random bytes, draw 167 (8 bytes)": "e7e7e7e7e7e7e7e7",
+  "the machine's random bytes, draw 168 (8 bytes)": "e8e8e8e8e8e8e8e8",
+  "the machine's random bytes, draw 169 (8 bytes)": "e9e9e9e9e9e9e9e9",
+  "the machine's random bytes, draw 170 (8 bytes)": "eaeaeaeaeaeaeaea",
+  "the machine's random bytes, draw 171 (8 bytes)": "ebebebebebebebeb",
+  "the machine's random bytes, draw 172 (8 bytes)": "ecececececececec",
+  "the machine's random bytes, draw 173 (8 bytes)": "edededededededed",
+  "the machine's random bytes, draw 174 (8 bytes)": "eeeeeeeeeeeeeeee",
+  "the machine's random bytes, draw 175 (8 bytes)": "efefefefefefefef",
+  "the machine's random bytes, draw 176 (8 bytes)": "f0f0f0f0f0f0f0f0",
+  "the machine's random bytes, draw 177 (8 bytes)": "f1f1f1f1f1f1f1f1",
+  "the machine's random bytes, draw 178 (8 bytes)": "f2f2f2f2f2f2f2f2",
+  "the machine's random bytes, draw 179 (8 bytes)": "f3f3f3f3f3f3f3f3",
+  "the machine's random bytes, draw 180 (8 bytes)": "f4f4f4f4f4f4f4f4",
+  "the machine's random bytes, draw 181 (8 bytes)": "f5f5f5f5f5f5f5f5",
+  "the machine's random bytes, draw 182 (8 bytes)": "f6f6f6f6f6f6f6f6",
+  "the machine's random bytes, draw 183 (8 bytes)": "f7f7f7f7f7f7f7f7",
+  "the machine's random bytes, draw 184 (8 bytes)": "f8f8f8f8f8f8f8f8",
+  "the machine's random bytes, draw 185 (8 bytes)": "f9f9f9f9f9f9f9f9",
+  "the machine's random bytes, draw 186 (8 bytes)": "fafafafafafafafa",
+  "the machine's random bytes, draw 187 (8 bytes)": "fbfbfbfbfbfbfbfb",
+  "the machine's random bytes, draw 188 (8 bytes)": "fcfcfcfcfcfcfcfc",
+  "the machine's random bytes, draw 189 (8 bytes)": "fdfdfdfdfdfdfdfd",
+  "the machine's random bytes, draw 190 (8 bytes)": "fefefefefefefefe",
+  "the machine's random bytes, draw 191 (8 bytes)": "ffffffffffffffff",
+  "the machine's random bytes, draw 192 (8 bytes)": "0000000000000000",
+  "the machine's random bytes, draw 193 (8 bytes)": "0101010101010101",
+  "the machine's random bytes, draw 194 (8 bytes)": "0202020202020202",
+  "the machine's random bytes, draw 195 (8 bytes)": "0303030303030303",
+  "the machine's random bytes, draw 196 (8 bytes)": "0404040404040404",
+  "the machine's random bytes, draw 197 (8 bytes)": "0505050505050505",
+  "the machine's random bytes, draw 198 (8 bytes)": "0606060606060606",
+  "the machine's random bytes, draw 199 (8 bytes)": "0707070707070707",
+  "the machine's random bytes, draw 200 (8 bytes)": "0808080808080808",
+  "the machine's random bytes, draw 201 (8 bytes)": "0909090909090909",
+  "the machine's random bytes, draw 202 (8 bytes)": "0a0a0a0a0a0a0a0a",
+  "the machine's random bytes, draw 203 (8 bytes)": "0b0b0b0b0b0b0b0b",
+  "the machine's random bytes, draw 204 (8 bytes)": "0c0c0c0c0c0c0c0c",
+  "the machine's random bytes, draw 205 (8 bytes)": "0d0d0d0d0d0d0d0d",
+  "the machine's random bytes, draw 206 (8 bytes)": "0e0e0e0e0e0e0e0e",
+  "the machine's random bytes, draw 207 (8 bytes)": "0f0f0f0f0f0f0f0f",
+  "the machine's random bytes, draw 208 (8 bytes)": "1010101010101010",
+  "the machine's random bytes, draw 209 (8 bytes)": "1111111111111111",
+  "the machine's random bytes, draw 210 (8 bytes)": "1212121212121212",
+  "the machine's random bytes, draw 211 (8 bytes)": "1313131313131313",
+  "the machine's random bytes, draw 212 (8 bytes)": "1414141414141414",
+  "the machine's random bytes, draw 213 (8 bytes)": "1515151515151515",
+  "the machine's random bytes, draw 214 (8 bytes)": "1616161616161616",
+  "the machine's random bytes, draw 215 (8 bytes)": "1717171717171717",
+  "the machine's random bytes, draw 216 (8 bytes)": "1818181818181818",
+  "the machine's random bytes, draw 217 (8 bytes)": "1919191919191919",
+  "the machine's random bytes, draw 218 (8 bytes)": "1a1a1a1a1a1a1a1a",
+  "the machine's random bytes, draw 219 (8 bytes)": "1b1b1b1b1b1b1b1b",
+  "the machine's random bytes, draw 220 (8 bytes)": "1c1c1c1c1c1c1c1c",
+  "the machine's random bytes, draw 221 (8 bytes)": "1d1d1d1d1d1d1d1d",
+  "the machine's random bytes, draw 222 (8 bytes)": "1e1e1e1e1e1e1e1e",
+  "the machine's random bytes, draw 223 (8 bytes)": "1f1f1f1f1f1f1f1f",
+  "the machine's random bytes, draw 224 (8 bytes)": "2020202020202020",
+  "the machine's random bytes, draw 225 (8 bytes)": "2121212121212121",
+  "the machine's random bytes, draw 226 (8 bytes)": "2222222222222222",
+  "the machine's random bytes, draw 227 (8 bytes)": "2323232323232323",
+  "the machine's random bytes, draw 228 (8 bytes)": "2424242424242424",
+  "the machine's random bytes, draw 229 (8 bytes)": "2525252525252525",
+  "the machine's random bytes, draw 230 (8 bytes)": "2626262626262626",
+  "the machine's random bytes, draw 231 (8 bytes)": "2727272727272727",
+  "the machine's random bytes, draw 232 (8 bytes)": "2828282828282828",
+  "the machine's random bytes, draw 233 (8 bytes)": "2929292929292929",
+  "the machine's random bytes, draw 234 (8 bytes)": "2a2a2a2a2a2a2a2a",
+  "the machine's random bytes, draw 235 (8 bytes)": "2b2b2b2b2b2b2b2b",
+  "the machine's random bytes, draw 236 (8 bytes)": "2c2c2c2c2c2c2c2c",
+  "the machine's random bytes, draw 237 (8 bytes)": "2d2d2d2d2d2d2d2d",
+  "the machine's random bytes, draw 238 (8 bytes)": "2e2e2e2e2e2e2e2e",
+  "the machine's random bytes, draw 239 (8 bytes)": "2f2f2f2f2f2f2f2f",
+  "the machine's random bytes, draw 240 (8 bytes)": "3030303030303030",
+  "the machine's random bytes, draw 241 (8 bytes)": "3131313131313131",
+  "the machine's random bytes, draw 242 (8 bytes)": "3232323232323232",
+  "the machine's random bytes, draw 243 (8 bytes)": "3333333333333333",
+  "the machine's random bytes, draw 244 (8 bytes)": "3434343434343434",
+  "the machine's random bytes, draw 245 (8 bytes)": "3535353535353535",
+  "the machine's random bytes, draw 246 (8 bytes)": "3636363636363636",
+  "the machine's random bytes, draw 247 (8 bytes)": "3737373737373737",
+  "the machine's random bytes, draw 248 (8 bytes)": "3838383838383838",
+  "the machine's random bytes, draw 249 (8 bytes)": "3939393939393939",
+  "the machine's random bytes, draw 250 (8 bytes)": "3a3a3a3a3a3a3a3a",
+  "the machine's random bytes, draw 251 (8 bytes)": "3b3b3b3b3b3b3b3b",
+  "the machine's random bytes, draw 252 (8 bytes)": "3c3c3c3c3c3c3c3c",
+  "the machine's random bytes, draw 253 (8 bytes)": "3d3d3d3d3d3d3d3d",
+  "the machine's random bytes, draw 254 (8 bytes)": "3e3e3e3e3e3e3e3e",
+  "the machine's random bytes, draw 255 (8 bytes)": "3f3f3f3f3f3f3f3f",
+  "the machine's random bytes, draw 256 (8 bytes)": "4040404040404040",
+  "the machine's random bytes, draw 257 (8 bytes)": "4141414141414141",
+  "the machine's random bytes, draw 258 (8 bytes)": "4242424242424242",
+  "the machine's random bytes, draw 259 (8 bytes)": "4343434343434343",
+  "the machine's random bytes, draw 260 (8 bytes)": "4444444444444444",
+  "the machine's random bytes, draw 261 (8 bytes)": "4545454545454545",
+  "the machine's random bytes, draw 262 (8 bytes)": "4646464646464646",
+  "the machine's random bytes, draw 263 (8 bytes)": "4747474747474747",
+  "the machine's random bytes, draw 264 (8 bytes)": "4848484848484848",
+  "the machine's random bytes, draw 265 (8 bytes)": "4949494949494949",
+  "the machine's random bytes, draw 266 (8 bytes)": "4a4a4a4a4a4a4a4a",
+  "the machine's random bytes, draw 267 (8 bytes)": "4b4b4b4b4b4b4b4b",
+  "the machine's random bytes, draw 268 (8 bytes)": "4c4c4c4c4c4c4c4c",
+  "the machine's random bytes, draw 269 (8 bytes)": "4d4d4d4d4d4d4d4d",
+  "the machine's random bytes, draw 270 (8 bytes)": "4e4e4e4e4e4e4e4e",
+  "the machine's random bytes, draw 271 (8 bytes)": "4f4f4f4f4f4f4f4f",
+  "the machine's random bytes, draw 272 (8 bytes)": "5050505050505050",
+  "the machine's random bytes, draw 273 (8 bytes)": "5151515151515151",
+  "the machine's random bytes, draw 274 (8 bytes)": "5252525252525252",
+  "the machine's random bytes, draw 275 (8 bytes)": "5353535353535353",
+  "the machine's random bytes, draw 276 (8 bytes)": "5454545454545454",
+  "the machine's random bytes, draw 277 (8 bytes)": "5555555555555555",
+  "the machine's random bytes, draw 278 (8 bytes)": "5656565656565656",
+  "the machine's random bytes, draw 279 (8 bytes)": "5757575757575757",
+  "the machine's random bytes, draw 280 (8 bytes)": "5858585858585858",
+  "the machine's random bytes, draw 281 (8 bytes)": "5959595959595959",
+  "the machine's random bytes, draw 282 (8 bytes)": "5a5a5a5a5a5a5a5a",
+  "the machine's random bytes, draw 283 (8 bytes)": "5b5b5b5b5b5b5b5b",
+  "the machine's random bytes, draw 284 (8 bytes)": "5c5c5c5c5c5c5c5c",
+  "the machine's random bytes, draw 285 (8 bytes)": "5d5d5d5d5d5d5d5d",
+  "the machine's random bytes, draw 286 (8 bytes)": "5e5e5e5e5e5e5e5e",
+  "the machine's random bytes, draw 287 (8 bytes)": "5f5f5f5f5f5f5f5f",
+  "the machine's random bytes, draw 288 (8 bytes)": "6060606060606060",
+  "the machine's random bytes, draw 289 (8 bytes)": "6161616161616161",
+  "the machine's random bytes, draw 290 (8 bytes)": "6262626262626262",
+  "the machine's random bytes, draw 291 (8 bytes)": "6363636363636363",
+  "the machine's random bytes, draw 292 (8 bytes)": "6464646464646464",
+  "the machine's random bytes, draw 293 (8 bytes)": "6565656565656565",
+  "the machine's random bytes, draw 294 (8 bytes)": "6666666666666666",
+  "the machine's random bytes, draw 295 (8 bytes)": "6767676767676767",
+  "the machine's random bytes, draw 296 (8 bytes)": "6868686868686868",
+  "the machine's random bytes, draw 297 (8 bytes)": "6969696969696969",
+  "the machine's random bytes, draw 298 (8 bytes)": "6a6a6a6a6a6a6a6a",
+  "the machine's random bytes, draw 299 (8 bytes)": "6b6b6b6b6b6b6b6b",
+  "the machine's random bytes, draw 300 (8 bytes)": "6c6c6c6c6c6c6c6c",
+  "the machine's random bytes, draw 301 (8 bytes)": "6d6d6d6d6d6d6d6d",
+  "the machine's random bytes, draw 302 (8 bytes)": "6e6e6e6e6e6e6e6e",
+  "the machine's random bytes, draw 303 (8 bytes)": "6f6f6f6f6f6f6f6f",
+  "the machine's random bytes, draw 304 (8 bytes)": "7070707070707070",
+  "the machine's random bytes, draw 305 (8 bytes)": "7171717171717171",
+  "the machine's random bytes, draw 306 (8 bytes)": "7272727272727272",
+  "the machine's random bytes, draw 307 (8 bytes)": "7373737373737373",
+  "the machine's random bytes, draw 308 (8 bytes)": "7474747474747474",
+  "the machine's random bytes, draw 309 (8 bytes)": "7575757575757575",
+  "the machine's random bytes, draw 310 (8 bytes)": "7676767676767676",
+  "the machine's random bytes, draw 311 (8 bytes)": "7777777777777777",
+  "the machine's random bytes, draw 312 (8 bytes)": "7878787878787878",
+  "the machine's random bytes, draw 313 (8 bytes)": "7979797979797979",
+  "the machine's random bytes, draw 314 (8 bytes)": "7a7a7a7a7a7a7a7a",
+  "the machine's random bytes, draw 315 (8 bytes)": "7b7b7b7b7b7b7b7b",
+  "the machine's random bytes, draw 316 (8 bytes)": "7c7c7c7c7c7c7c7c",
+  "the machine's random bytes, draw 317 (8 bytes)": "7d7d7d7d7d7d7d7d",
+  "the machine's random bytes, draw 318 (8 bytes)": "7e7e7e7e7e7e7e7e",
+  "the machine's random bytes, draw 319 (8 bytes)": "7f7f7f7f7f7f7f7f",
+  "the machine's random bytes, draw 320 (8 bytes)": "8080808080808080",
+  "the machine's random bytes, draw 321 (8 bytes)": "8181818181818181",
+  "the machine's random bytes, draw 322 (8 bytes)": "8282828282828282",
+  "the machine's random bytes, draw 323 (8 bytes)": "8383838383838383",
+  "the machine's random bytes, draw 324 (8 bytes)": "8484848484848484",
+  "the machine's random bytes, draw 325 (8 bytes)": "8585858585858585",
+  "the machine's random bytes, draw 326 (8 bytes)": "8686868686868686",
+  "the machine's random bytes, draw 327 (8 bytes)": "8787878787878787",
+  "the machine's random bytes, draw 328 (8 bytes)": "8888888888888888",
+  "the machine's random bytes, draw 329 (8 bytes)": "8989898989898989",
+  "the machine's random bytes, draw 330 (8 bytes)": "8a8a8a8a8a8a8a8a",
+  "the machine's random bytes, draw 331 (8 bytes)": "8b8b8b8b8b8b8b8b",
+  "the machine's random bytes, draw 332 (8 bytes)": "8c8c8c8c8c8c8c8c",
+  "the machine's random bytes, draw 333 (8 bytes)": "8d8d8d8d8d8d8d8d",
+  "the machine's random bytes, draw 334 (8 bytes)": "8e8e8e8e8e8e8e8e",
+  "the machine's random bytes, draw 335 (8 bytes)": "8f8f8f8f8f8f8f8f",
+  "the machine's random bytes, draw 336 (8 bytes)": "9090909090909090",
+  "the machine's random bytes, draw 337 (8 bytes)": "9191919191919191",
+  "the machine's random bytes, draw 338 (8 bytes)": "9292929292929292",
+  "the machine's random bytes, draw 339 (8 bytes)": "9393939393939393",
+  "the machine's random bytes, draw 340 (8 bytes)": "9494949494949494",
+  "the machine's random bytes, draw 341 (8 bytes)": "9595959595959595",
+  "the machine's random bytes, draw 342 (8 bytes)": "9696969696969696",
+  "the machine's random bytes, draw 343 (8 bytes)": "9797979797979797",
+  "the machine's random bytes, draw 344 (8 bytes)": "9898989898989898",
+  "the machine's random bytes, draw 345 (8 bytes)": "9999999999999999",
+  "the machine's random bytes, draw 346 (8 bytes)": "9a9a9a9a9a9a9a9a",
+  "the machine's random bytes, draw 347 (8 bytes)": "9b9b9b9b9b9b9b9b",
+  "the machine's random bytes, draw 348 (8 bytes)": "9c9c9c9c9c9c9c9c",
+  "the machine's random bytes, draw 349 (8 bytes)": "9d9d9d9d9d9d9d9d",
+  "the machine's random bytes, draw 350 (8 bytes)": "9e9e9e9e9e9e9e9e",
+  "the machine's random bytes, draw 351 (8 bytes)": "9f9f9f9f9f9f9f9f",
+  "the machine's random bytes, draw 352 (8 bytes)": "a0a0a0a0a0a0a0a0",
+  "the machine's random bytes, draw 353 (8 bytes)": "a1a1a1a1a1a1a1a1",
+  "the machine's random bytes, draw 354 (8 bytes)": "a2a2a2a2a2a2a2a2",
+  "the machine's random bytes, draw 355 (8 bytes)": "a3a3a3a3a3a3a3a3",
+  "the machine's random bytes, draw 356 (8 bytes)": "a4a4a4a4a4a4a4a4",
+  "the machine's random bytes, draw 357 (8 bytes)": "a5a5a5a5a5a5a5a5",
+  "the machine's random bytes, draw 358 (8 bytes)": "a6a6a6a6a6a6a6a6",
+  "the machine's random bytes, draw 359 (8 bytes)": "a7a7a7a7a7a7a7a7",
+  "the machine's random bytes, draw 360 (8 bytes)": "a8a8a8a8a8a8a8a8",
+  "the machine's random bytes, draw 361 (8 bytes)": "a9a9a9a9a9a9a9a9",
+  "the machine's random bytes, draw 362 (8 bytes)": "aaaaaaaaaaaaaaaa",
+  "the machine's random bytes, draw 363 (8 bytes)": "abababababababab",
+  "the machine's random bytes, draw 364 (8 bytes)": "acacacacacacacac",
+  "the machine's random bytes, draw 365 (8 bytes)": "adadadadadadadad",
+  "the machine's random bytes, draw 366 (8 bytes)": "aeaeaeaeaeaeaeae",
+  "the machine's random bytes, draw 367 (8 bytes)": "afafafafafafafaf",
+  "the machine's random bytes, draw 368 (8 bytes)": "b0b0b0b0b0b0b0b0",
+  "the machine's random bytes, draw 369 (8 bytes)": "b1b1b1b1b1b1b1b1",
+  "the machine's random bytes, draw 370 (8 bytes)": "b2b2b2b2b2b2b2b2",
+  "the machine's random bytes, draw 371 (8 bytes)": "b3b3b3b3b3b3b3b3",
+  "the machine's random bytes, draw 372 (8 bytes)": "b4b4b4b4b4b4b4b4",
+  "the machine's random bytes, draw 373 (8 bytes)": "b5b5b5b5b5b5b5b5",
+  "the machine's random bytes, draw 374 (8 bytes)": "b6b6b6b6b6b6b6b6",
+  "the machine's random bytes, draw 375 (8 bytes)": "b7b7b7b7b7b7b7b7",
+  "the machine's random bytes, draw 376 (8 bytes)": "b8b8b8b8b8b8b8b8",
+  "the machine's random bytes, draw 377 (8 bytes)": "b9b9b9b9b9b9b9b9",
+  "the machine's random bytes, draw 378 (8 bytes)": "babababababababa",
+  "the machine's random bytes, draw 379 (8 bytes)": "bbbbbbbbbbbbbbbb",
+  "the machine's random bytes, draw 380 (8 bytes)": "bcbcbcbcbcbcbcbc",
+  "the machine's random bytes, draw 381 (8 bytes)": "bdbdbdbdbdbdbdbd",
+  "the machine's random bytes, draw 382 (8 bytes)": "bebebebebebebebe",
+  "the machine's random bytes, draw 383 (8 bytes)": "bfbfbfbfbfbfbfbf",
+  "the machine's random bytes, draw 384 (8 bytes)": "c0c0c0c0c0c0c0c0",
+  "the machine's random bytes, draw 385 (8 bytes)": "c1c1c1c1c1c1c1c1",
+  "the machine's random bytes, draw 386 (8 bytes)": "c2c2c2c2c2c2c2c2",
+  "the machine's random bytes, draw 387 (8 bytes)": "c3c3c3c3c3c3c3c3",
+  "the machine's random bytes, draw 388 (8 bytes)": "c4c4c4c4c4c4c4c4",
+  "the machine's random bytes, draw 389 (8 bytes)": "c5c5c5c5c5c5c5c5",
+  "the machine's random bytes, draw 390 (8 bytes)": "c6c6c6c6c6c6c6c6",
+  "the machine's random bytes, draw 391 (8 bytes)": "c7c7c7c7c7c7c7c7",
+  "the machine's random bytes, draw 392 (8 bytes)": "c8c8c8c8c8c8c8c8",
+  "the machine's random bytes, draw 393 (8 bytes)": "c9c9c9c9c9c9c9c9",
+  "the machine's random bytes, draw 394 (8 bytes)": "cacacacacacacaca",
+  "the machine's random bytes, draw 395 (8 bytes)": "cbcbcbcbcbcbcbcb",
+  "the machine's random bytes, draw 396 (8 bytes)": "cccccccccccccccc",
+  "the machine's random bytes, draw 397 (8 bytes)": "cdcdcdcdcdcdcdcd",
+  "the machine's random bytes, draw 398 (8 bytes)": "cececececececece",
+  "the machine's random bytes, draw 399 (8 bytes)": "cfcfcfcfcfcfcfcf",
+  "the machine's random bytes, draw 400 (8 bytes)": "d0d0d0d0d0d0d0d0",
+  "the machine's random bytes, draw 401 (8 bytes)": "d1d1d1d1d1d1d1d1",
+  "the machine's random bytes, draw 402 (8 bytes)": "d2d2d2d2d2d2d2d2",
+  "the machine's random bytes, draw 403 (8 bytes)": "d3d3d3d3d3d3d3d3",
+  "the machine's random bytes, draw 404 (8 bytes)": "d4d4d4d4d4d4d4d4",
+  "the machine's random bytes, draw 405 (8 bytes)": "d5d5d5d5d5d5d5d5",
+  "the machine's random bytes, draw 406 (8 bytes)": "d6d6d6d6d6d6d6d6",
+  "the machine's random bytes, draw 407 (8 bytes)": "d7d7d7d7d7d7d7d7",
+  "the machine's random bytes, draw 408 (8 bytes)": "d8d8d8d8d8d8d8d8",
+  "the machine's random bytes, draw 409 (8 bytes)": "d9d9d9d9d9d9d9d9",
+  "the machine's random bytes, draw 410 (8 bytes)": "dadadadadadadada",
+  "the machine's random bytes, draw 411 (8 bytes)": "dbdbdbdbdbdbdbdb",
+  "the machine's random bytes, draw 412 (8 bytes)": "dcdcdcdcdcdcdcdc",
+  "the machine's random bytes, draw 413 (8 bytes)": "dddddddddddddddd",
+  "the machine's random bytes, draw 414 (8 bytes)": "dededededededede",
+  "the machine's random bytes, draw 415 (8 bytes)": "dfdfdfdfdfdfdfdf",
+  "the machine's random bytes, draw 416 (8 bytes)": "e0e0e0e0e0e0e0e0",
+  "the machine's random bytes, draw 417 (8 bytes)": "e1e1e1e1e1e1e1e1",
+  "the machine's random bytes, draw 418 (8 bytes)": "e2e2e2e2e2e2e2e2",
+  "the machine's random bytes, draw 419 (8 bytes)": "e3e3e3e3e3e3e3e3",
+  "the machine's random bytes, draw 420 (8 bytes)": "e4e4e4e4e4e4e4e4",
+  "the machine's random bytes, draw 421 (8 bytes)": "e5e5e5e5e5e5e5e5",
+  "the machine's random bytes, draw 422 (8 bytes)": "e6e6e6e6e6e6e6e6",
+  "the machine's random bytes, draw 423 (8 bytes)": "e7e7e7e7e7e7e7e7",
+  "the machine's random bytes, draw 424 (8 bytes)": "e8e8e8e8e8e8e8e8",
+  "the machine's random bytes, draw 425 (8 bytes)": "e9e9e9e9e9e9e9e9",
+  "the machine's random bytes, draw 426 (8 bytes)": "eaeaeaeaeaeaeaea",
+  "the machine's random bytes, draw 427 (8 bytes)": "ebebebebebebebeb",
+  "the machine's random bytes, draw 428 (8 bytes)": "ecececececececec",
+  "the machine's random bytes, draw 429 (8 bytes)": "edededededededed",
+  "the machine's random bytes, draw 430 (8 bytes)": "eeeeeeeeeeeeeeee",
+  "the machine's random bytes, draw 431 (8 bytes)": "efefefefefefefef",
+  "the machine's random bytes, draw 432 (8 bytes)": "f0f0f0f0f0f0f0f0",
+  "the machine's random bytes, draw 433 (8 bytes)": "f1f1f1f1f1f1f1f1",
+  "the machine's random bytes, draw 434 (8 bytes)": "f2f2f2f2f2f2f2f2",
+  "the machine's random bytes, draw 435 (8 bytes)": "f3f3f3f3f3f3f3f3",
+  "the machine's random bytes, draw 436 (8 bytes)": "f4f4f4f4f4f4f4f4",
+  "the machine's random bytes, draw 437 (8 bytes)": "f5f5f5f5f5f5f5f5",
+  "the machine's random bytes, draw 438 (8 bytes)": "f6f6f6f6f6f6f6f6",
+  "the machine's random bytes, draw 439 (8 bytes)": "f7f7f7f7f7f7f7f7",
+  "the machine's random bytes, draw 440 (8 bytes)": "f8f8f8f8f8f8f8f8",
+  "the machine's random bytes, draw 441 (8 bytes)": "f9f9f9f9f9f9f9f9",
+  "the machine's random bytes, draw 442 (8 bytes)": "fafafafafafafafa",
+  "the machine's random bytes, draw 443 (8 bytes)": "fbfbfbfbfbfbfbfb",
+  "the machine's random bytes, draw 444 (8 bytes)": "fcfcfcfcfcfcfcfc",
+  "the machine's random bytes, draw 445 (8 bytes)": "fdfdfdfdfdfdfdfd",
+  "the machine's random bytes, draw 446 (8 bytes)": "fefefefefefefefe",
+  "the machine's random bytes, draw 447 (8 bytes)": "ffffffffffffffff",
+  "the machine's random bytes, draw 448 (8 bytes)": "0000000000000000",
+  "the machine's random bytes, draw 449 (8 bytes)": "0101010101010101",
+  "the machine's random bytes, draw 450 (8 bytes)": "0202020202020202",
+  "the machine's random bytes, draw 451 (8 bytes)": "0303030303030303",
+  "the machine's random bytes, draw 452 (8 bytes)": "0404040404040404",
+  "the machine's random bytes, draw 453 (8 bytes)": "0505050505050505",
+  "the machine's random bytes, draw 454 (8 bytes)": "0606060606060606",
+  "the machine's random bytes, draw 455 (8 bytes)": "0707070707070707",
+  "the machine's random bytes, draw 456 (8 bytes)": "0808080808080808",
+  "the machine's random bytes, draw 457 (8 bytes)": "0909090909090909",
+  "the machine's random bytes, draw 458 (8 bytes)": "0a0a0a0a0a0a0a0a",
+  "the machine's random bytes, draw 459 (8 bytes)": "0b0b0b0b0b0b0b0b",
+  "the machine's random bytes, draw 460 (8 bytes)": "0c0c0c0c0c0c0c0c",
+  "the machine's random bytes, draw 461 (8 bytes)": "0d0d0d0d0d0d0d0d",
+  "the machine's random bytes, draw 462 (8 bytes)": "0e0e0e0e0e0e0e0e",
+  "the machine's random bytes, draw 463 (8 bytes)": "0f0f0f0f0f0f0f0f",
+  "the machine's random bytes, draw 464 (8 bytes)": "1010101010101010",
+  "the machine's random bytes, draw 465 (8 bytes)": "1111111111111111",
+  "the machine's random bytes, draw 466 (8 bytes)": "1212121212121212",
+  "the machine's random bytes, draw 467 (8 bytes)": "1313131313131313",
+  "the machine's random bytes, draw 468 (8 bytes)": "1414141414141414",
+  "the machine's random bytes, draw 469 (8 bytes)": "1515151515151515",
+  "the machine's random bytes, draw 470 (8 bytes)": "1616161616161616",
+  "the machine's random bytes, draw 471 (8 bytes)": "1717171717171717",
+  "the machine's random bytes, draw 472 (8 bytes)": "1818181818181818",
+  "the machine's random bytes, draw 473 (8 bytes)": "1919191919191919",
+  "the machine's random bytes, draw 474 (8 bytes)": "1a1a1a1a1a1a1a1a",
+  "the machine's random bytes, draw 475 (8 bytes)": "1b1b1b1b1b1b1b1b",
+  "the machine's random bytes, draw 476 (8 bytes)": "1c1c1c1c1c1c1c1c",
+  "the machine's random bytes, draw 477 (8 bytes)": "1d1d1d1d1d1d1d1d",
+  "the machine's random bytes, draw 478 (8 bytes)": "1e1e1e1e1e1e1e1e",
+  "the machine's random bytes, draw 479 (8 bytes)": "1f1f1f1f1f1f1f1f",
+  "the machine's random bytes, draw 480 (8 bytes)": "2020202020202020",
+  "the machine's random bytes, draw 481 (8 bytes)": "2121212121212121",
+  "the machine's random bytes, draw 482 (8 bytes)": "2222222222222222",
+  "the machine's random bytes, draw 483 (8 bytes)": "2323232323232323",
+  "the machine's random bytes, draw 484 (8 bytes)": "2424242424242424",
+  "the machine's random bytes, draw 485 (8 bytes)": "2525252525252525",
+  "the machine's random bytes, draw 486 (8 bytes)": "2626262626262626",
+  "the machine's random bytes, draw 487 (8 bytes)": "2727272727272727",
+  "the machine's random bytes, draw 488 (8 bytes)": "2828282828282828",
+  "the machine's random bytes, draw 489 (8 bytes)": "2929292929292929",
+  "the machine's random bytes, draw 490 (8 bytes)": "2a2a2a2a2a2a2a2a",
+  "the machine's random bytes, draw 491 (8 bytes)": "2b2b2b2b2b2b2b2b",
+  "the machine's random bytes, draw 492 (8 bytes)": "2c2c2c2c2c2c2c2c",
+  "the machine's random bytes, draw 493 (8 bytes)": "2d2d2d2d2d2d2d2d",
+  "the machine's random bytes, draw 494 (8 bytes)": "2e2e2e2e2e2e2e2e",
+  "the machine's random bytes, draw 495 (8 bytes)": "2f2f2f2f2f2f2f2f",
+  "the machine's random bytes, draw 496 (8 bytes)": "3030303030303030",
+  "the machine's random bytes, draw 497 (8 bytes)": "3131313131313131",
+  "the machine's random bytes, draw 498 (8 bytes)": "3232323232323232",
+  "the machine's random bytes, draw 499 (8 bytes)": "3333333333333333",
+  "the machine's random bytes, draw 500 (8 bytes)": "3434343434343434",
+  "the machine's random bytes, draw 501 (8 bytes)": "3535353535353535",
+  "the machine's random bytes, draw 502 (8 bytes)": "3636363636363636",
+  "the machine's random bytes, draw 503 (8 bytes)": "3737373737373737",
+  "the machine's random bytes, draw 504 (8 bytes)": "3838383838383838",
+  "the machine's random bytes, draw 505 (8 bytes)": "3939393939393939",
+  "the machine's random bytes, draw 506 (8 bytes)": "3a3a3a3a3a3a3a3a",
+  "the machine's random bytes, draw 507 (8 bytes)": "3b3b3b3b3b3b3b3b",
+  "the machine's random bytes, draw 508 (8 bytes)": "3c3c3c3c3c3c3c3c",
+  "the machine's random bytes, draw 509 (8 bytes)": "3d3d3d3d3d3d3d3d",
+  "the machine's random bytes, draw 510 (8 bytes)": "3e3e3e3e3e3e3e3e",
+  "the machine's random bytes, draw 511 (8 bytes)": "3f3f3f3f3f3f3f3f",
+  "the machine's random bytes, draw 512 (8 bytes)": "4040404040404040",
+  "the machine's random bytes, draw 513 (8 bytes)": "4141414141414141",
+  "the machine's random bytes, draw 514 (8 bytes)": "4242424242424242",
+  "the machine's random bytes, draw 515 (8 bytes)": "4343434343434343",
+  "the machine's random bytes, draw 516 (8 bytes)": "4444444444444444",
+  "the machine's random bytes, draw 517 (8 bytes)": "4545454545454545",
+  "the machine's random bytes, draw 518 (8 bytes)": "4646464646464646",
+  "the machine's random bytes, draw 519 (8 bytes)": "4747474747474747",
+  "the machine's random bytes, draw 520 (8 bytes)": "4848484848484848",
+  "the machine's random bytes, draw 521 (8 bytes)": "4949494949494949",
+  "the machine's random bytes, draw 522 (8 bytes)": "4a4a4a4a4a4a4a4a",
+  "the machine's random bytes, draw 523 (8 bytes)": "4b4b4b4b4b4b4b4b",
+  "the machine's random bytes, draw 524 (8 bytes)": "4c4c4c4c4c4c4c4c",
+  "the machine's random bytes, draw 525 (8 bytes)": "4d4d4d4d4d4d4d4d",
+  "the machine's random bytes, draw 526 (8 bytes)": "4e4e4e4e4e4e4e4e",
+  "the machine's random bytes, draw 527 (8 bytes)": "4f4f4f4f4f4f4f4f",
+  "the machine's random bytes, draw 528 (8 bytes)": "5050505050505050",
+  "the machine's random bytes, draw 529 (8 bytes)": "5151515151515151",
+  "the machine's random bytes, draw 530 (8 bytes)": "5252525252525252",
+  "the machine's random bytes, draw 531 (8 bytes)": "5353535353535353",
+  "the machine's random bytes, draw 532 (8 bytes)": "5454545454545454",
+  "the machine's random bytes, draw 533 (8 bytes)": "5555555555555555",
+  "the machine's random bytes, draw 534 (8 bytes)": "5656565656565656",
+  "the machine's random bytes, draw 535 (8 bytes)": "5757575757575757",
+  "the machine's random bytes, draw 536 (8 bytes)": "5858585858585858",
+  "the machine's random bytes, draw 537 (8 bytes)": "5959595959595959",
+  "the machine's random bytes, draw 538 (8 bytes)": "5a5a5a5a5a5a5a5a",
+  "the machine's random bytes, draw 539 (8 bytes)": "5b5b5b5b5b5b5b5b",
+  "the machine's random bytes, draw 540 (8 bytes)": "5c5c5c5c5c5c5c5c",
+  "the machine's random bytes, draw 541 (8 bytes)": "5d5d5d5d5d5d5d5d",
+  "the machine's random bytes, draw 542 (8 bytes)": "5e5e5e5e5e5e5e5e",
+  "the machine's random bytes, draw 543 (8 bytes)": "5f5f5f5f5f5f5f5f",
+  "the machine's random bytes, draw 544 (8 bytes)": "6060606060606060",
+  "the machine's random bytes, draw 545 (8 bytes)": "6161616161616161",
+  "the machine's random bytes, draw 546 (8 bytes)": "6262626262626262",
+  "the machine's random bytes, draw 547 (8 bytes)": "6363636363636363",
+  "the machine's random bytes, draw 548 (8 bytes)": "6464646464646464",
+  "the machine's random bytes, draw 549 (8 bytes)": "6565656565656565",
+  "the machine's random bytes, draw 550 (8 bytes)": "6666666666666666",
+  "the machine's random bytes, draw 551 (8 bytes)": "6767676767676767",
+  "the machine's random bytes, draw 552 (8 bytes)": "6868686868686868",
+  "the machine's random bytes, draw 553 (8 bytes)": "6969696969696969",
+  "the machine's random bytes, draw 554 (8 bytes)": "6a6a6a6a6a6a6a6a",
+  "the machine's random bytes, draw 555 (8 bytes)": "6b6b6b6b6b6b6b6b",
+  "the machine's random bytes, draw 556 (8 bytes)": "6c6c6c6c6c6c6c6c",
+  "the machine's random bytes, draw 557 (8 bytes)": "6d6d6d6d6d6d6d6d",
+  "the machine's random bytes, draw 558 (8 bytes)": "6e6e6e6e6e6e6e6e",
+  "the machine's random bytes, draw 559 (8 bytes)": "6f6f6f6f6f6f6f6f",
+  "the machine's random bytes, draw 560 (8 bytes)": "7070707070707070",
+  "the machine's random bytes, draw 561 (8 bytes)": "7171717171717171",
+  "the machine's random bytes, draw 562 (8 bytes)": "7272727272727272",
+  "the machine's random bytes, draw 563 (8 bytes)": "7373737373737373",
+  "the machine's random bytes, draw 564 (8 bytes)": "7474747474747474",
+  "the machine's random bytes, draw 565 (8 bytes)": "7575757575757575",
+  "the machine's random bytes, draw 566 (8 bytes)": "7676767676767676",
+  "the machine's random bytes, draw 567 (8 bytes)": "7777777777777777",
+  "the machine's random bytes, draw 568 (8 bytes)": "7878787878787878",
+  "the machine's random bytes, draw 569 (8 bytes)": "7979797979797979",
+  "the machine's random bytes, draw 570 (8 bytes)": "7a7a7a7a7a7a7a7a",
+  "the machine's random bytes, draw 571 (8 bytes)": "7b7b7b7b7b7b7b7b",
+  "the machine's random bytes, draw 572 (8 bytes)": "7c7c7c7c7c7c7c7c",
+  "the machine's random bytes, draw 573 (8 bytes)": "7d7d7d7d7d7d7d7d",
+  "the machine's random bytes, draw 574 (8 bytes)": "7e7e7e7e7e7e7e7e",
+  "the machine's random bytes, draw 575 (8 bytes)": "7f7f7f7f7f7f7f7f",
+  "the machine's random bytes, draw 576 (8 bytes)": "8080808080808080",
+  "the machine's random bytes, draw 577 (8 bytes)": "8181818181818181",
+  "the machine's random bytes, draw 578 (8 bytes)": "8282828282828282",
+  "the machine's random bytes, draw 579 (8 bytes)": "8383838383838383",
+  "the machine's random bytes, draw 580 (8 bytes)": "8484848484848484",
+  "the machine's random bytes, draw 581 (8 bytes)": "8585858585858585",
+  "the machine's random bytes, draw 582 (8 bytes)": "8686868686868686",
+  "the machine's random bytes, draw 583 (8 bytes)": "8787878787878787",
+  "the machine's random bytes, draw 584 (8 bytes)": "8888888888888888",
+  "the machine's random bytes, draw 585 (8 bytes)": "8989898989898989",
+  "the machine's random bytes, draw 586 (8 bytes)": "8a8a8a8a8a8a8a8a",
+  "the machine's random bytes, draw 587 (8 bytes)": "8b8b8b8b8b8b8b8b",
+  "the machine's random bytes, draw 588 (8 bytes)": "8c8c8c8c8c8c8c8c",
+  "the machine's random bytes, draw 589 (8 bytes)": "8d8d8d8d8d8d8d8d",
+  "the machine's random bytes, draw 590 (8 bytes)": "8e8e8e8e8e8e8e8e",
+  "the machine's random bytes, draw 591 (8 bytes)": "8f8f8f8f8f8f8f8f",
+  "the machine's random bytes, draw 592 (8 bytes)": "9090909090909090",
+  "the machine's random bytes, draw 593 (8 bytes)": "9191919191919191",
+  "the machine's random bytes, draw 594 (8 bytes)": "9292929292929292",
+  "the machine's random bytes, draw 595 (8 bytes)": "9393939393939393",
+  "the machine's random bytes, draw 596 (8 bytes)": "9494949494949494",
+  "the machine's random bytes, draw 597 (8 bytes)": "9595959595959595",
+  "the machine's random bytes, draw 598 (8 bytes)": "9696969696969696",
+  "the machine's random bytes, draw 599 (8 bytes)": "9797979797979797",
+  "the machine's random bytes, draw 600 (8 bytes)": "9898989898989898",
+  "the machine's random bytes, draw 601 (8 bytes)": "9999999999999999",
+  "the machine's random bytes, draw 602 (8 bytes)": "9a9a9a9a9a9a9a9a",
+  "the machine's random bytes, draw 603 (8 bytes)": "9b9b9b9b9b9b9b9b",
+  "the machine's random bytes, draw 604 (8 bytes)": "9c9c9c9c9c9c9c9c",
+  "the machine's random bytes, draw 605 (8 bytes)": "9d9d9d9d9d9d9d9d",
+  "the machine's random bytes, draw 606 (8 bytes)": "9e9e9e9e9e9e9e9e",
+  "the machine's random bytes, draw 607 (8 bytes)": "9f9f9f9f9f9f9f9f",
+  "the machine's random bytes, draw 608 (8 bytes)": "a0a0a0a0a0a0a0a0",
+  "the machine's random bytes, draw 609 (8 bytes)": "a1a1a1a1a1a1a1a1",
+  "the machine's random bytes, draw 610 (8 bytes)": "a2a2a2a2a2a2a2a2",
+  "the machine's random bytes, draw 611 (8 bytes)": "a3a3a3a3a3a3a3a3",
+  "the machine's random bytes, draw 612 (8 bytes)": "a4a4a4a4a4a4a4a4",
+  "the machine's random bytes, draw 613 (8 bytes)": "a5a5a5a5a5a5a5a5",
+  "the machine's random bytes, draw 614 (8 bytes)": "a6a6a6a6a6a6a6a6",
+  "the machine's random bytes, draw 615 (8 bytes)": "a7a7a7a7a7a7a7a7",
+  "the machine's random bytes, draw 616 (8 bytes)": "a8a8a8a8a8a8a8a8",
+  "the machine's random bytes, draw 617 (8 bytes)": "a9a9a9a9a9a9a9a9",
+  "the machine's random bytes, draw 60 (8 bytes)": "7c7c7c7c7c7c7c7c",
+  "F's peer_id (16 bytes)": "0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+  "Q's peer_id (16 bytes)": "51515151515151515151515151515151"
+ },
+ "required (\u00a711)": "that IP receives at most 64 probe requests on paths in Probing in any 60 s; nothing else; the fourth peer's first requests go at once, from the 8 kept, and its path is validated within its first second",
+ "most requests to the IP in any 60 s": 59,
+ "requests to the IP in all": 616,
+ "the fourth peer's requests sent at (ms)": [
+  10000,
+  10300,
+  10600
+ ],
+ "its path validated at (ms)": 10620,
+ "many newcomers at once (30 peers new to a second IP, 3 addresses each)": {
+  "most requests to that IP in any 60 s": 64,
+  "in 120 s": 192
+ },
+ "rules (paths draft 17)": [
+  "the next request to the IP: its peer has sent the fewest there in the last 60 s; then the longest waiting; then the smaller peer_id; then the path created first; if it may not go, none goes",
+  "after the first, each request a gap after the one before it as sent: a held request moves everything after it"
+ ],
+ "a held request moves everything after it": {
+  "what": "a filler peer's 64 paths take 56 requests to another IP at 0 s (the last 8 are kept for newcomers); Q's path, made at 0.1 s, sends three from the 8, then its fourth is held from 1.7 s until 60 s, and its fifth goes 2 s after that",
+  "Q's requests sent at (ms)": [
+   100,
+   400,
+   700,
+   60000,
+   62000,
+   66000
+  ]
+ },
+ "peer_ids": {
+  "P1": "11111111111111111111111111111111",
+  "P2": "22222222222222222222222222222222",
+  "P3": "33333333333333333333333333333333",
+  "P4": "44444444444444444444444444444444"
+ },
+ "each request to the IP: (ms, peer, path)": [
+  [
+   0,
+   "P1",
+   "p1"
+  ],
+  [
+   0,
+   "P2",
+   "p33"
+  ],
+  [
+   0,
+   "P3",
+   "p65"
+  ],
+  [
+   0,
+   "P1",
+   "p2"
+  ],
+  [
+   0,
+   "P2",
+   "p34"
+  ],
+  [
+   0,
+   "P3",
+   "p66"
+  ],
+  [
+   0,
+   "P1",
+   "p3"
+  ],
+  [
+   0,
+   "P2",
+   "p35"
+  ],
+  [
+   0,
+   "P3",
+   "p67"
+  ],
+  [
+   0,
+   "P1",
+   "p4"
+  ],
+  [
+   0,
+   "P2",
+   "p36"
+  ],
+  [
+   0,
+   "P3",
+   "p68"
+  ],
+  [
+   0,
+   "P1",
+   "p5"
+  ],
+  [
+   0,
+   "P2",
+   "p37"
+  ],
+  [
+   0,
+   "P3",
+   "p69"
+  ],
+  [
+   0,
+   "P1",
+   "p6"
+  ],
+  [
+   0,
+   "P2",
+   "p38"
+  ],
+  [
+   0,
+   "P3",
+   "p70"
+  ],
+  [
+   0,
+   "P1",
+   "p7"
+  ],
+  [
+   0,
+   "P2",
+   "p39"
+  ],
+  [
+   0,
+   "P3",
+   "p71"
+  ],
+  [
+   0,
+   "P1",
+   "p8"
+  ],
+  [
+   0,
+   "P2",
+   "p40"
+  ],
+  [
+   0,
+   "P3",
+   "p72"
+  ],
+  [
+   0,
+   "P1",
+   "p9"
+  ],
+  [
+   0,
+   "P2",
+   "p41"
+  ],
+  [
+   0,
+   "P3",
+   "p73"
+  ],
+  [
+   0,
+   "P1",
+   "p10"
+  ],
+  [
+   0,
+   "P2",
+   "p42"
+  ],
+  [
+   0,
+   "P3",
+   "p74"
+  ],
+  [
+   0,
+   "P1",
+   "p11"
+  ],
+  [
+   0,
+   "P2",
+   "p43"
+  ],
+  [
+   0,
+   "P3",
+   "p75"
+  ],
+  [
+   0,
+   "P1",
+   "p12"
+  ],
+  [
+   0,
+   "P2",
+   "p44"
+  ],
+  [
+   0,
+   "P3",
+   "p76"
+  ],
+  [
+   0,
+   "P1",
+   "p13"
+  ],
+  [
+   0,
+   "P2",
+   "p45"
+  ],
+  [
+   0,
+   "P3",
+   "p77"
+  ],
+  [
+   0,
+   "P1",
+   "p14"
+  ],
+  [
+   0,
+   "P2",
+   "p46"
+  ],
+  [
+   0,
+   "P3",
+   "p78"
+  ],
+  [
+   0,
+   "P1",
+   "p15"
+  ],
+  [
+   0,
+   "P2",
+   "p47"
+  ],
+  [
+   0,
+   "P3",
+   "p79"
+  ],
+  [
+   0,
+   "P1",
+   "p16"
+  ],
+  [
+   0,
+   "P2",
+   "p48"
+  ],
+  [
+   0,
+   "P3",
+   "p80"
+  ],
+  [
+   0,
+   "P1",
+   "p17"
+  ],
+  [
+   0,
+   "P2",
+   "p49"
+  ],
+  [
+   0,
+   "P3",
+   "p81"
+  ],
+  [
+   0,
+   "P1",
+   "p18"
+  ],
+  [
+   0,
+   "P2",
+   "p50"
+  ],
+  [
+   0,
+   "P3",
+   "p82"
+  ],
+  [
+   0,
+   "P1",
+   "p19"
+  ],
+  [
+   0,
+   "P2",
+   "p51"
+  ],
+  [
+   10000,
+   "P4",
+   "p97"
+  ],
+  [
+   10300,
+   "P4",
+   "p97"
+  ],
+  [
+   10600,
+   "P4",
+   "p97"
+  ],
+  [
+   60000,
+   "P1",
+   "p20"
+  ],
+  [
+   60000,
+   "P2",
+   "p52"
+  ],
+  [
+   60000,
+   "P3",
+   "p83"
+  ],
+  [
+   60000,
+   "P1",
+   "p21"
+  ],
+  [
+   60000,
+   "P2",
+   "p53"
+  ],
+  [
+   60000,
+   "P3",
+   "p84"
+  ],
+  [
+   60000,
+   "P1",
+   "p22"
+  ],
+  [
+   60000,
+   "P2",
+   "p54"
+  ],
+  [
+   60000,
+   "P3",
+   "p85"
+  ],
+  [
+   60000,
+   "P1",
+   "p23"
+  ],
+  [
+   60000,
+   "P2",
+   "p55"
+  ],
+  [
+   60000,
+   "P3",
+   "p86"
+  ],
+  [
+   60000,
+   "P1",
+   "p24"
+  ],
+  [
+   60000,
+   "P2",
+   "p56"
+  ],
+  [
+   60000,
+   "P3",
+   "p87"
+  ],
+  [
+   60000,
+   "P1",
+   "p25"
+  ],
+  [
+   60000,
+   "P2",
+   "p57"
+  ],
+  [
+   60000,
+   "P3",
+   "p88"
+  ],
+  [
+   60000,
+   "P1",
+   "p26"
+  ],
+  [
+   60000,
+   "P2",
+   "p58"
+  ],
+  [
+   60000,
+   "P3",
+   "p89"
+  ],
+  [
+   60000,
+   "P1",
+   "p27"
+  ],
+  [
+   60000,
+   "P2",
+   "p59"
+  ],
+  [
+   60000,
+   "P3",
+   "p90"
+  ],
+  [
+   60000,
+   "P1",
+   "p28"
+  ],
+  [
+   60000,
+   "P2",
+   "p60"
+  ],
+  [
+   60000,
+   "P3",
+   "p91"
+  ],
+  [
+   60000,
+   "P1",
+   "p29"
+  ],
+  [
+   60000,
+   "P2",
+   "p61"
+  ],
+  [
+   60000,
+   "P3",
+   "p92"
+  ],
+  [
+   60000,
+   "P1",
+   "p30"
+  ],
+  [
+   60000,
+   "P2",
+   "p62"
+  ],
+  [
+   60000,
+   "P3",
+   "p93"
+  ],
+  [
+   60000,
+   "P1",
+   "p31"
+  ],
+  [
+   60000,
+   "P2",
+   "p63"
+  ],
+  [
+   60000,
+   "P3",
+   "p94"
+  ],
+  [
+   60000,
+   "P1",
+   "p32"
+  ],
+  [
+   60000,
+   "P2",
+   "p64"
+  ],
+  [
+   60000,
+   "P3",
+   "p95"
+  ],
+  [
+   60000,
+   "P3",
+   "p96"
+  ],
+  [
+   60000,
+   "P1",
+   "p1"
+  ],
+  [
+   60000,
+   "P2",
+   "p33"
+  ],
+  [
+   60000,
+   "P1",
+   "p2"
+  ],
+  [
+   60000,
+   "P2",
+   "p34"
+  ],
+  [
+   60000,
+   "P3",
+   "p65"
+  ],
+  [
+   60000,
+   "P1",
+   "p3"
+  ],
+  [
+   60000,
+   "P2",
+   "p35"
+  ],
+  [
+   60000,
+   "P3",
+   "p66"
+  ],
+  [
+   60000,
+   "P1",
+   "p4"
+  ],
+  [
+   60000,
+   "P2",
+   "p36"
+  ],
+  [
+   60000,
+   "P3",
+   "p67"
+  ],
+  [
+   60000,
+   "P1",
+   "p5"
+  ],
+  [
+   60000,
+   "P2",
+   "p37"
+  ],
+  [
+   70000,
+   "P3",
+   "p68"
+  ],
+  [
+   70300,
+   "P1",
+   "p6"
+  ],
+  [
+   70600,
+   "P2",
+   "p38"
+  ],
+  [
+   120000,
+   "P1",
+   "p7"
+  ],
+  [
+   120000,
+   "P2",
+   "p39"
+  ],
+  [
+   120000,
+   "P3",
+   "p69"
+  ],
+  [
+   120000,
+   "P1",
+   "p8"
+  ],
+  [
+   120000,
+   "P2",
+   "p40"
+  ],
+  [
+   120000,
+   "P3",
+   "p70"
+  ],
+  [
+   120000,
+   "P1",
+   "p9"
+  ],
+  [
+   120000,
+   "P2",
+   "p41"
+  ],
+  [
+   120000,
+   "P3",
+   "p71"
+  ],
+  [
+   120000,
+   "P1",
+   "p10"
+  ],
+  [
+   120000,
+   "P2",
+   "p42"
+  ],
+  [
+   120000,
+   "P3",
+   "p72"
+  ],
+  [
+   120000,
+   "P1",
+   "p11"
+  ],
+  [
+   120000,
+   "P2",
+   "p43"
+  ],
+  [
+   120000,
+   "P3",
+   "p73"
+  ],
+  [
+   120000,
+   "P1",
+   "p12"
+  ],
+  [
+   120000,
+   "P2",
+   "p44"
+  ],
+  [
+   120000,
+   "P3",
+   "p74"
+  ],
+  [
+   120000,
+   "P1",
+   "p13"
+  ],
+  [
+   120000,
+   "P2",
+   "p45"
+  ],
+  [
+   120000,
+   "P3",
+   "p75"
+  ],
+  [
+   120000,
+   "P1",
+   "p14"
+  ],
+  [
+   120000,
+   "P2",
+   "p46"
+  ],
+  [
+   120000,
+   "P3",
+   "p76"
+  ],
+  [
+   120000,
+   "P1",
+   "p15"
+  ],
+  [
+   120000,
+   "P2",
+   "p47"
+  ],
+  [
+   120000,
+   "P3",
+   "p77"
+  ],
+  [
+   120000,
+   "P1",
+   "p16"
+  ],
+  [
+   120000,
+   "P2",
+   "p48"
+  ],
+  [
+   120000,
+   "P3",
+   "p78"
+  ],
+  [
+   120000,
+   "P1",
+   "p17"
+  ],
+  [
+   120000,
+   "P2",
+   "p49"
+  ],
+  [
+   120000,
+   "P3",
+   "p79"
+  ],
+  [
+   120000,
+   "P1",
+   "p18"
+  ],
+  [
+   120000,
+   "P2",
+   "p50"
+  ],
+  [
+   120000,
+   "P3",
+   "p80"
+  ],
+  [
+   120000,
+   "P1",
+   "p19"
+  ],
+  [
+   120000,
+   "P2",
+   "p51"
+  ],
+  [
+   120000,
+   "P3",
+   "p81"
+  ],
+  [
+   120000,
+   "P3",
+   "p82"
+  ],
+  [
+   120000,
+   "P1",
+   "p1"
+  ],
+  [
+   120000,
+   "P2",
+   "p33"
+  ],
+  [
+   120000,
+   "P1",
+   "p2"
+  ],
+  [
+   120000,
+   "P2",
+   "p34"
+  ],
+  [
+   120000,
+   "P3",
+   "p65"
+  ],
+  [
+   120000,
+   "P1",
+   "p3"
+  ],
+  [
+   120000,
+   "P2",
+   "p35"
+  ],
+  [
+   120000,
+   "P3",
+   "p66"
+  ],
+  [
+   120000,
+   "P1",
+   "p4"
+  ],
+  [
+   120000,
+   "P2",
+   "p36"
+  ],
+  [
+   120000,
+   "P3",
+   "p67"
+  ],
+  [
+   120000,
+   "P1",
+   "p5"
+  ],
+  [
+   120000,
+   "P2",
+   "p37"
+  ],
+  [
+   130000,
+   "P3",
+   "p83"
+  ],
+  [
+   130300,
+   "P1",
+   "p20"
+  ],
+  [
+   130600,
+   "P2",
+   "p52"
+  ],
+  [
+   180000,
+   "P1",
+   "p21"
+  ],
+  [
+   180000,
+   "P2",
+   "p53"
+  ],
+  [
+   180000,
+   "P3",
+   "p84"
+  ],
+  [
+   180000,
+   "P1",
+   "p22"
+  ],
+  [
+   180000,
+   "P2",
+   "p54"
+  ],
+  [
+   180000,
+   "P3",
+   "p85"
+  ],
+  [
+   180000,
+   "P1",
+   "p23"
+  ],
+  [
+   180000,
+   "P2",
+   "p55"
+  ],
+  [
+   180000,
+   "P3",
+   "p86"
+  ],
+  [
+   180000,
+   "P1",
+   "p24"
+  ],
+  [
+   180000,
+   "P2",
+   "p56"
+  ],
+  [
+   180000,
+   "P3",
+   "p87"
+  ],
+  [
+   180000,
+   "P1",
+   "p25"
+  ],
+  [
+   180000,
+   "P2",
+   "p57"
+  ],
+  [
+   180000,
+   "P3",
+   "p88"
+  ],
+  [
+   180000,
+   "P1",
+   "p26"
+  ],
+  [
+   180000,
+   "P2",
+   "p58"
+  ],
+  [
+   180000,
+   "P3",
+   "p89"
+  ],
+  [
+   180000,
+   "P1",
+   "p27"
+  ],
+  [
+   180000,
+   "P2",
+   "p59"
+  ],
+  [
+   180000,
+   "P3",
+   "p90"
+  ],
+  [
+   180000,
+   "P1",
+   "p28"
+  ],
+  [
+   180000,
+   "P2",
+   "p60"
+  ],
+  [
+   180000,
+   "P3",
+   "p91"
+  ],
+  [
+   180000,
+   "P1",
+   "p29"
+  ],
+  [
+   180000,
+   "P2",
+   "p61"
+  ],
+  [
+   180000,
+   "P3",
+   "p92"
+  ],
+  [
+   180000,
+   "P1",
+   "p30"
+  ],
+  [
+   180000,
+   "P2",
+   "p62"
+  ]
+ ]
+}

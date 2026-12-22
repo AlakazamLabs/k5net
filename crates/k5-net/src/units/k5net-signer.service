@@ -1,0 +1,76 @@
+# k5net: the signer, as a systemd service on a host of its own (never a hub's host: it
+# needs an IP address of its own, k5p-paths §2). THE TEST STAGE (dist/v0.1/RUN-SHEET.md,
+# "TEST stage: the signer on a host of its own"). Shipped for reading and for those
+# steps; nothing installs it automatically.
+#
+# Its configuration says `role signer` and `tunnel off`: the daemon opens no TUN, sets
+# no address and adds no route, so it needs no capability and runs as a system user of
+# its own (k5net-signer), never root. Its keys and state are in /var/lib/k5net-signer,
+# that user's alone (0700); its control socket is in /run/k5net-signer; its
+# configuration is in /etc/k5net-signer, a directory that user owns (0700). It dials the
+# hub's public address; its own UDP port is on the unspecified address, and the host's
+# inbound firewall lets nothing in but replies (no rule for k5net). So the firewall is
+# what keeps it in: it Requires= nftables.service (Ubuntu's, which loads the persisted
+# /etc/nftables.conf), and never starts, or stops, if the ruleset is not loaded.
+
+[Unit]
+Description=k5net signer (TEST stage: on a host of its own)
+After=network-online.target nftables.service
+Wants=network-online.target
+Requires=nftables.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=k5net-signer
+Group=k5net-signer
+ExecStart=/usr/local/lib/k5net/current/k5net run --config /etc/k5net-signer/signer.conf
+# The log, in a journal namespace of its own: its journald keeps the lines 7 days at
+# most (journald@k5net.conf, installed beside this unit). Read it with
+# `journalctl --namespace=k5net -u <this unit>`.
+LogNamespace=k5net
+Restart=on-failure
+RestartSec=2
+# The exit after this machine's device key was replaced (control §3.4, change 0x04): a
+# clean restart as the new machine, not a failure.
+RestartForceExitStatus=75
+SuccessExitStatus=75
+TimeoutStopSec=15
+
+RuntimeDirectory=k5net-signer
+RuntimeDirectoryMode=0700
+StateDirectory=k5net-signer
+StateDirectoryMode=0700
+UMask=0077
+
+# Privileges: none at all.
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+
+# Sandboxing.
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+DevicePolicy=closed
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,42 @@
+{
+ "record": "c3-suspect-smallest-only",
+ "spec rows": [
+  "\u00a74: 'Only a request of the smallest size can make a path Suspect'"
+ ],
+ "what": "a size probe of 1408 on the path in use goes unanswered (the path drops larger packets); later a smallest request goes unanswered",
+ "required": "the size probe changes no state; the smallest request's rto makes the path Suspect",
+ "clock": "whole milliseconds; the machine sends an IP packet every 100 ms while it has traffic; the peer's packets arrive every 100 ms on a path that carries them",
+ "Suspect at (ms)": 4025,
+ "log": [
+  "      0 > IN USE p1",
+  "   1000 > NET p1 drops larger packets; the peer's packets stop",
+  "   1500 > REQUEST p1 a size probe (a size probe of 1408)",
+  "   2000 > REQUEST p1 smallest (the path in use: nothing authenticated in the last second)",
+  "   2010 > RESPONSE p1 rtt 10 ms; srtt 10000 us, rttvar 2109 us, rto 25 ms",
+  "   2500 > NET p1 drops every request",
+  "   4000 > REQUEST p1 smallest (the path in use: nothing authenticated in the last second)",
+  "   4025 > STATE p1 Validated -> Suspect (a request unanswered at its rto (25 ms), nothing authenticated since it was sent)",
+  "   4025 > REQUEST p1 smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   4025 > DUPLICATE on p2 (p1 is Suspect; the copy's path chosen once)",
+  "   4075 > REQUEST p1 smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   4125 > REQUEST p1 smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   4175 > REQUEST p1 smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   4225 > REQUEST p1 smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   4275 > REQUEST p1 smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   4325 > REQUEST p1 smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   4375 > REQUEST p1 smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   4425 > REQUEST p1 smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   4475 > REQUEST p1 smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   4525 > REQUEST p1 smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   4575 > REQUEST p1 smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   4625 > REQUEST p1 smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   4675 > REQUEST p1 smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   4725 > REQUEST p1 smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   4775 > REQUEST p1 smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   4825 > REQUEST p1 smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   4875 > REQUEST p1 smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   4925 > REQUEST p1 smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   4975 > REQUEST p1 smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   5000 > REQUEST p2 smallest (the 5-second measurement)"
+ ]
+}

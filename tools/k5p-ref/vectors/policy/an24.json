@@ -1,0 +1,101 @@
+{
+ "id": "AN24",
+ "input": "rules R10 and R11 (and no others), {A -> B, TCP 22} and {B -> A, TCP 40000-50000}; A opened A:45000 -> B:22; B's daemon restarts and B's side sends first; then the A -> B rule is removed",
+ "required (\u00a78)": "the entry B's packet made has B as opener under the second rule and stays, for that direction only; A's segments still pass on it as replies",
+ "steps": [
+  {
+   "t": 0,
+   "what": "A opens A:45000 -> B:22",
+   "from": "A",
+   "to": "B",
+   "packet": "45000028100000004006566d0a00005a0a00000aafc80016000003e8000000005002faf0ecc70000",
+   "at A (out)": {
+    "verdict": "pass",
+    "by": "a rule (a new entry, opened by this machine)"
+   },
+   "at B (in)": {
+    "verdict": "pass",
+    "by": "a rule (a new entry, opened by the peer)"
+   }
+  },
+  {
+   "t": 0,
+   "what": "B's SYN+ACK",
+   "from": "B",
+   "to": "A",
+   "packet": "45000028100000004006566d0a00000a0a00005a0016afc8000003e8000000005012faf0ecb70000",
+   "at B (out)": {
+    "verdict": "pass",
+    "by": "the flow"
+   },
+   "at A (in)": {
+    "verdict": "pass",
+    "by": "the flow"
+   }
+  },
+  {
+   "t": 1,
+   "what": "B's daemon restarts"
+  },
+  {
+   "t": 2,
+   "what": "B's side sends first",
+   "from": "B",
+   "to": "A",
+   "packet": "45000028100000004006566d0a00000a0a00005a0016afc8000003e8000000005010faf0ecb90000",
+   "at B (out)": {
+    "verdict": "pass",
+    "by": "a rule (a new entry, opened by this machine)"
+   },
+   "at A (in)": {
+    "verdict": "pass",
+    "by": "the flow"
+   }
+  },
+  {
+   "t": 3,
+   "what": "the A -> B rule (R10) is removed",
+   "B's entry before": [
+    {
+     "state": "unconfirmed",
+     "openers": [
+      "me",
+      "peer"
+     ],
+     "life": 300
+    }
+   ],
+   "B's entry after": [
+    {
+     "state": "unconfirmed",
+     "openers": [
+      "me"
+     ],
+     "life": 300
+    }
+   ]
+  },
+  {
+   "t": 4,
+   "what": "A's segment on the connection",
+   "at": "B (in, the session with A)",
+   "packet": "45000028100000004006566d0a00005a0a00000aafc80016000003e8000000005010faf0ecb90000",
+   "verdict": {
+    "verdict": "pass",
+    "by": "the flow"
+   }
+  }
+ ],
+ "rules (and no others)": {
+  "R10": {
+   "rule": "member A -> member B, TCP 22",
+   "bytes": "02a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a102b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b20616001600"
+  },
+  "R11": {
+   "rule": "member B -> member A, TCP 40000-50000",
+   "bytes": "02b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b202a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a106409c50c3"
+  }
+ },
+ "at B": "the entry was made with both ends as openers (both rules allowed it then); the removal leaves B alone",
+ "world": "the \u00a78 world (world.json), unless the vector names other rules"
+}

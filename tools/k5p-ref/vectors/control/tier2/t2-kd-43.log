@@ -1,0 +1,483 @@
+ROOT e1 0 - tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 -
+RULE bravo charlie
+PASS h1 0 charlie tokA,tokB alpha,bravo 150
+MACHINE charlie e1
+GIVE charlie h1 file
+> TAKEN charlie h1
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+SESSION charlie alpha
+> PRESENT charlie h1 alpha
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+SESSION charlie hub
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+SESSION charlie bravo
+> PRESENT charlie h1 bravo
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+GIVE charlie h1 file
+> REFUSE charlie h1
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+SESSION charlie alpha
+> PRESENT charlie h1 alpha
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+TICK charlie
+> UNHELD charlie h1
+> OUT charlie -
+> OPENTO charlie -
+SESSION charlie bravo
+> OUT charlie -
+GIVE charlie h1 file
+> REFUSE charlie h1
+> OUT charlie -

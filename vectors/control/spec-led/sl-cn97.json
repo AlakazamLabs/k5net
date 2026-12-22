@@ -1,0 +1,34 @@
+{
+ "id": "SL-CN97",
+ "rows": "CN97",
+ "from": "from the spec's text; no model part judges this case. The case decides the outcome, the reference decides the bytes; a disagreement is a question about the spec first",
+ "spec": "2.3 (change 0x05: two tokens whatever R is); 2.4; 5.1",
+ "world": "the second network of the tier 2 notice cases whose first ROOT has routine_need 1 (README: entry 0 is inputs.json's world with routine_need 1; its e1 is CV2's e1 with one approval)",
+ "what": "with routine_need 1, a 0x05 with one approval is refused and with two is accepted",
+ "sequence": [
+  {
+   "step": 1,
+   "do": "an entry on e1, change 0x05 that ADDS a hub (the second hub of the signer cases' table), approved by tokA alone, co-signed by the active signer key",
+   "expect": "rejected by a machine (2.4: the number of approvals is not the two that 2.3 requires)"
+  },
+  {
+   "step": 2,
+   "do": "an entry on e1, change 0x05 that gives the existing hub a new S and ekS (X25519 secret 0x5C repeated, ML-KEM seed 0x5D repeated), approved by tokA alone, co-signed",
+   "expect": "rejected"
+  },
+  {
+   "step": 3,
+   "do": "the body of step 1 with one approval, submitted to the signer",
+   "expect": "not co-signed: SUBMIT_RESULT code 3 (a number of approvals other than the one 2.3 requires)"
+  },
+  {
+   "step": 4,
+   "do": "the entry of step 1 approved by tokA and tokB, co-signed",
+   "expect": "accepted; the hub list has two hubs"
+  }
+ ],
+ "settled in draft 37": [
+  "step 3: the SUBMIT_RESULT code (3 'bad change' is the nearest; not written for a wrong number of approvals)"
+ ],
+ "open": []
+}

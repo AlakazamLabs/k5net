@@ -1,0 +1,10 @@
+ROOT e1 0 - tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub,spare=signer - - 1 2 -
+REMOVE r1t e1 spare tokC
+REMOVE r2t e1 spare tokA,tokB
+MACHINE charlie e1
+GIVE charlie r1t s1
+> REFUSE charlie r1t
+> OUT charlie -
+GIVE charlie r2t s1
+> ACCEPT charlie r2t
+> OUT charlie spare

@@ -1,0 +1,30 @@
+{
+ "case": "T2-KH-04",
+ "rows": "CN139 (drafts 59, 60 and 65)",
+ "what": "the HELD_END arrives before the veto: nothing is applied until the veto arrives, and then the re-root is dropped",
+ "trace agrees": true,
+ "m1's lines agree": true,
+ "at the end agrees": true,
+ "log": [
+  "> SEND m1 h1 ASK 1",
+  "RECV h1 m1 ASK 1",
+  "> SEND h1 m1 VETO t3 b0",
+  "> SEND h1 m1 HEAD",
+  "> SEND h1 m1 END 1 b0 t3 - -",
+  "RECV m1 h1 END 1 b0 t3 - -",
+  "> SEND m1 h1 ASK 2",
+  "RECV m1 h1 HEAD",
+  "RECV m1 h1 VETO t3 b0",
+  "> VETOED m1 t3",
+  "> DROP m1 ht"
+ ],
+ "at the end": {
+  "applied": null,
+  "holds (held re-roots)": [],
+  "vetoed in force": [
+   "t3"
+  ],
+  "objected keys": [],
+  "answers counted (hub, nonce)": []
+ }
+}

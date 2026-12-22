@@ -1,0 +1,65 @@
+{
+ "case": "T2-KD-02",
+ "rows": "CN14",
+ "what": "a second notice for a machine already suspended",
+ "world": "CV2's e0 and e1 (tier 1)",
+ "README faults (states \u00a73 calls malformed)": [],
+ "network_id": "145db59a490341902dd01d5e39200ccd8479e293d11bf90b9be67a6aff33f0a9",
+ "e1": "af2a77410a2ae37a35c6f333998af46ef1150ba1e3dd46e55593d8f5f0e278db",
+ "objects": {
+  "n1": {
+   "kind": "notice",
+   "length": 165,
+   "bytes": "1101145db59a490341902dd01d5e39200ccd8479e293d11bf90b9be67a6aff33f0a9d65cc53a9bf8e032fa89604527098cece42e74edb01b42e900000000000000000102032464a2f8813e007299b9c0beef9c8d6d8d17470b32bba0329c145f0cfc60b68359d31661362ad828af8c37fdb9040a0cb5de437bd83ba1c9d2e3167995b5492b15b80afb84e6944119a8891e5d3179b00da8a97103d1d5f728fc386fa92dc82c",
+   "notice_id": "d65cc53a9bf8e032",
+   "digest": "da472b7efd30251f78a53ec2f0d6d5d0cdd3e9079840bf1d6b9e0061e3a29704",
+   "notice": "1101145db59a490341902dd01d5e39200ccd8479e293d11bf90b9be67a6aff33f0a9d65cc53a9bf8e032fa89604527098cece42e74edb01b42e900000000000000000102032464a2f8813e007299b9c0beef9c8d6d8d17470b32bba0329c145f0cfc60b68359d31661362ad828af8c37fdb9040a0cb5de437bd83ba1c9d2e3167995b5492b15b80afb84e6944119a8891e5d3179b00da8a97103d1d5f728fc386fa92dc82c"
+  },
+  "n2": {
+   "kind": "notice",
+   "length": 165,
+   "bytes": "1101145db59a490341902dd01d5e39200ccd8479e293d11bf90b9be67a6aff33f0a916ebfb0295d86d86fa89604527098cece42e74edb01b42e900000000000000000101884b8857f4eaa1613c61504db34d4beaf346517a0e31de3cddd4d9b4201d9d0b007089ae1b9770f5c3618dc87dc9179a9989e1104e0434f672edd5f90e9a1ccbf5923ddf13075b55452d242cf43ea8f2b8a7feaefc037f06d2d8b9228b8751110f",
+   "notice_id": "16ebfb0295d86d86",
+   "digest": "20149bc8e74755411a518b5f6c26856d1aaab4047a5f8db081feb27d081b14b1",
+   "notice": "1101145db59a490341902dd01d5e39200ccd8479e293d11bf90b9be67a6aff33f0a916ebfb0295d86d86fa89604527098cece42e74edb01b42e900000000000000000101884b8857f4eaa1613c61504db34d4beaf346517a0e31de3cddd4d9b4201d9d0b007089ae1b9770f5c3618dc87dc9179a9989e1104e0434f672edd5f90e9a1ccbf5923ddf13075b55452d242cf43ea8f2b8a7feaefc037f06d2d8b9228b8751110f"
+  }
+ },
+ "log": [
+  "GIVE charlie n1 s1",
+  "> ACT charlie n1",
+  "> PASSON charlie n1",
+  "> OUT charlie bravo",
+  "GIVE charlie n2 s1",
+  "> REFUSE charlie n2",
+  "> OUT charlie bravo",
+  "GIVE charlie n1 s1",
+  "> REFUSE charlie n1",
+  "> OUT charlie bravo"
+ ],
+ "at the end": {
+  "last re-root": "e1",
+  "entries since": [],
+  "in force": [
+   "n1"
+  ],
+  "kept": [],
+  "admits nothing from": [
+   "bravo"
+  ],
+  "passes honoured": []
+ },
+ "why (not part of the log)": [
+  {
+   "line": 6,
+   "object": "n2",
+   "reason": "\u00a77: another notice is in force for it"
+  },
+  {
+   "line": 9,
+   "object": "n1",
+   "reason": "\u00a78.2: a notice it already holds"
+  }
+ ],
+ "trace agrees": true,
+ "at the end agrees": true
+}

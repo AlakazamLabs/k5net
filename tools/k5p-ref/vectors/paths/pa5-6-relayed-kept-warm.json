@@ -1,0 +1,22 @@
+{
+ "record": "pa5-6-relayed-kept-warm",
+ "spec rows": [
+  "PA5.6 (\u00a75: a relayed path is always kept warm on at least one hub while a session with the peer has traffic)"
+ ],
+ "what": "a pair with an IP packet at 0 s and a relayed path through H1; H1's set closes at 10 s; again at 80 s, after traffic ended (60 s after the last IP packet); an IP packet at 100 s",
+ "required": "a RELAY_OPEN at 10 s (traffic, no relayed path); none at 80 s (no traffic); one at 100 s, when traffic starts again",
+ "opens": [
+  {
+   "t (ms)": 10000,
+   "hub": "H1"
+  },
+  {
+   "t (ms)": 100000,
+   "hub": "H1"
+  }
+ ],
+ "lines": [
+  "  10000 > RELAY_OPEN to H1 (no relayed path, the session has traffic)",
+  " 100000 > RELAY_OPEN to H1 (no relayed path, the session has traffic)"
+ ]
+}

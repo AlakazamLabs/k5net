@@ -1,0 +1,35 @@
+{
+ "record": "pa3-4-probing-gate",
+ "spec rows": [
+  "PA3.4 (\u00a73: probing runs only while the session has traffic or has a control frame waiting and no Validated path; it stops when the path's candidate leaves the list)"
+ ],
+ "what": "a peer's list with one reflexive record (198.18.2.7:41000) at t=0, no traffic; an IP packet at 10 s and none after; a control frame waiting from 100 s (no path Validated: no response ever comes); at 125 s a new list without the record",
+ "required": "no request before 10 s; from 10 s the probing schedule (gaps 0.3, 0.3, 1, 2, 4, 8, 16 s as sent); the next, due at 73.6 s, waits: traffic ended at 70 s; it goes at 100 s, when the control frame is waiting; at 125 s the path is erased (Probing, its record gone) and nothing more is sent",
+ "requests at (ms)": [
+  10000,
+  10300,
+  10600,
+  11600,
+  13600,
+  17600,
+  25600,
+  41600,
+  100000
+ ],
+ "paths after 125 s": 0,
+ "lines": [
+  "      0 > M CAND_ACK 1 to Q",
+  "      0 > M PATH p1 Q pair direct 198.18.2.7:41000 lane 0 Probing (a candidate record)",
+  "  10000 > M REQUEST on p1 to 198.18.2.7:41000 (80 bytes)",
+  "  10300 > M REQUEST on p1 to 198.18.2.7:41000 (80 bytes)",
+  "  10600 > M REQUEST on p1 to 198.18.2.7:41000 (80 bytes)",
+  "  11600 > M REQUEST on p1 to 198.18.2.7:41000 (80 bytes)",
+  "  13600 > M REQUEST on p1 to 198.18.2.7:41000 (80 bytes)",
+  "  17600 > M REQUEST on p1 to 198.18.2.7:41000 (80 bytes)",
+  "  25600 > M REQUEST on p1 to 198.18.2.7:41000 (80 bytes)",
+  "  41600 > M REQUEST on p1 to 198.18.2.7:41000 (80 bytes)",
+  " 100000 > M REQUEST on p1 to 198.18.2.7:41000 (80 bytes)",
+  " 125000 > M CAND_ACK 2 to Q",
+  " 125000 > M ERASE p1 (its record left the list; it was Probing)"
+ ]
+}

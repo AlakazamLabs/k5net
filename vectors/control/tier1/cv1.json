@@ -1,0 +1,46 @@
+{
+ "id": "CV1",
+ "spec": "section 12 CV1; 2.1, 2.2, 3",
+ "what": "entry 0 (three tokens) and its network_id",
+ "build": [
+  {
+   "object": "entry",
+   "name": "e0",
+   "network_id": "32 zero bytes (2.1)",
+   "epoch": 0,
+   "prev": "32 zero bytes",
+   "change_type": "0x00",
+   "change": "the full state of inputs.world",
+   "approvals": [
+    "tokA",
+    "tokB",
+    "tokC"
+   ],
+   "device_sig": null,
+   "cosign": "signer_active"
+  }
+ ],
+ "bytes_wanted": [
+  "body",
+  "entry_id",
+  "each approval's digest",
+  "each approval record",
+  "device_sig (if any)",
+  "the co-signature's message",
+  "cosign",
+  "the signed entry",
+  "the state bytes after it",
+  "state_hash",
+  "network_id = entry_id of e0",
+  "the admin list's order: which key has key_index 0, 1, 2"
+ ],
+ "expect": {
+  "a machine given e0 and the join line's network_id": "accepts; head e0; state_hash as computed"
+ },
+ "open": [],
+ "settled_in_draft_28": [
+  "entry 0's epoch is 0",
+  "the signer's first gen is 1",
+  "the admin list is sorted by key record"
+ ]
+}

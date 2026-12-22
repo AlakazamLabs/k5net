@@ -1,0 +1,46 @@
+{
+ "id": "AN17",
+ "input": "rules R6, R7, R8 (and no others): a rule naming a peer_id that isn't a member; a kind-2 rule naming D; naming a hub",
+ "required (\u00a78)": "each matches nothing; D to B, TCP 22, under R7: dropped, and the refusal record's reason is 'the peer may not talk'",
+ "steps": [
+  {
+   "t": 0,
+   "what": "D to B, TCP 22 (R7 names D)",
+   "from": "D",
+   "to": "B",
+   "packet": "45000028100000004006566b0a00005c0a00000a9c400016000003e8000000005002faf0004e0000",
+   "at D (out)": {
+    "verdict": "drop",
+    "reason": "the peer may not talk",
+    "refusal record": "the peer may not talk",
+    "answer": "ICMP administratively prohibited to the local sender, from the peer's address"
+   },
+   "at B (in)": {
+    "verdict": "drop",
+    "reason": "the peer may not talk",
+    "refusal record": "the peer may not talk",
+    "answer": "ICMP administratively prohibited to the peer, from this machine's address"
+   }
+  }
+ ],
+ "rules (and no others)": {
+  "R6": {
+   "rule": "member 58 sixteen times (no member) -> member B, TCP 22",
+   "bytes": "025858585858585858585858585858585802b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b20616001600"
+  },
+  "R7": {
+   "rule": "member D -> member B, TCP 22",
+   "bytes": "02d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d402b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b20616001600"
+  },
+  "R8": {
+   "rule": "member H (a hub) -> member B, TCP 22",
+   "bytes": "024848484848484848484848484848484802b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b20616001600"
+  }
+ },
+ "R6, R7, R8 match (with F the machine each names, T = B, TCP 22)": {
+  "R6": false,
+  "R7": false,
+  "R8": false
+ },
+ "world": "the \u00a78 world (world.json), unless the vector names other rules"
+}

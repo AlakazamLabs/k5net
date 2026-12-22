@@ -1,0 +1,46 @@
+{
+ "id": "T2-KC-25",
+ "rows": "CN131",
+ "what": "no start: a machine whose lease has run out by its own clock is handed the heartbeat equal to top by every hub (nothing: it has not started since it was last Fresh)",
+ "note": "control draft 53, §6.3 rule 7. The spec's numbers; nothing is scaled. `HUBGIVE <heartbeat> <hub>`: that hub of the machine's list hands it the heartbeat on its session; `GIVE`: it comes any other way",
+ "definitions": [
+  "HUBS 3",
+  "HB h1500 s1 1500 0 on",
+  "MACHINE M s1 saved 1000 1000"
+ ],
+ "events": [
+  "GIVE h1500",
+  "TICKS 86401",
+  "HUBGIVE h1500 ha",
+  "HUBGIVE h1500 hb",
+  "HUBGIVE h1500 hc"
+ ],
+ "trace": [
+  "GIVE M h1500",
+  "> ACCEPT M h1500",
+  "> TIME M 1500 1500",
+  "> LEASE M yes",
+  "# 86401 TICK lines (one a second), each followed by its > lines; after the last:",
+  "> TIME M 1500 87901",
+  "> LEASE M no",
+  "HUBGIVE M h1500 ha",
+  "> REFUSE M h1500",
+  "> TIME M 1500 87901",
+  "> LEASE M no",
+  "HUBGIVE M h1500 hb",
+  "> REFUSE M h1500",
+  "> TIME M 1500 87901",
+  "> LEASE M no",
+  "HUBGIVE M h1500 hc",
+  "> REFUSE M h1500",
+  "> TIME M 1500 87901",
+  "> LEASE M no"
+ ],
+ "at the end": {
+  "top": 1500,
+  "est": 87901,
+  "time_epoch": 0,
+  "active signer key": "s1",
+  "lease holds": false
+ }
+}

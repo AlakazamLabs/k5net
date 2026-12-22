@@ -1,0 +1,37 @@
+{
+ "id": "T2-KS-13",
+ "rows": "C25b, section 3.6, 4.3 (draft 48)",
+ "what": "the signer's state holds a lifted notice: a two-token re-root whose state leaves the lift out is refused; the same re-root with the lift in its state is co-signed",
+ "note": "the refusal of `bare` is SUBMIT_RESULT code 3 (the change). `LIFTED n1`: the state at p0 has one id in its lifted list",
+ "definitions": [
+  "HUB h1 behind",
+  "NHUBS 1",
+  "SIGNER p0 1000 s1",
+  "LIFTED n1",
+  "BODY bare p0 rr2 -",
+  "BODY full p0 rr2 - - n1"
+ ],
+ "events": [
+  "START clean",
+  "HEADFROM h1",
+  "SUBMIT bare net",
+  "SUBMIT full net"
+ ],
+ "trace": [
+  "START clean",
+  "HEADFROM h1",
+  "> CAUGHTUP",
+  "SUBMIT bare net",
+  "> REFUSE bare",
+  "SUBMIT full net",
+  "> COSIGN full",
+  "> HEARTBEAT"
+ ],
+ "at the end": {
+  "head": "full",
+  "signer time": 1000,
+  "caught up": true,
+  "holds (held re-roots)": [],
+  "hubs ignored": []
+ }
+}

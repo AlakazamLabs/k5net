@@ -1,0 +1,32 @@
+{
+ "id": "T2-KC-12",
+ "rows": "CN55 (its first part), CN10 (issued of 2^61)",
+ "what": "a heartbeat signed by the active key, naming a head on the chain, with issued = 2^61: refused, and est and top do not move; an ordinary heartbeat after it is accepted",
+ "note": "6.2 step 1: issued must be below 2^61. Accepted, it would set est and top there for good",
+ "definitions": [
+  "HB hbig s1 2305843009213693952 0 on",
+  "HB h1500 s1 1500 0 on",
+  "MACHINE M s1 saved 1000 1000"
+ ],
+ "events": [
+  "GIVE hbig",
+  "GIVE h1500"
+ ],
+ "trace": [
+  "GIVE M hbig",
+  "> REFUSE M hbig",
+  "> TIME M 1000 1000",
+  "> LEASE M no",
+  "GIVE M h1500",
+  "> ACCEPT M h1500",
+  "> TIME M 1500 1500",
+  "> LEASE M yes"
+ ],
+ "at the end": {
+  "top": 1500,
+  "est": 1500,
+  "time_epoch": 0,
+  "active signer key": "s1",
+  "lease holds": true
+ }
+}

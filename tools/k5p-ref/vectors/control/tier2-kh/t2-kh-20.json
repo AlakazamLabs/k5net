@@ -1,0 +1,41 @@
+{
+ "case": "T2-KH-20",
+ "rows": "CN147 (draft 65)",
+ "what": "two stolen tokens and an honest signer. The hub holds the signer's objection to the first of three re-roots for brand-new signer keys, all approved by the same two tokens; the signer's objections to the second and third reach the hub and change nothing (both keys are marked already). The machine was away through all of it and holds the first. At its hold's end the hub's answer is lost but for its HELD_END, which names the two keys: not whole, and nothing is applied. It asks again; the objection comes; the re-root is dropped",
+ "trace agrees": true,
+ "m1's lines agree": true,
+ "at the end agrees": true,
+ "log": [
+  "FEED h1 sn2 t1,t2",
+  "FEED h1 sn3 t1,t2",
+  "> SEND m1 h1 ASK 1",
+  "RECV h1 m1 ASK 1",
+  "> SEND h1 m1 OBJ sn t1,t2 b0",
+  "> SEND h1 m1 HEAD",
+  "> SEND h1 m1 END 1 b0 - t1,t2 -",
+  "LOSE h1 m1 OBJ sn t1,t2 b0",
+  "RECV m1 h1 HEAD",
+  "RECV m1 h1 END 1 b0 - t1,t2 -",
+  "> SEND m1 h1 ASK 2",
+  "RECV h1 m1 ASK 2",
+  "> SEND h1 m1 OBJ sn t1,t2 b0",
+  "> SEND h1 m1 HEAD",
+  "> SEND h1 m1 END 2 b0 - t1,t2 -",
+  "RECV m1 h1 OBJ sn t1,t2 b0",
+  "> OBJECTED m1 t1",
+  "> OBJECTED m1 t2",
+  "> DROP m1 sn",
+  "RECV m1 h1 END 2 b0 - t1,t2 -",
+  "> IGNORE m1 h1 2"
+ ],
+ "at the end": {
+  "applied": null,
+  "holds (held re-roots)": [],
+  "vetoed in force": [],
+  "objected keys": [
+   "t1",
+   "t2"
+  ],
+  "answers counted (hub, nonce)": []
+ }
+}

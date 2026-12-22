@@ -1,0 +1,44 @@
+{
+ "id": "T2-KB-07",
+ "rows": "CN83",
+ "what": "a held re-root approved by t3; a veto of t3 by t1; then a two-token re-root whose state lists both t3 and t1: the held re-root's bytes offered again are refused, at once and after a restart",
+ "definitions": [
+  "DEF e0 0 - s1 t1,t2,t3 s1,s2",
+  "DEF ht 100 t3 s1 t3,tx s1,s2",
+  "DEF keep 50 t1,t2 s1 t1,t2,t3 s1,s2",
+  "CARRIES keep t3@t1",
+  "BASE m1 e0"
+ ],
+ "events": [
+  "m1 DELIVER ht",
+  "m1 VETO t3@e0@t1",
+  "m1 DELIVER keep",
+  "m1 DELIVER ht",
+  "m1 RESTART",
+  "m1 DELIVER ht"
+ ],
+ "trace": [
+  "DELIVER m1 ht",
+  "> HOLD m1 ht",
+  "> ALARM m1 held ht",
+  "VETO m1 t3@e0@t1",
+  "> DROP m1 ht",
+  "DELIVER m1 keep",
+  "> APPLY m1 keep",
+  "DELIVER m1 ht",
+  "> REFUSE m1 ht",
+  "RESTART m1",
+  "DELIVER m1 ht",
+  "> REFUSE m1 ht"
+ ],
+ "at the end": {
+  "m1": {
+   "last re-root": "keep",
+   "head": "keep",
+   "holds (held re-roots)": [],
+   "dropped for good": [
+    "ht"
+   ]
+  }
+ }
+}

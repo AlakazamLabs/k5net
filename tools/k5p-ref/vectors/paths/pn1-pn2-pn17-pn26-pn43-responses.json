@@ -1,0 +1,52 @@
+{
+ "record": "pn1-pn2-pn17-pn26-pn43-responses",
+ "spec rows": [
+  "PN1",
+  "PN2",
+  "PN17",
+  "PN26",
+  "PN43",
+  "\u00a72 (token matching, the address check, malformed probes)",
+  "\u00a73"
+ ],
+ "what": "responses that must validate nothing",
+ "input: values made by hand": {
+  "the machine's random bytes, draw 1 (8 bytes)": "4141414141414141",
+  "a token that matches no request (8 bytes)": "9999999999999999",
+  "the machine's random bytes, draw 2 (8 bytes)": "4242424242424242",
+  "the machine's random bytes, draw 4 (8 bytes)": "4444444444444444"
+ },
+ "required (\u00a711)": "dropped (counted where \u00a711 says); the path is not validated; a hub's response that fails the check is still its report",
+ "accepted?": {
+  "PN1: a token that matches no request": false,
+  "PN2: kind 3": false,
+  "PN2: non-zero reserved bytes": false,
+  "PN2: a 32-byte plaintext": false,
+  "PN17: observed neither an interface nor the hub-reported address": false,
+  "PN1: its token, 4 s old": false,
+  "the right token, observed the hub-reported address": true,
+  "PN43: a second response with the same token and another observed (from a member)": false,
+  "PN26: a hub's response with another observed IP": false
+ },
+ "counters": {
+  "a response that matches no outstanding request": 3,
+  "a malformed probe": 3,
+  "a response that fails the address check": 2
+ },
+ "lines": [
+  "      0 > M PATH p1 Q pair direct 198.18.9.9:51820 lane 0 Probing (a candidate record)",
+  "      0 > M REQUEST on p1 to 198.18.9.9:51820 (80 bytes)",
+  "     10 > M DROP response (its token matches no request outstanding on p1)",
+  "     10 > M DROP response (malformed)",
+  "     10 > M DROP response (malformed)",
+  "     10 > M DROP response (malformed)",
+  "     20 > M DROP response (observed 203.0.113.77:40000 is neither an interface nor the hub-reported address) its request stays outstanding",
+  "   4000 > M DROP response (its token matches no request outstanding on p1)",
+  "   5000 > M REQUEST on p1 to 198.18.9.9:51820 (80 bytes)",
+  "   5020 > M VALIDATED p1 (a token round trip)",
+  "   5030 > M DROP response (its token matches no request outstanding on p1)",
+  "   6000 > M PATH p2 hA pair direct 198.18.5.1:5000 lane 0 Probing (a hub's roster address)",
+  "   6000 > M REQUEST on p2 to 198.18.5.1:5000 (80 bytes)",
+  "   6020 > M DROP response (observed 198.51.100.200:40000 is neither an interface nor the hub-reported address) its request stays outstanding"
+ ]
+}

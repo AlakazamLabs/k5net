@@ -1,0 +1,33 @@
+{
+ "id": "T2-KA-02",
+ "rows": "section 2.4, 4.1",
+ "what": "the same chain delivered newest first: an entry that does not extend the head is kept and its parent asked for; when the parent arrives the kept ones follow",
+ "definitions": [
+  "DEF e0 - 0 birth:alpha=ka,bravo=kb,charlie=kc ok",
+  "DEF e1 e0 1 remove:charlie ok",
+  "DEF e2 e1 2 add:delta=kd ok",
+  "DEF e3 e2 3 bind:alpha=ka2 ok",
+  "BASE m1 e0",
+  "START m1 e0"
+ ],
+ "events": [
+  "DELIVER m1 e3",
+  "DELIVER m1 e2",
+  "DELIVER m1 e1"
+ ],
+ "trace": [
+  "DELIVER m1 e3",
+  "> KEEP m1 e3",
+  "> WANT m1 e2",
+  "> STATE m1 e0 3cddaa27 0 alpha,bravo,charlie",
+  "DELIVER m1 e2",
+  "> KEEP m1 e2",
+  "> WANT m1 e1",
+  "> STATE m1 e0 3cddaa27 0 alpha,bravo,charlie",
+  "DELIVER m1 e1",
+  "> ACCEPT m1 e1",
+  "> ACCEPT m1 e2",
+  "> ACCEPT m1 e3",
+  "> STATE m1 e3 30b7a960 0 alpha,bravo,delta"
+ ]
+}

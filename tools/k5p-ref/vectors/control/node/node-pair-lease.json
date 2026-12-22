@@ -1,0 +1,1069 @@
+{
+ "record": "node-pair-lease",
+ "rows": "CN173 (control draft 108, \u00a76.3 rule 4; paths draft 24, PN55)",
+ "what": "The leases are the values a network is born with (\u00a73.5: 900 for role 4, 86,400 for the other roles, 604,800 for relayed paths). A is a member of role 4 and B of role 1; each holds a normal session with the other, a Validated direct path and a Validated relayed path, and each has just accepted the same heartbeat, so that est = top at each (top 0 here, est each machine's own clock in seconds). The signer is then silent and neither restarts. Each has an IP packet for the other in every second of the windows shown. (a) the clocks agree; (a') B's est is 2 seconds ahead of A's. (b) C and D, both of role 1, the same. (c) A and a hub.  The paths side is the reference's paths machine (k5pref.pathsm): a sender's IP goes on a Validated path of a kind whose lease holds at the sender (paths \u00a75, PN27), and what arrives is dropped after it authenticates, and counted, when the receiver's lease for that kind is out (paths draft 24, \u00a75, PN55; Relay \u00a74 step 5 for a relayed path). A session's admit is yes while either lease holds, else control-only (K5P draft 80, \u00a72).",
+ "required": "(a) at A the direct lease for B holds while est - top <= 900 and is out at 901, exactly as B's for A is: lease(role of B) = 86,400 keeps nothing open at A. Each moves its IP packets to the relayed path in the step its own lease goes out and sends none on the direct path after it, so with clocks that agree nothing is dropped. With B's est 2 seconds ahead of A's, the IP packets A sends on the direct path in those 2 seconds are dropped at B and counted, and none after. Both relayed leases hold to 604,800, and from 604,801 each session is control-only. (b) each direct lease holds to 86,400. (c) no lease at either end, at any est (rule 6)",
+ "(a) A of role 4, B of role 1, the clocks agree": {
+  "the direct lease at A for B, and at B for A": [
+   900,
+   900
+  ],
+  "seconds": [
+   {
+    "t": 898,
+    "est - top at A, B": [
+     898,
+     898
+    ],
+    "at A: leases for B (direct, relayed), admit, its IP on, at B": [
+     [
+      true,
+      true
+     ],
+     "yes",
+     "direct",
+     "delivered (on p1)"
+    ],
+    "at B: leases for A (direct, relayed), admit, its IP on, at A": [
+     [
+      true,
+      true
+     ],
+     "yes",
+     "direct",
+     "delivered (on p1)"
+    ]
+   },
+   {
+    "t": 899,
+    "est - top at A, B": [
+     899,
+     899
+    ],
+    "at A: leases for B (direct, relayed), admit, its IP on, at B": [
+     [
+      true,
+      true
+     ],
+     "yes",
+     "direct",
+     "delivered (on p1)"
+    ],
+    "at B: leases for A (direct, relayed), admit, its IP on, at A": [
+     [
+      true,
+      true
+     ],
+     "yes",
+     "direct",
+     "delivered (on p1)"
+    ]
+   },
+   {
+    "t": 900,
+    "est - top at A, B": [
+     900,
+     900
+    ],
+    "at A: leases for B (direct, relayed), admit, its IP on, at B": [
+     [
+      true,
+      true
+     ],
+     "yes",
+     "direct",
+     "delivered (on p1)"
+    ],
+    "at B: leases for A (direct, relayed), admit, its IP on, at A": [
+     [
+      true,
+      true
+     ],
+     "yes",
+     "direct",
+     "delivered (on p1)"
+    ]
+   },
+   {
+    "t": 901,
+    "est - top at A, B": [
+     901,
+     901
+    ],
+    "at A: leases for B (direct, relayed), admit, its IP on, at B": [
+     [
+      false,
+      true
+     ],
+     "yes",
+     "relayed",
+     "delivered (on p2)"
+    ],
+    "at B: leases for A (direct, relayed), admit, its IP on, at A": [
+     [
+      false,
+      true
+     ],
+     "yes",
+     "relayed",
+     "delivered (on p2)"
+    ]
+   },
+   {
+    "t": 902,
+    "est - top at A, B": [
+     902,
+     902
+    ],
+    "at A: leases for B (direct, relayed), admit, its IP on, at B": [
+     [
+      false,
+      true
+     ],
+     "yes",
+     "relayed",
+     "delivered (on p2)"
+    ],
+    "at B: leases for A (direct, relayed), admit, its IP on, at A": [
+     [
+      false,
+      true
+     ],
+     "yes",
+     "relayed",
+     "delivered (on p2)"
+    ]
+   },
+   {
+    "t": 903,
+    "est - top at A, B": [
+     903,
+     903
+    ],
+    "at A: leases for B (direct, relayed), admit, its IP on, at B": [
+     [
+      false,
+      true
+     ],
+     "yes",
+     "relayed",
+     "delivered (on p2)"
+    ],
+    "at B: leases for A (direct, relayed), admit, its IP on, at A": [
+     [
+      false,
+      true
+     ],
+     "yes",
+     "relayed",
+     "delivered (on p2)"
+    ]
+   },
+   {
+    "t": 604798,
+    "est - top at A, B": [
+     604798,
+     604798
+    ],
+    "at A: leases for B (direct, relayed), admit, its IP on, at B": [
+     [
+      false,
+      true
+     ],
+     "yes",
+     "relayed",
+     "delivered (on p2)"
+    ],
+    "at B: leases for A (direct, relayed), admit, its IP on, at A": [
+     [
+      false,
+      true
+     ],
+     "yes",
+     "relayed",
+     "delivered (on p2)"
+    ]
+   },
+   {
+    "t": 604799,
+    "est - top at A, B": [
+     604799,
+     604799
+    ],
+    "at A: leases for B (direct, relayed), admit, its IP on, at B": [
+     [
+      false,
+      true
+     ],
+     "yes",
+     "relayed",
+     "delivered (on p2)"
+    ],
+    "at B: leases for A (direct, relayed), admit, its IP on, at A": [
+     [
+      false,
+      true
+     ],
+     "yes",
+     "relayed",
+     "delivered (on p2)"
+    ]
+   },
+   {
+    "t": 604800,
+    "est - top at A, B": [
+     604800,
+     604800
+    ],
+    "at A: leases for B (direct, relayed), admit, its IP on, at B": [
+     [
+      false,
+      true
+     ],
+     "yes",
+     "relayed",
+     "delivered (on p2)"
+    ],
+    "at B: leases for A (direct, relayed), admit, its IP on, at A": [
+     [
+      false,
+      true
+     ],
+     "yes",
+     "relayed",
+     "delivered (on p2)"
+    ]
+   },
+   {
+    "t": 604801,
+    "est - top at A, B": [
+     604801,
+     604801
+    ],
+    "at A: leases for B (direct, relayed), admit, its IP on, at B": [
+     [
+      false,
+      false
+     ],
+     "control-only",
+     null,
+     null
+    ],
+    "at B: leases for A (direct, relayed), admit, its IP on, at A": [
+     [
+      false,
+      false
+     ],
+     "control-only",
+     null,
+     null
+    ]
+   },
+   {
+    "t": 604802,
+    "est - top at A, B": [
+     604802,
+     604802
+    ],
+    "at A: leases for B (direct, relayed), admit, its IP on, at B": [
+     [
+      false,
+      false
+     ],
+     "control-only",
+     null,
+     null
+    ],
+    "at B: leases for A (direct, relayed), admit, its IP on, at A": [
+     [
+      false,
+      false
+     ],
+     "control-only",
+     null,
+     null
+    ]
+   },
+   {
+    "t": 604803,
+    "est - top at A, B": [
+     604803,
+     604803
+    ],
+    "at A: leases for B (direct, relayed), admit, its IP on, at B": [
+     [
+      false,
+      false
+     ],
+     "control-only",
+     null,
+     null
+    ],
+    "at B: leases for A (direct, relayed), admit, its IP on, at A": [
+     [
+      false,
+      false
+     ],
+     "control-only",
+     null,
+     null
+    ]
+   }
+  ],
+  "IP dropped at A, at B (direct, relayed)": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ]
+  ],
+  "lines at A": [
+   "      0 > A PATH p1 B pair direct 198.18.0.2:51820 lane 0 Probing (a candidate record)",
+   "      0 > A PATH p2 B pair relayed relayed via a hub lane 0 Probing (a relayed grant)",
+   "      0 > A VALIDATED p1 (a token round trip)",
+   "      0 > A VALIDATED p2 (a token round trip)",
+   "    898 > A SEND data on p1",
+   "    898 > A TUN IP from B on p1",
+   "    899 > A SEND data on p1",
+   "    899 > A TUN IP from B on p1",
+   "    900 > A SEND data on p1",
+   "    900 > A TUN IP from B on p1",
+   "    901 > A SEND data on p2",
+   "    901 > A TUN IP from B on p2",
+   "    902 > A SEND data on p2",
+   "    902 > A TUN IP from B on p2",
+   "    903 > A SEND data on p2",
+   "    903 > A TUN IP from B on p2",
+   " 604798 > A SEND data on p2",
+   " 604798 > A TUN IP from B on p2",
+   " 604799 > A SEND data on p2",
+   " 604799 > A TUN IP from B on p2",
+   " 604800 > A SEND data on p2",
+   " 604800 > A TUN IP from B on p2"
+  ],
+  "lines at B": [
+   "      0 > B PATH p1 A pair direct 198.18.0.1:51820 lane 0 Probing (a candidate record)",
+   "      0 > B PATH p2 A pair relayed relayed via a hub lane 0 Probing (a relayed grant)",
+   "      0 > B VALIDATED p1 (a token round trip)",
+   "      0 > B VALIDATED p2 (a token round trip)",
+   "    898 > B TUN IP from A on p1",
+   "    898 > B SEND data on p1",
+   "    899 > B TUN IP from A on p1",
+   "    899 > B SEND data on p1",
+   "    900 > B TUN IP from A on p1",
+   "    900 > B SEND data on p1",
+   "    901 > B TUN IP from A on p2",
+   "    901 > B SEND data on p2",
+   "    902 > B TUN IP from A on p2",
+   "    902 > B SEND data on p2",
+   "    903 > B TUN IP from A on p2",
+   "    903 > B SEND data on p2",
+   " 604798 > B TUN IP from A on p2",
+   " 604798 > B SEND data on p2",
+   " 604799 > B TUN IP from A on p2",
+   " 604799 > B SEND data on p2",
+   " 604800 > B TUN IP from A on p2",
+   " 604800 > B SEND data on p2"
+  ]
+ },
+ "(a') the same, B's est 2 seconds ahead of A's": {
+  "the direct lease at A for B, and at B for A": [
+   900,
+   900
+  ],
+  "seconds": [
+   {
+    "t": 896,
+    "est - top at A, B": [
+     896,
+     898
+    ],
+    "at A: leases for B (direct, relayed), admit, its IP on, at B": [
+     [
+      true,
+      true
+     ],
+     "yes",
+     "direct",
+     "delivered (on p1)"
+    ],
+    "at B: leases for A (direct, relayed), admit, its IP on, at A": [
+     [
+      true,
+      true
+     ],
+     "yes",
+     "direct",
+     "delivered (on p1)"
+    ]
+   },
+   {
+    "t": 897,
+    "est - top at A, B": [
+     897,
+     899
+    ],
+    "at A: leases for B (direct, relayed), admit, its IP on, at B": [
+     [
+      true,
+      true
+     ],
+     "yes",
+     "direct",
+     "delivered (on p1)"
+    ],
+    "at B: leases for A (direct, relayed), admit, its IP on, at A": [
+     [
+      true,
+      true
+     ],
+     "yes",
+     "direct",
+     "delivered (on p1)"
+    ]
+   },
+   {
+    "t": 898,
+    "est - top at A, B": [
+     898,
+     900
+    ],
+    "at A: leases for B (direct, relayed), admit, its IP on, at B": [
+     [
+      true,
+      true
+     ],
+     "yes",
+     "direct",
+     "delivered (on p1)"
+    ],
+    "at B: leases for A (direct, relayed), admit, its IP on, at A": [
+     [
+      true,
+      true
+     ],
+     "yes",
+     "direct",
+     "delivered (on p1)"
+    ]
+   },
+   {
+    "t": 899,
+    "est - top at A, B": [
+     899,
+     901
+    ],
+    "at A: leases for B (direct, relayed), admit, its IP on, at B": [
+     [
+      true,
+      true
+     ],
+     "yes",
+     "direct",
+     "dropped and counted"
+    ],
+    "at B: leases for A (direct, relayed), admit, its IP on, at A": [
+     [
+      false,
+      true
+     ],
+     "yes",
+     "relayed",
+     "delivered (on p2)"
+    ]
+   },
+   {
+    "t": 900,
+    "est - top at A, B": [
+     900,
+     902
+    ],
+    "at A: leases for B (direct, relayed), admit, its IP on, at B": [
+     [
+      true,
+      true
+     ],
+     "yes",
+     "direct",
+     "dropped and counted"
+    ],
+    "at B: leases for A (direct, relayed), admit, its IP on, at A": [
+     [
+      false,
+      true
+     ],
+     "yes",
+     "relayed",
+     "delivered (on p2)"
+    ]
+   },
+   {
+    "t": 901,
+    "est - top at A, B": [
+     901,
+     903
+    ],
+    "at A: leases for B (direct, relayed), admit, its IP on, at B": [
+     [
+      false,
+      true
+     ],
+     "yes",
+     "relayed",
+     "delivered (on p2)"
+    ],
+    "at B: leases for A (direct, relayed), admit, its IP on, at A": [
+     [
+      false,
+      true
+     ],
+     "yes",
+     "relayed",
+     "delivered (on p2)"
+    ]
+   },
+   {
+    "t": 902,
+    "est - top at A, B": [
+     902,
+     904
+    ],
+    "at A: leases for B (direct, relayed), admit, its IP on, at B": [
+     [
+      false,
+      true
+     ],
+     "yes",
+     "relayed",
+     "delivered (on p2)"
+    ],
+    "at B: leases for A (direct, relayed), admit, its IP on, at A": [
+     [
+      false,
+      true
+     ],
+     "yes",
+     "relayed",
+     "delivered (on p2)"
+    ]
+   },
+   {
+    "t": 903,
+    "est - top at A, B": [
+     903,
+     905
+    ],
+    "at A: leases for B (direct, relayed), admit, its IP on, at B": [
+     [
+      false,
+      true
+     ],
+     "yes",
+     "relayed",
+     "delivered (on p2)"
+    ],
+    "at B: leases for A (direct, relayed), admit, its IP on, at A": [
+     [
+      false,
+      true
+     ],
+     "yes",
+     "relayed",
+     "delivered (on p2)"
+    ]
+   }
+  ],
+  "IP dropped at A, at B (direct, relayed)": [
+   [
+    0,
+    0
+   ],
+   [
+    2,
+    0
+   ]
+  ],
+  "lines at A": [
+   "      0 > A PATH p1 B pair direct 198.18.0.2:51820 lane 0 Probing (a candidate record)",
+   "      0 > A PATH p2 B pair relayed relayed via a hub lane 0 Probing (a relayed grant)",
+   "      0 > A VALIDATED p1 (a token round trip)",
+   "      0 > A VALIDATED p2 (a token round trip)",
+   "    896 > A SEND data on p1",
+   "    896 > A TUN IP from B on p1",
+   "    897 > A SEND data on p1",
+   "    897 > A TUN IP from B on p1",
+   "    898 > A SEND data on p1",
+   "    898 > A TUN IP from B on p1",
+   "    899 > A SEND data on p1",
+   "    899 > A TUN IP from B on p2",
+   "    900 > A SEND data on p1",
+   "    900 > A TUN IP from B on p2",
+   "    901 > A SEND data on p2",
+   "    901 > A TUN IP from B on p2",
+   "    902 > A SEND data on p2",
+   "    902 > A TUN IP from B on p2",
+   "    903 > A SEND data on p2",
+   "    903 > A TUN IP from B on p2"
+  ],
+  "lines at B": [
+   "      0 > B PATH p1 A pair direct 198.18.0.1:51820 lane 0 Probing (a candidate record)",
+   "      0 > B PATH p2 A pair relayed relayed via a hub lane 0 Probing (a relayed grant)",
+   "      0 > B VALIDATED p1 (a token round trip)",
+   "      0 > B VALIDATED p2 (a token round trip)",
+   "    896 > B TUN IP from A on p1",
+   "    896 > B SEND data on p1",
+   "    897 > B TUN IP from A on p1",
+   "    897 > B SEND data on p1",
+   "    898 > B TUN IP from A on p1",
+   "    898 > B SEND data on p1",
+   "    899 > B DROP IP from A on p1 (paths \u00a75: its direct lease is out here; authenticated, counted)",
+   "    899 > B SEND data on p2",
+   "    900 > B DROP IP from A on p1 (paths \u00a75: its direct lease is out here; authenticated, counted)",
+   "    900 > B SEND data on p2",
+   "    901 > B TUN IP from A on p2",
+   "    901 > B SEND data on p2",
+   "    902 > B TUN IP from A on p2",
+   "    902 > B SEND data on p2",
+   "    903 > B TUN IP from A on p2",
+   "    903 > B SEND data on p2"
+  ]
+ },
+ "(b) C and D, both of role 1": {
+  "the direct lease at C for D, and at D for C": [
+   86400,
+   86400
+  ],
+  "seconds": [
+   {
+    "t": 898,
+    "est - top at C, D": [
+     898,
+     898
+    ],
+    "at C: leases for D (direct, relayed), admit, its IP on, at D": [
+     [
+      true,
+      true
+     ],
+     "yes",
+     "direct",
+     "delivered (on p1)"
+    ],
+    "at D: leases for C (direct, relayed), admit, its IP on, at C": [
+     [
+      true,
+      true
+     ],
+     "yes",
+     "direct",
+     "delivered (on p1)"
+    ]
+   },
+   {
+    "t": 899,
+    "est - top at C, D": [
+     899,
+     899
+    ],
+    "at C: leases for D (direct, relayed), admit, its IP on, at D": [
+     [
+      true,
+      true
+     ],
+     "yes",
+     "direct",
+     "delivered (on p1)"
+    ],
+    "at D: leases for C (direct, relayed), admit, its IP on, at C": [
+     [
+      true,
+      true
+     ],
+     "yes",
+     "direct",
+     "delivered (on p1)"
+    ]
+   },
+   {
+    "t": 900,
+    "est - top at C, D": [
+     900,
+     900
+    ],
+    "at C: leases for D (direct, relayed), admit, its IP on, at D": [
+     [
+      true,
+      true
+     ],
+     "yes",
+     "direct",
+     "delivered (on p1)"
+    ],
+    "at D: leases for C (direct, relayed), admit, its IP on, at C": [
+     [
+      true,
+      true
+     ],
+     "yes",
+     "direct",
+     "delivered (on p1)"
+    ]
+   },
+   {
+    "t": 901,
+    "est - top at C, D": [
+     901,
+     901
+    ],
+    "at C: leases for D (direct, relayed), admit, its IP on, at D": [
+     [
+      true,
+      true
+     ],
+     "yes",
+     "direct",
+     "delivered (on p1)"
+    ],
+    "at D: leases for C (direct, relayed), admit, its IP on, at C": [
+     [
+      true,
+      true
+     ],
+     "yes",
+     "direct",
+     "delivered (on p1)"
+    ]
+   },
+   {
+    "t": 902,
+    "est - top at C, D": [
+     902,
+     902
+    ],
+    "at C: leases for D (direct, relayed), admit, its IP on, at D": [
+     [
+      true,
+      true
+     ],
+     "yes",
+     "direct",
+     "delivered (on p1)"
+    ],
+    "at D: leases for C (direct, relayed), admit, its IP on, at C": [
+     [
+      true,
+      true
+     ],
+     "yes",
+     "direct",
+     "delivered (on p1)"
+    ]
+   },
+   {
+    "t": 903,
+    "est - top at C, D": [
+     903,
+     903
+    ],
+    "at C: leases for D (direct, relayed), admit, its IP on, at D": [
+     [
+      true,
+      true
+     ],
+     "yes",
+     "direct",
+     "delivered (on p1)"
+    ],
+    "at D: leases for C (direct, relayed), admit, its IP on, at C": [
+     [
+      true,
+      true
+     ],
+     "yes",
+     "direct",
+     "delivered (on p1)"
+    ]
+   },
+   {
+    "t": 86398,
+    "est - top at C, D": [
+     86398,
+     86398
+    ],
+    "at C: leases for D (direct, relayed), admit, its IP on, at D": [
+     [
+      true,
+      true
+     ],
+     "yes",
+     "direct",
+     "delivered (on p1)"
+    ],
+    "at D: leases for C (direct, relayed), admit, its IP on, at C": [
+     [
+      true,
+      true
+     ],
+     "yes",
+     "direct",
+     "delivered (on p1)"
+    ]
+   },
+   {
+    "t": 86399,
+    "est - top at C, D": [
+     86399,
+     86399
+    ],
+    "at C: leases for D (direct, relayed), admit, its IP on, at D": [
+     [
+      true,
+      true
+     ],
+     "yes",
+     "direct",
+     "delivered (on p1)"
+    ],
+    "at D: leases for C (direct, relayed), admit, its IP on, at C": [
+     [
+      true,
+      true
+     ],
+     "yes",
+     "direct",
+     "delivered (on p1)"
+    ]
+   },
+   {
+    "t": 86400,
+    "est - top at C, D": [
+     86400,
+     86400
+    ],
+    "at C: leases for D (direct, relayed), admit, its IP on, at D": [
+     [
+      true,
+      true
+     ],
+     "yes",
+     "direct",
+     "delivered (on p1)"
+    ],
+    "at D: leases for C (direct, relayed), admit, its IP on, at C": [
+     [
+      true,
+      true
+     ],
+     "yes",
+     "direct",
+     "delivered (on p1)"
+    ]
+   },
+   {
+    "t": 86401,
+    "est - top at C, D": [
+     86401,
+     86401
+    ],
+    "at C: leases for D (direct, relayed), admit, its IP on, at D": [
+     [
+      false,
+      true
+     ],
+     "yes",
+     "relayed",
+     "delivered (on p2)"
+    ],
+    "at D: leases for C (direct, relayed), admit, its IP on, at C": [
+     [
+      false,
+      true
+     ],
+     "yes",
+     "relayed",
+     "delivered (on p2)"
+    ]
+   },
+   {
+    "t": 86402,
+    "est - top at C, D": [
+     86402,
+     86402
+    ],
+    "at C: leases for D (direct, relayed), admit, its IP on, at D": [
+     [
+      false,
+      true
+     ],
+     "yes",
+     "relayed",
+     "delivered (on p2)"
+    ],
+    "at D: leases for C (direct, relayed), admit, its IP on, at C": [
+     [
+      false,
+      true
+     ],
+     "yes",
+     "relayed",
+     "delivered (on p2)"
+    ]
+   },
+   {
+    "t": 86403,
+    "est - top at C, D": [
+     86403,
+     86403
+    ],
+    "at C: leases for D (direct, relayed), admit, its IP on, at D": [
+     [
+      false,
+      true
+     ],
+     "yes",
+     "relayed",
+     "delivered (on p2)"
+    ],
+    "at D: leases for C (direct, relayed), admit, its IP on, at C": [
+     [
+      false,
+      true
+     ],
+     "yes",
+     "relayed",
+     "delivered (on p2)"
+    ]
+   }
+  ],
+  "IP dropped at C, at D (direct, relayed)": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ]
+  ],
+  "lines at C": [
+   "      0 > C PATH p1 D pair direct 198.18.0.2:51820 lane 0 Probing (a candidate record)",
+   "      0 > C PATH p2 D pair relayed relayed via a hub lane 0 Probing (a relayed grant)",
+   "      0 > C VALIDATED p1 (a token round trip)",
+   "      0 > C VALIDATED p2 (a token round trip)",
+   "    898 > C SEND data on p1",
+   "    898 > C TUN IP from D on p1",
+   "    899 > C SEND data on p1",
+   "    899 > C TUN IP from D on p1",
+   "    900 > C SEND data on p1",
+   "    900 > C TUN IP from D on p1",
+   "    901 > C SEND data on p1",
+   "    901 > C TUN IP from D on p1",
+   "    902 > C SEND data on p1",
+   "    902 > C TUN IP from D on p1",
+   "    903 > C SEND data on p1",
+   "    903 > C TUN IP from D on p1",
+   "  86398 > C SEND data on p1",
+   "  86398 > C TUN IP from D on p1",
+   "  86399 > C SEND data on p1",
+   "  86399 > C TUN IP from D on p1",
+   "  86400 > C SEND data on p1",
+   "  86400 > C TUN IP from D on p1",
+   "  86401 > C SEND data on p2",
+   "  86401 > C TUN IP from D on p2",
+   "  86402 > C SEND data on p2",
+   "  86402 > C TUN IP from D on p2",
+   "  86403 > C SEND data on p2",
+   "  86403 > C TUN IP from D on p2"
+  ],
+  "lines at D": [
+   "      0 > D PATH p1 C pair direct 198.18.0.1:51820 lane 0 Probing (a candidate record)",
+   "      0 > D PATH p2 C pair relayed relayed via a hub lane 0 Probing (a relayed grant)",
+   "      0 > D VALIDATED p1 (a token round trip)",
+   "      0 > D VALIDATED p2 (a token round trip)",
+   "    898 > D TUN IP from C on p1",
+   "    898 > D SEND data on p1",
+   "    899 > D TUN IP from C on p1",
+   "    899 > D SEND data on p1",
+   "    900 > D TUN IP from C on p1",
+   "    900 > D SEND data on p1",
+   "    901 > D TUN IP from C on p1",
+   "    901 > D SEND data on p1",
+   "    902 > D TUN IP from C on p1",
+   "    902 > D SEND data on p1",
+   "    903 > D TUN IP from C on p1",
+   "    903 > D SEND data on p1",
+   "  86398 > D TUN IP from C on p1",
+   "  86398 > D SEND data on p1",
+   "  86399 > D TUN IP from C on p1",
+   "  86399 > D SEND data on p1",
+   "  86400 > D TUN IP from C on p1",
+   "  86400 > D SEND data on p1",
+   "  86401 > D TUN IP from C on p2",
+   "  86401 > D SEND data on p2",
+   "  86402 > D TUN IP from C on p2",
+   "  86402 > D SEND data on p2",
+   "  86403 > D TUN IP from C on p2",
+   "  86403 > D SEND data on p2"
+  ]
+ },
+ "(c) A and a hub": {
+  "est - top = 0": {
+   "at A for the hub: direct, relayed": [
+    null,
+    null
+   ],
+   "at the hub for A: direct, relayed": [
+    null,
+    null
+   ],
+   "at A, data toward the hub stopped by a lease": false
+  },
+  "est - top = 900": {
+   "at A for the hub: direct, relayed": [
+    null,
+    null
+   ],
+   "at the hub for A: direct, relayed": [
+    null,
+    null
+   ],
+   "at A, data toward the hub stopped by a lease": false
+  },
+  "est - top = 901": {
+   "at A for the hub: direct, relayed": [
+    null,
+    null
+   ],
+   "at the hub for A: direct, relayed": [
+    null,
+    null
+   ],
+   "at A, data toward the hub stopped by a lease": false
+  },
+  "est - top = 86401": {
+   "at A for the hub: direct, relayed": [
+    null,
+    null
+   ],
+   "at the hub for A: direct, relayed": [
+    null,
+    null
+   ],
+   "at A, data toward the hub stopped by a lease": false
+  },
+  "est - top = 604801": {
+   "at A for the hub: direct, relayed": [
+    null,
+    null
+   ],
+   "at the hub for A: direct, relayed": [
+    null,
+    null
+   ],
+   "at A, data toward the hub stopped by a lease": false
+  }
+ }
+}

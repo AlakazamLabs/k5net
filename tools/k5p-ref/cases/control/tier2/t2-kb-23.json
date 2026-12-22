@@ -1,0 +1,52 @@
+{
+ "id": "T2-KB-23",
+ "rows": "CN63 (its own base)",
+ "what": "a base of TWO tokens and no recovery key: a re-root approved by one token is held; at one machine the other token vetoes it: dropped; at another nothing vetoes it: applied after its hold and a hub answer",
+ "note": "the hold here is 86,400 seconds where the row has 604,800. The row's 'the same with hold_one = 0 (refused)' is not a case: with two tokens and no recovery key a state whose hold_one is 0 has every hold 0, which section 3.2 makes malformed (the row's own next clause)",
+ "definitions": [
+  "DEF e0 0 - s1 t1,t2 s1,s2",
+  "DEF h1 5 t1 s1 t1,t9 s1,s2",
+  "BASE m1 e0",
+  "BASE m2 e0"
+ ],
+ "events": [
+  "m1 DELIVER h1",
+  "m1 TICKS 3600",
+  "m1 VETO t1@e0@t2",
+  "m2 DELIVER h1",
+  "m2 TICKS 86400",
+  "m2 HUBS"
+ ],
+ "trace": [
+  "DELIVER m1 h1",
+  "> HOLD m1 h1",
+  "> ALARM m1 held h1",
+  "# 3600 TICK m1 lines (one a second), and in them:",
+  "# (nothing)",
+  "VETO m1 t1@e0@t2",
+  "> DROP m1 h1",
+  "DELIVER m2 h1",
+  "> HOLD m2 h1",
+  "> ALARM m2 held h1",
+  "# 86400 TICK m2 lines (one a second), and in them:",
+  "# (nothing)",
+  "HUBS m2",
+  "> APPLY m2 h1"
+ ],
+ "at the end": {
+  "m1": {
+   "last re-root": "e0",
+   "head": "e0",
+   "holds (held re-roots)": [],
+   "dropped for good": [
+    "h1"
+   ]
+  },
+  "m2": {
+   "last re-root": "h1",
+   "head": "h1",
+   "holds (held re-roots)": [],
+   "dropped for good": []
+  }
+ }
+}

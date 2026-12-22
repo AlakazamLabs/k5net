@@ -1,0 +1,40 @@
+{
+ "id": "NEG-CN31",
+ "rows": "CN31",
+ "from": "tier 1 kind: bytes and frames. From the spec's text; no model part judges this case. The reference builds the bytes and reports its verdict. A disagreement is a question about the spec first",
+ "spec": "8.1 (0x26, 0x27), 'Large entries'",
+ "world": "the network after CV2's e1; a peer announces with ENTRY_BIG a two-token re-root on e1 of more than 196,608 bytes (the state after e1 with 60 more ordinary members, built as CV11's large entry was; the reference reports its length and part count), and the machine is fetching it",
+ "what": "parts that must not be taken, and an announcement that must not be followed",
+ "variants": [
+  {
+   "n": 1,
+   "build": "an ENTRY_PART for an entry_id the machine has asked nothing for",
+   "expect": "dropped; nothing is written to disk ('nothing large is ever sent unasked')"
+  },
+  {
+   "n": 2,
+   "build": "while the machine waits for the part at offset 32,768, an ENTRY_PART for that entry_id with offset 65,536",
+   "expect": "not taken as the part asked for; it is a miss against its sender (three misses: not asked for anything large for 600 seconds); the machine still wants offset 32,768"
+  },
+  {
+   "build": "every part delivered, with the lowest bit of BODY byte 100 flipped (a byte that entry_id covers)",
+   "expect": "the joined bytes do not hash to entry_id: the whole is deleted, nothing is treated as an ENTRY, and the mismatch is counted against the sender (it is not asked for anything large for 600 seconds)",
+   "n": 3
+  },
+  {
+   "build": "every part delivered, with the lowest bit of the last byte of the CO-SIGNATURE flipped (outside the body that entry_id covers)",
+   "expect": "the joined bytes DO hash to entry_id: it is treated as an ENTRY, and rejected there for its co-signature (4.3); the sender is not counted for a hash mismatch",
+   "n": 4
+  },
+  {
+   "n": 5,
+   "build": "an ENTRY_BIG with length 17,825,792 (17 x 2^20)",
+   "expect": "not wanted: over the limit of 16,777,216; no GET_PART is sent"
+  }
+ ],
+ "open": [],
+ "settled": [
+  "a part at an offset that was not asked for is a miss against its sender (K5net's ruling, for draft 37)",
+  "found by the reference: this case first flipped a co-signature byte for the hash rule, which entry_id does not cover; and its first world's entry was under 196,608 bytes, which is sent as ENTRY"
+ ]
+}

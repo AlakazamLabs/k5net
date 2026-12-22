@@ -1,0 +1,11 @@
+{
+ "record": "pa9-4-hint-in-the-key-store",
+ "spec rows": [
+  "PA9.4 (\u00a79: the hint is kept in the key store; written again when the pair table is erased; erased when the peer leaves the roster)"
+ ],
+ "what": "P's path Validated at 1 s (198.18.4.4:40000); the pair table erased at 5 s; P leaves the roster at 9 s",
+ "required": "the key store holds P's hint from 1 s, written again at 5 s (its age counts from then), and holds none after 9 s",
+ "at 1 s": "198.18.4.4:40000 written at 1000",
+ "at 5 s": "written again at 5000",
+ "after 9 s": "none"
+}

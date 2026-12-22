@@ -1,0 +1,46 @@
+{
+ "id": "T2-KD-12",
+ "rows": "CN92 (the machine that applies both re-roots)",
+ "what": "re-roots r1 (epoch 5, base_epoch 0) and r2 (epoch 9, base_epoch 5); a notice stamped 5 and one stamped 0 by a token both keep",
+ "definitions": [
+  "ROOT e1 0 - tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 -",
+  "ROOT r1 5 e1 tokA,tokB alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 tokA,tokB",
+  "ROOT r2 9 r1 tokA,tokB alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 tokA,tokB",
+  "NOTICE n5 bravo 5 tokA",
+  "NOTICE n0 alpha 0 tokA",
+  "MACHINE charlie e1"
+ ],
+ "events": [
+  "GIVE r1 s1",
+  "GIVE r2 s1",
+  "GIVE n5 s1",
+  "GIVE n0 s1"
+ ],
+ "trace": [
+  "GIVE charlie r1 s1",
+  "> APPLY charlie r1",
+  "> OUT charlie -",
+  "GIVE charlie r2 s1",
+  "> APPLY charlie r2",
+  "> OUT charlie -",
+  "GIVE charlie n5 s1",
+  "> ACT charlie n5",
+  "> PASSON charlie n5",
+  "> OUT charlie bravo",
+  "GIVE charlie n0 s1",
+  "> REFUSE charlie n0",
+  "> OUT charlie bravo"
+ ],
+ "at the end": {
+  "last re-root": "r2",
+  "entries since": [],
+  "in force": [
+   "n5"
+  ],
+  "kept": [],
+  "admits nothing from": [
+   "bravo"
+  ],
+  "passes honoured": []
+ }
+}

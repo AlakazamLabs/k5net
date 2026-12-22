@@ -1,0 +1,27 @@
+{
+ "id": "NEG-CN1",
+ "rows": "CN1",
+ "from": "tier 1 kind: bytes. From the spec's text; no model part judges this case. The case names the object to build and the one thing wrong with it; the reference builds the bytes and reports its verdict. A disagreement is a question about the spec first",
+ "spec": "1 (what an approval covers); 2.4",
+ "world": "the network after CV2's e1 (tier1/cv2.json); the machine under test holds that chain",
+ "what": "an approval moved to another body",
+ "note": "each variant is co-signed by the active signer key over the bytes as delivered, so only the approvals fail",
+ "variants": [
+  {
+   "n": 1,
+   "build": "two valid add entries on e1, A (adds delta) and B (adds xray, so another state_hash), each approved by tokA and tokB. Take A's body and attach B's two approval records",
+   "expect": "rejected; the head and the state do not change"
+  },
+  {
+   "n": 2,
+   "build": "an add of delta approved over a body with epoch = e1's + 1; the same approvals attached to the same body with epoch = e1's + 2 (state_hash unchanged)",
+   "expect": "rejected; the head and the state do not change"
+  },
+  {
+   "n": 3,
+   "build": "the approvals of A attached to A's body built on e0 instead of e1 (another prev; every other field as A)",
+   "expect": "rejected; the head and the state do not change"
+  }
+ ],
+ "open": []
+}

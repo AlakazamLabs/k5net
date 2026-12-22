@@ -1,0 +1,24 @@
+{
+ "id": "SL-CN22",
+ "rows": "CN22",
+ "from": "from the spec's text; no model part judges this case. The case decides the outcome, the reference decides the bytes; a disagreement is a question about the spec first",
+ "spec": "9.2 steps 3 to 6, 'What each attacker gets'",
+ "world": "the world of CV8's invite case (tier1/cv8-invite.json): the network after CV2's entries, the hub of inputs.json at head e8, the invite inv1 issued by alpha for the name delta, the code and its derived values as there; the real joiner's J_HELLO has reached the hub",
+ "what": "a hub that puts its own record forward, and a hub that tries many",
+ "sequence": [
+  {
+   "step": 1,
+   "do": "the hub sends the issuer JOIN_WAITING carrying a record of its own (device seed 0x5B repeated) with a commit it made, and plays the joiner's part to the end with its own n_J",
+   "expect": "the CLI's check code is computed over the hub's record and n_J; the real joiner's screen (which the hub must still feed a J_NONCE to) shows a code over its own record and its own n_J: the two six-digit codes are computed from different inputs. The generator gives both codes; the person compares and the CLI sends JOIN_DECISION no"
+  },
+  {
+   "step": 2,
+   "do": "in a fresh run, the hub sends JOIN_WAITING for a first record, then a second JOIN_WAITING for the same invite_id with a different record",
+   "expect": "the CLI answers the first with JOIN_NONCE; at the second it raises an alarm and sends JOIN_DECISION no; the invite ends; a third JOIN_WAITING for it is not answered"
+  }
+ ],
+ "note": "the row's '1,000 records' cannot happen as a search: the CLI answers one JOIN_WAITING for an invite, and a no ends the invite. The hub has no check_key, so it cannot compute a code for any record beforehand",
+ "open": [
+  "step 1: the two codes can agree by chance, one in a million; the fixed inputs here must be checked not to be that case (the generator reports both)"
+ ]
+}

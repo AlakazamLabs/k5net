@@ -1,0 +1,46 @@
+{
+ "id": "T2-KD-04",
+ "rows": "CN25, CN54",
+ "what": "a notice acted on, lifted by a reinstate, replayed (refused); a two-token re-root that keeps both tokens; replayed again (refused: the lift is kept)",
+ "definitions": [
+  "ROOT e1 0 - tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 -",
+  "NOTICE n1 bravo 0 tokA",
+  "LIFT l1 e1 n1 tokA,tokB",
+  "ROOT rk 5 e1 tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 tokA,tokB",
+  "MACHINE charlie e1"
+ ],
+ "events": [
+  "GIVE n1 s1",
+  "GIVE l1 s1",
+  "GIVE n1 s1",
+  "GIVE rk s1",
+  "GIVE n1 s1"
+ ],
+ "trace": [
+  "GIVE charlie n1 s1",
+  "> ACT charlie n1",
+  "> PASSON charlie n1",
+  "> OUT charlie bravo",
+  "GIVE charlie l1 s1",
+  "> ACCEPT charlie l1",
+  "> END charlie n1",
+  "> OUT charlie -",
+  "GIVE charlie n1 s1",
+  "> REFUSE charlie n1",
+  "> OUT charlie -",
+  "GIVE charlie rk s1",
+  "> APPLY charlie rk",
+  "> OUT charlie -",
+  "GIVE charlie n1 s1",
+  "> REFUSE charlie n1",
+  "> OUT charlie -"
+ ],
+ "at the end": {
+  "last re-root": "rk",
+  "entries since": [],
+  "in force": [],
+  "kept": [],
+  "admits nothing from": [],
+  "passes honoured": []
+ }
+}

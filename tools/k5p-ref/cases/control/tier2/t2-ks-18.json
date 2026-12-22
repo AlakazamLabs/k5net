@@ -1,0 +1,51 @@
+{
+ "id": "T2-KS-18",
+ "rows": "section 5.1",
+ "what": "one binding of a machine in 3,600 seconds of signer time: m01's is co-signed; its second, on that, is refused; another machine's is not held up by it; after 3,600 seconds a second of m01 is co-signed",
+ "note": "the second inside the hour is SUBMIT_RESULT code 7, and an alarm. `bc` (m02) and `bb` (m01 again) are both built on `ba`: only one of them can be the next entry, so the case co-signs `bc` and then a third body `bd`, m01's second, on it",
+ "definitions": [
+  "HUB h1 behind",
+  "NHUBS 1",
+  "SIGNER p0 1000 s1",
+  "BODY ba p0 bind m01",
+  "BODY bb ba bind m01",
+  "BODY bc ba bind m02",
+  "BODY bd bc bind m01"
+ ],
+ "events": [
+  "START clean",
+  "HEADFROM h1",
+  "SUBMIT ba net",
+  "SUBMIT bb net",
+  "SUBMIT bc net",
+  "SUBMIT bd net",
+  "TICKS 3600",
+  "HEADFROM h1",
+  "SUBMIT bd net"
+ ],
+ "trace": [
+  "START clean",
+  "HEADFROM h1",
+  "> CAUGHTUP",
+  "SUBMIT ba net",
+  "> COSIGN ba",
+  "SUBMIT bb net",
+  "> REFUSE bb",
+  "SUBMIT bc net",
+  "> COSIGN bc",
+  "SUBMIT bd net",
+  "> REFUSE bd",
+  "# 3600 TICK lines (one a second); in them 60 > HEARTBEAT line(s), and these others:",
+  "# (none)",
+  "HEADFROM h1",
+  "SUBMIT bd net",
+  "> COSIGN bd"
+ ],
+ "at the end": {
+  "head": "bd",
+  "signer time": 4600,
+  "caught up": true,
+  "holds (held re-roots)": [],
+  "hubs ignored": []
+ }
+}

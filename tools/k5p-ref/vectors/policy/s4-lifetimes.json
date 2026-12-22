@@ -1,0 +1,82 @@
+{
+ "id": "S4-LIFETIMES",
+ "spec": "\u00a74.1 (draft 7): an entry is alive while less than its life has passed since it was last extended, and gone at its life",
+ "what": "for each state, B's answering packet one second before the entry's life and at it (at it: no entry; a TCP or UDP packet then meets no rule, an echo reply opens nothing)",
+ "cases": {
+  "TCP opening (a SYN, no answer yet)": {
+   "life (s)": 30,
+   "B's packet": [
+    {
+     "t": 29,
+     "at A (in)": "pass",
+     "reason": null
+    },
+    {
+     "t": 30,
+     "at A (in)": "drop",
+     "reason": "no rule"
+    }
+   ]
+  },
+  "UDP, one direction": {
+   "life (s)": 30,
+   "B's packet": [
+    {
+     "t": 29,
+     "at A (in)": "pass",
+     "reason": null
+    },
+    {
+     "t": 30,
+     "at A (in)": "drop",
+     "reason": "no rule"
+    }
+   ]
+  },
+  "ICMP echo": {
+   "life (s)": 30,
+   "B's packet": [
+    {
+     "t": 29,
+     "at A (in)": "pass",
+     "reason": null
+    },
+    {
+     "t": 30,
+     "at A (in)": "drop",
+     "reason": "an echo reply that belongs to no flow it may be sent on"
+    }
+   ]
+  },
+  "TCP open": {
+   "life (s)": 7440,
+   "B's packet": [
+    {
+     "t": 7439,
+     "at A (in)": "pass",
+     "reason": null
+    },
+    {
+     "t": 7440,
+     "at A (in)": "drop",
+     "reason": "no rule"
+    }
+   ]
+  },
+  "TCP closing": {
+   "life (s)": 10,
+   "B's packet": [
+    {
+     "t": 9,
+     "at A (in)": "pass",
+     "reason": null
+    },
+    {
+     "t": 10,
+     "at A (in)": "drop",
+     "reason": "no rule"
+    }
+   ]
+  }
+ }
+}

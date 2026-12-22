@@ -1,0 +1,25 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "What k5net's two windows may call: the daemon's status, doctor and stream (read-only), turning the tunnel off and on (the daemon takes it only from the person at the screen), \"Show in the menu bar at login\" (one fixed file of the app's own), the app's version, the menu-bar glyph, opening and hiding its windows, sizing the popover to its content, setting the popover's appearance to the palette's scheme, quitting (the network stays on), the watchdog's heartbeat, the status event, writing text to the clipboard (Copy address, Copy name), and dragging the main window by its top strip, or zooming it by a double click there (data-tauri-drag-region). Nothing else of core's defaults, no shell, file system, opener or updater.",
+  "windows": ["main", "popover"],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "core:window:allow-start-dragging",
+    "core:window:allow-internal-toggle-maximize",
+    "clipboard-manager:allow-write-text",
+    "allow-daemon-latest",
+    "allow-daemon-doctor",
+    "allow-daemon-switch",
+    "allow-open-at-login",
+    "allow-app-info",
+    "allow-tray-set",
+    "allow-open-main",
+    "allow-hide-popover",
+    "allow-quit-app",
+    "allow-popover-fit",
+    "allow-popover-appearance",
+    "allow-renderer-heartbeat"
+  ]
+}

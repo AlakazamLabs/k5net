@@ -1,0 +1,226 @@
+{
+ "id": "CV2",
+ "spec": "section 12 CV2; 2.1 to 2.3, 3, 4.3",
+ "what": "one entry of each change type, in one chain from CV1's e0",
+ "build": [
+  {
+   "name": "e1",
+   "change_type": "0x01",
+   "what": "add a member",
+   "change": {
+    "member record": {
+     "name": "charlie",
+     "role": 4,
+     "v4": "198.18.0.4",
+     "v6": "2001:2:0:4::1",
+     "device": "dev_charlie",
+     "static": "charlie",
+     "counter": 0,
+     "suites": 1
+    }
+   },
+   "approvals": [
+    "tokA",
+    "tokB"
+   ],
+   "why": "routine_need 2",
+   "epoch": 1,
+   "prev": "e0",
+   "cosign": "signer_active",
+   "object": "entry"
+  },
+  {
+   "name": "e2",
+   "change_type": "0x02",
+   "what": "remove an ordinary member with one token (the P-256 one)",
+   "change": {
+    "peer_id": "bravo"
+   },
+   "approvals": [
+    "tokC"
+   ],
+   "why": "remove_need 1; exactly one approval",
+   "epoch": 2,
+   "prev": "e1",
+   "cosign": "signer_active",
+   "object": "entry"
+  },
+  {
+   "name": "e3",
+   "change_type": "0x03",
+   "what": "binding: alpha rotates its static keys",
+   "change": {
+    "peer_id": "alpha",
+    "counter": 1,
+    "static": "alpha_rotated",
+    "suites": 1
+   },
+   "approvals": [],
+   "device_sig": "dev_alpha",
+   "epoch": 3,
+   "prev": "e2",
+   "cosign": "signer_active",
+   "object": "entry"
+  },
+  {
+   "name": "e4",
+   "change_type": "0x04",
+   "what": "replace charlie's device signing key",
+   "change": {
+    "old peer_id": "charlie",
+    "new record": "charlie's record with dev_charlie2 (name, role, addresses, static keys and counter kept)"
+   },
+   "approvals": [
+    "tokA",
+    "tokB"
+   ],
+   "epoch": 4,
+   "prev": "e3",
+   "cosign": "signer_active",
+   "object": "entry"
+  },
+  {
+   "name": "e5",
+   "change_type": "0x05",
+   "what": "change a hub",
+   "change": {
+    "hub record": "the hub's record with port4 = port6 = 5001"
+   },
+   "approvals": [
+    "tokA",
+    "tokC"
+   ],
+   "epoch": 5,
+   "prev": "e4",
+   "cosign": "signer_active",
+   "object": "entry"
+  },
+  {
+   "name": "e6",
+   "change_type": "0x06",
+   "what": "set access rules",
+   "change": {
+    "rules": [
+     {
+      "from_kind": 1,
+      "from_role": 1,
+      "to_kind": 0,
+      "proto": 6,
+      "port_lo": 22,
+      "port_hi": 22
+     },
+     {
+      "from_kind": 0,
+      "to_kind": 2,
+      "to_member": "alpha",
+      "proto": 1,
+      "port_lo": 0,
+      "port_hi": 0
+     }
+    ]
+   },
+   "approvals": [
+    "tokB",
+    "tokC"
+   ],
+   "epoch": 6,
+   "prev": "e5",
+   "cosign": "signer_active",
+   "object": "entry"
+  },
+  {
+   "name": "e7",
+   "change_type": "0x07",
+   "what": "set leases",
+   "change": {
+    "leases": [
+     86400,
+     86400,
+     86400,
+     600,
+     86400,
+     604800
+    ]
+   },
+   "approvals": [
+    "tokA",
+    "tokB"
+   ],
+   "epoch": 7,
+   "prev": "e6",
+   "cosign": "signer_active",
+   "object": "entry"
+  },
+  {
+   "name": "e8",
+   "change_type": "0x08",
+   "what": "reinstate",
+   "change": {
+    "notice_ids": [
+     {
+      "repeat": "61",
+      "len": 8
+     }
+    ]
+   },
+   "approvals": [
+    "tokA",
+    "tokB"
+   ],
+   "why": "two tokens, always (draft 27)",
+   "epoch": 8,
+   "prev": "e7",
+   "cosign": "signer_active",
+   "object": "entry"
+  },
+  {
+   "name": "e9",
+   "change_type": "0x0D",
+   "what": "a two-token re-root that lists tokD in place of tokC",
+   "epoch": "2^40 + 9",
+   "change": {
+    "flags": 0,
+    "time": 1000,
+    "base_epoch": 0,
+    "state": "the state after e8, with the admin list tokA, tokB, tokD and nothing else changed"
+   },
+   "approvals": [
+    "tokA",
+    "tokB"
+   ],
+   "approval_form": "98 bytes each: the key record and sig over HASH('k5r reroot' || body), ascending by key record",
+   "cosign": "signer_active",
+   "prev": "e8",
+   "object": "entry",
+   "why": "base_epoch is 0: no re-root is below e9 on its chain (4.3, draft 29)"
+  }
+ ],
+ "bytes_wanted": [
+  "body",
+  "entry_id",
+  "each approval's digest",
+  "each approval record",
+  "device_sig (if any)",
+  "the co-signature's message",
+  "cosign",
+  "the signed entry",
+  "the state bytes after it",
+  "state_hash"
+ ],
+ "expect": {
+  "a machine at e0 given e1..e9 in order": "accepts each; after e2 bravo is not admitted and is in removed; after e4 charlie's old peer_id is in removed; after e9 its base is e9"
+ },
+ "open": [
+  "e9's epoch is a fixed number here where the tool uses a random one (not a spec question: the spec lets a re-root's epoch be any value above what the admin knows)"
+ ],
+ "settled_in_draft_28": [
+  "change 0x04 keeps everything but the device key",
+  "approvals are in ascending key_index, which the generator derives from the sorted admin list: 'tokA, tokC' in a case names the keys, not their order"
+ ],
+ "notes": [
+  "e8 lists a notice_id no machine has seen; 3.6 allows it"
+ ],
+ "settled_in_draft_29": [
+  "a re-root's change is flags[1], time[8], base_epoch[8], then the state"
+ ]
+}

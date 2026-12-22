@@ -1,0 +1,47 @@
+{
+ "record": "pn53-hint-suspension",
+ "spec rows": [
+  "PN53 (paths draft 20, \u00a79: the hint is erased with the pair key at a suspension)"
+ ],
+ "what": "A member (not a hub) holds a hint for peer B, written 5 minutes before (B's direct address 198.51.100.20:51820, lane 0, Validated on a normal session), and a pair key with B. At t = 300,000 ms a notice against B takes effect at the member; at 360,000 ms a reinstate ends it and the member has a packet for B (its INIT goes where \u00a79 says); the handshake goes by the relayed path through hub H, and at 362,000 ms a direct path to B's address is Validated on the normal session that follows. A second run in which no hub is reachable when the suspension ends.",
+ "required": "the hint is erased in the step the suspension takes effect, with the pair key; after the reinstate the INIT goes on the relayed path only, nothing to the old address; a hint is written again when a direct path is Validated on the normal session that follows. Second run: no INIT anywhere",
+ "a hub reachable": {
+  "the hint usable just before the suspension": true,
+  "the pair key at the end of the suspension's step": false,
+  "the hint after the suspension's step": null,
+  "the INIT after the reinstate goes to": [
+   "relayed via H"
+  ],
+  "the hint at the run's end": [
+   "198.51.100.20",
+   51820
+  ],
+  "hint writes (ms)": [
+   0,
+   362000
+  ],
+  "lines": [
+   "      0 > HINT WRITTEN 198.51.100.20:51820 (Probing -> Validated)",
+   " 300000 > a notice against B takes effect at the member",
+   " 300000 > HINT ERASED (the peer is suspended: erased with the pair key (paths draft 20))",
+   " 360000 > a reinstate ends it; a packet for B",
+   " 362000 > HINT WRITTEN 198.51.100.20:51820 (Probing -> Validated)"
+  ]
+ },
+ "no hub reachable": {
+  "the hint usable just before the suspension": true,
+  "the pair key at the end of the suspension's step": false,
+  "the hint after the suspension's step": null,
+  "the INIT after the reinstate goes to": [],
+  "the hint at the run's end": null,
+  "hint writes (ms)": [
+   0
+  ],
+  "lines": [
+   "      0 > HINT WRITTEN 198.51.100.20:51820 (Probing -> Validated)",
+   " 300000 > a notice against B takes effect at the member",
+   " 300000 > HINT ERASED (the peer is suspended: erased with the pair key (paths draft 20))",
+   " 360000 > a reinstate ends it; a packet for B"
+  ]
+ }
+}

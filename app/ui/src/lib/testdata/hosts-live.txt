@@ -1,0 +1,19 @@
+##
+# Host Database
+##
+127.0.0.1	localhost
+::1             localhost
+# BEGIN k5net (managed by k5net: do not edit between these lines)
+198.18.0.11 admin-1.k5net
+2001:2:0:5::11 admin-1.k5net
+198.18.0.10 mac-1.k5net
+2001:2:0:5::10 mac-1.k5net
+198.18.0.21 mini-1.k5net
+2001:2:0:5::21 mini-1.k5net
+198.18.0.22 mini-2.k5net
+2001:2:0:5::22 mini-2.k5net
+198.18.0.23 mini-3.k5net
+2001:2:0:5::23 mini-3.k5net
+198.18.0.2 signer.k5net
+2001:2:0:5::2 signer.k5net
+# END k5net

@@ -1,0 +1,26 @@
+ROOT e1 0 - tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 -
+RULE bravo charlie
+ROOT r1 5 e1 tokA,tokB alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 tokA,tokB
+PASS h1 0 charlie tokA,tokB alpha,bravo 150
+PASS h5 5 charlie tokA,tokB alpha 150
+MACHINE charlie e1
+GIVE charlie h1 file
+> TAKEN charlie h1
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+GIVE charlie h5 file
+> REFUSE charlie h5
+> OUT charlie -
+> OPENTO charlie alpha,bravo
+GIVE charlie r1 s1
+> APPLY charlie r1
+> UNHELD charlie h1
+> OUT charlie -
+> OPENTO charlie -
+GIVE charlie h1 file
+> REFUSE charlie h1
+> OUT charlie -
+GIVE charlie h5 file
+> TAKEN charlie h5
+> OUT charlie -
+> OPENTO charlie alpha

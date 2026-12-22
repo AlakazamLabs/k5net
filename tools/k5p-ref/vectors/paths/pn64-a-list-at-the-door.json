@@ -1,0 +1,614 @@
+{
+ "record": "pn64-a-list-at-the-door",
+ "spec rows": [
+  "PN64 (paths draft 32, \u00a77.1: at a hub's end of the door a list is trimmed, not dropped whole; what a member that knows it is suspended sends)",
+  "PN39 (on the sessions it speaks of: (e))",
+  "PN12 (not a hub's end of the door)"
+ ],
+ "what": "H is a hub (198.18.5.1) that holds a control-only session with a suspended member M: H's end is the door (K5P \u00a72). Each list comes as a CAND body (\u00a77.1's bytes) on that session, read by H's paths machine (pathsm.Machine.on_cand_body). The addresses: A1 to A8 are 203.0.113.11 to 203.0.113.18 and X is 198.51.100.7, each with port 4000 (A-records) or 40000 (X); times are whole milliseconds. (a) M's list: host A1 on lane 0, host A2 on lane 1, host A3 on lane 0, host A4 on lane 1, host A5 on lane 0, and last reflexive X on lane 0. (b) eight records: host A1, then reflexive A2, A3, A4 on lane 1, A2 again, A5, A6 and A7, on lane 0 but for A4. (c) gen 3 with records of lane 1 alone; then gen 3 again with a reflexive record on lane 0 (A1); then a list one byte short, gen 4. (d) six reflexive records on lane 0 (A1 to A6); 6 seconds later, gen 2, a list with a host record on lane 1 at A6's address and reflexive A8 on lane 0. (e) a list of 5 records (A1 to A5, host, lane 0), and one with a record on lane 1 (host A1), each on a restricted session and on a join session with H. (f) the member's side: M, with two lanes (ports 51820 and 51821) and five interface addresses (192.0.2.1 to 192.0.2.5), has a normal session S1 with its hub, Established at 0 s, and H's observed for it is X; M's list went there at 0 s. A notice against M comes into force at M at 8 s (in a second run at 2 s); at 14 s M's interfaces are read in another order (the first two swapped); at 20 s a new session S2 with that hub, control-only at M, is Established, and H's response to M's first request on it comes at 20.002 s with the same observed X; at 30 s M's first interface address becomes 192.0.2.9. Each run goes to 31 s.",
+ "required (\u00a711)": "(a) acknowledged; paths to X, A1, A3 and A5, made in that order; the pair table is untouched. (b) acknowledged; paths to A2, A3, A5 and A6. (c) the first two acknowledged, no path from either: the first took the gen; the third dropped and counted, not acknowledged. (d) both acknowledged; after the second, a path to A8 and no other. (e) each dropped whole and counted, not acknowledged (PN39). (f) a new list on the normal session, at once, or when 5 seconds have passed since the last one there: at most 4 records, all of lane 0, the address that hub observed the first; then one on the new session, of the same kind, and none on the older one (nor a later change: it goes on the new session alone)",
+ "readings": [
+  "a list at the hub's end of the door is judged as on a normal session (at most 32 records, \u00a77.1's gen rules), acknowledged and its gen taken, and then trimmed; \u00a77.1's skip rules and its path rule read the trimmed list (the row's 'every rule below reads what is left as the list'), and the paths are made in the trimmed list's order",
+  "an address listed twice is an IP and port listed twice; a record of a kind that is neither host nor reflexive is not among the ones used (\u00a77.1's skip rule would skip it anyway)",
+  "(c): a body whose length is not 8 + 20n is malformed: dropped and counted, not acknowledged, its gen not taken (the row's 'dropped and counted, not acknowledged')",
+  "(d): the first list's four paths are in Probing (nothing answers in a stepped record) when the second replaces it, so \u00a77.1's 'erased if it is Probing' leaves the path to A8 alone",
+  "(e): a limited session's list that is dropped whole is counted (the row's 'dropped whole and counted')",
+  "(f): the suspended member's list puts the address the hub observed first and then the other records of lane 0 in its normal list's order, to 4 (\u00a77.1 fixes only the first). Its first list on a new session goes when the hub's observed for that session is known (as PN63's times have it); the 5 seconds are counted for each session from its last list",
+  "the 20 ms between the paths a list makes are \u00a77.1's clock and not run in a stepped record (PN63 runs them)"
+ ],
+ "cases": {
+  "(a)": {
+   "M's list (kind, lane, address)": [
+    [
+     1,
+     0,
+     "A1"
+    ],
+    [
+     1,
+     1,
+     "A2"
+    ],
+    [
+     1,
+     0,
+     "A3"
+    ],
+    [
+     1,
+     1,
+     "A4"
+    ],
+    [
+     1,
+     0,
+     "A5"
+    ],
+    [
+     2,
+     0,
+     "X"
+    ]
+   ],
+   "result": "applied",
+   "CAND_ACKs": 1,
+   "the door's paths, in the order made": [
+    [
+     "p1",
+     "X",
+     "lane 0",
+     "Probing"
+    ],
+    [
+     "p2",
+     "A1",
+     "lane 0",
+     "Probing"
+    ],
+    [
+     "p3",
+     "A3",
+     "lane 0",
+     "Probing"
+    ],
+    [
+     "p4",
+     "A5",
+     "lane 0",
+     "Probing"
+    ]
+   ],
+   "the pair table's paths": [],
+   "H's lines": [
+    "      0 > H CAND_ACK 1 to M",
+    "      0 > H TRIM CAND gen 1 (the hub's end of the door: lane 0, reflexive first, then host, an address once, at most 4): 198.51.100.7:40000, 203.0.113.11:4000, 203.0.113.13:4000, 203.0.113.15:4000",
+    "      0 > H PATH p1 M door:s1 direct 198.51.100.7:40000 lane 0 Probing (a candidate record)",
+    "      0 > H PATH p2 M door:s1 direct 203.0.113.11:4000 lane 0 Probing (a candidate record)",
+    "      0 > H PATH p3 M door:s1 direct 203.0.113.13:4000 lane 0 Probing (a candidate record)",
+    "      0 > H PATH p4 M door:s1 direct 203.0.113.15:4000 lane 0 Probing (a candidate record)"
+   ]
+  },
+  "(b)": {
+   "M's list (kind, lane, address)": [
+    [
+     1,
+     0,
+     "A1"
+    ],
+    [
+     2,
+     0,
+     "A2"
+    ],
+    [
+     2,
+     0,
+     "A3"
+    ],
+    [
+     2,
+     1,
+     "A4"
+    ],
+    [
+     2,
+     0,
+     "A2"
+    ],
+    [
+     2,
+     0,
+     "A5"
+    ],
+    [
+     2,
+     0,
+     "A6"
+    ],
+    [
+     2,
+     0,
+     "A7"
+    ]
+   ],
+   "result": "applied",
+   "CAND_ACKs": 1,
+   "the door's paths, in the order made": [
+    [
+     "p1",
+     "A2",
+     "lane 0",
+     "Probing"
+    ],
+    [
+     "p2",
+     "A3",
+     "lane 0",
+     "Probing"
+    ],
+    [
+     "p3",
+     "A5",
+     "lane 0",
+     "Probing"
+    ],
+    [
+     "p4",
+     "A6",
+     "lane 0",
+     "Probing"
+    ]
+   ],
+   "H's lines": [
+    "      0 > H CAND_ACK 1 to M",
+    "      0 > H TRIM CAND gen 1 (the hub's end of the door: lane 0, reflexive first, then host, an address once, at most 4): 203.0.113.12:4000, 203.0.113.13:4000, 203.0.113.15:4000, 203.0.113.16:4000",
+    "      0 > H PATH p1 M door:s1 direct 203.0.113.12:4000 lane 0 Probing (a candidate record)",
+    "      0 > H PATH p2 M door:s1 direct 203.0.113.13:4000 lane 0 Probing (a candidate record)",
+    "      0 > H PATH p3 M door:s1 direct 203.0.113.15:4000 lane 0 Probing (a candidate record)",
+    "      0 > H PATH p4 M door:s1 direct 203.0.113.16:4000 lane 0 Probing (a candidate record)"
+   ]
+  },
+  "(c)": {
+   "gen 3, lane 1 alone": {
+    "body (hex)": "0300000002000000010100000000000000000000ffffcb00710ba00f020100000000000000000000ffffcb00710ca00f",
+    "result": "applied",
+    "acknowledged": true,
+    "the door's paths after it": []
+   },
+   "gen 3 again, a reflexive record on lane 0": {
+    "body (hex)": "0300000001000000020000000000000000000000ffffcb00710ba00f",
+    "result": "acknowledged and ignored",
+    "acknowledged": true,
+    "the door's paths after it": []
+   },
+   "gen 4, one byte short": {
+    "body (hex)": "0400000001000000020000000000000000000000ffffcb00710da0",
+    "result": "dropped and counted (malformed)",
+    "acknowledged": false,
+    "the door's paths after it": []
+   },
+   "the gen taken on the door": 3,
+   "counted": {
+    "a malformed CAND": 1
+   },
+   "H's lines": [
+    "      0 > H CAND_ACK 3 to M",
+    "      0 > H TRIM CAND gen 3 (the hub's end of the door: lane 0, reflexive first, then host, an address once, at most 4): nothing",
+    "   1000 > H CAND_ACK 3 to M",
+    "   1000 > H IGNORE CAND gen 3 (acknowledged; not the newest session, or gen not above the last)",
+    "   2000 > H DROP CAND (malformed: 27 bytes; dropped and counted, not acknowledged)"
+   ]
+  },
+  "(d)": {
+   "six reflexive records on lane 0": {
+    "result": "applied",
+    "acknowledged": true,
+    "the door's paths after it": [
+     [
+      "p1",
+      "A1",
+      "lane 0",
+      "Probing"
+     ],
+     [
+      "p2",
+      "A2",
+      "lane 0",
+      "Probing"
+     ],
+     [
+      "p3",
+      "A3",
+      "lane 0",
+      "Probing"
+     ],
+     [
+      "p4",
+      "A4",
+      "lane 0",
+      "Probing"
+     ]
+    ]
+   },
+   "6 s later: host A6 on lane 1, reflexive A8 on lane 0": {
+    "result": "applied",
+    "acknowledged": true,
+    "the door's paths after it": [
+     [
+      "p5",
+      "A8",
+      "lane 0",
+      "Probing"
+     ]
+    ]
+   },
+   "H's lines": [
+    "      0 > H CAND_ACK 1 to M",
+    "      0 > H TRIM CAND gen 1 (the hub's end of the door: lane 0, reflexive first, then host, an address once, at most 4): 203.0.113.11:4000, 203.0.113.12:4000, 203.0.113.13:4000, 203.0.113.14:4000",
+    "      0 > H PATH p1 M door:s1 direct 203.0.113.11:4000 lane 0 Probing (a candidate record)",
+    "      0 > H PATH p2 M door:s1 direct 203.0.113.12:4000 lane 0 Probing (a candidate record)",
+    "      0 > H PATH p3 M door:s1 direct 203.0.113.13:4000 lane 0 Probing (a candidate record)",
+    "      0 > H PATH p4 M door:s1 direct 203.0.113.14:4000 lane 0 Probing (a candidate record)",
+    "   6000 > H CAND_ACK 2 to M",
+    "   6000 > H TRIM CAND gen 2 (the hub's end of the door: lane 0, reflexive first, then host, an address once, at most 4): 203.0.113.18:4000",
+    "   6000 > H ERASE p1 (its record left the list; it was Probing)",
+    "   6000 > H ERASE p2 (its record left the list; it was Probing)",
+    "   6000 > H ERASE p3 (its record left the list; it was Probing)",
+    "   6000 > H ERASE p4 (its record left the list; it was Probing)",
+    "   6000 > H PATH p5 M door:s1 direct 203.0.113.18:4000 lane 0 Probing (a candidate record)"
+   ]
+  },
+  "(e)": {
+   "a restricted session, 5 records": {
+    "result": "dropped whole",
+    "acknowledged": false,
+    "counted": {
+     "a limited session's list over 4 records or not lane 0": 1
+    },
+    "paths": [],
+    "H's lines": [
+     "      0 > H DROP CAND gen 1 (a limited session's list over 4 records or not lane 0: dropped whole; no CAND_ACK; its gen not taken; counted)"
+    ]
+   },
+   "a restricted session, a record on lane 1": {
+    "result": "dropped whole",
+    "acknowledged": false,
+    "counted": {
+     "a limited session's list over 4 records or not lane 0": 1
+    },
+    "paths": [],
+    "H's lines": [
+     "      0 > H DROP CAND gen 1 (a limited session's list over 4 records or not lane 0: dropped whole; no CAND_ACK; its gen not taken; counted)"
+    ]
+   },
+   "a join session, 5 records": {
+    "result": "dropped whole",
+    "acknowledged": false,
+    "counted": {
+     "a limited session's list over 4 records or not lane 0": 1
+    },
+    "paths": [],
+    "H's lines": [
+     "      0 > H DROP CAND gen 1 (a limited session's list over 4 records or not lane 0: dropped whole; no CAND_ACK; its gen not taken; counted)"
+    ]
+   },
+   "a join session, a record on lane 1": {
+    "result": "dropped whole",
+    "acknowledged": false,
+    "counted": {
+     "a limited session's list over 4 records or not lane 0": 1
+    },
+    "paths": [],
+    "H's lines": [
+     "      0 > H DROP CAND gen 1 (a limited session's list over 4 records or not lane 0: dropped whole; no CAND_ACK; its gen not taken; counted)"
+    ]
+   }
+  },
+  "(f)": {
+   "the notice at 8 s": {
+    "the notice in force at M at (s)": 8.0,
+    "lists M sent (s, session, gen, records, the records)": [
+     [
+      0.0,
+      "S1",
+      1,
+      11,
+      [
+       [
+        1,
+        0,
+        "192.0.2.1:51820"
+       ],
+       [
+        1,
+        1,
+        "192.0.2.1:51821"
+       ],
+       [
+        1,
+        0,
+        "192.0.2.2:51820"
+       ],
+       [
+        1,
+        1,
+        "192.0.2.2:51821"
+       ],
+       [
+        1,
+        0,
+        "192.0.2.3:51820"
+       ],
+       [
+        1,
+        1,
+        "192.0.2.3:51821"
+       ],
+       [
+        1,
+        0,
+        "192.0.2.4:51820"
+       ],
+       [
+        1,
+        1,
+        "192.0.2.4:51821"
+       ],
+       [
+        1,
+        0,
+        "192.0.2.5:51820"
+       ],
+       [
+        1,
+        1,
+        "192.0.2.5:51821"
+       ],
+       [
+        2,
+        0,
+        "198.51.100.7:40000"
+       ]
+      ]
+     ],
+     [
+      8.0,
+      "S1",
+      2,
+      4,
+      [
+       [
+        2,
+        0,
+        "198.51.100.7:40000"
+       ],
+       [
+        1,
+        0,
+        "192.0.2.1:51820"
+       ],
+       [
+        1,
+        0,
+        "192.0.2.2:51820"
+       ],
+       [
+        1,
+        0,
+        "192.0.2.3:51820"
+       ]
+      ]
+     ],
+     [
+      20.002,
+      "S2",
+      1,
+      4,
+      [
+       [
+        2,
+        0,
+        "198.51.100.7:40000"
+       ],
+       [
+        1,
+        0,
+        "192.0.2.2:51820"
+       ],
+       [
+        1,
+        0,
+        "192.0.2.1:51820"
+       ],
+       [
+        1,
+        0,
+        "192.0.2.3:51820"
+       ]
+      ]
+     ],
+     [
+      30.0,
+      "S2",
+      2,
+      4,
+      [
+       [
+        2,
+        0,
+        "198.51.100.7:40000"
+       ],
+       [
+        1,
+        0,
+        "192.0.2.2:51820"
+       ],
+       [
+        1,
+        0,
+        "192.0.2.9:51820"
+       ],
+       [
+        1,
+        0,
+        "192.0.2.3:51820"
+       ]
+      ]
+     ]
+    ]
+   },
+   "the notice at 2 s": {
+    "the notice in force at M at (s)": 2.0,
+    "lists M sent (s, session, gen, records, the records)": [
+     [
+      0.0,
+      "S1",
+      1,
+      11,
+      [
+       [
+        1,
+        0,
+        "192.0.2.1:51820"
+       ],
+       [
+        1,
+        1,
+        "192.0.2.1:51821"
+       ],
+       [
+        1,
+        0,
+        "192.0.2.2:51820"
+       ],
+       [
+        1,
+        1,
+        "192.0.2.2:51821"
+       ],
+       [
+        1,
+        0,
+        "192.0.2.3:51820"
+       ],
+       [
+        1,
+        1,
+        "192.0.2.3:51821"
+       ],
+       [
+        1,
+        0,
+        "192.0.2.4:51820"
+       ],
+       [
+        1,
+        1,
+        "192.0.2.4:51821"
+       ],
+       [
+        1,
+        0,
+        "192.0.2.5:51820"
+       ],
+       [
+        1,
+        1,
+        "192.0.2.5:51821"
+       ],
+       [
+        2,
+        0,
+        "198.51.100.7:40000"
+       ]
+      ]
+     ],
+     [
+      5.0,
+      "S1",
+      2,
+      4,
+      [
+       [
+        2,
+        0,
+        "198.51.100.7:40000"
+       ],
+       [
+        1,
+        0,
+        "192.0.2.1:51820"
+       ],
+       [
+        1,
+        0,
+        "192.0.2.2:51820"
+       ],
+       [
+        1,
+        0,
+        "192.0.2.3:51820"
+       ]
+      ]
+     ],
+     [
+      20.002,
+      "S2",
+      1,
+      4,
+      [
+       [
+        2,
+        0,
+        "198.51.100.7:40000"
+       ],
+       [
+        1,
+        0,
+        "192.0.2.2:51820"
+       ],
+       [
+        1,
+        0,
+        "192.0.2.1:51820"
+       ],
+       [
+        1,
+        0,
+        "192.0.2.3:51820"
+       ]
+      ]
+     ],
+     [
+      30.0,
+      "S2",
+      2,
+      4,
+      [
+       [
+        2,
+        0,
+        "198.51.100.7:40000"
+       ],
+       [
+        1,
+        0,
+        "192.0.2.2:51820"
+       ],
+       [
+        1,
+        0,
+        "192.0.2.9:51820"
+       ],
+       [
+        1,
+        0,
+        "192.0.2.3:51820"
+       ]
+      ]
+     ]
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "id": "AN26",
+ "input": "an IPv6 later fragment whose fragment header's next-header is 60; a last TCP fragment carrying 8 bytes (both with an entry in the fragment table)",
+ "input: values made by hand": {
+  "the fragmented segment's TCP payload (76 bytes)": "71717171717171717171717171717171717171717171717171717171717171717171717171717171717171717171717171717171717171717171717171717171717171717171717171717171"
+ },
+ "required (\u00a78)": "passed: steps 4, 6 and 7 don't apply to later fragments",
+ "steps": [
+  {
+   "t": 0,
+   "what": "the first fragment",
+   "at": "B (in, the session with A)",
+   "packet": "6000000000382c40200100020000000a0000000000000001200100020000000b000000000000000106000001000099999c400016000003e8000000005002faf0fd73000071717171717171717171717171717171717171717171717171717171",
+   "verdict": {
+    "verdict": "pass",
+    "by": "a rule (a new entry, opened by the peer)"
+   }
+  },
+  {
+   "t": 0,
+   "what": "a later fragment whose fragment header's next-header is 60",
+   "at": "B (in, the session with A)",
+   "packet": "6000000000302c40200100020000000a0000000000000001200100020000000b00000000000000013c0000310000999971717171717171717171717171717171717171717171717171717171717171717171717171717171",
+   "verdict": {
+    "verdict": "pass",
+    "by": "the fragment table"
+   }
+  },
+  {
+   "t": 0,
+   "what": "the last fragment, carrying 8 bytes of TCP",
+   "at": "B (in, the session with A)",
+   "packet": "6000000000102c40200100020000000a0000000000000001200100020000000b000000000000000106000058000099997171717171717171",
+   "verdict": {
+    "verdict": "pass",
+    "by": "the fragment table"
+   }
+  }
+ ],
+ "world": "the \u00a78 world (world.json), unless the vector names other rules"
+}

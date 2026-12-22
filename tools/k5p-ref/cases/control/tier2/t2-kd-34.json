@@ -1,0 +1,32 @@
+{
+ "id": "T2-KD-34",
+ "rows": "CN54 (the machine that went straight to the re-root)",
+ "what": "a notice was lifted before a re-root whose state carries the lift; a machine that never saw the notice or the reinstate applies the re-root; the notice, stamped with the base epoch and given after, is refused",
+ "note": "the notice_id of n1 is the byte 01 repeated; the re-root's lifted list holds it",
+ "definitions": [
+  "ROOT e1 0 - tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 -",
+  "ROOT rl 5 e1 tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - n1 1 2 tokA,tokB",
+  "NOTICE n1 bravo 0 tokA",
+  "MACHINE charlie e1"
+ ],
+ "events": [
+  "GIVE rl s1",
+  "GIVE n1 s1"
+ ],
+ "trace": [
+  "GIVE charlie rl s1",
+  "> APPLY charlie rl",
+  "> OUT charlie -",
+  "GIVE charlie n1 s1",
+  "> REFUSE charlie n1",
+  "> OUT charlie -"
+ ],
+ "at the end": {
+  "last re-root": "rl",
+  "entries since": [],
+  "in force": [],
+  "kept": [],
+  "admits nothing from": [],
+  "passes honoured": []
+ }
+}

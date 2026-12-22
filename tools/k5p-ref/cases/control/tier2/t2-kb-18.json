@@ -1,0 +1,28 @@
+{
+ "id": "T2-KB-18",
+ "rows": "CN82",
+ "what": "a veto of the key t3 reaches a machine that holds no re-root; a two-token re-root that t3 co-approves is applied: a veto voids held forms, never a token's other approvals",
+ "note": "the row's notice signed by the vetoed key is the notice part's (a veto is not an object there)",
+ "definitions": [
+  "DEF e0 0 - s1 t1,t2,t3 s1,s2",
+  "DEF co 5 t2,t3 s1 t1,t2,t3 s1,s2",
+  "BASE m1 e0"
+ ],
+ "events": [
+  "m1 VETO t3@e0@t1",
+  "m1 DELIVER co"
+ ],
+ "trace": [
+  "VETO m1 t3@e0@t1",
+  "DELIVER m1 co",
+  "> APPLY m1 co"
+ ],
+ "at the end": {
+  "m1": {
+   "last re-root": "co",
+   "head": "co",
+   "holds (held re-roots)": [],
+   "dropped for good": []
+  }
+ }
+}

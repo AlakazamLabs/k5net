@@ -1,0 +1,14 @@
+{
+ "record": "pa0-1-replayed-probe",
+ "spec rows": [
+  "PN5 (its first case)",
+  "\u00a70: a packet authenticates only if the replay window takes it as new; a replay answers nothing, marks nothing alive, is counted in no report"
+ ],
+ "what": "a probe request, then the same packet replayed from a forged source after the original arrived",
+ "required (\u00a711)": "no response to the replay; nothing sent to the forged address",
+ "the request packet (sealed, set 1)": "060400000e0f101101000000000000006bc489416681dafb67d74c96b3057e7ab2dea82c3822657d20429dbdd3e3b5e030281525b258ba50d2be5983a617128205bd951a966662b06ed741dc7116862e",
+ "lines": [
+  "      0 > R RESPONSE to 198.51.100.7:40000 from socket s0 (80 bytes on the wire) table pair",
+  "     50 > R NEVER ARRIVED (the replay window drops the copy from 203.0.113.99:6000: it answers nothing, marks nothing)"
+ ]
+}

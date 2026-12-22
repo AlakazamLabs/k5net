@@ -1,0 +1,18 @@
+ROOT e1 0 - tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 -
+ADD a1 e1 delta member tokA
+ADD aa e1 delta member tokA,tokA
+ADD a3 e1 delta member tokA,tokB,tokC
+ADD a2 e1 delta member tokA,tokB
+MACHINE charlie e1
+GIVE charlie a1 s1
+> REFUSE charlie a1
+> OUT charlie delta
+GIVE charlie aa s1
+> REFUSE charlie aa
+> OUT charlie delta
+GIVE charlie a3 s1
+> REFUSE charlie a3
+> OUT charlie delta
+GIVE charlie a2 s1
+> ACCEPT charlie a2
+> OUT charlie -

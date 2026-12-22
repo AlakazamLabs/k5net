@@ -1,0 +1,53 @@
+{
+ "id": "T2-KB-21",
+ "rows": "the HEAD case (tier 3 in the plan): section 8.1 and 4.3 (draft 36), CN85",
+ "what": "a machine HOLDS a re-root (a HEAD naming it while it is held: nothing), accepts an entry that makes it fail the re-check, and DROPS it at its hold's end; the re-root delivered again is refused with no alarm; then a peer's HEAD names it as the peer's last re-root: the conflict alarm; a second such HEAD: nothing more",
+ "note": "the order K5net fixed for this case: held, dropped, delivered again, then the peer's HEAD. The machine showed the held alarm when it held it; the conflict alarm is the HEAD's, once for each re-root",
+ "definitions": [
+  "DEF e0 0 - s1 t1,t2,t3 s1,s2",
+  "DEF hq 1 t1 s1 t1,t9 s1,s2",
+  "ORD x1 e0 1 s1",
+  "ORD x2 x1 2 s1",
+  "BASE m1 e0"
+ ],
+ "events": [
+  "m1 DELIVER hq",
+  "m1 HEAD hq True",
+  "m1 DELIVER x1",
+  "m1 DELIVER x2",
+  "m1 TICKS 86400",
+  "m1 HUBS",
+  "m1 DELIVER hq",
+  "m1 HEAD hq True",
+  "m1 HEAD hq True"
+ ],
+ "trace": [
+  "DELIVER m1 hq",
+  "> HOLD m1 hq",
+  "> ALARM m1 held hq",
+  "HEAD m1 hq fetched",
+  "DELIVER m1 x1",
+  "> ACCEPT m1 x1",
+  "DELIVER m1 x2",
+  "> ACCEPT m1 x2",
+  "# 86400 TICK m1 lines (one a second), and in them:",
+  "# (nothing)",
+  "HUBS m1",
+  "> DROP m1 hq",
+  "DELIVER m1 hq",
+  "> REFUSE m1 hq",
+  "HEAD m1 hq fetched",
+  "> ALARM m1 conflict hq",
+  "HEAD m1 hq fetched"
+ ],
+ "at the end": {
+  "m1": {
+   "last re-root": "e0",
+   "head": "x2",
+   "holds (held re-roots)": [],
+   "dropped for good": [
+    "hq"
+   ]
+  }
+ }
+}

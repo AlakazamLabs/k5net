@@ -1,0 +1,44 @@
+{
+ "id": "T2-KH-12",
+ "rows": "CN140 (draft 61)",
+ "what": "three hubs, and the machine is one of them: what it holds itself is one whole answer, and ONE other hub's whole answer makes two of three. It applies",
+ "note": "h2 holds a veto and was not asked in time: the stated limit of C20. Before draft 61 a hub did not count itself and needed both others",
+ "definitions": [
+  "HUBLIST m1,h2,h3",
+  "PARTY m1 b0 -",
+  "PARTY h2 b0 -",
+  "PARTY h3 b0 -",
+  "HELD m1 ht t3 one over",
+  "HUBHAS h2 veto t3"
+ ],
+ "events": [
+  "CHECK",
+  "ASK h3",
+  "RECV m1 h3 ASK 1",
+  "RECV h3 m1 END"
+ ],
+ "trace": [
+  "CHECK m1",
+  "> SEND m1 h3 ASK 1",
+  "RECV h3 m1 ASK 1",
+  "> SEND h3 m1 HEAD",
+  "> SEND h3 m1 END 1 b0 - - -",
+  "RECV m1 h3 END 1 b0 - - -",
+  "> WHOLE m1 h3 1",
+  "> APPLY m1 ht"
+ ],
+ "at the end": {
+  "m1": {
+   "applied": "ht",
+   "holds (held re-roots)": [],
+   "vetoed in force": [],
+   "objected keys": [],
+   "answers counted (hub, nonce)": [
+    [
+     "h3",
+     1
+    ]
+   ]
+  }
+ }
+}

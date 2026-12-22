@@ -1,0 +1,42 @@
+{
+ "id": "T2-KB-16",
+ "rows": "CN76",
+ "what": "a hold across a restart: the hold counts the machine's running time; 30,000 seconds run, a restart, 56,399 more: not applied on a hub answer; one more second: applied",
+ "note": "the hold here is 86,400 seconds where the row has 7 days; however long the machine is off between the two runs adds nothing, so the log has no line for it. The row's second half (a joiner's chain) is not in this part",
+ "definitions": [
+  "DEF e0 0 - s1 t1,t2,t3 s1,s2",
+  "DEF thief 9 t3 s1 t3,tx s1,s2",
+  "BASE m1 e0"
+ ],
+ "events": [
+  "m1 DELIVER thief",
+  "m1 TICKS 30000",
+  "m1 RESTART",
+  "m1 TICKS 56399",
+  "m1 HUBS",
+  "m1 TICKS 1",
+  "m1 HUBS"
+ ],
+ "trace": [
+  "DELIVER m1 thief",
+  "> HOLD m1 thief",
+  "> ALARM m1 held thief",
+  "# 30000 TICK m1 lines (one a second), and in them:",
+  "# (nothing)",
+  "RESTART m1",
+  "# 56399 TICK m1 lines (one a second), and in them:",
+  "# (nothing)",
+  "HUBS m1",
+  "TICK m1",
+  "HUBS m1",
+  "> APPLY m1 thief"
+ ],
+ "at the end": {
+  "m1": {
+   "last re-root": "thief",
+   "head": "thief",
+   "holds (held re-roots)": [],
+   "dropped for good": []
+  }
+ }
+}

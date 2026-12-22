@@ -1,0 +1,37 @@
+{
+ "id": "T2-KB-25",
+ "rows": "CN111 (draft 39)",
+ "what": "a machine holds an entry that replaces c's device key (the new identity is c2); a re-root whose state lists the OLD c again is accepted, and c is still not admitted; a second re-root that lists c2 in c's place: accepted, and c2 is admitted",
+ "note": "after x1 the machine admits c2 in c's place. r1 was built without knowing of x1: its state has the old c and not c2, so after it neither is admitted (c is carried as removed; c2 is not in the state). No state lists both c and c2: they are one machine's two device keys with the same static keys, and a state with a shared key is not well formed",
+ "definitions": [
+  "DEF e0 0 - s1 t1,t2,t3 s1,s2 - a,b,c",
+  "DEF r1 100 t1,t2 s1 t1,t2,t3 s1,s2 e0 a,b,c",
+  "DEF r2 200 t1,t2 s1 t1,t2,t3 s1,s2 r1 a,b,c2",
+  "ORD x1 e0 1 s1 c=c2",
+  "BASE m1 e0"
+ ],
+ "events": [
+  "m1 DELIVER x1",
+  "m1 DELIVER r1",
+  "m1 DELIVER r2"
+ ],
+ "trace": [
+  "DELIVER m1 x1",
+  "> ACCEPT m1 x1",
+  "> ADMIT m1 a,b,c2",
+  "DELIVER m1 r1",
+  "> APPLY m1 r1",
+  "> ADMIT m1 a,b",
+  "DELIVER m1 r2",
+  "> APPLY m1 r2",
+  "> ADMIT m1 a,b,c2"
+ ],
+ "at the end": {
+  "m1": {
+   "last re-root": "r2",
+   "head": "r2",
+   "holds (held re-roots)": [],
+   "dropped for good": []
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "NEG-CN107",
+ "rows": "CN107",
+ "from": "tier 1 kind: bytes. From the spec's text; no model part judges this case. The case names the object to build and the one thing wrong with it; the reference builds the bytes and reports its verdict. A disagreement is a question about the spec first",
+ "spec": "2.3 (0x04), 3.4, 2.4 step 3",
+ "world": "the network after CV2's e3 (tier1/cv2.json), where e4 replaces a member's device key; the machine under test holds that chain",
+ "what": "a key replacement whose new record is of the wrong kind or the wrong length",
+ "note": "variants 1 and 2 decode: the length says which kind of record it is. They are rejected because the kind is not the one the old peer_id names in the state at the parent",
+ "variants": [
+  {
+   "n": 1,
+   "build": "a 0x04 on e3 by tokA and tokB whose old peer_id is the member's that e4 names, and whose new record is a HUB record (3,249 bytes): the state's hub record with the device keys and peer_id of e4's new record",
+   "expect": "rejected; the head and the state do not change"
+  },
+  {
+   "n": 2,
+   "build": "a 0x04 on e3 by tokA and tokB whose old peer_id is the hub's, and whose new record is a MEMBER record (3,279 bytes): e4's new record as it is",
+   "expect": "rejected; the head and the state do not change"
+  },
+  {
+   "n": 3,
+   "build": "e4's change with its last byte removed (16 + 3,278 bytes; change_len says so), by tokA and tokB",
+   "expect": "malformed: rejected; the head and the state do not change"
+  }
+ ],
+ "open": []
+}

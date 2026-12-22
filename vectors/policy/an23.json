@@ -1,0 +1,106 @@
+{
+ "id": "AN23",
+ "input": "A opens a UDP flow to B; B alone sends on it every 60 seconds",
+ "required (\u00a78)": "B's packets 60 and 120 seconds after A's last packet pass; the one at exactly 180 seconds is dropped (\u00a74.1: the entry is gone at its life), with the reason 'no rule'",
+ "steps": [
+  {
+   "t": 0,
+   "what": "A opens a UDP flow to B",
+   "from": "A",
+   "to": "B",
+   "packet": "4500001d100000004011566d0a00005a0a00000a9c41138d0009c3a978",
+   "at A (out)": {
+    "verdict": "pass",
+    "by": "a rule (a new entry, opened by this machine)"
+   },
+   "at B (in)": {
+    "verdict": "pass",
+    "by": "a rule (a new entry, opened by the peer)"
+   }
+  },
+  {
+   "t": 0,
+   "what": "B answers at once",
+   "from": "B",
+   "to": "A",
+   "packet": "4500001d100000004011566d0a00000a0a00005a138d9c410009c3a978",
+   "at B (out)": {
+    "verdict": "pass",
+    "by": "the flow"
+   },
+   "at A (in)": {
+    "verdict": "pass",
+    "by": "the flow"
+   }
+  },
+  {
+   "t": 60,
+   "what": "B alone sends, at 60 s",
+   "from": "B",
+   "to": "A",
+   "packet": "4500001d100000004011566d0a00000a0a00005a138d9c410009c3a978",
+   "at B (out)": {
+    "verdict": "pass",
+    "by": "the flow"
+   },
+   "at A (in)": {
+    "verdict": "pass",
+    "by": "the flow"
+   }
+  },
+  {
+   "t": 120,
+   "what": "B alone sends, at 120 s",
+   "from": "B",
+   "to": "A",
+   "packet": "4500001d100000004011566d0a00000a0a00005a138d9c410009c3a978",
+   "at B (out)": {
+    "verdict": "pass",
+    "by": "the flow"
+   },
+   "at A (in)": {
+    "verdict": "pass",
+    "by": "the flow"
+   }
+  },
+  {
+   "t": 180,
+   "what": "B alone sends, at 180 s",
+   "from": "B",
+   "to": "A",
+   "packet": "4500001d100000004011566d0a00000a0a00005a138d9c410009c3a978",
+   "at B (out)": {
+    "verdict": "drop",
+    "reason": "no rule",
+    "refusal record": "no rule",
+    "answer": "ICMP administratively prohibited to the local sender, from the peer's address"
+   },
+   "at A (in)": {
+    "verdict": "drop",
+    "reason": "no rule",
+    "refusal record": "no rule",
+    "answer": "ICMP administratively prohibited to the peer, from this machine's address"
+   }
+  },
+  {
+   "t": 240,
+   "what": "B alone sends, at 240 s",
+   "from": "B",
+   "to": "A",
+   "packet": "4500001d100000004011566d0a00000a0a00005a138d9c410009c3a978",
+   "at B (out)": {
+    "verdict": "drop",
+    "reason": "no rule",
+    "refusal record": "no rule",
+    "answer": "ICMP administratively prohibited to the local sender, from the peer's address"
+   },
+   "at A (in)": {
+    "verdict": "drop",
+    "reason": "no rule",
+    "refusal record": "no rule",
+    "answer": "ICMP administratively prohibited to the peer, from this machine's address"
+   }
+  }
+ ],
+ "world": "the \u00a78 world (world.json), unless the vector names other rules"
+}

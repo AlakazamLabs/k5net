@@ -1,0 +1,30 @@
+{
+ "id": "T2-KS-14",
+ "rows": "CN120, section 5.2 (draft 48): a stated limit",
+ "what": "a ONE-hub list: that hub's report alone moves the signer's time, to its capped candidate",
+ "note": "one hub is more than half of a one-hub list. The candidate is 990 + 604,800 (the cap). With two hubs one report moves nothing (T2-KS-12)",
+ "definitions": [
+  "HUB h1 behind",
+  "NHUBS 1",
+  "SIGNER p0 1000 s1",
+  "REPORTDEF h1 s1 990 9000000"
+ ],
+ "events": [
+  "START clean",
+  "REPORT h1",
+  "EVAL"
+ ],
+ "trace": [
+  "START clean",
+  "REPORT h1",
+  "EVAL",
+  "> TIMESET 605790"
+ ],
+ "at the end": {
+  "head": "p0",
+  "signer time": 605790,
+  "caught up": false,
+  "holds (held re-roots)": [],
+  "hubs ignored": []
+ }
+}

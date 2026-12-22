@@ -1,0 +1,17 @@
+{
+ "id": "NEG-CN109",
+ "rows": "CN109",
+ "from": "tier 1 kind: bytes. From the spec's text; no model part judges this case. The case names the object to build and the one thing wrong with it; the reference builds the bytes and reports its verdict. A disagreement is a question about the spec first",
+ "spec": "3.3 (counter), 2.4 step 3",
+ "world": "the network after CV2's e1 (tier1/cv2.json); the machine under test holds that chain",
+ "what": "an add whose record does not start its binding counter at 0",
+ "note": "the state the change would give is well formed and state_hash matches it, so nothing but the counter refuses it",
+ "variants": [
+  {
+   "n": 1,
+   "build": "an add (0x01) on e1, by tokA and tokB, of the member 'delta' of the log cases' table (README: role 2, its addresses, seeds and static keys as given there) with counter 1 in place of 0; state_hash is the hash of e1's state with that record added as it is",
+   "expect": "rejected; the head and the state do not change"
+  }
+ ],
+ "open": []
+}

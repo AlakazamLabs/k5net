@@ -1,0 +1,52 @@
+{
+ "id": "T2-KB-09",
+ "rows": "CN85",
+ "what": "a re-root signed by the base's keys whose epoch is not above an entry the machine holds: the machine that holds that entry refuses it and raises the conflict alarm; a machine that does not hold the entry holds the re-root and applies it",
+ "note": "m1 holds x1 and x2 (epochs 1 and 2) and the re-root's epoch is 1, below its head's: no two entries the verdict rests on share an epoch. m2 is behind and has neither",
+ "definitions": [
+  "DEF e0 0 - s1 t1,t2,t3 s1,s2",
+  "DEF hq 1 t1 s1 t1,t9 s1,s2",
+  "ORD x1 e0 1 s1",
+  "ORD x2 x1 2 s1",
+  "BASE m1 e0",
+  "BASE m2 e0"
+ ],
+ "events": [
+  "m1 DELIVER x1",
+  "m1 DELIVER x2",
+  "m1 DELIVER hq",
+  "m2 DELIVER hq",
+  "m2 TICKS 86400",
+  "m2 HUBS"
+ ],
+ "trace": [
+  "DELIVER m1 x1",
+  "> ACCEPT m1 x1",
+  "DELIVER m1 x2",
+  "> ACCEPT m1 x2",
+  "DELIVER m1 hq",
+  "> REFUSE m1 hq",
+  "> ALARM m1 conflict hq",
+  "DELIVER m2 hq",
+  "> HOLD m2 hq",
+  "> ALARM m2 held hq",
+  "# 86400 TICK m2 lines (one a second), and in them:",
+  "# (nothing)",
+  "HUBS m2",
+  "> APPLY m2 hq"
+ ],
+ "at the end": {
+  "m1": {
+   "last re-root": "e0",
+   "head": "x2",
+   "holds (held re-roots)": [],
+   "dropped for good": []
+  },
+  "m2": {
+   "last re-root": "hq",
+   "head": "hq",
+   "holds (held re-roots)": [],
+   "dropped for good": []
+  }
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "id": "T2-KH-01",
+ "rows": "CN139 (drafts 59, 60 and 65)",
+ "what": "a HEAD the hub sent by itself arrives after the ask and before the answer; then the answer: a veto, HEAD, HELD_END naming the vetoed key. Nothing is applied at the first HEAD; the re-root is dropped at the veto",
+ "note": "under the rule of drafts up to 58 (the answer ends with HEAD) the first HEAD made the answer whole and the re-root was applied; control_held.py keeps that rule runnable and shows it",
+ "definitions": [
+  "HUBLIST h1",
+  "PARTY m1 b0 -",
+  "PARTY h1 b0 -",
+  "HELD m1 ht t3 one over",
+  "HUBHAS h1 veto t3"
+ ],
+ "events": [
+  "ASK h1",
+  "OWNHEAD h1",
+  "RECV h1 m1 HEAD",
+  "RECV m1 h1 ASK 1",
+  "RECV h1 m1 VETO",
+  "RECV h1 m1 HEAD",
+  "RECV h1 m1 END"
+ ],
+ "trace": [
+  "> SEND m1 h1 ASK 1",
+  "OWNHEAD h1 m1",
+  "> SEND h1 m1 HEAD",
+  "RECV m1 h1 HEAD",
+  "RECV h1 m1 ASK 1",
+  "> SEND h1 m1 VETO t3 b0",
+  "> SEND h1 m1 HEAD",
+  "> SEND h1 m1 END 1 b0 t3 - -",
+  "RECV m1 h1 VETO t3 b0",
+  "> VETOED m1 t3",
+  "> DROP m1 ht",
+  "RECV m1 h1 HEAD",
+  "RECV m1 h1 END 1 b0 t3 - -",
+  "> IGNORE m1 h1 1"
+ ],
+ "at the end": {
+  "m1": {
+   "applied": null,
+   "holds (held re-roots)": [],
+   "vetoed in force": [
+    "t3"
+   ],
+   "objected keys": [],
+   "answers counted (hub, nonce)": []
+  }
+ }
+}

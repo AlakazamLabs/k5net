@@ -1,0 +1,460 @@
+{
+ "record": "pn56-handshake-two-hubs",
+ "spec rows": [
+  "PN56 (paths draft 27, \u00a79: which relayed path a handshake's INITs go on, when it holds more than one)"
+ ],
+ "what": "A and B are members with a normal session that A initiated, Established at 0 s, and no direct path. A holds a relayed path to B through each of two hubs, H1 and H2, both Validated at 0 s, H1's first in A's own order. Every datagram is 1 ms on its way from A through its hub to B, and 1 ms back. A is given an IP packet for B every 100 ms from 0.1 s and sends it on the path \u00a75 has it use. (a) H1 stops at 10 s; (b) H1 stops at 119.8 s. H1 stays down until 200 s. Both runs go to 181 s, past the old session's REJECT_AFTER at 180 s.",
+ "input: values made by hand": {
+  "the pair key the two machines hold at the start: current and Idle, made at 0 s (32 bytes)": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a"
+ },
+ "required (\u00a711)": "(a) H1's path goes Suspect and then to Probing long before 120 s; at 120 s H2's path is the only one Validated or Suspect and first in the ranking: the INIT of REKEY_AFTER goes on H2's path and is answered there. (b) At 120 s H1's path is Validated, or Suspect for less than a second; both are in the first rank and H1's is first: the INIT of 120 s goes on H1's path and is lost; the resend at 121 s goes on H2's path, the RESP comes through it, the CONF goes on it, and the new session is Established at A before 122 s. In both the pair holds a session when the old one's age reaches REJECT_AFTER at 180 s",
+ "readings": [
+  "every datagram is 1 ms from A through its hub to B (the hub's hop not counted apart), and 1 ms back: a probe's round trip is 2 ms",
+  "B sends no data: on these paths only probe responses authenticate at A (\u00a76), so the path in use is measured when nothing authenticated on it in the last second, and each Validated path every 5 s",
+  "probes are not carried as bytes: each one's effect on K5P's timers (K5P \u00a75: a probe counts as an empty packet for KEEPALIVE_AFTER and DEAD_AFTER, sent or received) is applied at A and B at the instants it is sent and taken, on the session A sends data on; they are why DEAD_AFTER never fires in (a)",
+  "A's sessions with the hubs are not run; both are taken as live. A path not in the first rank comes after H2's in the second rank or the third, so the row does not rest on it",
+  "B's datagrams that answer one (the RESP, probe responses) go on the path that one came through; any other goes on the path B last heard A on (B's own \u00a75 is not run)",
+  "a datagram is lost when its path's hub is down at the instant it is sent",
+  "A's path states are those after the paths' step of that millisecond"
+ ],
+ "(a) H1 stops at 10 s": {
+  "H1 stops at (s)": 10.0,
+  "H1 up again at (s)": 200.0,
+  "A's path states, path in use and copy as they changed (t ms, states, in use, copy)": [
+   [
+    0,
+    [
+     [
+      "H1",
+      "Validated"
+     ],
+     [
+      "H2",
+      "Validated"
+     ]
+    ],
+    "H1",
+    null
+   ],
+   [
+    10026,
+    [
+     [
+      "H1",
+      "Suspect"
+     ],
+     [
+      "H2",
+      "Validated"
+     ]
+    ],
+    "H1",
+    "H2"
+   ],
+   [
+    11026,
+    [
+     [
+      "H1",
+      "Probing"
+     ],
+     [
+      "H2",
+      "Validated"
+     ]
+    ],
+    "H2",
+    null
+   ]
+  ],
+  "A's path lines (t ms)": [
+   "      0 > IN USE H1",
+   "  10000 > H1 STOPS",
+   "  10026 > STATE H1 Validated -> Suspect (a request unanswered at its rto (25 ms), nothing authenticated since it was sent)",
+   "  10026 > DUPLICATE on H2 (H1 is Suspect; the copy's path chosen once)",
+   "  11026 > STATE H1 Suspect -> Probing (max(3 x rto, 1 s) = 1000 ms in Suspect)",
+   "  11026 > IN USE H2 (commit: H1 went to Probing)"
+  ],
+  "probe requests A sent (by path)": {
+   "H1": 36,
+   "H2": 104
+  },
+  "probe responses A took (by path)": {
+   "H1": 6,
+   "H2": 104
+  },
+  "probe responses: the same at K5P as at \u00a76's machine, each at its millisecond": true,
+  "each handshake A started: its ranking": [
+   {
+    "handshake": 1,
+    "started at (s)": 0.0,
+    "A's path states then": [
+     [
+      "H1",
+      "Validated"
+     ],
+     [
+      "H2",
+      "Validated"
+     ]
+    ],
+    "the ranking": [
+     "H1",
+     "H2"
+    ]
+   },
+   {
+    "handshake": 2,
+    "started at (s)": 120.0,
+    "A's path states then": [
+     [
+      "H1",
+      "Probing"
+     ],
+     [
+      "H2",
+      "Validated"
+     ]
+    ],
+    "the ranking": [
+     "H2",
+     "H1"
+    ]
+   }
+  ],
+  "handshake datagrams (t, from, what, path, lost)": [
+   [
+    0.0,
+    "A",
+    "INIT (handshake 1)",
+    "H1",
+    false
+   ],
+   [
+    0.0,
+    "B",
+    "RESP",
+    "H1",
+    false
+   ],
+   [
+    0.0,
+    "A",
+    "CONF",
+    "H1",
+    false
+   ],
+   [
+    120.0,
+    "A",
+    "INIT (handshake 2)",
+    "H2",
+    false
+   ],
+   [
+    120.001,
+    "B",
+    "RESP",
+    "H2",
+    false
+   ],
+   [
+    120.002,
+    "A",
+    "CONF",
+    "H2",
+    false
+   ]
+  ],
+  "RESPs (t, from, path, lost)": [
+   [
+    0.0,
+    "B",
+    "H1",
+    false
+   ],
+   [
+    120.001,
+    "B",
+    "H2",
+    false
+   ]
+  ],
+  "A's sessions (index, kind, role, keys derived at, Established at, erased by the end)": [
+   [
+    "0a0b0c0d",
+    "normal",
+    "i",
+    0.0,
+    0.0,
+    true
+   ],
+   [
+    "21222324",
+    "normal",
+    "i",
+    120.002,
+    120.004,
+    false
+   ]
+  ],
+  "the first session made after 0 s: Established at A (s)": 120.004,
+  "at 180 s (after every step of that instant): A's sessions for data with B, not at REJECT_AFTER": [
+   "21222324"
+  ],
+  "at 180 s: A's current session": "21222324",
+  "A's handshake lines": [
+   "t=0 INIT (handshake 1, by hand (the session the row starts with)), names 8511162d678cc0c5",
+   "t=120 timer: REKEY_AFTER on 0a0b0c0d",
+   "t=120 INIT (handshake 2, rekey), names 8511162d678cc0c5"
+  ],
+  "B's transport packets: ACKs and keepalives (t, what, path, lost)": [
+   [
+    0.0,
+    "ACK",
+    "H1",
+    false
+   ],
+   [
+    120.003,
+    "ACK",
+    "H2",
+    false
+   ]
+  ]
+ },
+ "(b) H1 stops at 119.8 s": {
+  "H1 stops at (s)": 119.8,
+  "H1 up again at (s)": 200.0,
+  "A's path states, path in use and copy as they changed (t ms, states, in use, copy)": [
+   [
+    0,
+    [
+     [
+      "H1",
+      "Validated"
+     ],
+     [
+      "H2",
+      "Validated"
+     ]
+    ],
+    "H1",
+    null
+   ],
+   [
+    120026,
+    [
+     [
+      "H1",
+      "Suspect"
+     ],
+     [
+      "H2",
+      "Validated"
+     ]
+    ],
+    "H1",
+    "H2"
+   ],
+   [
+    121026,
+    [
+     [
+      "H1",
+      "Probing"
+     ],
+     [
+      "H2",
+      "Validated"
+     ]
+    ],
+    "H2",
+    null
+   ]
+  ],
+  "A's path lines (t ms)": [
+   "      0 > IN USE H1",
+   " 119800 > H1 STOPS",
+   " 120026 > STATE H1 Validated -> Suspect (a request unanswered at its rto (25 ms), nothing authenticated since it was sent)",
+   " 120026 > DUPLICATE on H2 (H1 is Suspect; the copy's path chosen once)",
+   " 121026 > STATE H1 Suspect -> Probing (max(3 x rto, 1 s) = 1000 ms in Suspect)",
+   " 121026 > IN USE H2 (commit: H1 went to Probing)"
+  ],
+  "probe requests A sent (by path)": {
+   "H1": 98,
+   "H2": 60
+  },
+  "probe responses A took (by path)": {
+   "H1": 72,
+   "H2": 60
+  },
+  "probe responses: the same at K5P as at \u00a76's machine, each at its millisecond": true,
+  "each handshake A started: its ranking": [
+   {
+    "handshake": 1,
+    "started at (s)": 0.0,
+    "A's path states then": [
+     [
+      "H1",
+      "Validated"
+     ],
+     [
+      "H2",
+      "Validated"
+     ]
+    ],
+    "the ranking": [
+     "H1",
+     "H2"
+    ]
+   },
+   {
+    "handshake": 2,
+    "started at (s)": 120.0,
+    "A's path states then": [
+     [
+      "H1",
+      "Validated"
+     ],
+     [
+      "H2",
+      "Validated"
+     ]
+    ],
+    "the ranking": [
+     "H1",
+     "H2"
+    ]
+   }
+  ],
+  "handshake datagrams (t, from, what, path, lost)": [
+   [
+    0.0,
+    "A",
+    "INIT (handshake 1)",
+    "H1",
+    false
+   ],
+   [
+    0.0,
+    "B",
+    "RESP",
+    "H1",
+    false
+   ],
+   [
+    0.0,
+    "A",
+    "CONF",
+    "H1",
+    false
+   ],
+   [
+    120.0,
+    "A",
+    "INIT (handshake 2)",
+    "H1",
+    true
+   ],
+   [
+    121.0,
+    "A",
+    "INIT resend (handshake 2)",
+    "H2",
+    false
+   ],
+   [
+    121.0,
+    "A",
+    "cookie request (handshake 2)",
+    "H2",
+    false
+   ],
+   [
+    121.001,
+    "B",
+    "RESP",
+    "H2",
+    false
+   ],
+   [
+    121.001,
+    "B",
+    "cookie reply",
+    "H2",
+    false
+   ],
+   [
+    121.002,
+    "A",
+    "CONF",
+    "H2",
+    false
+   ]
+  ],
+  "RESPs (t, from, path, lost)": [
+   [
+    0.0,
+    "B",
+    "H1",
+    false
+   ],
+   [
+    121.001,
+    "B",
+    "H2",
+    false
+   ]
+  ],
+  "A's sessions (index, kind, role, keys derived at, Established at, erased by the end)": [
+   [
+    "0a0b0c0d",
+    "normal",
+    "i",
+    0.0,
+    0.0,
+    true
+   ],
+   [
+    "21222324",
+    "normal",
+    "i",
+    121.002,
+    121.004,
+    false
+   ]
+  ],
+  "the first session made after 0 s: Established at A (s)": 121.004,
+  "at 180 s (after every step of that instant): A's sessions for data with B, not at REJECT_AFTER": [
+   "21222324"
+  ],
+  "at 180 s: A's current session": "21222324",
+  "A's handshake lines": [
+   "t=0 INIT (handshake 1, by hand (the session the row starts with)), names 8511162d678cc0c5",
+   "t=120 timer: REKEY_AFTER on 0a0b0c0d",
+   "t=120 INIT (handshake 2, rekey), names 8511162d678cc0c5",
+   "t=121 timer: INIT resend at 1 s (handshake 2)"
+  ],
+  "B's transport packets: ACKs and keepalives (t, what, path, lost)": [
+   [
+    0.0,
+    "ACK",
+    "H1",
+    false
+   ],
+   [
+    121.003,
+    "ACK",
+    "H2",
+    false
+   ],
+   [
+    130.101,
+    "keepalive",
+    "H2",
+    false
+   ]
+  ]
+ }
+}

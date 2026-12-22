@@ -1,0 +1,68 @@
+# Linux TUN spike: measured rows (one run, Ubuntu 24.04.5, kernel 6.8.0-149, x86_64; as root inside a fresh network namespace)
+
+ROW | Host | kernel | 6.8.0-149-generic | parsed 6.8; Linux x86_64; Ubuntu 24.04.5 LTS
+ROW | TUN setup | TUNGETFEATURES | yes | 0x7173 = TUN|TAP|NAPI|NAPI_FRAGS|NO_CARRIER|MULTI_QUEUE|NO_PI|ONE_QUEUE|VNET_HDR
+ROW | TUN setup | TUNSETIFF IFF_TUN|IFF_NO_PI|IFF_VNET_HDR | yes | created; TUNGETVNETHDRSZ = 10
+ROW | TUN setup | IFF_MULTI_QUEUE, 2 queues on one device | yes | both TUNSETIFF calls ok
+ROW | TUN offload | TUNSETOFFLOAD 0 | yes | ok (accepted)
+ROW | TUN offload | TUNSETOFFLOAD CSUM | yes | ok (accepted)
+ROW | TUN offload | TUNSETOFFLOAD CSUM|TSO4 | yes | ok (accepted)
+ROW | TUN offload | TUNSETOFFLOAD CSUM|TSO6 | yes | ok (accepted)
+ROW | TUN offload | TUNSETOFFLOAD CSUM|TSO4|TSO6 | yes | ok (accepted)
+ROW | TUN offload | TUNSETOFFLOAD CSUM|TSO4|TSO6|TSO_ECN | yes | ok (accepted)
+ROW | TUN offload | TUNSETOFFLOAD CSUM|UFO (legacy UFO) | yes | ok (accepted)
+ROW | TUN offload | TUNSETOFFLOAD CSUM|USO4 (USO4 alone) | no | EINVAL (errno 22)
+ROW | TUN offload | TUNSETOFFLOAD CSUM|USO6 (USO6 alone) | no | EINVAL (errno 22)
+ROW | TUN offload | TUNSETOFFLOAD CSUM|USO4|USO6 (kernel 6.2+) | yes | ok (accepted)
+ROW | TUN offload | TUNSETOFFLOAD CSUM|TSO4|TSO6|USO4|USO6 (the set k5net wants; kernel 6.2+) | yes | ok (accepted)
+ROW | TUN offload | TUNSETOFFLOAD TSO4|TSO6 (control: TSO without CSUM) | no | EINVAL (errno 22)
+ROW | TUN offload | TUNSETOFFLOAD 0x80 (control: undefined bit) | no | EINVAL (errno 22)
+ROW | TUN TX | TCP TX v4, offload 0 | no TSO (MTU-sized) | 11 data pkts in 400 ms, largest IP pkt 1420 B (MTU 1420), gso_type {NONE}, gso_size {}, 13800 of 65536 B seen, peer MSS 1380
+ROW | TUN RX | TCP RX v4: write gso_type TCPV4 (10 x MSS) into TUN, offload 0 | yes | write ok (13850), socket read 13800 of 13800 B, bytes match: true
+ROW | TUN TX | UDP GSO TX v4 (10 x 1200 B) into TUN, offload 0 | send refused | send EIO (errno 5), TUN read 0 pkts, gso_type {}, gso_size {}, payload 0 B, largest IP pkt 0 B
+ROW | TUN RX | UDP RX v4: write gso_type UDP_L4 (10 x 1200 B) into TUN, receiver plain, offload 0 | yes | write ok (12038), socket got 10 dgrams [1200 B x10], GRO cmsg [none], 12000 B
+ROW | TUN RX | UDP RX v4: write gso_type UDP_L4 (10 x 1200 B) into TUN, receiver UDP_GRO on, offload 0 | yes | write ok (12038), socket got 1 dgrams [12000 B x1], GRO cmsg [gso_size 1200], 12000 B
+ROW | TUN TX | TCP TX v6, offload 0 | no TSO (MTU-sized) | 11 data pkts in 400 ms, largest IP pkt 1420 B (MTU 1420), gso_type {NONE}, gso_size {}, 13600 of 65536 B seen, peer MSS 1360
+ROW | TUN RX | TCP RX v6: write gso_type TCPV6 (10 x MSS) into TUN, offload 0 | yes | write ok (13670), socket read 13600 of 13600 B, bytes match: true
+ROW | TUN TX | UDP GSO TX v6 (10 x 1200 B) into TUN, offload 0 | send refused | send EIO (errno 5), TUN read 0 pkts, gso_type {}, gso_size {}, payload 0 B, largest IP pkt 0 B
+ROW | TUN RX | UDP RX v6: write gso_type UDP_L4 (10 x 1200 B) into TUN, receiver plain, offload 0 | yes | write ok (12058), socket got 10 dgrams [1200 B x10], GRO cmsg [none], 12000 B
+ROW | TUN RX | UDP RX v6: write gso_type UDP_L4 (10 x 1200 B) into TUN, receiver UDP_GRO on, offload 0 | yes | write ok (12058), socket got 1 dgrams [12000 B x1], GRO cmsg [gso_size 1200], 12000 B
+ROW | TUN TX | TCP TX v4, offload CSUM | no TSO (MTU-sized) | 11 data pkts in 400 ms, largest IP pkt 1420 B (MTU 1420), gso_type {NONE}, gso_size {}, 13800 of 65536 B seen, peer MSS 1380
+ROW | TUN RX | TCP RX v4: write gso_type TCPV4 (10 x MSS) into TUN, offload CSUM | yes | write ok (13850), socket read 13800 of 13800 B, bytes match: true
+ROW | TUN TX | UDP GSO TX v4 (10 x 1200 B) into TUN, offload CSUM | segmented by kernel | send ok (12000), TUN read 10 pkts, gso_type {NONE}, gso_size {}, payload 12000 B, largest IP pkt 1228 B
+ROW | TUN RX | UDP RX v4: write gso_type UDP_L4 (10 x 1200 B) into TUN, receiver plain, offload CSUM | yes | write ok (12038), socket got 10 dgrams [1200 B x10], GRO cmsg [none], 12000 B
+ROW | TUN RX | UDP RX v4: write gso_type UDP_L4 (10 x 1200 B) into TUN, receiver UDP_GRO on, offload CSUM | yes | write ok (12038), socket got 1 dgrams [12000 B x1], GRO cmsg [gso_size 1200], 12000 B
+ROW | TUN TX | TCP TX v6, offload CSUM | no TSO (MTU-sized) | 11 data pkts in 400 ms, largest IP pkt 1420 B (MTU 1420), gso_type {NONE}, gso_size {}, 13600 of 65536 B seen, peer MSS 1360
+ROW | TUN RX | TCP RX v6: write gso_type TCPV6 (10 x MSS) into TUN, offload CSUM | yes | write ok (13670), socket read 13600 of 13600 B, bytes match: true
+ROW | TUN TX | UDP GSO TX v6 (10 x 1200 B) into TUN, offload CSUM | segmented by kernel | send ok (12000), TUN read 10 pkts, gso_type {NONE}, gso_size {}, payload 12000 B, largest IP pkt 1248 B
+ROW | TUN RX | UDP RX v6: write gso_type UDP_L4 (10 x 1200 B) into TUN, receiver plain, offload CSUM | yes | write ok (12058), socket got 10 dgrams [1200 B x10], GRO cmsg [none], 12000 B
+ROW | TUN RX | UDP RX v6: write gso_type UDP_L4 (10 x 1200 B) into TUN, receiver UDP_GRO on, offload CSUM | yes | write ok (12058), socket got 1 dgrams [12000 B x1], GRO cmsg [gso_size 1200], 12000 B
+ROW | TUN TX | TCP TX v4, offload CSUM|TSO4|TSO6|USO4|USO6 | yes (TSO super-packets) | 3 data pkts in 400 ms, largest IP pkt 6940 B (MTU 1420), gso_type {NONE,TCPV4}, gso_size {1380}, 13800 of 65536 B seen, peer MSS 1380
+ROW | TUN RX | TCP RX v4: write gso_type TCPV4 (10 x MSS) into TUN, offload CSUM|TSO4|TSO6|USO4|USO6 | yes | write ok (13850), socket read 13800 of 13800 B, bytes match: true
+ROW | TUN TX | UDP GSO TX v4 (10 x 1200 B) into TUN, offload CSUM|TSO4|TSO6|USO4|USO6 | yes (one USO super-packet) | send ok (12000), TUN read 1 pkts, gso_type {UDP_L4}, gso_size {1200}, payload 12000 B, largest IP pkt 12028 B
+ROW | TUN RX | UDP RX v4: write gso_type UDP_L4 (10 x 1200 B) into TUN, receiver plain, offload CSUM|TSO4|TSO6|USO4|USO6 | yes | write ok (12038), socket got 10 dgrams [1200 B x10], GRO cmsg [none], 12000 B
+ROW | TUN RX | UDP RX v4: write gso_type UDP_L4 (10 x 1200 B) into TUN, receiver UDP_GRO on, offload CSUM|TSO4|TSO6|USO4|USO6 | yes | write ok (12038), socket got 1 dgrams [12000 B x1], GRO cmsg [gso_size 1200], 12000 B
+ROW | TUN TX | TCP TX v6, offload CSUM|TSO4|TSO6|USO4|USO6 | yes (TSO super-packets) | 3 data pkts in 400 ms, largest IP pkt 6860 B (MTU 1420), gso_type {NONE,TCPV6}, gso_size {1360}, 13600 of 65536 B seen, peer MSS 1360
+ROW | TUN RX | TCP RX v6: write gso_type TCPV6 (10 x MSS) into TUN, offload CSUM|TSO4|TSO6|USO4|USO6 | yes | write ok (13670), socket read 13600 of 13600 B, bytes match: true
+ROW | TUN TX | UDP GSO TX v6 (10 x 1200 B) into TUN, offload CSUM|TSO4|TSO6|USO4|USO6 | yes (one USO super-packet) | send ok (12000), TUN read 1 pkts, gso_type {UDP_L4}, gso_size {1200}, payload 12000 B, largest IP pkt 12048 B
+ROW | TUN RX | UDP RX v6: write gso_type UDP_L4 (10 x 1200 B) into TUN, receiver plain, offload CSUM|TSO4|TSO6|USO4|USO6 | yes | write ok (12058), socket got 10 dgrams [1200 B x10], GRO cmsg [none], 12000 B
+ROW | TUN RX | UDP RX v6: write gso_type UDP_L4 (10 x 1200 B) into TUN, receiver UDP_GRO on, offload CSUM|TSO4|TSO6|USO4|USO6 | yes | write ok (12058), socket got 1 dgrams [12000 B x1], GRO cmsg [gso_size 1200], 12000 B
+ROW | UDP lo | setsockopt UDP_SEGMENT=1200 (v4) | yes | ok (accepted)
+ROW | UDP lo | GSO send 40x1200+500 B (sockopt) -> plain receiver (v4) | yes | send ok (48500), got 41 dgrams [1200 B x40, 500 B x1], GRO cmsg [none], 48500 B
+ROW | UDP lo | GSO send 40x1200+500 B (cmsg) -> plain receiver (v4) | yes | send ok (48500), got 41 dgrams [1200 B x40, 500 B x1], GRO cmsg [none], 48500 B
+ROW | UDP lo | setsockopt UDP_GRO=1 (v4) | yes | ok (accepted)
+ROW | UDP lo | GSO send 40x1200+500 B -> UDP_GRO receiver (v4) | yes (coalesced) | send ok (48500), got 1 dgrams [48500 B x1], GRO cmsg [gso_size 1200], 48500 B
+ROW | UDP lo | 41 plain sends -> UDP_GRO receiver (v4) | info | 41 dgrams [1200 B x40, 500 B x1], GRO cmsg [none], 48500 B
+ROW | UDP lo | max segments per GSO send (v4) | 128 | 64 segs: ok (ok); 65 segs: ok (ok); 128 segs: ok (ok); 129 segs: EINVAL (errno 22)
+ROW | UDP lo | setsockopt UDP_SEGMENT=1200 (v6) | yes | ok (accepted)
+ROW | UDP lo | GSO send 40x1200+500 B (sockopt) -> plain receiver (v6) | yes | send ok (48500), got 41 dgrams [1200 B x40, 500 B x1], GRO cmsg [none], 48500 B
+ROW | UDP lo | GSO send 40x1200+500 B (cmsg) -> plain receiver (v6) | yes | send ok (48500), got 41 dgrams [1200 B x40, 500 B x1], GRO cmsg [none], 48500 B
+ROW | UDP lo | setsockopt UDP_GRO=1 (v6) | yes | ok (accepted)
+ROW | UDP lo | GSO send 40x1200+500 B -> UDP_GRO receiver (v6) | yes (coalesced) | send ok (48500), got 1 dgrams [48500 B x1], GRO cmsg [gso_size 1200], 48500 B
+ROW | UDP lo | 41 plain sends -> UDP_GRO receiver (v6) | info | 41 dgrams [1200 B x40, 500 B x1], GRO cmsg [none], 48500 B
+ROW | UDP lo | max segments per GSO send (v6) | 128 | 64 segs: ok (ok); 65 segs: ok (ok); 128 segs: ok (ok); 129 segs: EINVAL (errno 22)
+ROW | Batching | sendmmsg 32 x 1000 B | yes | Ok(32)
+ROW | Batching | recvmmsg (64 slots) of those 32 | yes | 32 dgrams in 1 call(s), bytes and order match: true
+ROW | Bench | A: 1 pkt per syscall (read TUN, send, recv) | ran | sink 249794 pkt/s (2.80 Gbit/s of 1400 B inner pkts); forwarder 249794 pkt/s, 1.000 TUN reads + 1.000 sends per pkt; sink 1.000 calls per pkt; generator 729537 pkt/s; forwarder drops 0; 2.00 s window
+ROW | Bench | B: USO TUN read + UDP_SEGMENT send + UDP_GRO/recvmmsg | ran | sink 2818821 pkt/s (31.57 Gbit/s of 1400 B inner pkts); forwarder 2818821 pkt/s, 0.031 TUN reads + 0.031 sends per pkt; sink 0.031 calls per pkt; generator 9022422 pkt/s; forwarder drops 0; 2.00 s window
+ROW | Bench | C: USO TUN read + sendmmsg + recvmmsg (no GSO/GRO) | ran | sink 578924 pkt/s (6.48 Gbit/s of 1400 B inner pkts); forwarder 578926 pkt/s, 0.031 TUN reads + 0.031 sends per pkt; sink 0.808 calls per pkt; generator 11023903 pkt/s; forwarder drops 0; 2.00 s window

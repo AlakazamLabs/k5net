@@ -1,0 +1,28 @@
+{
+ "id": "SL-CN16",
+ "rows": "CN16",
+ "from": "from the spec's text; no model part judges this case. The case decides the outcome, the reference decides the bytes; a disagreement is a question about the spec first",
+ "spec": "9.2 step 2; K5P 4.5, 4.9",
+ "world": "the world of CV8's invite case (tier1/cv8-invite.json): the network after CV2's entries, the hub of inputs.json at head e8, the invite inv1 issued by alpha for the name delta, the code and its derived values as there; the hub holds inv1, and a join session has bound S_i",
+ "what": "two J_HELLO frames a hub must not pass on",
+ "sequence": [
+  {
+   "step": 1,
+   "do": "the joiner sends J_HELLO whose proposed record has an S that is not the bound S_i (the X25519 secret 0x5A repeated), properly signed by its device key",
+   "expect": "no JOIN_WAITING is sent; the joiner is sent J_REFUSED code 4 ('not this invite'); it is counted; the invite is NOT ended"
+  },
+  {
+   "step": 2,
+   "do": "a J_HELLO with the right S whose peer_id has the lowest bit of its first byte flipped (so it does not match its device keys), the device signature made over those bytes",
+   "expect": "no JOIN_WAITING is sent; the joiner is sent J_REFUSED code 3; it is counted; the invite is NOT ended (as for a wrong S: whoever saw the invite id could otherwise spend it)"
+  }
+ ],
+ "settled in draft 37": [
+  "what the joiner is told: J_REFUSED code 3 ('the record is malformed') fits step 2; for step 1 no code fits by its words. Not written",
+  "whether either refusal ends the invite"
+ ],
+ "open": [],
+ "ruled for the next draft (38)": [
+  "J_REFUSED 3 at step 2 does not end the invite, and is counted (K5net). 9.2 step 2 does not say so yet"
+ ]
+}

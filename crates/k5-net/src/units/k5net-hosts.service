@@ -1,0 +1,41 @@
+# k5net names, Linux: started by k5net-hosts.path. Reads the daemon's block
+# file as untrusted (a file and folder of root's that no other user can write), judges
+# it (each line one mesh address and one valid .k5net name, no address of two names),
+# and puts it in /etc/hosts between k5net's markers by an atomic rename that keeps the
+# file's mode and owner and every byte outside the markers; re-read and merged again if
+# another tool changed the file meanwhile, never written over it. It can write /etc and
+# nothing else, has no network and no capability. It runs the version `current` names,
+# as every unit does (the release review's condition 1; `k5net upgrade` switches it).
+[Unit]
+Description=k5net names: the daemon's block judged and put in /etc/hosts
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/lib/k5net/current/k5net hosts-apply --config /etc/k5net/k5net.conf
+UMask=0022
+
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX
+
+ProtectSystem=strict
+ReadWritePaths=/etc
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM

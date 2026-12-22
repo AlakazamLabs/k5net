@@ -1,0 +1,137 @@
+{
+ "id": "S6-RECORD-FIELDS",
+ "spec": "\u00a73 and \u00a76 (draft 9): 'not a member' (a hub, a machine the state does not hold, a suspended member, this machine no member) is refused before \u00a73.1 and not parsed; a record carries the protocol and ports only of a packet that passed \u00a73.1",
+ "required": "each refusal recorded once at B with its reason; protocol and ports only in the record of the packet that passed \u00a73.1 (TCP, 40000 to 23)",
+ "cases": [
+  {
+   "case": "on H's session with B: a UDP packet (a hub is no member)",
+   "at": "B (in)",
+   "packet": "4500001d100000004011566d0a00005a0a00000a9c40138d0009c3aa78",
+   "verdict": {
+    "verdict": "drop",
+    "reason": "not a member",
+    "refusal record": "not a member"
+   },
+   "the record": {
+    "t": 0,
+    "peer": "H",
+    "protocol": null,
+    "ports": null,
+    "direction": "in",
+    "reason": "not a member"
+   }
+  },
+  {
+   "case": "from 58 sixteen times, a machine the working state does not hold",
+   "at": "B (in)",
+   "packet": "4500001d100000004011566d0a00005a0a00000a9c40138d0009c3aa78",
+   "verdict": {
+    "verdict": "drop",
+    "reason": "not a member",
+    "refusal record": "not a member"
+   },
+   "the record": {
+    "t": 0,
+    "peer": "58585858",
+    "protocol": null,
+    "ports": null,
+    "direction": "in",
+    "reason": "not a member"
+   }
+  },
+  {
+   "case": "C to B, SCTP to port 8443: refused in \u00a73.1 (step 4)",
+   "at": "B (in)",
+   "packet": "4500002810000000408455ee0a00005b0a00000a9c4020fb00000000000000000000000000000000",
+   "verdict": {
+    "verdict": "drop",
+    "reason": "not a carried protocol",
+    "refusal record": "not a carried protocol"
+   },
+   "the record": {
+    "t": 0,
+    "peer": "C",
+    "protocol": null,
+    "ports": null,
+    "direction": "in",
+    "reason": "not a carried protocol"
+   }
+  },
+  {
+   "case": "on C's session, a TCP SYN with A's source address: refused in \u00a73.1 (step 2)",
+   "at": "B (in)",
+   "packet": "45000028100000004006566d0a00005a0a00000a9c400016000003e8000000005002faf000500000",
+   "verdict": {
+    "verdict": "drop",
+    "reason": "bad source",
+    "refusal record": "bad source"
+   },
+   "the record": {
+    "t": 0,
+    "peer": "C",
+    "protocol": null,
+    "ports": null,
+    "direction": "in",
+    "reason": "bad source"
+   }
+  },
+  {
+   "case": "C to B, TCP SYN to port 23: passed \u00a73.1, no rule",
+   "at": "B (in)",
+   "packet": "45000028100000004006566c0a00005b0a00000a9c400017000003e8000000005002faf0004e0000",
+   "verdict": {
+    "verdict": "drop",
+    "reason": "no rule",
+    "refusal record": "no rule",
+    "answer": "ICMP administratively prohibited to the peer, from this machine's address"
+   },
+   "the record": {
+    "t": 0,
+    "peer": "C",
+    "protocol": 6,
+    "ports": [
+     40000,
+     23
+    ],
+    "direction": "in",
+    "reason": "no rule"
+   }
+  },
+  {
+   "case": "from A, a suspended member",
+   "at": "B (in)",
+   "packet": "45000028100000004006566d0a00005a0a00000a9c400016000003e8000000005010faf000420000",
+   "verdict": {
+    "verdict": "drop",
+    "reason": "not a member",
+    "refusal record": "not a member"
+   },
+   "the record": {
+    "t": 0,
+    "peer": "A",
+    "protocol": null,
+    "ports": null,
+    "direction": "in",
+    "reason": "not a member"
+   }
+  },
+  {
+   "case": "at B while B itself is suspended: C to B, TCP 443",
+   "at": "B (in)",
+   "packet": "45000028100000004006566c0a00005b0a00000a9c4001bb000003e8000000005002faf0fea90000",
+   "verdict": {
+    "verdict": "drop",
+    "reason": "not a member",
+    "refusal record": "not a member"
+   },
+   "the record": {
+    "t": 0,
+    "peer": "C",
+    "protocol": null,
+    "ports": null,
+    "direction": "in",
+    "reason": "not a member"
+   }
+  }
+ ]
+}

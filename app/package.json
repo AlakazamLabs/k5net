@@ -1,0 +1,37 @@
+{
+  "name": "k5net-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The k5net desktop app's pages (React on K2's Glass design system), bundled into the Tauri shell in src-tauri/.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "styles": "node ui/scripts/build-styles.mjs",
+    "build": "npm run styles && vite build",
+    "typecheck": "npm run styles && tsc --noEmit -p tsconfig.json",
+    "test": "npm run styles && vitest run",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "2.12.0",
+    "@tauri-apps/plugin-clipboard-manager": "2.4.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.2.2",
+    "@tauri-apps/cli": "2.12.0",
+    "@testing-library/dom": "10.4.1",
+    "@testing-library/react": "16.3.2",
+    "@types/node": "25.5.0",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.0.1",
+    "esbuild": "0.27.7",
+    "jsdom": "29.0.2",
+    "tailwindcss": "4.2.2",
+    "typescript": "5.9.3",
+    "vite": "8.0.1",
+    "vitest": "2.1.9"
+  }
+}

@@ -1,0 +1,45 @@
+{
+ "id": "T2-KD-10",
+ "rows": "CN41",
+ "what": "a notice stamped with a real re-root's epoch by a token the next re-root drops: ended by that re-root; a notice stamped 0 by a kept token: it outlives one re-root and not two",
+ "definitions": [
+  "ROOT e1 0 - tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 -",
+  "ROOT r1 5 e1 tokA,tokB alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 tokA,tokB",
+  "ROOT r2 9 r1 tokA,tokB alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 tokA,tokB",
+  "NOTICE nc bravo 0 tokC",
+  "NOTICE na alpha 0 tokA",
+  "MACHINE charlie e1"
+ ],
+ "events": [
+  "GIVE nc s1",
+  "GIVE na s1",
+  "GIVE r1 s1",
+  "GIVE r2 s1"
+ ],
+ "trace": [
+  "GIVE charlie nc s1",
+  "> ACT charlie nc",
+  "> PASSON charlie nc",
+  "> OUT charlie bravo",
+  "GIVE charlie na s1",
+  "> ACT charlie na",
+  "> PASSON charlie na",
+  "> OUT charlie alpha,bravo",
+  "GIVE charlie r1 s1",
+  "> APPLY charlie r1",
+  "> END charlie nc",
+  "> OUT charlie alpha",
+  "GIVE charlie r2 s1",
+  "> APPLY charlie r2",
+  "> END charlie na",
+  "> OUT charlie -"
+ ],
+ "at the end": {
+  "last re-root": "r2",
+  "entries since": [],
+  "in force": [],
+  "kept": [],
+  "admits nothing from": [],
+  "passes honoured": []
+ }
+}

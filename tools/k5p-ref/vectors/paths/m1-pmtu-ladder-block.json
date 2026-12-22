@@ -1,0 +1,29 @@
+{
+ "record": "m1-pmtu-ladder-block",
+ "spec rows": [
+  "PA8.2 (\u00a78: the ladder; req_len confirms; 3 tries 1 s apart; not tried again for 10 minutes)"
+ ],
+ "what": "a direct path whose network carries 1440 bytes; probing upward from 1232",
+ "required": "1408 and 1440 confirmed; 1472 tried 3 times 1 s apart, then not tried again for 10 minutes",
+ "1472 tried at (ms)": [
+  2000,
+  3000,
+  4000,
+  604000,
+  605000,
+  606000
+ ],
+ "size": 1440,
+ "lines": [
+  "      0 > CONFIRMED 1408 (a response with req_len 1408)",
+  "   1000 > CONFIRMED 1440 (a response with req_len 1440)",
+  "   2000 > TRY 1472 (1 of 3): unanswered",
+  "   3000 > TRY 1472 (2 of 3): unanswered",
+  "   4000 > TRY 1472 (3 of 3): unanswered",
+  "   4000 > BLOCK 1472 until 604000 (three tries unanswered: not tried again for 10 min)",
+  " 604000 > TRY 1472 (1 of 3): unanswered",
+  " 605000 > TRY 1472 (2 of 3): unanswered",
+  " 606000 > TRY 1472 (3 of 3): unanswered",
+  " 606000 > BLOCK 1472 until 1206000 (three tries unanswered: not tried again for 10 min)"
+ ]
+}

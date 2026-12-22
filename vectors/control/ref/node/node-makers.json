@@ -1,0 +1,150 @@
+{
+ "record": "node-makers",
+ "rows": "draft 97's table (L529-L533): SUBMIT, INVITE_SIGN, INVITE_END",
+ "what": "a maker M (alpha, an admin) with a session with hub H; H carries SUBMIT and INVITE_SIGN to the signer and their results back, and answers INVITE_END itself. Each request is sent again by M at 1, 3 and 7 s with no answer, then abandoned; H never sends one again. Group A's world (a running signer at p0, the body KC's ord 1, an invite of delta by tokA) for SUBMIT and INVITE_SIGN; CV8's world (alpha's live invite inv1 at H) for INVITE_END",
+ "(a) SUBMIT, its first result lost": {
+  "M sent (t)": [
+   0,
+   1
+  ],
+  "at the signer (t)": [
+   0,
+   1
+  ],
+  "the signer's codes": [
+   0
+  ],
+  "results M got": [
+   [
+    1,
+    "SUBMIT_RESULT",
+    "89136253b2af89b4c0782bc08902a754ff6f9bd8a8bdfbd9043f29fb4d6aa72400"
+   ]
+  ],
+  "M shown": [
+   "SUBMIT_RESULT: accepted"
+  ],
+  "log": [
+   "    0 > SEND M H SUBMIT 89136253b2af89b4",
+   "    0 > SEND H S SUBMIT 89136253b2af89b4",
+   "    0 > SEND S H SUBMIT_RESULT 89136253b2af89b4 code=0",
+   "    0 > SEND H M SUBMIT_RESULT code=0",
+   "    0 > LOST H M SUBMIT_RESULT",
+   "    1 > SEND M H SUBMIT 89136253b2af89b4",
+   "    1 > SEND H S SUBMIT 89136253b2af89b4",
+   "    1 > SEND S H SUBMIT_RESULT 89136253b2af89b4 code=0",
+   "    1 > SEND H M SUBMIT_RESULT code=0",
+   "    1 > RECV M SUBMIT_RESULT: accepted"
+  ]
+ },
+ "(b) SUBMIT, the signer out of reach until 20 s": {
+  "M sent (t)": [
+   0,
+   1,
+   3,
+   7
+  ],
+  "at the signer (t)": [],
+  "the hub counted": {
+   "a request it cannot pass on": 4
+  },
+  "log": [
+   "    0 > SEND M H SUBMIT 89136253b2af89b4",
+   "    0 > DROP H SUBMIT (no session toward the signer: dropped and counted, nothing remembered)",
+   "    1 > SEND M H SUBMIT 89136253b2af89b4",
+   "    1 > DROP H SUBMIT (no session toward the signer: dropped and counted, nothing remembered)",
+   "    3 > SEND M H SUBMIT 89136253b2af89b4",
+   "    3 > DROP H SUBMIT (no session toward the signer: dropped and counted, nothing remembered)",
+   "    7 > SEND M H SUBMIT 89136253b2af89b4",
+   "    7 > DROP H SUBMIT (no session toward the signer: dropped and counted, nothing remembered)"
+  ]
+ },
+ "(c) SUBMIT, lost on the way in at 0 and 1 s": {
+  "M sent (t)": [
+   0,
+   1,
+   3
+  ],
+  "at the signer (t)": [
+   3
+  ],
+  "results M got": [
+   [
+    3,
+    "SUBMIT_RESULT",
+    "89136253b2af89b4c0782bc08902a754ff6f9bd8a8bdfbd9043f29fb4d6aa72400"
+   ]
+  ],
+  "log": [
+   "    0 > SEND M H SUBMIT 89136253b2af89b4",
+   "    0 > LOST M H SUBMIT",
+   "    1 > SEND M H SUBMIT 89136253b2af89b4",
+   "    1 > LOST M H SUBMIT",
+   "    3 > SEND M H SUBMIT 89136253b2af89b4",
+   "    3 > SEND H S SUBMIT 89136253b2af89b4",
+   "    3 > SEND S H SUBMIT_RESULT 89136253b2af89b4 code=0",
+   "    3 > SEND H M SUBMIT_RESULT code=0",
+   "    3 > RECV M SUBMIT_RESULT: accepted"
+  ]
+ },
+ "(d) INVITE_SIGN, its first result lost": {
+  "M sent (t)": [
+   0,
+   1
+  ],
+  "at the signer (t)": [
+   0,
+   1
+  ],
+  "the signer's two answers are the same bytes": true,
+  "results M got": [
+   [
+    1,
+    "INVITE_SIGNED",
+    "1a1a1a1a1a1a1a1a001301145db59a490341902dd01d5e39200ccd8479e293d11bf90b9be67a6aff33f0a91a1a1a1a1a1a1a1a1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c64656c746100000000000000000000000000000000000000000000000000000004c612003220010002000000500000000000000001580202000000000000006e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6ecc229c45424cfd5a6e56b7cfd64f678c0059ade61bc236ab7ed1ac67a33b4c3459b277e19f86b3e8ea7c13ab03f8d1ddf6a0776aba8fa862af4e9be33c6cb80cdda0c665849ce79b36271d4b86d01d3904056abba2116bef093aa226cbf699611a52304c5ab889de72d0e8d2008df4fefadba231ee7b6d14e56d399050dff5a86c3242c985684bf4b93ba120b2b3df540cb5b3d97b3feb48d16f7ca92b9ac138cc02646e38d0b14e7e471d0db9187ae33abcea11a935367169d5be6191b6cc5555f93bce4a3daca4402acb58a18eb73fffbe465a52d503707b5233182c3204bad866c890de597a5feaca87d16f5038dd4b88360130875d81fd0df94901ddb6a9d5e8037897e1bb520958720a82aea35113926f162dbd8ccc647307eb874f04ffe982fd7f6e00428f998a093bb3d793275535723fca895adbc3d788f00d830a2f8db01d0c1169d979cd3833b8c3fe3be524822c8a6b7fb0867cc04e8067b235b7be6f7f946bb3a4867e6ed12f4d81c600a032ac7b8f68b867ad840c19b973f339c00d6d5984405de0c3e587a34a7b8e28ab7264f944aa425859535c4d13e91aeaaf92040dca5b59a7e56fb987a2da9bfd17fcd956062e408ed1e96c6b6ffe98c61b64a9b72241152dc1ec7043f3e2d2e2017aa7ca06ef27b0f4b847df0948a9a3a2967ee2ea5b5bf121e7976436f12b526cd638128f64f70ebe05b91b7125891a3aaa3b3b9fb962e9572bd9edf022f7c5dd8f5f50c327c2dcc93d40a73da8cbe80f3ce0f497f5063d695a645e89ea7426abdd8807fc89b01ce8b157cee2015e7a254aa02b68eac63dbf385d55337df16fed6de5a0813ecfa9b0e1d95a6a4ee4ac6df848a1023ac658da3f85f60e33ecd8985f15a12ab9f871110991aa3fba23e24da55d9f57324852cef87e04a2912e6fdda98dfef567c97f2cbcd7570da6f2b52d27bea5e05f9ca8e0d9a80a7dea95698d852cba20e9422d857649bb621800ff7d55e1ca74e468f33a3dc4e30f10f98f119105a97318d52f890b48c78233813792ef843a388f724e9aa49233a26bc6e3c1d15295d49afb84ad569829b9ba81c68c0042fd606c646af178339cecd9b953d379fccffb2632e9323500dcbf1241651af420919b2aaf2c5e64a9d735cdbc123512d87b5b30abbeecc360a506fe313d20d0f62f21fd04e5d1806730ec06b7020f279e479196248c3c68d8c37007b28ed31dc1a89472f903435cbae815013f4a7b83cfa0a92985429924abb9cbaefd8c9c60bd35cb1fd6908825ec1457ccab1a35cd7b1db40a8b382b562f746155d4566566fe924e4c161fb2531b84c139121106b0693ba3c1efbdea2444197ceeb9d2817ba94cbe03012d31223f045958ba525322cae7cc6a30b6bb9a54603dbf265267a10a74fff5a94346d505e791738d9c9928adc46c58b0625a0cb7bbdad5d376c1289c2173149ffb49892055ebbc0463189a37df5dcd82fac2972755749297713ac7c850df6d4fad495370a3c18fea96cef6bf7b7cc124222ad2f72973cbc401d1acebb61b06a1114c565a91d097513f2f9b62b0aca1f048e80c9f8ecf62e2b6b79e6cfa1ec0e2d48e4c4571c8f4c01e7be59250db096e54fa2163258ff7f4a413893cd1a6f69de43278088a583361ee80569ed5a6df0fc2123a81bd3c3208bb1c65000c6a953045818bffeab7cf74f77c9c09bcadcec5b551229a269f1b160372c8dbc0359482c55ee04a08160d315048d5e5d1499f0bb5a70053390887c41fb10ab9a17982a5877aa536e0174ffae0d222413c1e31023670e3e4e95513a64370c3f1afd45cbd1955ef4733237a08ee7526dede2586e4ea818aec5238c484934d2a0b54d2250099de4c6cd19046ffe878fed8805fcdf1cad41208d01b65eb5b1ebb9f45aef862cb6a33823f90dc261559d956ceaaa0e5165e4bb7746b90e438e2a4f7c70b7891961e693ab25baaf1b2ef725b0b63c5dbacb0b259f424d6429b046f2cf99521410578f8e40291bba656ed2b33626325318d5bb346d97f25204d0af0b2f5411eb565ef98630b6dca94204ebf8eaf12582e366f28fcf24257a92486fee2f6cca1ca60dc0f1d67adbe0b05fdde93ff3f6d21e394e0b084ae7264794db5d0eadb305d0ee20beb9ace93242ffc3230eac96541a59708a2481d469e218e62d6ac6259b15dbcbc5953198fdc205cb79403611a8f016cbf34962c7a454175ef3998b71665711c15f66600fb5ceb1b656a87434d246988ff5f4ff6a362624e7cdb3662482a819052f0bb92b610bd13bf25dee4d176b1fccaede108a4a5bef4f61936c5d50ef79bd3115374aae3f5b1106e5be5fbb72f1e8526d352134dfc59fbc5aff8f104c61be7fc029a3de7e45c9a0c90cdb2fa0d6cdd8072e95e8a5f73be9eb0681ff8f7ecb8ad4048b2b4f0ece3c22fcb9865ecea78f8504c16ca27ac67936b88cbdb3a10d1918763bf0b50d9eb70a1cf47ff5a29b1bf57123668178b7e287be1e7afe64a6dc7466789d99408a24398e4d854f664319f56d6ea622acefd2ae6d7ab81025273b1ae2d853e3e2d05b934284c6686e3f35b52057c663d57731dab2958d268e4f511ef2615fcdc72a52f03596d914c510b775106b1406f3f2bc94a2ed447aaae1addd77ee1bb795bf94f4a9392da594043d4082616b6c6702251efe68f8aacf934587b93012020585147e781166519d7590263afb81bf6469d381fe907ac6a8471cf5d422f35103b97b8307735a3f5a47c8c5883cb78ab93e9c481158a45aaf47e0459d8785a6613ca037c422d8dcc94397da6c8e3c3bddaf28607c32162b573517b5afc3f54d3167a76f97aae912dfee90effee4827088d0b9c2003dfb95d990bd4cf15d8905c03ac8296ea8058d0d236d289bcddb884a937b70ae773021ec3ee7476db908293cfa7e8021a37e28803793a00b471b505a8a5c1399138419bba3e7cdc635ac3bc434446784323a882e0faa70a97bb818660ccb3324abdc97a0fa9c66019ce98f801dce1d1f543cbfe30311dc4359381f69c46bfea26dc66232955ff650ff47135535e4659397399b49a89711a217a7b5be22e19db96aed3808b2ee19a7aca555c87b44d5b4b60cfe6dbbc0c5c7055955e3d8ec54cc40e5d97bd7fd21370c03dacacf4ed6ac400336dbf934ba589e6f11c09219927e51740eac7b7e5e02ee1557845a9bc93d6544ce6ca1f308db1577e834265d4511b049dde171123891f7a992b6e8fa98ae63f33d21c4f7d90a4763432a4d10568548d0e620aa0454ea670332a244860a46524a013bb6cef8304b1b99491d761e08e2e14c2f72f4502b3db40a59b58700bc38c50ac802d17beaf2ead7bba5765d759f4693c3a4e5170b83c06462c92b25fb29e2fd497ba5421a08695d0d31bb133e7bdcd51343e8a7d9f0d0d478eb3c41aad49edc296d5372493f4ba0843db6195f36abadb4fc7ab11473a473907f906393c34ae0568328ffb2d859b2f1cde61d36b2243fcb090c8a7b23fa0dc038eba57ef73eb22a92814344f7365ce764ae01617cc2dd7909f68178e480e291215f5776308f4e7b7a85acd5c759c4b1becfca628a2e8a6cfeaba9a4c8636c6a1958c859e75c0634fc16f9a41d58b09b71619c3c01286b1a2b5209e737d7d8eabf62c0390821530ef4bebf4c3b5dff40864b09b861aa3d35390394d01ecc8ca1bd69b49159bd47c9b85748c6ae2b73ab7226d516e394fbacfca9ca7f27a3675011c43c236772bb83688c44b63308ef854af17f5c471fb36b636a6d7e290f3c5b5fe5f3988523eceaebd5277c02ec8a97ecce3893f17c3d0224b26a23b44eb06b573c97aa579b88b855a124648ca82164d482bf0d830de7f22d2ecb207c48a42deadbf576163981aa493e1997fa818e4bb963a050dc5a1d3676e53f4d13d0152882eacad013653e69058bd3e25a1d93b00ad1604020bb1074edd6d67a693bbd65e53ac2d422169bb636c79982485735508c483d4a1503cfa5b3e6d5a1ac5776ec9ef72bdf88871a364a9ca69c97df90fabf22727f8b47534540454c97664cbf358ba58cc445b3c4966787ae26b35c89b04afa7b1efa01c98fd9d90fe244fdb85361517dc8fcf46baf01c658442ff0805faa518e33c5bdbf7ec47ecc61dd7710ff903eb1e3d16b8885702a61c7ae10f8d9efa3cafc203c82ccc1d78975bf454fe0b26138972ac47774ebd6a99a187a2c6cdfb4b20661cc262369c95df8c9fa2d847bc3fc6027d720b664790ef9bddca5c0fe8450bfe801ffeac63c18c9aa20ec2093c8ec348b245796b8d9221581425e87ab620d75d0731b28aebfc691a07f927186cfdf8d1c08597e13649e2df8aa64b08b3b784ee8270d5d6197af8bcddb1be2069256963bf72cb1d41eaecf38707d5666dee916beb0587bc62ee619453d5e3b8f15ab17112a2ea34922eeb51e0541928f5ef663996adec30d2333d602aca0263c98cbf374f62de951acddf2ae2d398165d717dde23f3d8232e142ed5331c90240abbda4943d37394c24669dc06987a85fd46816428061ca3ce0b274e82af9eb1ef800667713eca3b79041bd05dc744eb99fb6d84e1ec198d8795abffdbf203456825b07209d62822b5f8db67439eb4d11647e18fb705669bf68e4e12caa55383d84a6e26f7c913bb0f0306d97488912136dc66474661d5a08aa5403946154349c94077e66f7f3deaa4b1b69ee5c5d72435aee28473c93e04de5983b8d04b91b69388ed306f978747e217d79182881f99197eaffb4f795c9cfe82845ee63d9aeb83d945583459c8db44cadaacef80b4f60c6a6d7e9ae2018d9ec5fa29809ec8328b979c9ddbf80d6590a7abc5d8f81e5f6c8297b5c5ca0000000000000000000000000000000000060b0f161e26"
+   ]
+  ],
+  "M shown": [
+   "INVITE_SIGNED: co-signed"
+  ],
+  "log": [
+   "    0 > SEND M H INVITE_SIGN 1a1a1a1a1a1a1a1a",
+   "    0 > SEND H S INVITE_SIGN 1a1a1a1a1a1a1a1a",
+   "    0 > SEND S H INVITE_SIGNED 1a1a1a1a1a1a1a1a code=0",
+   "    0 > SEND H M INVITE_SIGNED code=0",
+   "    0 > LOST H M INVITE_SIGNED",
+   "    1 > SEND M H INVITE_SIGN 1a1a1a1a1a1a1a1a",
+   "    1 > SEND H S INVITE_SIGN 1a1a1a1a1a1a1a1a",
+   "    1 > SEND S H INVITE_SIGNED 1a1a1a1a1a1a1a1a code=0",
+   "    1 > SEND H M INVITE_SIGNED code=0",
+   "    1 > RECV M INVITE_SIGNED: co-signed"
+  ]
+ },
+ "(e) INVITE_END, its first result lost": {
+  "M sent (t)": [
+   0,
+   1
+  ],
+  "hub's answers (code)": [
+   7,
+   7
+  ],
+  "results M got (code)": [
+   7
+  ],
+  "M shown": [
+   "INVITE_RESULT: ended by its issuer"
+  ],
+  "log": [
+   "    0 > SEND M H INVITE_END e5a2685a009b45f7",
+   "    0 > SEND H M INVITE_RESULT code=7",
+   "    0 > LOST H M INVITE_RESULT",
+   "    1 > SEND M H INVITE_END e5a2685a009b45f7",
+   "    1 > SEND H M INVITE_RESULT code=7",
+   "    1 > RECV M INVITE_RESULT: ended by its issuer"
+  ]
+ },
+ "readings": [
+  "(e), control draft 99 (Q-J88-1's answer): the hub remembers the invite its issuer withdrew, with its nonce, and answers that issuer's repeat 7 again; the tool shows it withdrawn"
+ ]
+}

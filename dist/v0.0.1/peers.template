@@ -1,0 +1,17 @@
+# k5net v0.0.1 test pair: the peer file (/etc/k5net/peers), one line for the other machine.
+# `sudo sh k5net-<os>.sh peer ...` writes it; this template shows what it writes.
+#
+# The first three fields are the other machine's public line, exactly as its own `key`
+# step printed it (public keys only, about 2.5 KB of hex; never edit them by hand). The
+# rest says where it is reached and which tunnel addresses are its own:
+#
+#   endpoint=  its UDP address as this machine must send to it: for the Linux machine,
+#              its public address and the port; for the Mac, the address and port the
+#              Linux machine's udp-check saw (the Mac's NAT's mapping, RUN-SHEET.md step 0)
+#   also=      more addresses it can be reached at (comma-separated), e.g. its IPv6 one
+#   inner=     its tunnel addresses (IPv4, IPv6), the --address values of its install
+#   path=      optional: the largest path size probing may confirm (default 1472)
+#
+# Placeholders in angle brackets; the real values come with the run sheet.
+
+peer id=<32 hex> key=<64 hex> kem=<2368 hex> endpoint=<ip>:<PORT> also=[<ipv6>]:<PORT> inner=<OTHER_TUNNEL_V4>,<OTHER_TUNNEL_V6>

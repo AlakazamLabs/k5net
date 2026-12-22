@@ -1,0 +1,33 @@
+{
+ "id": "T2-KB-15",
+ "rows": "CN72",
+ "what": "a ONE-token re-root naming a brand-new signer key: refused at step 3, not held (and the conflict alarm: it is above the machine's own and refused under the four steps); the same with two tokens: held",
+ "definitions": [
+  "DEF e0 0 - s1 t1,t2,t3 s1,s2",
+  "DEF n1t 30 t1 n1 t1,t9 n1,n2",
+  "DEF sn 30 t1,t2 n1 t1,t2,t3 n1,n2",
+  "BASE m1 e0"
+ ],
+ "events": [
+  "m1 DELIVER n1t",
+  "m1 DELIVER sn"
+ ],
+ "trace": [
+  "DELIVER m1 n1t",
+  "> REFUSE m1 n1t",
+  "> ALARM m1 conflict n1t",
+  "DELIVER m1 sn",
+  "> HOLD m1 sn",
+  "> ALARM m1 held sn"
+ ],
+ "at the end": {
+  "m1": {
+   "last re-root": "e0",
+   "head": "e0",
+   "holds (held re-roots)": [
+    "sn"
+   ],
+   "dropped for good": []
+  }
+ }
+}

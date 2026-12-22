@@ -1,0 +1,53 @@
+[package]
+name = "k5-control"
+description = "The k5net control plane's fixed-layout objects and signatures: the roster state, entries, heartbeats, notices, passes and invites as bytes, with no I/O of its own."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage = "https://github.com/AlakazamLabs/k5net/tree/main/crates/k5-control"
+documentation = "https://docs.rs/k5-control"
+readme = "README.md"
+keywords = ["k5net", "control", "roster", "codec", "signature"]
+categories = ["network-programming", "cryptography"]
+include.workspace = true
+# Not released yet. Releases are made only by the release owner.
+publish = false
+
+[lib]
+name = "k5control"
+path = "src/lib.rs"
+
+[features]
+default = []
+# Test only: lets a signature be made with a chosen ML-DSA `rnd` (the vectors' 32 zero
+# bytes). Off by default; never enable it in a build that ships. scripts/check.sh checks
+# that no shipped feature graph holds it.
+vector-rnd = []
+
+[dependencies]
+k5-p-crypto = { path = "../k5-p-crypto", version = "0.0.1" }
+zeroize = { version = "1.9.2", default-features = false, features = ["alloc"] }
+# Pinned exactly: the release review cleared these versions. A new version is a new review.
+libcrux-ml-dsa = { version = "=0.0.12", default-features = false, features = ["mldsa65"] }
+ed25519-dalek = { version = "=3.0.0", default-features = false, features = ["zeroize"] }
+p256 = { version = "=0.14.0", default-features = false, features = ["arithmetic", "ecdsa-core"] }
+# `algorithm` is what holds verification in ecdsa 0.17.1. It brings rfc6979 and, through
+# it, hmac: allowed in the release review in what ships on this path only (scripts/check.sh
+# prints the path and fails on any other). No other crate of ours turns it on.
+ecdsa = { version = "=0.17.1", default-features = false, features = ["algorithm"] }
+
+[dev-dependencies]
+# The crate itself with the test-only `rnd`: the vectors are signed with 32 zero bytes.
+k5-control = { path = ".", features = ["vector-rnd"] }
+k5-p-crypto = { path = "../k5-p-crypto", version = "0.0.1", features = ["dev-provider"] }
+# Test only: K5P's own join derivations, to hold this crate's copy of them to
+# (tests/join_drift.rs). The crate itself depends on k5-p-crypto alone.
+k5-p = { path = "../k5-p", version = "0.0.1" }
+# Test only: a second implementation to verify our ML-DSA-65 and P-256 signatures with.
+# (ML-DSA-65 verification needs no `unstable` feature in this version.)
+aws-lc-rs = { version = "=1.19.0", default-features = false, features = ["aws-lc-sys"] }
+
+[lints]
+workspace = true

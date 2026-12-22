@@ -1,0 +1,61 @@
+{
+ "record": "r1-tags-reports",
+ "spec rows": [
+  "PA7.16 (\u00a77.2: a tag is random, unique, never zero)",
+  "PA7.17 (\u00a77.3: the body length exact)",
+  "PA7.18, PA7.19 (\u00a77.3: tag and lane records)",
+  "PA7.20 (\u00a77.3: the 16 busiest tags; ties and silent ones by the latest named in a request)",
+  "PN10 (a report naming a tag never issued; 17 records)",
+  "PA7.28 (an unknown tag ignored)"
+ ],
+ "what": "17 tags issued from a random source that gives a zero and a repeat first; 17 paths' byte counts; a REPORT built; one with 17 tag records and one a byte short",
+ "required": "no tag is zero or repeated; the report names 16 (the 14 busiest, then the 2 silent ones named most recently); 17 records, or a wrong length, refused; a tag never issued ignored",
+ "tags issued": [
+  "32323232",
+  "40404040",
+  "41414141",
+  "42424242",
+  "43434343",
+  "44444444",
+  "45454545",
+  "46464646",
+  "47474747",
+  "48484848",
+  "49494949",
+  "4a4a4a4a",
+  "4b4b4b4b",
+  "4c4c4c4c",
+  "4d4d4d4d",
+  "4e4e4e4e",
+  "4f4f4f4f"
+ ],
+ "the 16 named": [
+  "32323232",
+  "40404040",
+  "41414141",
+  "42424242",
+  "43434343",
+  "44444444",
+  "45454545",
+  "46464646",
+  "47474747",
+  "48484848",
+  "49494949",
+  "4a4a4a4a",
+  "4b4b4b4b",
+  "4c4c4c4c",
+  "4f4f4f4f",
+  "4e4e4e4e"
+ ],
+ "REPORT body": "1001000032323232640000000000000050c3000000000000a00f000040404040650000000000000051c3000000000000a00f000041414141660000000000000052c3000000000000a00f000042424242670000000000000053c3000000000000a00f000043434343680000000000000054c3000000000000a00f000044444444690000000000000055c3000000000000a00f0000454545456a0000000000000056c3000000000000a00f0000464646466b0000000000000057c3000000000000a00f0000474747476c0000000000000058c3000000000000a00f0000484848486d0000000000000059c3000000000000a00f0000494949496e000000000000005ac3000000000000a00f00004a4a4a4a6f000000000000005bc3000000000000a00f00004b4b4b4b70000000000000005cc3000000000000a00f00004c4c4c4c71000000000000005dc3000000000000a00f00004f4f4f4f72000000000000005ec3000000000000a00f00004e4e4e4e73000000000000005fc3000000000000a00f000000000000e803000000000000de03000000000000",
+ "17 records refused": true,
+ "a byte short refused": true,
+ "records taken of [unknown, named0, named1]": [
+  "32323232",
+  "40404040"
+ ],
+ "lines": [
+  "  drawn again: 00000000 (zero)",
+  "  drawn again: 32323232 (already used)"
+ ]
+}

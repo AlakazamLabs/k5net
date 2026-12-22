@@ -1,0 +1,81 @@
+# k5net: the mesh daemon, as a systemd service. Shipped for reading and for the steps in
+# crates/k5-net/INSTALL.md; nothing installs it automatically.
+#
+# It runs as root because it opens /dev/net/tun and changes routes, and `k5net up` /
+# `k5net down` do both at any time. At start it narrows itself to CAP_NET_ADMIN (and
+# CAP_NET_BIND_SERVICE only if a configured port is below 1024); the bounding set below
+# is the most it can ever hold.
+#
+# A system unit (in /etc/systemd/system, enabled into multi-user.target): it starts at
+# boot, before anyone logs in, and comes back after a failure with nobody
+# present. It reads its keys from its own state directory, never from a home directory or
+# a user's session.
+
+[Unit]
+Description=k5net mesh daemon
+After=network-online.target
+Wants=network-online.target
+# Never stop restarting it: with systemd's default limit (5 starts in 10 seconds) a
+# daemon failing at boot, before the network or a device is ready, would be given up for
+# good, and a machine with nobody at it would stay off the mesh.
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=/usr/local/lib/k5net/current/k5net run --config /etc/k5net/k5net.conf
+# The log, in a journal namespace of its own: its journald keeps the lines 7 days at
+# most (journald@k5net.conf, installed beside this unit). Read it with
+# `journalctl --namespace=k5net -u <this unit>`.
+LogNamespace=k5net
+Restart=on-failure
+RestartSec=2
+# The exit after this machine's device key was replaced (control §3.4, change 0x04): a
+# clean restart as the new machine, not a failure.
+RestartForceExitStatus=75
+SuccessExitStatus=75
+TimeoutStopSec=15
+
+# The control socket's directory (/run/k5net), the key's (/var/lib/k5net) and the
+# configuration's (/etc/k5net): root's alone. The app's socket has a directory of its own
+# (/run/k5net-app), made here 0700 like the others; the daemon opens it to 0755 itself.
+# Its socket is 0666, and the daemon admits only the console user on it, by the kernel's
+# record of each caller (crates/k5-net/src/appsock.rs).
+RuntimeDirectory=k5net k5net-app
+RuntimeDirectoryMode=0700
+StateDirectory=k5net
+StateDirectoryMode=0700
+ConfigurationDirectory=k5net
+ConfigurationDirectoryMode=0700
+UMask=0077
+
+# Privileges.
+NoNewPrivileges=yes
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_BIND_SERVICE
+AmbientCapabilities=
+
+# Sandboxing.
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+DevicePolicy=closed
+DeviceAllow=/dev/net/tun rw
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target

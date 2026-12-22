@@ -1,0 +1,14 @@
+{
+ "record": "pn29-limit",
+ "spec rows": [
+  "PN29",
+  "\u00a71 (at most 32 direct paths per peer; relayed not counted)"
+ ],
+ "what": "a peer's list with 32 direct records, then a relayed grant from a second hub, then a 33rd direct path",
+ "required (\u00a711)": "the relayed path is created; the 33rd direct path is not",
+ "lines (last 3)": [
+  "      0 > M PATH p32 Q pair direct 198.51.100.131:4000 lane 1 Probing (a candidate record)",
+  "     10 > M PATH p33 Q pair relayed hub2-relay lane 0 Probing (a relayed grant)",
+  "     20 > M NO PATH Q ('198.51.100.200', 4000) (the table holds 32 direct paths)"
+ ]
+}

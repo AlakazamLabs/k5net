@@ -1,0 +1,30 @@
+{
+ "id": "AN13",
+ "input": "E sends B an INIT; D sends B an INIT; B sends D one",
+ "required (\u00a78)": "no answer to any of them; D's heartbeat reaches B through a hub",
+ "steps": [
+  {
+   "what": "E (no rule to B) sends B an INIT",
+   "at": "B",
+   "\u00a72": "any other member (no rule connects the two): admit at most no",
+   "result": "no answer"
+  },
+  {
+   "what": "D sends B an INIT",
+   "at": "B",
+   "\u00a72": "a member whose role is signer, or any member when this machine's role is signer: admit at most no",
+   "result": "no answer"
+  },
+  {
+   "what": "B sends D an INIT",
+   "at": "D",
+   "\u00a72": "a member whose role is signer, or any member when this machine's role is signer: admit at most no",
+   "result": "no answer"
+  },
+  {
+   "what": "D's heartbeat",
+   "result": "reaches B through a hub: B's session with H is normal (the peer is a hub)"
+  }
+ ],
+ "world": "the \u00a78 world (world.json), unless the vector names other rules"
+}

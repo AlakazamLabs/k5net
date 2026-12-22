@@ -1,0 +1,25 @@
+{
+ "record": "pn40-pn46-kept-paths",
+ "spec rows": [
+  "PN40",
+  "PN46",
+  "\u00a77.1 (replacing a list keeps what is the same; a kept path lives on what it hears from its own address)"
+ ],
+ "what": "a Validated path whose address leaves the list; packets keep arriving from it, then stop; a response from another address",
+ "input: values made by hand": {
+  "the machine's random bytes, draw 1 (8 bytes)": "4141414141414141",
+  "an all-zero token (8 bytes)": "0000000000000000"
+ },
+ "required (\u00a711)": "it stays while packets authenticate from its own address; erased 30 s after the last; a response arriving from another address does not count",
+ "erased at (ms)": 80000,
+ "lines": [
+  "      0 > M CAND_ACK 1 to Q",
+  "      0 > M PATH p1 Q pair direct 198.51.100.70:4000 lane 0 Probing (a candidate record)",
+  "      0 > M REQUEST on p1 to 198.51.100.70:4000 (80 bytes)",
+  "     20 > M VALIDATED p1 (a token round trip)",
+  "   6000 > M CAND_ACK 2 to Q",
+  "   6000 > M KEEP p1 (its record left the list; Validated: kept while packets arrive from its own address)",
+  "  60000 > M DROP response (its token matches no request outstanding on p1)",
+  "  80000 > M ERASE p1 (kept, and 30 s since the last packet from its own address)"
+ ]
+}

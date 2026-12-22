@@ -1,0 +1,58 @@
+{
+ "record": "node-notice",
+ "rows": "CB2 (in part: three machines, no time)",
+ "what": "CV2's e1 (the network of tier 2's KD cases). alpha's admin tool issues a suspension notice against bravo, approved by tokA (one token suspends a member, \u00a77), and sends it to the hub, the one machine alpha has a session with. The hub acts on it and passes it on to every other session; charlie acts and passes it on; the hub cuts bravo's relayed traffic",
+ "grammar": {
+  "SESSION <a> <b>": "a session between a and b",
+  "> SEND <fid> <from> <to> <frame> <what>": "a frame sent; it waits in flight",
+  "DELIVER <fid>": "that frame arrives",
+  "RUN": "every frame in flight is delivered, oldest first, until none is left",
+  "(the order of sends)": "when one step sends one frame to several peers, the sends are in ascending order of the receiver's name, except a GET_ENTRIES on a HEAD showing a higher epoch (\u00a78.2: to that sender and to every hub), which goes first to that sender and then to the other hubs in ascending order of name. The order is the reference's, not a spec rule; it fixes the frame numbers",
+  "ISSUE <machine> <notice>": "the admin's tool on that machine: the machine takes the notice (from its console) and sends it to every hub and peer it has a session with",
+  "> ACT / > PASSON / > REFUSE <machine> <notice>": "the KD machine's lines (tier 2's format)",
+  "> CUT <hub> <member>": "a hub at which the member is no longer admitted: relayed traffic for it is dropped"
+ },
+ "readings": [
+  "\u00a78.2 L585 (control draft 77): a notice is passed on to every session but the one it came on (that peer holds what it sent)"
+ ],
+ "notice": {
+  "n1": "1101145db59a490341902dd01d5e39200ccd8479e293d11bf90b9be67a6aff33f0a96e31000000000000fa89604527098cece42e74edb01b42e900000000000000000101884b8857f4eaa1613c61504db34d4beaf346517a0e31de3cddd4d9b4201d9d0b0015dea435d0a98b7ee948dbf2dcac1d732bc644cce4ddb9a3123d5fb10370c0090963ea7d6bbb191c474053b2f549e6d2702409eef1b2c44d158396a5608b180a"
+ },
+ "log": [
+  "SESSION alpha hub",
+  "SESSION hub charlie",
+  "ISSUE alpha n1 (tokA's notice against bravo)",
+  "> ACT alpha n1",
+  "> PASSON alpha n1",
+  "> SEND f1 alpha hub SUSPENSION n1",
+  "RUN",
+  "DELIVER f1",
+  "> ACT hub n1",
+  "> PASSON hub n1",
+  "> SEND f2 hub charlie SUSPENSION n1",
+  "> CUT hub bravo: admit(bravo) is no; relayed traffic for bravo is dropped here (\u00a77, CB2)",
+  "DELIVER f2",
+  "> ACT charlie n1",
+  "> PASSON charlie n1"
+ ],
+ "at the end": {
+  "alpha": {
+   "bravo admitted": false,
+   "notices in force": [
+    "n1"
+   ]
+  },
+  "hub": {
+   "bravo admitted": false,
+   "notices in force": [
+    "n1"
+   ]
+  },
+  "charlie": {
+   "bravo admitted": false,
+   "notices in force": [
+    "n1"
+   ]
+  }
+ }
+}

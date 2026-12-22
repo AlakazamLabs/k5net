@@ -1,0 +1,28 @@
+{
+ "id": "T2-KA-12",
+ "rows": "CN3 (a key that is not a signer key at all)",
+ "what": "an entry co-signed by a member's DEVICE key, with a signature that verifies under it: rejected, by frame and from a file",
+ "definitions": [
+  "DEF e0 - 0 birth:alpha=ka,bravo=kb,charlie=kc ok",
+  "DEF d1 e0 1 add:whisky=kw devkey",
+  "DEF e1 e0 1 remove:charlie ok",
+  "BASE m1 e0",
+  "START m1 e0"
+ ],
+ "events": [
+  "DELIVER m1 d1",
+  "DELIVER m1 d1 file",
+  "DELIVER m1 e1"
+ ],
+ "trace": [
+  "DELIVER m1 d1",
+  "> REJECT m1 d1",
+  "> STATE m1 e0 3cddaa27 0 alpha,bravo,charlie",
+  "DELIVER m1 d1 file",
+  "> REJECT m1 d1",
+  "> STATE m1 e0 3cddaa27 0 alpha,bravo,charlie",
+  "DELIVER m1 e1",
+  "> ACCEPT m1 e1",
+  "> STATE m1 e1 20361413 0 alpha,bravo"
+ ]
+}

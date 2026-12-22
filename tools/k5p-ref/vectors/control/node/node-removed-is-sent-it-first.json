@@ -1,0 +1,1104 @@
+{
+ "record": "node-removed-is-sent-it-first",
+ "rows": "CN199 (control draft 140, \u00a72.4, \u00a77; K5P draft 102, \u00a72)",
+ "what": "A world of machines with their heads, sessions with two ends each erased by itself, and frames 1 ms on their way: an entry travels as ENTRY (it names its prev), then a HEAD naming it. Hubs H1 and H2, members M and Q, and the signer's machine S; M holds a normal session with H1, with H2 and with Q. Every head is E5 unless a case says otherwise. (a) E6 removes M (0x02); at 0 s H1, H2 and Q accept it (in that order). (b) As (a), but M's head is E4 (the frame that carried E5 to it was lost); at 8 s E5 and E6 are given to M from a file (control draft 141 for its first ask). (c) As (a), but the machine removed is a hub G, which holds a session with H1, with Q and with S, and those three accept E6. (d) As (a), but E6 is a 0x04 that replaces M's device key by its next key D' (CN196 (a)). (e) As (a), but M is suspended: the notice is in force at the hubs, at Q and at M, and M's only sessions are the door's, one with each hub; H1, H2 and Q accept E6. (f) A network with one hub H, which holds a session with M, with Q and with S; every head is E5. E6 is a 0x04 that replaces H's device key by its next key; S co-signs it and so accepts it first, at 0 s. Each run goes to 2 s, (b) to 9 s. Case (e) also runs on the K5P clock (k5pref.clock): a hub and its suspended member's door, every packet 1 ms on its way.",
+ "required": "the row's own text (control \u00a72.4, \u00a77; K5P \u00a72, draft 102), case by case: each machine that accepts an entry taking another machine's peer_id out of the roster sends it that ENTRY and then a HEAD naming it on every session it holds with it, after the save, and then erases them; a machine whose own peer_id a 0x04 replaces does the same on every session before its own erase; the removed machine applies the first copy that extends its head and is under \u00a76.3 rule 6 from that step",
+ "readings": [
+  "names, not bytes: entries, heads and sessions are named; an ENTRY frame names its entry and the entry's prev; a machine that is given an entry 'accepts' it in that instant; every frame is 1 ms on its way and a frame to an end that is erased, or to a machine under rule 6, finds no session and is dropped",
+  "a hub's M path ids and the pair keys go with the session (\u00a72.4); they are not drawn here",
+  "(b): control draft 141: M keeps the first copy of E6 (its prev E5 is not held) and asks H1, which sent it, for E5 by name, once (\u00a74.1 step 3, \u00a78.2); the other two copies are of an entry it holds, and dropped. Then \u00a78.2's rows: Synced, at the first HEAD showing a higher epoch, M asks that sender and every hub; Behind, at a HEAD from a sender it has not asked since it became Behind, it asks that sender; so H1, H2 and Q once each. Each ask is sent again by \u00a78, 1, 2 and 4 s apart (at 1, 3 and 7 s after it), then abandoned; each finds no session at the other end; the ask by name is not sent again. The file comes at 8 s, after the last of them; M applies E5 from it, then the E6 it kept, and the file's E6 is one it holds",
+  "an answer to a catch-up GET_ENTRIES is the entries above the head it names, each an ENTRY; an answer to one by name is that entry; a machine that applies an entry passes it on, if Synced, to every session but the one it came on, and if Behind to none (\u00a78.2); a machine Synced again sends its HEAD to every session",
+  "(e)'s K5P run: the frames the hub sends are the ENTRY (0x12) and a HEAD (0x10) with empty bodies, which K5P carries and does not read; the member's end of the door takes both (K5P \u00a72's door, control \u00a77)"
+ ],
+ "input: frames given by hand": [
+  {
+   "at (s)": 3.0,
+   "by": "B",
+   "ctype": "0x12 ENTRY",
+   "on": "its door session with A",
+   "body (hex)": ""
+  },
+  {
+   "at (s)": 3.0,
+   "by": "B",
+   "ctype": "0x10 HEAD",
+   "on": "its door session with A",
+   "body (hex)": ""
+  }
+ ],
+ "cases": {
+  "(a)": {
+   "frames (t, from, to, what, entry, fate)": [
+    [
+     0.0,
+     "H1",
+     "M",
+     "ENTRY",
+     "E6"
+    ],
+    [
+     0.0,
+     "H1",
+     "M",
+     "HEAD",
+     "E6",
+     "dropped at M: no session"
+    ],
+    [
+     0.0,
+     "H2",
+     "M",
+     "ENTRY",
+     "E6",
+     "dropped at M: no session"
+    ],
+    [
+     0.0,
+     "H2",
+     "M",
+     "HEAD",
+     "E6",
+     "dropped at M: no session"
+    ],
+    [
+     0.0,
+     "Q",
+     "M",
+     "ENTRY",
+     "E6",
+     "dropped at M: no session"
+    ],
+    [
+     0.0,
+     "Q",
+     "M",
+     "HEAD",
+     "E6",
+     "dropped at M: no session"
+    ]
+   ],
+   "heads at the end": {
+    "H1": "E6",
+    "H2": "E6",
+    "M": "E6",
+    "Q": "E6",
+    "S": "E5"
+   },
+   "peer_ids at the end": {
+    "H1": "H1",
+    "H2": "H2",
+    "M": "M",
+    "Q": "Q",
+    "S": "S"
+   },
+   "sessions at the end (ends, kind, erased at)": [
+    [
+     "H1-M",
+     "normal",
+     [
+      "H1",
+      "M"
+     ]
+    ],
+    [
+     "H2-M",
+     "normal",
+     [
+      "H2",
+      "M"
+     ]
+    ],
+    [
+     "Q-M",
+     "normal",
+     [
+      "M",
+      "Q"
+     ]
+    ]
+   ],
+   "lines (t, machine, what)": [
+    [
+     0.0,
+     "H1",
+     "applies E6 (given), and saves it"
+    ],
+    [
+     0.0,
+     "H1",
+     "erases its session H1-M with M, and its pair key (\u00a72.4)"
+    ],
+    [
+     0.0,
+     "H2",
+     "applies E6 (given), and saves it"
+    ],
+    [
+     0.0,
+     "H2",
+     "erases its session H2-M with M, and its pair key (\u00a72.4)"
+    ],
+    [
+     0.0,
+     "Q",
+     "applies E6 (given), and saves it"
+    ],
+    [
+     0.0,
+     "Q",
+     "erases its session Q-M with M, and its pair key (\u00a72.4)"
+    ],
+    [
+     0.001,
+     "M",
+     "applies E6 (a copy on H1-M), and saves it"
+    ],
+    [
+     0.001,
+     "M",
+     "is not in the roster it holds: every session erased; it admits no one (\u00a76.3 rule 6)"
+    ]
+   ]
+  },
+  "(b)": {
+   "frames (t, from, to, what, entry, fate)": [
+    [
+     0.0,
+     "H1",
+     "M",
+     "ENTRY",
+     "E6"
+    ],
+    [
+     0.0,
+     "H1",
+     "M",
+     "HEAD",
+     "E6"
+    ],
+    [
+     0.0,
+     "H2",
+     "M",
+     "ENTRY",
+     "E6"
+    ],
+    [
+     0.0,
+     "H2",
+     "M",
+     "HEAD",
+     "E6"
+    ],
+    [
+     0.0,
+     "Q",
+     "M",
+     "ENTRY",
+     "E6"
+    ],
+    [
+     0.0,
+     "Q",
+     "M",
+     "HEAD",
+     "E6"
+    ],
+    [
+     0.001,
+     "M",
+     "H1",
+     "GET_ENTRIES by name",
+     "E5",
+     "dropped at H1: no session"
+    ],
+    [
+     0.001,
+     "M",
+     "H1",
+     "GET_ENTRIES",
+     "E4",
+     "dropped at H1: no session"
+    ],
+    [
+     0.001,
+     "M",
+     "H2",
+     "GET_ENTRIES",
+     "E4",
+     "dropped at H2: no session"
+    ],
+    [
+     0.001,
+     "M",
+     "Q",
+     "GET_ENTRIES",
+     "E4",
+     "dropped at Q: no session"
+    ],
+    [
+     1.001,
+     "M",
+     "H1",
+     "GET_ENTRIES",
+     "E4",
+     "dropped at H1: no session"
+    ],
+    [
+     1.001,
+     "M",
+     "H2",
+     "GET_ENTRIES",
+     "E4",
+     "dropped at H2: no session"
+    ],
+    [
+     1.001,
+     "M",
+     "Q",
+     "GET_ENTRIES",
+     "E4",
+     "dropped at Q: no session"
+    ],
+    [
+     3.001,
+     "M",
+     "H1",
+     "GET_ENTRIES",
+     "E4",
+     "dropped at H1: no session"
+    ],
+    [
+     3.001,
+     "M",
+     "H2",
+     "GET_ENTRIES",
+     "E4",
+     "dropped at H2: no session"
+    ],
+    [
+     3.001,
+     "M",
+     "Q",
+     "GET_ENTRIES",
+     "E4",
+     "dropped at Q: no session"
+    ],
+    [
+     7.001,
+     "M",
+     "H1",
+     "GET_ENTRIES",
+     "E4",
+     "dropped at H1: no session"
+    ],
+    [
+     7.001,
+     "M",
+     "H2",
+     "GET_ENTRIES",
+     "E4",
+     "dropped at H2: no session"
+    ],
+    [
+     7.001,
+     "M",
+     "Q",
+     "GET_ENTRIES",
+     "E4",
+     "dropped at Q: no session"
+    ]
+   ],
+   "heads at the end": {
+    "H1": "E6",
+    "H2": "E6",
+    "M": "E6",
+    "Q": "E6",
+    "S": "E5"
+   },
+   "peer_ids at the end": {
+    "H1": "H1",
+    "H2": "H2",
+    "M": "M",
+    "Q": "Q",
+    "S": "S"
+   },
+   "sessions at the end (ends, kind, erased at)": [
+    [
+     "H1-M",
+     "normal",
+     [
+      "H1",
+      "M"
+     ]
+    ],
+    [
+     "H2-M",
+     "normal",
+     [
+      "H2",
+      "M"
+     ]
+    ],
+    [
+     "Q-M",
+     "normal",
+     [
+      "M",
+      "Q"
+     ]
+    ]
+   ],
+   "lines (t, machine, what)": [
+    [
+     0.0,
+     "H1",
+     "applies E6 (given), and saves it"
+    ],
+    [
+     0.0,
+     "H1",
+     "erases its session H1-M with M, and its pair key (\u00a72.4)"
+    ],
+    [
+     0.0,
+     "H2",
+     "applies E6 (given), and saves it"
+    ],
+    [
+     0.0,
+     "H2",
+     "erases its session H2-M with M, and its pair key (\u00a72.4)"
+    ],
+    [
+     0.0,
+     "Q",
+     "applies E6 (given), and saves it"
+    ],
+    [
+     0.0,
+     "Q",
+     "erases its session Q-M with M, and its pair key (\u00a72.4)"
+    ],
+    [
+     0.001,
+     "M",
+     "E6 (a copy on H1-M) is above its head E4 and its prev E5 is not held: kept; it asks H1 for E5 by name (\u00a74.1 step 3, \u00a78.2's Synced row)"
+    ],
+    [
+     0.001,
+     "M",
+     "Synced: a HEAD from H1 names E6, above its head E4: it asks H1, H2 (\u00a78.2's Synced row)"
+    ],
+    [
+     0.001,
+     "M",
+     "E6 (a copy on H2-M): an entry it holds: dropped (\u00a78.2)"
+    ],
+    [
+     0.001,
+     "M",
+     "Behind: a HEAD from H2 names E6, above its head E4: it asks no one (\u00a78.2's Behind row)"
+    ],
+    [
+     0.001,
+     "M",
+     "E6 (a copy on Q-M): an entry it holds: dropped (\u00a78.2)"
+    ],
+    [
+     0.001,
+     "M",
+     "Behind: a HEAD from Q names E6, above its head E4: it asks Q (\u00a78.2's Behind row)"
+    ],
+    [
+     1.001,
+     "M",
+     "no answer from H1: it asks again (\u00a78, 1 s after the first)"
+    ],
+    [
+     1.001,
+     "M",
+     "no answer from H2: it asks again (\u00a78, 1 s after the first)"
+    ],
+    [
+     1.001,
+     "M",
+     "no answer from Q: it asks again (\u00a78, 1 s after the first)"
+    ],
+    [
+     3.001,
+     "M",
+     "no answer from H1: it asks again (\u00a78, 3 s after the first)"
+    ],
+    [
+     3.001,
+     "M",
+     "no answer from H2: it asks again (\u00a78, 3 s after the first)"
+    ],
+    [
+     3.001,
+     "M",
+     "no answer from Q: it asks again (\u00a78, 3 s after the first)"
+    ],
+    [
+     7.001,
+     "M",
+     "no answer from H1: it asks again (\u00a78, 7 s after the first)"
+    ],
+    [
+     7.001,
+     "M",
+     "no answer from H2: it asks again (\u00a78, 7 s after the first)"
+    ],
+    [
+     7.001,
+     "M",
+     "no answer from Q: it asks again (\u00a78, 7 s after the first)"
+    ],
+    [
+     8.0,
+     "M",
+     "applies E5 (from a file), and saves it"
+    ],
+    [
+     8.0,
+     "M",
+     "applies E6 (kept by the walk, from H1), and saves it"
+    ],
+    [
+     8.0,
+     "M",
+     "is not in the roster it holds: every session erased; it admits no one (\u00a76.3 rule 6)"
+    ],
+    [
+     8.0,
+     "M",
+     "E6 (from a file): an entry it holds: dropped (\u00a78.2)"
+    ]
+   ]
+  },
+  "(c)": {
+   "frames (t, from, to, what, entry, fate)": [
+    [
+     0.0,
+     "H1",
+     "G",
+     "ENTRY",
+     "E6"
+    ],
+    [
+     0.0,
+     "H1",
+     "G",
+     "HEAD",
+     "E6",
+     "dropped at G: no session"
+    ],
+    [
+     0.0,
+     "Q",
+     "G",
+     "ENTRY",
+     "E6",
+     "dropped at G: no session"
+    ],
+    [
+     0.0,
+     "Q",
+     "G",
+     "HEAD",
+     "E6",
+     "dropped at G: no session"
+    ],
+    [
+     0.0,
+     "S",
+     "G",
+     "ENTRY",
+     "E6",
+     "dropped at G: no session"
+    ],
+    [
+     0.0,
+     "S",
+     "G",
+     "HEAD",
+     "E6",
+     "dropped at G: no session"
+    ]
+   ],
+   "heads at the end": {
+    "H1": "E6",
+    "H2": "E5",
+    "M": "E5",
+    "Q": "E6",
+    "S": "E6",
+    "G": "E6"
+   },
+   "peer_ids at the end": {
+    "H1": "H1",
+    "H2": "H2",
+    "M": "M",
+    "Q": "Q",
+    "S": "S",
+    "G": "G"
+   },
+   "sessions at the end (ends, kind, erased at)": [
+    [
+     "H1-G",
+     "normal",
+     [
+      "G",
+      "H1"
+     ]
+    ],
+    [
+     "Q-G",
+     "normal",
+     [
+      "G",
+      "Q"
+     ]
+    ],
+    [
+     "S-G",
+     "normal",
+     [
+      "G",
+      "S"
+     ]
+    ]
+   ],
+   "lines (t, machine, what)": [
+    [
+     0.0,
+     "H1",
+     "applies E6 (given), and saves it"
+    ],
+    [
+     0.0,
+     "H1",
+     "erases its session H1-G with G, and its pair key (\u00a72.4)"
+    ],
+    [
+     0.0,
+     "Q",
+     "applies E6 (given), and saves it"
+    ],
+    [
+     0.0,
+     "Q",
+     "erases its session Q-G with G, and its pair key (\u00a72.4)"
+    ],
+    [
+     0.0,
+     "S",
+     "applies E6 (given), and saves it"
+    ],
+    [
+     0.0,
+     "S",
+     "erases its session S-G with G, and its pair key (\u00a72.4)"
+    ],
+    [
+     0.001,
+     "G",
+     "applies E6 (a copy on H1-G), and saves it"
+    ],
+    [
+     0.001,
+     "G",
+     "is not in the roster it holds: every session erased; it admits no one (\u00a76.3 rule 6)"
+    ]
+   ]
+  },
+  "(d)": {
+   "frames (t, from, to, what, entry, fate)": [
+    [
+     0.0,
+     "H1",
+     "M",
+     "ENTRY",
+     "E6"
+    ],
+    [
+     0.0,
+     "H1",
+     "M",
+     "HEAD",
+     "E6",
+     "dropped at M: no session"
+    ],
+    [
+     0.0,
+     "H2",
+     "M",
+     "ENTRY",
+     "E6",
+     "dropped at M: no session"
+    ],
+    [
+     0.0,
+     "H2",
+     "M",
+     "HEAD",
+     "E6",
+     "dropped at M: no session"
+    ],
+    [
+     0.0,
+     "Q",
+     "M",
+     "ENTRY",
+     "E6",
+     "dropped at M: no session"
+    ],
+    [
+     0.0,
+     "Q",
+     "M",
+     "HEAD",
+     "E6",
+     "dropped at M: no session"
+    ],
+    [
+     0.001,
+     "M",
+     "H1",
+     "ENTRY",
+     "E6",
+     "dropped at H1: no session"
+    ],
+    [
+     0.001,
+     "M",
+     "H1",
+     "HEAD",
+     "E6",
+     "dropped at H1: no session"
+    ],
+    [
+     0.001,
+     "M",
+     "H2",
+     "ENTRY",
+     "E6",
+     "dropped at H2: no session"
+    ],
+    [
+     0.001,
+     "M",
+     "H2",
+     "HEAD",
+     "E6",
+     "dropped at H2: no session"
+    ],
+    [
+     0.001,
+     "M",
+     "Q",
+     "ENTRY",
+     "E6",
+     "dropped at Q: no session"
+    ],
+    [
+     0.001,
+     "M",
+     "Q",
+     "HEAD",
+     "E6",
+     "dropped at Q: no session"
+    ]
+   ],
+   "heads at the end": {
+    "H1": "E6",
+    "H2": "E6",
+    "M": "E6",
+    "Q": "E6",
+    "S": "E5"
+   },
+   "peer_ids at the end": {
+    "H1": "H1",
+    "H2": "H2",
+    "M": "P(D')",
+    "Q": "Q",
+    "S": "S"
+   },
+   "sessions at the end (ends, kind, erased at)": [
+    [
+     "H1-M",
+     "normal",
+     [
+      "H1",
+      "M"
+     ]
+    ],
+    [
+     "H2-M",
+     "normal",
+     [
+      "H2",
+      "M"
+     ]
+    ],
+    [
+     "Q-M",
+     "normal",
+     [
+      "M",
+      "Q"
+     ]
+    ]
+   ],
+   "lines (t, machine, what)": [
+    [
+     0.0,
+     "H1",
+     "applies E6 (given), and saves it"
+    ],
+    [
+     0.0,
+     "H1",
+     "erases its session H1-M with M, and its pair key (\u00a72.4)"
+    ],
+    [
+     0.0,
+     "H2",
+     "applies E6 (given), and saves it"
+    ],
+    [
+     0.0,
+     "H2",
+     "erases its session H2-M with M, and its pair key (\u00a72.4)"
+    ],
+    [
+     0.0,
+     "Q",
+     "applies E6 (given), and saves it"
+    ],
+    [
+     0.0,
+     "Q",
+     "erases its session Q-M with M, and its pair key (\u00a72.4)"
+    ],
+    [
+     0.001,
+     "M",
+     "applies E6 (a copy on H1-M), and saves it"
+    ],
+    [
+     0.001,
+     "M",
+     "is P(D') from this step: every session it held erased (\u00a73.4)"
+    ]
+   ]
+  },
+  "(e)": {
+   "frames (t, from, to, what, entry, fate)": [
+    [
+     0.0,
+     "H1",
+     "M",
+     "ENTRY",
+     "E6"
+    ],
+    [
+     0.0,
+     "H1",
+     "M",
+     "HEAD",
+     "E6",
+     "dropped at M: no session"
+    ],
+    [
+     0.0,
+     "H2",
+     "M",
+     "ENTRY",
+     "E6",
+     "dropped at M: no session"
+    ],
+    [
+     0.0,
+     "H2",
+     "M",
+     "HEAD",
+     "E6",
+     "dropped at M: no session"
+    ]
+   ],
+   "heads at the end": {
+    "H1": "E6",
+    "H2": "E6",
+    "M": "E6",
+    "Q": "E6",
+    "S": "E5"
+   },
+   "peer_ids at the end": {
+    "H1": "H1",
+    "H2": "H2",
+    "M": "M",
+    "Q": "Q",
+    "S": "S"
+   },
+   "sessions at the end (ends, kind, erased at)": [
+    [
+     "H1-M",
+     "door",
+     [
+      "H1",
+      "M"
+     ]
+    ],
+    [
+     "H2-M",
+     "door",
+     [
+      "H2",
+      "M"
+     ]
+    ]
+   ],
+   "lines (t, machine, what)": [
+    [
+     0.0,
+     "H1",
+     "applies E6 (given), and saves it"
+    ],
+    [
+     0.0,
+     "H1",
+     "erases its session H1-M with M, and its pair key (\u00a72.4)"
+    ],
+    [
+     0.0,
+     "H2",
+     "applies E6 (given), and saves it"
+    ],
+    [
+     0.0,
+     "H2",
+     "erases its session H2-M with M, and its pair key (\u00a72.4)"
+    ],
+    [
+     0.0,
+     "Q",
+     "applies E6 (given), and saves it"
+    ],
+    [
+     0.001,
+     "M",
+     "applies E6 (a copy on H1-M), and saves it"
+    ],
+    [
+     0.001,
+     "M",
+     "is not in the roster it holds: every session erased; it admits no one (\u00a76.3 rule 6)"
+    ]
+   ]
+  },
+  "(f)": {
+   "frames (t, from, to, what, entry, fate)": [
+    [
+     0.0,
+     "S",
+     "H",
+     "ENTRY",
+     "E6"
+    ],
+    [
+     0.0,
+     "S",
+     "H",
+     "HEAD",
+     "E6",
+     "dropped at H: no session"
+    ],
+    [
+     0.001,
+     "H",
+     "M",
+     "ENTRY",
+     "E6"
+    ],
+    [
+     0.001,
+     "H",
+     "M",
+     "HEAD",
+     "E6",
+     "dropped at M: no session"
+    ],
+    [
+     0.001,
+     "H",
+     "Q",
+     "ENTRY",
+     "E6"
+    ],
+    [
+     0.001,
+     "H",
+     "Q",
+     "HEAD",
+     "E6",
+     "dropped at Q: no session"
+    ],
+    [
+     0.001,
+     "H",
+     "S",
+     "ENTRY",
+     "E6",
+     "dropped at S: no session"
+    ],
+    [
+     0.001,
+     "H",
+     "S",
+     "HEAD",
+     "E6",
+     "dropped at S: no session"
+    ],
+    [
+     0.002,
+     "M",
+     "H",
+     "ENTRY",
+     "E6",
+     "dropped at H: no session"
+    ],
+    [
+     0.002,
+     "M",
+     "H",
+     "HEAD",
+     "E6",
+     "dropped at H: no session"
+    ],
+    [
+     0.002,
+     "Q",
+     "H",
+     "ENTRY",
+     "E6",
+     "dropped at H: no session"
+    ],
+    [
+     0.002,
+     "Q",
+     "H",
+     "HEAD",
+     "E6",
+     "dropped at H: no session"
+    ]
+   ],
+   "heads at the end": {
+    "H": "E6",
+    "M": "E6",
+    "Q": "E6",
+    "S": "E6"
+   },
+   "peer_ids at the end": {
+    "H": "P(H')",
+    "M": "M",
+    "Q": "Q",
+    "S": "S"
+   },
+   "sessions at the end (ends, kind, erased at)": [
+    [
+     "H-M",
+     "normal",
+     [
+      "H",
+      "M"
+     ]
+    ],
+    [
+     "H-Q",
+     "normal",
+     [
+      "H",
+      "Q"
+     ]
+    ],
+    [
+     "H-S",
+     "normal",
+     [
+      "H",
+      "S"
+     ]
+    ]
+   ],
+   "lines (t, machine, what)": [
+    [
+     0.0,
+     "S",
+     "applies E6 (co-signed here), and saves it"
+    ],
+    [
+     0.0,
+     "S",
+     "erases its session H-S with H, and its pair key (\u00a72.4)"
+    ],
+    [
+     0.001,
+     "H",
+     "applies E6 (a copy on H-S), and saves it"
+    ],
+    [
+     0.001,
+     "H",
+     "is P(H') from this step: every session it held erased (\u00a73.4)"
+    ],
+    [
+     0.002,
+     "M",
+     "applies E6 (a copy on H-M), and saves it"
+    ],
+    [
+     0.002,
+     "M",
+     "erases its session H-M with H, and its pair key (\u00a72.4)"
+    ],
+    [
+     0.002,
+     "Q",
+     "applies E6 (a copy on H-Q), and saves it"
+    ],
+    [
+     0.002,
+     "Q",
+     "erases its session H-Q with H, and its pair key (\u00a72.4)"
+    ]
+   ]
+  },
+  "(e) on the K5P clock: the hub and its suspended member's door": {
+   "packets from 2.5 s (t, from, what)": [
+    [
+     3.0,
+     "B",
+     "0x12"
+    ],
+    [
+     3.0,
+     "B",
+     "0x10"
+    ]
+   ],
+   "what A took (its log)": [
+    "t=3.001 got control frame 0x12 on 93939393",
+    "t=3.001 got control frame 0x10 on 93939393"
+   ],
+   "B's door session (index, kind, Established at, erased by the end)": [
+    [
+     "a3a3a3a3",
+     "control-only",
+     2.003,
+     true
+    ]
+   ]
+  }
+ }
+}

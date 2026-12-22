@@ -1,0 +1,90 @@
+{
+ "id": "AV8",
+ "input": "a daemon restart at B during AV1",
+ "required (\u00a78)": "A's next segment re-makes the entry as unconfirmed, and B's answer makes it open",
+ "steps": [
+  {
+   "t": 0,
+   "what": "AV1: SYN",
+   "from": "A",
+   "to": "B",
+   "packet": "45000028100000004006566d0a00005a0a00000a9c400016000003e8000000005002faf000500000",
+   "at A (out)": {
+    "verdict": "pass",
+    "by": "a rule (a new entry, opened by this machine)"
+   },
+   "at B (in)": {
+    "verdict": "pass",
+    "by": "a rule (a new entry, opened by the peer)"
+   }
+  },
+  {
+   "t": 0,
+   "what": "AV1: SYN+ACK",
+   "from": "B",
+   "to": "A",
+   "packet": "45000028100000004006566d0a00000a0a00005a00169c40000003e8000000005012faf000400000",
+   "at B (out)": {
+    "verdict": "pass",
+    "by": "the flow"
+   },
+   "at A (in)": {
+    "verdict": "pass",
+    "by": "the flow"
+   }
+  },
+  {
+   "t": 1,
+   "what": "B's daemon restarts: its table is empty"
+  },
+  {
+   "t": 2,
+   "what": "A's next segment (ACK)",
+   "from": "A",
+   "to": "B",
+   "packet": "45000028100000004006566d0a00005a0a00000a9c400016000003e8000000005010faf000420000",
+   "at A (out)": {
+    "verdict": "pass",
+    "by": "the flow"
+   },
+   "at B (in)": {
+    "verdict": "pass",
+    "by": "a rule (a new entry, opened by the peer)"
+   }
+  },
+  {
+   "t": 2,
+   "what": "B's answer",
+   "from": "B",
+   "to": "A",
+   "packet": "45000028100000004006566d0a00000a0a00005a00169c40000003e8000000005010faf000420000",
+   "at B (out)": {
+    "verdict": "pass",
+    "by": "the flow"
+   },
+   "at A (in)": {
+    "verdict": "pass",
+    "by": "the flow"
+   }
+  }
+ ],
+ "B's entry after A's segment": [
+  {
+   "state": "unconfirmed",
+   "openers": [
+    "peer"
+   ],
+   "life": 300
+  }
+ ],
+ "after B's answer": [
+  {
+   "state": "open",
+   "openers": [
+    "peer"
+   ],
+   "life": 7440
+  }
+ ],
+ "world": "the \u00a78 world (world.json), unless the vector names other rules"
+}

@@ -1,0 +1,112 @@
+{
+ "id": "AN19",
+ "input": "under R5: C to B, SCTP to 8443; IP-in-IP; GRE; IPv6-in-IPv4; ESP",
+ "required (\u00a78)": "dropped at \u00a73.1: not a carried protocol. An ICMP echo under R5: dropped (the range is not 0-65535)",
+ "steps": [
+  {
+   "t": 0,
+   "what": "C to B, SCTP to port 8443",
+   "from": "C",
+   "to": "B",
+   "packet": "4500002810000000408455ee0a00005b0a00000a9c4020fb00000000000000000000000000000000",
+   "at C (out)": {
+    "verdict": "drop",
+    "reason": "not a carried protocol",
+    "refusal record": "not a carried protocol"
+   },
+   "at B (in)": {
+    "verdict": "drop",
+    "reason": "not a carried protocol",
+    "refusal record": "not a carried protocol"
+   }
+  },
+  {
+   "t": 0,
+   "what": "C to B, IP-in-IP (4)",
+   "from": "C",
+   "to": "B",
+   "packet": "45000028100000004004566e0a00005b0a00000a9c4020fb00000000000000000000000000000000",
+   "at C (out)": {
+    "verdict": "drop",
+    "reason": "not a carried protocol",
+    "refusal record": "not a carried protocol"
+   },
+   "at B (in)": {
+    "verdict": "drop",
+    "reason": "not a carried protocol",
+    "refusal record": "not a carried protocol"
+   }
+  },
+  {
+   "t": 0,
+   "what": "C to B, GRE (47)",
+   "from": "C",
+   "to": "B",
+   "packet": "4500002810000000402f56430a00005b0a00000a9c4020fb00000000000000000000000000000000",
+   "at C (out)": {
+    "verdict": "drop",
+    "reason": "not a carried protocol",
+    "refusal record": "not a carried protocol"
+   },
+   "at B (in)": {
+    "verdict": "drop",
+    "reason": "not a carried protocol",
+    "refusal record": "not a carried protocol"
+   }
+  },
+  {
+   "t": 0,
+   "what": "C to B, IPv6-in-IPv4 (41)",
+   "from": "C",
+   "to": "B",
+   "packet": "4500002810000000402956490a00005b0a00000a9c4020fb00000000000000000000000000000000",
+   "at C (out)": {
+    "verdict": "drop",
+    "reason": "not a carried protocol",
+    "refusal record": "not a carried protocol"
+   },
+   "at B (in)": {
+    "verdict": "drop",
+    "reason": "not a carried protocol",
+    "refusal record": "not a carried protocol"
+   }
+  },
+  {
+   "t": 0,
+   "what": "C to B, ESP (50)",
+   "from": "C",
+   "to": "B",
+   "packet": "4500002810000000403256400a00005b0a00000a9c4020fb00000000000000000000000000000000",
+   "at C (out)": {
+    "verdict": "drop",
+    "reason": "not a carried protocol",
+    "refusal record": "not a carried protocol"
+   },
+   "at B (in)": {
+    "verdict": "drop",
+    "reason": "not a carried protocol",
+    "refusal record": "not a carried protocol"
+   }
+  },
+  {
+   "t": 0,
+   "what": "C to B, an ICMP echo under R5",
+   "from": "C",
+   "to": "B",
+   "packet": "4500002010000000400156790a00005b0a00000a080006fa1234000170696e67",
+   "at C (out)": {
+    "verdict": "drop",
+    "reason": "no rule",
+    "refusal record": "no rule",
+    "answer": "ICMP administratively prohibited to the local sender, from the peer's address"
+   },
+   "at B (in)": {
+    "verdict": "drop",
+    "reason": "no rule",
+    "refusal record": "no rule",
+    "answer": "ICMP administratively prohibited to the peer, from this machine's address"
+   }
+  }
+ ],
+ "world": "the \u00a78 world (world.json), unless the vector names other rules"
+}

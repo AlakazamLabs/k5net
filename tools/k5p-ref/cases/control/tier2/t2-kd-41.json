@@ -1,0 +1,48 @@
+{
+ "id": "T2-KD-41",
+ "rows": "CN126 (draft 50)",
+ "what": "a notice against a member is in force; the machine is then given, beside its chain, a removal of that member: it keeps the entry and freezes, and the notice ENDS at that moment and no longer counts against its key; given again, the notice is refused",
+ "note": "the same end as T2-KD-39 by the other order of arrival: two machines that hold the same entries and were given the same notices suspend the same machines",
+ "definitions": [
+  "ROOT e1 0 - tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 -",
+  "ADD a1 e1 delta member tokA,tokB",
+  "REMOVE rb e1 bravo tokC",
+  "NOTICE nb bravo 0 tokA",
+  "MACHINE charlie e1"
+ ],
+ "events": [
+  "GIVE nb s1",
+  "GIVE a1 s1",
+  "GIVE rb s1",
+  "GIVE nb s1"
+ ],
+ "trace": [
+  "GIVE charlie nb s1",
+  "> ACT charlie nb",
+  "> PASSON charlie nb",
+  "> OUT charlie bravo,delta",
+  "GIVE charlie a1 s1",
+  "> ACCEPT charlie a1",
+  "> OUT charlie bravo",
+  "GIVE charlie rb s1",
+  "> KEPT charlie rb",
+  "> FREEZE charlie e1",
+  "> END charlie nb",
+  "> OUT charlie bravo",
+  "GIVE charlie nb s1",
+  "> REFUSE charlie nb",
+  "> OUT charlie bravo"
+ ],
+ "at the end": {
+  "last re-root": "e1",
+  "entries since": [
+   "a1"
+  ],
+  "in force": [],
+  "kept": [],
+  "admits nothing from": [
+   "bravo"
+  ],
+  "passes honoured": []
+ }
+}

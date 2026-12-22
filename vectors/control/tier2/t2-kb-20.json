@@ -1,0 +1,64 @@
+{
+ "id": "T2-KB-20",
+ "rows": "CN73 (first part)",
+ "what": "a base with five tokens and a recovery key: six held re-roots, one by each key, are all held; a seventh, by a key that already has one held, is refused",
+ "note": "the seventh is refused by the rule 'at most one held re-root for each approving key', which is not one of the four steps: no conflict alarm",
+ "definitions": [
+  "DEF e0 0 - s1 t1,t2,t3,t4,t5,rk s1,s2",
+  "DEF h1 11 t1 s1 t1,t9 s1,s2",
+  "DEF h2 12 t2 s1 t2,t9 s1,s2",
+  "DEF h3 13 t3 s1 t3,t9 s1,s2",
+  "DEF h4 14 t4 s1 t4,t9 s1,s2",
+  "DEF h5 15 t5 s1 t5,t9 s1,s2",
+  "DEF hr 20 rk s1 t8,t9 s1,s2",
+  "DEF h1b 30 t1 s1 t1,t8 s1,s2",
+  "FORMS alone one",
+  "BASE m1 e0"
+ ],
+ "events": [
+  "m1 DELIVER h1",
+  "m1 DELIVER h2",
+  "m1 DELIVER h3",
+  "m1 DELIVER h4",
+  "m1 DELIVER h5",
+  "m1 DELIVER hr",
+  "m1 DELIVER h1b"
+ ],
+ "trace": [
+  "DELIVER m1 h1",
+  "> HOLD m1 h1",
+  "> ALARM m1 held h1",
+  "DELIVER m1 h2",
+  "> HOLD m1 h2",
+  "> ALARM m1 held h2",
+  "DELIVER m1 h3",
+  "> HOLD m1 h3",
+  "> ALARM m1 held h3",
+  "DELIVER m1 h4",
+  "> HOLD m1 h4",
+  "> ALARM m1 held h4",
+  "DELIVER m1 h5",
+  "> HOLD m1 h5",
+  "> ALARM m1 held h5",
+  "DELIVER m1 hr",
+  "> HOLD m1 hr",
+  "> ALARM m1 held hr",
+  "DELIVER m1 h1b",
+  "> REFUSE m1 h1b"
+ ],
+ "at the end": {
+  "m1": {
+   "last re-root": "e0",
+   "head": "e0",
+   "holds (held re-roots)": [
+    "h1",
+    "h2",
+    "h3",
+    "h4",
+    "h5",
+    "hr"
+   ],
+   "dropped for good": []
+  }
+ }
+}

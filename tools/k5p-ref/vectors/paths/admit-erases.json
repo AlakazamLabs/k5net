@@ -1,0 +1,16 @@
+{
+ "record": "admit-erases",
+ "spec rows": [
+  "\u00a74 (admit no: erase)",
+  "\u00a74 ('When admit(peer) becomes no')"
+ ],
+ "what": "admit for a peer becomes no, then yes again",
+ "required (\u00a711)": "every path to it is erased; when admit is yes again the relayed paths come back (and a hub's roster path, for a hub); the candidates' come with the next list",
+ "lines": [
+  "      0 > M PATH p1 Q pair direct 198.51.100.90:4000 lane 0 Probing (a candidate record)",
+  "      0 > M PATH p2 Q pair relayed hA-relay lane 0 Probing (a relayed grant)",
+  "      1 > M ERASE p1 (admit is no)",
+  "      1 > M ERASE p2 (admit is no)",
+  "      2 > M PATH p3 Q pair relayed hA-relay lane 0 Probing (a relayed grant)"
+ ]
+}

@@ -1,0 +1,16 @@
+ROOT e1 0 - tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 1 -
+NOTICE n1 bravo 0 tokA
+LIFT l1 e1 n1 tokC
+LIFT l2 e1 n1 tokA,tokB
+MACHINE charlie e1
+GIVE charlie n1 s1
+> ACT charlie n1
+> PASSON charlie n1
+> OUT charlie bravo
+GIVE charlie l1 s1
+> REFUSE charlie l1
+> OUT charlie bravo
+GIVE charlie l2 s1
+> ACCEPT charlie l2
+> END charlie n1
+> OUT charlie -

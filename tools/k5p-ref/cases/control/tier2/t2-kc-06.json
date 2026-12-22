@@ -1,0 +1,29 @@
+{
+ "id": "T2-KC-06",
+ "rows": "CN90",
+ "what": "a machine that has just joined accepts one heartbeat and restarts at once: est equals top",
+ "definitions": [
+  "HB h5000 s1 5000 0 on",
+  "MACHINE M s1 joined 0 0"
+ ],
+ "events": [
+  "GIVE h5000",
+  "RESTART"
+ ],
+ "trace": [
+  "GIVE M h5000",
+  "> ACCEPT M h5000",
+  "> TIME M 5000 5000",
+  "> LEASE M yes",
+  "RESTART M",
+  "> TIME M 5000 5000",
+  "> LEASE M no"
+ ],
+ "at the end": {
+  "top": 5000,
+  "est": 5000,
+  "time_epoch": 0,
+  "active signer key": "s1",
+  "lease holds": false
+ }
+}

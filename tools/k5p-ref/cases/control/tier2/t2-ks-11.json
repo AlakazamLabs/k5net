@@ -1,0 +1,49 @@
+{
+ "id": "T2-KS-11",
+ "rows": "CN18 (its first part)",
+ "what": "a body is co-signed; a second body for that same position is refused; the first, submitted again, is answered with the stored co-signature; after a restart with its records the same two answers",
+ "note": "the refusal of y2 is SUBMIT_RESULT code 4. The row's second part (a second re-root with an epoch it has signed) is not in the model: its bodies carry no epoch. The first body again is code 0 with the SAME stored co-signature, byte for byte (not a fresh one), and that is checked before anything else (draft 36)",
+ "definitions": [
+  "HUB h1 behind",
+  "NHUBS 1",
+  "SIGNER p0 1000 s1",
+  "BODY y1 p0 ord -",
+  "BODY y2 p0 ord -"
+ ],
+ "events": [
+  "START clean",
+  "HEADFROM h1",
+  "SUBMIT y1 net",
+  "SUBMIT y2 net",
+  "SUBMIT y1 net",
+  "START clean",
+  "HEADFROM h1",
+  "SUBMIT y2 net",
+  "SUBMIT y1 net"
+ ],
+ "trace": [
+  "START clean",
+  "HEADFROM h1",
+  "> CAUGHTUP",
+  "SUBMIT y1 net",
+  "> COSIGN y1",
+  "SUBMIT y2 net",
+  "> REFUSE y2",
+  "SUBMIT y1 net",
+  "> AGAIN y1",
+  "START clean",
+  "HEADFROM h1",
+  "> CAUGHTUP",
+  "SUBMIT y2 net",
+  "> REFUSE y2",
+  "SUBMIT y1 net",
+  "> AGAIN y1"
+ ],
+ "at the end": {
+  "head": "y1",
+  "signer time": 1000,
+  "caught up": true,
+  "holds (held re-roots)": [],
+  "hubs ignored": []
+ }
+}

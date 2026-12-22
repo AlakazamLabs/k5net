@@ -1,0 +1,28 @@
+{
+ "id": "SL-CN33",
+ "rows": "CN33",
+ "from": "from the spec's text; no model part judges this case. The case decides the outcome, the reference decides the bytes; a disagreement is a question about the spec first",
+ "spec": "9.2 step 7",
+ "world": "the world of CV8's invite case (tier1/cv8-invite.json): the network after CV2's entries, the hub of inputs.json at head e8, the invite inv1 issued by alpha for the name delta, the code and its derived values as there; the join has reached J_DONE",
+ "what": "a joiner served a chain that does not contain the head its check code covered",
+ "sequence": [
+  {
+   "step": 1,
+   "name": "short",
+   "do": "the hub answers the joiner's GET_ENTRIES with the real chain cut one entry before `head`",
+   "expect": "refused at step 7 (the chain lacks `head`, and the joiner's own record): the joiner stops and shows why; it takes no heartbeat, does not handshake as a member, and does not retry by itself"
+  },
+  {
+   "step": 2,
+   "name": "forged-by-the-active-key",
+   "do": "in a fresh run: the hub serves a chain that follows the real one up to an entry P below `head`, then a SECOND body at P's next position, co-signed by the ACTIVE signer key (valid by 2.4), then the joiner's add built on it and co-signed by that key. The chain holds entry 0, the hub's record with the join line's S, and the joiner's completed record",
+   "expect": "every check of step 7 passes but the last: the chain does not contain `head`. Refused; the joiner stops and shows why. (This is the one check between a compromised signer and a forged join.)"
+  }
+ ],
+ "settled in draft 37": [
+  "what the joiner does next: step 8's 600 seconds of asking is written for J_REFUSED code 2 and for silence, not for a chain that fails step 7",
+  "a chain one entry short cannot contain the joiner's own add, so it fails step 7 twice; a chain that has the add and lacks `head` needs a second signer key. The reference may say which it can build",
+  "found by the reference: the second chain needs no second signer key; the active key alone builds it"
+ ],
+ "open": []
+}

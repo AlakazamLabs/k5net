@@ -1,0 +1,41 @@
+{
+ "id": "T2-KH-06",
+ "rows": "CN139 (drafts 59, 60 and 65)",
+ "what": "the hub names a key that is vetoed at the machine only through its base's re-root's list (no veto object anywhere): counted, and the re-root by another key is applied",
+ "definitions": [
+  "HUBLIST h1",
+  "PARTY m1 b0 t3",
+  "PARTY h1 b0 t3",
+  "HELD m1 h2r t2 one over"
+ ],
+ "events": [
+  "ASK h1",
+  "RECV m1 h1 ASK 1",
+  "RECV h1 m1 END"
+ ],
+ "trace": [
+  "> SEND m1 h1 ASK 1",
+  "RECV h1 m1 ASK 1",
+  "> SEND h1 m1 HEAD",
+  "> SEND h1 m1 END 1 b0 t3 - -",
+  "RECV m1 h1 END 1 b0 t3 - -",
+  "> WHOLE m1 h1 1",
+  "> APPLY m1 h2r"
+ ],
+ "at the end": {
+  "m1": {
+   "applied": "h2r",
+   "holds (held re-roots)": [],
+   "vetoed in force": [
+    "t3"
+   ],
+   "objected keys": [],
+   "answers counted (hub, nonce)": [
+    [
+     "h1",
+     1
+    ]
+   ]
+  }
+ }
+}

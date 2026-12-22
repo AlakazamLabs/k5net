@@ -1,0 +1,22 @@
+{
+ "id": "NEG-CN108",
+ "rows": "CN108",
+ "from": "tier 1 kind: bytes. From the spec's text; no model part judges this case. The case names the object to build and the one thing wrong with it; the reference builds the bytes and reports its verdict. A disagreement is a question about the spec first",
+ "spec": "10",
+ "world": "CV7's world (tier1/cv7.json): the network after CV2's e8; p1 is the pass alpha holds",
+ "what": "a pass whose targets are not strictly ascending",
+ "note": "both carry valid approvals over their own bytes, so nothing but the order refuses them. At e8 the members are alpha, charlie (under its second peer_id) and signer; bravo was removed by e2",
+ "variants": [
+  {
+   "n": 1,
+   "build": "p1 with its first target written twice (n_targets one more), approved again by tokA and tokB over the new bytes",
+   "expect": "malformed: refused; no lease state changes; pass_id is not saved"
+  },
+  {
+   "n": 2,
+   "build": "a pass as p1 with two targets, charlie's second peer_id and the member 'signer's, in DESCENDING order as byte strings, approved by tokA and tokB over those bytes",
+   "expect": "malformed: refused; no lease state changes; pass_id is not saved"
+  }
+ ],
+ "open": []
+}

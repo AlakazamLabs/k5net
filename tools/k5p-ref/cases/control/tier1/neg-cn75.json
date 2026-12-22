@@ -1,0 +1,22 @@
+{
+ "id": "NEG-CN75",
+ "rows": "CN75 (its first two clauses and its last)",
+ "from": "tier 1 kind: bytes. From the spec's text; no model part judges this case. The case names the object to build and the one thing wrong with it; the reference builds the bytes and reports its verdict. A disagreement is a question about the spec first",
+ "spec": "2.3 (0x06), 3.3, 3.6",
+ "world": "the network after CV2's e1 (tier1/cv2.json); the machine under test holds that chain",
+ "what": "a change whose bytes are of the wrong kind; a name in use",
+ "note": "the row's recovery-key clauses (a notice, an invite, a pass approved by the recovery key) are CN62's; its last clause (routine_need 1, a join's add with one approval: accepted) is T2-KD-30's add",
+ "variants": [
+  {
+   "n": 1,
+   "build": "a 0x06 entry on e1 whose change bytes are the 48 bytes of an approval policy (section 3.2) instead of a policy block (n[2], then rules)",
+   "expect": "malformed: rejected; the head and the state do not change"
+  },
+  {
+   "n": 2,
+   "build": "an add (0x01) on e1 of a new member whose name is 'alpha' (a name a member has), every other field fresh",
+   "expect": "rejected; the head and the state do not change"
+  }
+ ],
+ "open": []
+}

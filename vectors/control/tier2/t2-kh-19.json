@@ -1,0 +1,31 @@
+{
+ "id": "T2-KH-19",
+ "rows": "CN140 (draft 61)",
+ "what": "a hub of three with no other hub's answer: what it holds itself is one answer of three, and nothing is applied",
+ "note": "split from T2-KH-13, whose text claimed this and whose events did not show it",
+ "definitions": [
+  "HUBLIST m1,h2,h3",
+  "PARTY m1 b0 -",
+  "PARTY h2 b0 -",
+  "PARTY h3 b0 -",
+  "HELD m1 ht t3 one over",
+  "HUBHAS h2 veto t3"
+ ],
+ "events": [
+  "CHECK"
+ ],
+ "trace": [
+  "CHECK m1"
+ ],
+ "at the end": {
+  "m1": {
+   "applied": null,
+   "holds (held re-roots)": [
+    "ht"
+   ],
+   "vetoed in force": [],
+   "objected keys": [],
+   "answers counted (hub, nonce)": []
+  }
+ }
+}

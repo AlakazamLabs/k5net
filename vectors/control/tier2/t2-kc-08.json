@@ -1,0 +1,40 @@
+{
+ "id": "T2-KC-08",
+ "rows": "section 6.3 rule 2 (draft 28), C7",
+ "what": "a machine up 700,000 seconds with no heartbeat, its est 500 ahead: one heartbeat lowers est by 121 seconds and no more; the next, 60 seconds later, by nothing",
+ "note": "200 millionths of 700,000 s is 140 s; the cap is 121. That heartbeat lowered est, so the allowance counts from it: 200 millionths of 60 s is nothing",
+ "definitions": [
+  "HB h700500 s1 700500 0 on",
+  "HB h700560 s1 700560 0 on",
+  "MACHINE M s1 saved 1000 1500"
+ ],
+ "events": [
+  "TICKS 700000",
+  "GIVE h700500",
+  "TICKS 60",
+  "GIVE h700560"
+ ],
+ "trace": [
+  "# 700000 TICK lines (one a second), each followed by its > lines; after the last:",
+  "> TIME M 1000 701500",
+  "> LEASE M no",
+  "GIVE M h700500",
+  "> ACCEPT M h700500",
+  "> TIME M 700500 701379",
+  "> LEASE M yes",
+  "# 60 TICK lines (one a second), each followed by its > lines; after the last:",
+  "> TIME M 700500 701439",
+  "> LEASE M yes",
+  "GIVE M h700560",
+  "> ACCEPT M h700560",
+  "> TIME M 700560 701439",
+  "> LEASE M yes"
+ ],
+ "at the end": {
+  "top": 700560,
+  "est": 701439,
+  "time_epoch": 0,
+  "active signer key": "s1",
+  "lease holds": true
+ }
+}

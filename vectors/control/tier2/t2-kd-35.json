@@ -1,0 +1,32 @@
+{
+ "id": "T2-KD-35",
+ "rows": "CN53 (a kept notice signed by a token its re-root drops)",
+ "what": "a notice stamped with a re-root's epoch and signed by a token that re-root drops is kept while the re-root is unknown; when the re-root is applied it is not acted on",
+ "definitions": [
+  "ROOT e1 0 - tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 -",
+  "ROOT rd 5 e1 tokA,tokB alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 tokA,tokB",
+  "NOTICE nc bravo 5 tokC",
+  "MACHINE charlie e1"
+ ],
+ "events": [
+  "GIVE nc s1",
+  "GIVE rd s1"
+ ],
+ "trace": [
+  "GIVE charlie nc s1",
+  "> KEEP charlie nc",
+  "> OUT charlie -",
+  "GIVE charlie rd s1",
+  "> APPLY charlie rd",
+  "> DROPKEPT charlie nc",
+  "> OUT charlie -"
+ ],
+ "at the end": {
+  "last re-root": "rd",
+  "entries since": [],
+  "in force": [],
+  "kept": [],
+  "admits nothing from": [],
+  "passes honoured": []
+ }
+}

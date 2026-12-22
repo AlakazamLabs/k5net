@@ -1,0 +1,68 @@
+{
+ "record": "node-return-path",
+ "rows": "CN141 to CN143 (\u00a78.1, draft 62)",
+ "what": "a hub, the signer's machine S, and members M, N, Q and P. M, with no session with a hub, sends a SUBMIT of the body b1 to N; N (no hub) passes it to its hub and remembers (b1, M); the hub passes it to S and remembers (b1, N). Q sends the hub an INVITE_SIGN of inv2. P, a member, sends the hub a SUBMIT_RESULT for b1: dropped and counted, and the pair stays. S answers each to the peer the request came from; each result goes back hop by hop to the remembered peer alone",
+ "who": {
+  "hub": "the hub of CV2's e1",
+  "S": "the signer's machine (signer, role 5)",
+  "M": "bravo, role 2",
+  "N": "alpha, role 1",
+  "Q": "charlie, role 4",
+  "P": "delta, role 2 (added by the KA world's e1: CV2's e1 and add:delta=kd)"
+ },
+ "the access policy": "judged (reference job 59): the machines are the members and hub of the KA world's e1 (CV2's e1 with delta added); M and N, the one pair of members with a session, are bravo and alpha, which its one rule (role 1 -> any, TCP 22) connects",
+ "grammar": {
+  "SESSION <a> <b>": "a session between a and b",
+  "> SEND <fid> <from> <to> <frame> <what>": "a frame sent; it waits in flight",
+  "DELIVER <fid>": "that frame arrives",
+  "RUN": "every frame in flight is delivered, oldest first, until none is left",
+  "(the order of sends)": "when one step sends one frame to several peers, the sends are in ascending order of the receiver's name, except a GET_ENTRIES on a HEAD showing a higher epoch (\u00a78.2: to that sender and to every hub), which goes first to that sender and then to the other hubs in ascending order of name. The order is the reference's, not a spec rule; it fixes the frame numbers",
+  "> DROP <machine> <frame> <id> from <peer> (counted)": "a result it doesn't take, or that matches no pair",
+  "> GOT <machine> <frame> <id>": "the result reaches the machine that asked"
+ },
+ "log": [
+  "SESSION M N",
+  "SESSION N hub",
+  "SESSION hub S",
+  "SESSION hub Q",
+  "SESSION hub P",
+  "> SEND f1 M N SUBMIT b1",
+  "> SEND f2 Q hub INVITE_SIGN inv2",
+  "> SEND f3 P hub SUBMIT_RESULT b1",
+  "RUN",
+  "DELIVER f1",
+  "> SEND f4 N hub SUBMIT b1",
+  "DELIVER f2",
+  "> SEND f5 hub S INVITE_SIGN inv2",
+  "DELIVER f3",
+  "> DROP hub SUBMIT_RESULT b1 from P (counted)",
+  "DELIVER f4",
+  "> SEND f6 hub S SUBMIT b1",
+  "DELIVER f5",
+  "> SEND f7 S hub INVITE_SIGNED inv2",
+  "DELIVER f6",
+  "> SEND f8 S hub SUBMIT_RESULT b1",
+  "DELIVER f7",
+  "> SEND f9 hub Q INVITE_SIGNED inv2",
+  "DELIVER f8",
+  "> SEND f10 hub N SUBMIT_RESULT b1",
+  "DELIVER f9",
+  "> GOT Q INVITE_SIGNED inv2",
+  "DELIVER f10",
+  "> SEND f11 N M SUBMIT_RESULT b1",
+  "DELIVER f11",
+  "> GOT M SUBMIT_RESULT b1"
+ ],
+ "at the end": {
+  "hub": {
+   "pairs": 0,
+   "counted": {
+    "a result from a peer it sends no requests to": 1
+   }
+  },
+  "N": {
+   "pairs": 0,
+   "counted": {}
+  }
+ }
+}

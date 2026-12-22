@@ -1,0 +1,37 @@
+{
+ "id": "T2-KA-19",
+ "rows": "section 4.2 (draft 58): a frozen machine still walks back",
+ "what": "a machine frozen on a proof at e0 is given the third entry of the other branch, whose parent it does not hold: it keeps it and asks for the parent by name, as an unfrozen machine does; the parent, a removal, arrives and is kept: the member it removes is out from then on. Nothing it fetched is applied: its head does not move",
+ "note": "before draft 58 both implementations read section 4.2 as 'a frozen machine asks for nothing' and dropped f3; the removal f2 then never reached the machine, which went on admitting bravo while a machine on the other branch did not",
+ "definitions": [
+  "DEF e0 - 0 birth:alpha=ka,bravo=kb,charlie=kc ok",
+  "DEF e1 e0 1 bind:alpha=ka2 ok",
+  "DEF f1 e0 1 add:xray=kx ok",
+  "DEF f2 f1 2 remove:bravo ok",
+  "DEF f3 f2 3 add:yoke=ky ok",
+  "BASE m1 e0",
+  "START m1 e0"
+ ],
+ "events": [
+  "DELIVER m1 e1",
+  "DELIVER m1 f1",
+  "DELIVER m1 f3",
+  "DELIVER m1 f2"
+ ],
+ "trace": [
+  "DELIVER m1 e1",
+  "> ACCEPT m1 e1",
+  "> STATE m1 e1 82f90f41 0 alpha,bravo,charlie",
+  "DELIVER m1 f1",
+  "> KEEP m1 f1",
+  "> FREEZE m1 e0",
+  "> STATE m1 e1 82f90f41 1 alpha,bravo,charlie",
+  "DELIVER m1 f3",
+  "> KEEP m1 f3",
+  "> WANT m1 f2",
+  "> STATE m1 e1 82f90f41 1 alpha,bravo,charlie",
+  "DELIVER m1 f2",
+  "> KEEP m1 f2",
+  "> STATE m1 e1 82f90f41 1 alpha,charlie"
+ ]
+}

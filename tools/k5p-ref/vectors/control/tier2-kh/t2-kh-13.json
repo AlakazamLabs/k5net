@@ -1,0 +1,30 @@
+{
+ "case": "T2-KH-13",
+ "rows": "CN140 (draft 61)",
+ "what": "the same hub of three, and the hub it hears from holds the veto: the re-root is dropped",
+ "trace agrees": true,
+ "m1's lines agree": true,
+ "at the end agrees": true,
+ "log": [
+  "CHECK m1",
+  "> SEND m1 h2 ASK 1",
+  "RECV h2 m1 ASK 1",
+  "> SEND h2 m1 VETO t3 b0",
+  "> SEND h2 m1 HEAD",
+  "> SEND h2 m1 END 1 b0 t3 - -",
+  "RECV m1 h2 VETO t3 b0",
+  "> VETOED m1 t3",
+  "> DROP m1 ht",
+  "RECV m1 h2 END 1 b0 t3 - -",
+  "> IGNORE m1 h2 1"
+ ],
+ "at the end": {
+  "applied": null,
+  "holds (held re-roots)": [],
+  "vetoed in force": [
+   "t3"
+  ],
+  "objected keys": [],
+  "answers counted (hub, nonce)": []
+ }
+}

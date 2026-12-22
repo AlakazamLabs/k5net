@@ -1,0 +1,109 @@
+{
+ "record": "node-resends",
+ "rows": "CN166 (control drafts 96 and 97, \u00a78 and its table)",
+ "what": "which requests are sent again. (a) A joiner's J_REVEAL at 30 s: with no J_DONE and no J_REFUSED, again at 31, 33 and 37 s and not after; with a J_DONE at 32 s, only the one at 31 s. The hub passes each on as JOIN_REVEAL; the CLI acts on the first (and answers a repeated JOIN_WAITING with the same JOIN_NONCE, L536). (b) A signer whose TIME asks no hub answers: nothing sent again inside the round; the round evaluated at 10 s with too few; the next asks 60 s after that. (c) A joiner's fetch with a frame (p128) lost: it asks again at its own 5 s after the last entry it took, not at 1, 2 and 4 s (node-fetch's run)",
+ "(a) J_REVEAL": {
+  "no J_DONE, no J_REFUSED": {
+   "J_REVEAL sent at": [
+    30,
+    31,
+    33,
+    37
+   ],
+   "log": [
+    "    0 > JOIN joiner hub (J_HELLO on a join session, from the join line)",
+    "   30 > SEND joiner hub J_REVEAL",
+    "   31 > SEND joiner hub J_REVEAL (again: no J_DONE or J_REFUSED yet, \u00a79.2 step 4)",
+    "   33 > SEND joiner hub J_REVEAL (again: no J_DONE or J_REFUSED yet, \u00a79.2 step 4)",
+    "   37 > SEND joiner hub J_REVEAL (again: no J_DONE or J_REFUSED yet, \u00a79.2 step 4)"
+   ]
+  },
+  "a J_DONE at t + 2 s": {
+   "J_REVEAL sent at": [
+    30,
+    31
+   ],
+   "log": [
+    "    0 > JOIN joiner hub (J_HELLO on a join session, from the join line)",
+    "   30 > SEND joiner hub J_REVEAL",
+    "   31 > SEND joiner hub J_REVEAL (again: no J_DONE or J_REFUSED yet, \u00a79.2 step 4)",
+    "   32 > RECV joiner J_DONE"
+   ]
+  },
+  "at the CLI": {
+   "JOIN_NONCE to the repeated JOIN_WAITING": "the same",
+   "why": "the same JOIN_WAITING again: the same JOIN_NONCE again",
+   "the four JOIN_REVEALs": [
+    {
+     "JOIN_REVEAL": 1,
+     "the CLI": "check code computed",
+     "check code": "236079"
+    },
+    {
+     "JOIN_REVEAL": 2,
+     "the CLI": "a repeat of this invite's JOIN_REVEAL (the same n_J): nothing done",
+     "check code": null
+    },
+    {
+     "JOIN_REVEAL": 3,
+     "the CLI": "a repeat of this invite's JOIN_REVEAL (the same n_J): nothing done",
+     "check code": null
+    },
+    {
+     "JOIN_REVEAL": 4,
+     "the CLI": "a repeat of this invite's JOIN_REVEAL (the same n_J): nothing done",
+     "check code": null
+    }
+   ]
+  }
+ },
+ "(b) the signer's TIME": {
+  "asked at the start (t, hub)": [
+   [
+    1000,
+    "hub"
+   ],
+   [
+    1000,
+    "h2"
+   ]
+  ],
+  "TIME asks sent again (t, hub)": [
+   [
+    1070,
+    "h2"
+   ],
+   [
+    1070,
+    "hub"
+   ]
+  ],
+  "the signer's lines": [
+   "> TIME S at 1010 too few (0 of 2): no move; asks again at 1070"
+  ]
+ },
+ "(c) the joiner's fetch": {
+  "asks (ms, frame)": [
+   [
+    10,
+    "f2"
+   ],
+   [
+    30,
+    "f67"
+   ],
+   [
+    1010,
+    "f132"
+   ],
+   [
+    7010,
+    "f138"
+   ]
+  ],
+  "idle at (ms)": [
+   7010
+  ],
+  "the last entry taken before the idle ask (ms)": 2010
+ }
+}

@@ -1,0 +1,266 @@
+[package]
+name = "k5-net"
+description = "The k5net daemon, relay hub, signer and command-line tool."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage = "https://github.com/AlakazamLabs/k5net/tree/main/crates/k5-net"
+documentation = "https://docs.rs/k5-net"
+readme = "README.md"
+keywords = ["k5net", "mesh", "daemon", "cli"]
+categories = ["command-line-utilities", "network-programming"]
+include.workspace = true
+# Not released yet. Releases are made only by the release owner.
+publish = false
+
+[lib]
+name = "k5net_daemon"
+path = "src/lib.rs"
+
+[[bin]]
+name = "k5net"
+path = "src/main.rs"
+
+[dependencies]
+k5-net-ctl = { path = "../k5-net-ctl", version = "0.0.0" }
+k5-net-io = { path = "../k5-net-io", version = "0.0.0" }
+k5-net-path = { path = "../k5-net-path", version = "0.0.1" }
+k5-net-relay = { path = "../k5-net-relay", version = "0.0.1" }
+k5-net-traffic = { path = "../k5-net-traffic", version = "0.0.0" }
+k5-p = { path = "../k5-p", version = "0.0.1" }
+k5-p-crypto = { path = "../k5-p-crypto", version = "0.0.1" }
+# The control plane's objects: `import` joins a file's messages with `k5control::file::read`
+# on the socket thread. With k5-control comes ecdsa 0.17.1's `algorithm` (and through it
+# rfc6979 and hmac) and ed25519-dalek's sha2: allowed in the release review on exactly
+# those paths, which scripts/daemon-graph.sh checks on every target the daemon ships for.
+k5-control = { path = "../k5-control", version = "0.0.0" }
+# The control plane: every decision the daemon carries out (`node`). Allowed by the Kessel
+# release review with the path above k5-control limited to k5-roster, k5-signer, k5-node and
+# k5-net, by name and source, which scripts/daemon-graph.sh checks.
+k5-node = { path = "../k5-node", version = "0.0.0" }
+# The test network's tools (`src/tools`): the roster's own rules for entry 0 and for what
+# an approver shows (`k5roster::reroot`, `k5roster::approve`), and the signer's empty
+# record a fresh signer starts from (`k5signer::Records`). Both are already in the
+# daemon's graph through k5-node, on the path above k5-control that
+# scripts/daemon-graph.sh allows; no feature of their own.
+k5-roster = { path = "../k5-roster", version = "0.0.0" }
+k5-signer = { path = "../k5-signer", version = "0.0.0" }
+# The Mac approver's key (`src/tools/approver.rs`): a crate of this workspace with no
+# dependencies, hand-written FFI to Apple's frameworks on macOS and nothing on other
+# systems but its plain DER and point code. Allowed in the release review (job 94).
+k5-enclave = { path = "../k5-enclave", version = "0.0.0" }
+
+# The fast cipher providers each platform chooses from at start-up (Q1):
+# x86-64 picks ring or aws-lc by a CPU check, so it carries both; Apple silicon uses
+# aws-lc; anything else uses ring.
+[target.'cfg(target_arch = "x86_64")'.dependencies]
+k5-p-crypto = { path = "../k5-p-crypto", version = "0.0.1", features = ["ring", "aws-lc"] }
+
+[target.'cfg(all(target_arch = "aarch64", target_vendor = "apple"))'.dependencies]
+k5-p-crypto = { path = "../k5-p-crypto", version = "0.0.1", features = ["aws-lc"] }
+
+[target.'cfg(not(any(target_arch = "x86_64", all(target_arch = "aarch64", target_vendor = "apple"))))'.dependencies]
+k5-p-crypto = { path = "../k5-p-crypto", version = "0.0.1", features = ["ring"] }
+
+[dev-dependencies]
+# Tests may name the development provider; the daemon that ships is built without it.
+k5-p-crypto = { path = "../k5-p-crypto", version = "0.0.1", features = ["dev-provider"] }
+# Test only: software P-256 approval keys standing in for approver Macs in the tests
+# that run real daemons on Linux (tests/network.rs). Cleared in the release review as a
+# dev-dependency (job 94), as for k5-roster, k5-signer and k5-node; scripts/check.sh
+# proves p256's `ecdsa` feature is off in every shipped graph.
+p256 = { version = "=0.14.0", default-features = false, features = ["arithmetic", "ecdsa"] }
+
+[features]
+default = []
+# Development only: peers from a static file instead of the control plane (phase 3).
+# Off by default; a release build with it on does not compile (src/lib.rs), and
+# scripts/check.sh checks both.
+# It also turns on k5-net-io's `inject` (send errors made to order, for tests/soak.rs).
+dev-static-peers = ["k5-net-io/inject"]
+# Test only: the tick after an endpoint call that leaves events owed can be held, so a
+# test sees the next call with an output (a node's control frame, `node_send`) act on
+# them. Off by default; a release build with it on does not compile (src/lib.rs), and
+# scripts/check.sh checks both and runs the test that needs it.
+dev-owed-events = []
+
+# Test only: the Mac approver's tests on a Mac with no Touch ID (k5-enclave's
+# `dev-no-biometry`: keys of private-key use alone, or of user presence for the refusal
+# path). Off by default; a release build with it on does not compile (src/lib.rs, and
+# k5-enclave's own), and scripts/check.sh checks both, and that no shipped graph holds
+# it, and runs the tests that need it on macOS.
+dev-approver-test = ["k5-enclave/dev-no-biometry"]
+
+# Development only: test hooks into the relay's state that the data loop never uses
+# (`Dataplane::drop_relayed_paths_for_test`), for tests/relay.rs's test of the envelope
+# guard. Off by default; a release build with it on does not compile (src/lib.rs), and
+# scripts/check.sh checks both and runs that test with it in a step of its own.
+dev-relay-hooks = []
+# Test only: one offset added to every reading of the process's clock (src/clock.rs,
+# `clock::advance_shared`), so a test of daemons in one process moves every daemon's time
+# at once, a lane's and the control plane's alike (a hold's end, a day later). Off by
+# default; a release build with it on does not compile (src/lib.rs), and scripts/check.sh
+# checks both and runs the test that needs it in a step of its own.
+dev-shared-clock = []
+# Test only: the release test key, trusted on a test network alone (src/release.rs), so a
+# test build can be upgraded through real daemons. Off by default; a release build with it
+# on does not compile (src/lib.rs): a production build neither contains nor accepts it.
+dev-release-test-key = []
+# Test only: a daemon that never comes up (`k5net run` waits forever), the broken version
+# the bring-up test's upgrade stage must roll back from. Off by default; a release build
+# with it on does not compile (src/lib.rs), and scripts/check.sh checks both.
+dev-upgrade-broken = []
+# The first-light tests that need a real TUN and network namespaces (FIRST-LIGHT.md).
+# Off in the normal gate, like k5-net-io's host-tun-tests.
+host-tests = ["dev-static-peers"]
+
+# The data loop's tests in compute: two loops over stand-in TUNs and loopback, with
+# static peers (their stand-in list and relayed path exist only with the feature,
+# ). scripts/check.sh runs them on Linux.
+[[test]]
+name = "dataplane"
+path = "tests/dataplane.rs"
+required-features = ["dev-static-peers"]
+
+# The daemon in-process: two machines over stand-in interfaces, every command through the
+# real control socket, SIGTERM, and the search of the logs for key material.
+[[test]]
+name = "daemon"
+path = "tests/daemon.rs"
+required-features = ["dev-static-peers"]
+
+# The app's socket in-process (crates/k5-net-ctl/STATUS-JSON.md): status, doctor and
+# watch through the real socket, the tunnel's switch, the refusals, and the console
+# user's check.
+[[test]]
+name = "app_socket"
+path = "tests/app_socket.rs"
+required-features = ["dev-static-peers"]
+
+# The log's rotation: `k5net run` (tunnel off, static peers) with a `log-file`, the file
+# moved aside, `SIGHUP`, and the new file opened (on macOS by newsyslog, the shipped entry).
+[[test]]
+name = "log_rotation"
+path = "tests/log_rotation.rs"
+required-features = ["dev-static-peers"]
+
+[[test]]
+name = "lanes"
+path = "tests/lanes.rs"
+required-features = ["dev-static-peers"]
+
+[[test]]
+name = "dataplane_alloc"
+path = "tests/dataplane_alloc.rs"
+required-features = ["dev-static-peers"]
+
+# The first-light host tests: a program of its own (no test harness), one data loop per
+# network namespace. See FIRST-LIGHT.md.
+[[test]]
+name = "first_light"
+path = "tests/first_light.rs"
+harness = false
+required-features = ["host-tests"]
+
+# The macOS first light: two data loops over two utuns in one process (root). See
+# crates/k5-net-io/HOST-TESTS-MACOS.md. On other platforms it is a stub that says so.
+[[test]]
+name = "first_light_macos"
+path = "tests/first_light_macos.rs"
+harness = false
+required-features = ["host-tests"]
+
+# The daemon on a lent machine: two daemons from configuration files and the real
+# binaries, driven by k5net-ctl, stopped by SIGTERM (Linux in namespaces, macOS on utuns).
+# A program of its own, shipped in the host packages; the gate lints it.
+[[test]]
+name = "daemon_host"
+path = "tests/daemon_host.rs"
+harness = false
+required-features = ["host-tests"]
+
+# The data path's performance on a lent Linux machine: latency under load against the
+# bare link under the same bottleneck, and the daemon's throughput (two daemons in two
+# network namespaces). A program of its own, shipped in the host packages; the gate lints
+# it.
+[[test]]
+name = "perf_host"
+path = "tests/perf_host.rs"
+harness = false
+required-features = ["host-tests"]
+
+# The data path's throughput on a Mac through two utuns, one variant of the loop per
+# run (a macOS batch package of build folders). A program of its own; the gate lints it.
+[[test]]
+name = "perf_macos"
+path = "tests/perf_macos.rs"
+harness = false
+required-features = ["host-tests"]
+
+# The two-Mac test's helper: the traffic between two daemons on two Macs of one LAN, and
+# each phase's cost on each end (tests/two_mac.rs). A program of
+# its own; the gate lints it.
+[[test]]
+name = "two_mac"
+path = "tests/two_mac.rs"
+harness = false
+required-features = ["host-tests"]
+
+# The data loop's benchmark harness: two loops on two threads over in-memory TUNs and
+# loopback UDP, with stage timings (tests/bench_loop.rs). A program of its own; the gate
+# lints it (with dev-static-peers and without) and doesn't run it (`test = false`: built
+# only when named). scripts/bench-loop.sh builds it with dev-static-peers; its relayed
+# case (`--relay`) is built without, since the feature's stand-in relayed paths take the
+# place of a real hub's.
+[[test]]
+name = "bench_loop"
+path = "tests/bench_loop.rs"
+harness = false
+test = false
+
+# The data path's soak and chaos test: two or three machines of several lanes each over
+# in-memory TUNs and fault-injecting forwarders on loopback, a seeded schedule of events,
+# and invariants checked as it runs (tests/soak.rs). A program of its own: the gate runs
+# it for two minutes; a soak job for hours.
+[[test]]
+name = "soak"
+path = "tests/soak.rs"
+harness = false
+required-features = ["dev-static-peers"]
+
+# The whole stack soaked: two hubs, three members, the signer and a machine outside the
+# roster, each a whole daemon with its real node, the network made and changed by its own
+# tools (two joins, a lease change, a removal), over stand-in interfaces and loopback, a
+# seeded schedule of restarts, signer silences and cuts, and invariants checked as it runs
+# (tests/soak_stack.rs). A program of its own, built without dev-static-peers (every peer
+# and path from the control plane and the hubs). `test = false`: built only when named;
+# the gate lints it, and the long soaks run in their own jobs.
+[[test]]
+name = "soak_stack"
+path = "tests/soak_stack.rs"
+harness = false
+test = false
+
+# The lane handles and counter blocks of k5-p on their own, without the data loop: lanes
+# through one lock or through handles, and one lane with helper cores
+# (tests/bench_handles.rs). A program of its own; the gate only lints it.
+[[test]]
+name = "bench_handles"
+path = "tests/bench_handles.rs"
+harness = false
+required-features = ["dev-static-peers"]
+
+# A test network made by its tools and run by the real `k5net` binary in network
+# namespaces, on a lent Linux machine as root (tests/network_host.rs; NETWORK-HOST.md).
+# A program of its own, built with the plain release profile and no feature; built only
+# when named (`test = false`), and compiled by name by the gate.
+[[test]]
+name = "network_host"
+path = "tests/network_host.rs"
+harness = false
+test = false
+
+[lints]
+workspace = true

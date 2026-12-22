@@ -1,0 +1,42 @@
+{
+ "id": "T2-KH-05",
+ "rows": "CN139 (drafts 59, 60 and 65)",
+ "what": "a hub on another base (it has applied the re-root) names a key vetoed on ITS base: nothing it names binds, and the answer is whole at the HELD_END",
+ "note": "the hub's veto frame is not part of this case; one of another base is not taken by a machine (4.3)",
+ "definitions": [
+  "HUBLIST h1",
+  "PARTY m1 b0 -",
+  "PARTY h1 ht -",
+  "HELD m1 ht t3 one over",
+  "HUBHAS h1 veto t3"
+ ],
+ "events": [
+  "ASK h1",
+  "RECV m1 h1 ASK 1",
+  "RECV h1 m1 END"
+ ],
+ "trace": [
+  "> SEND m1 h1 ASK 1",
+  "RECV h1 m1 ASK 1",
+  "> SEND h1 m1 VETO t3 ht",
+  "> SEND h1 m1 HEAD",
+  "> SEND h1 m1 END 1 ht t3 - -",
+  "RECV m1 h1 END 1 ht t3 - -",
+  "> WHOLE m1 h1 1",
+  "> APPLY m1 ht"
+ ],
+ "at the end": {
+  "m1": {
+   "applied": "ht",
+   "holds (held re-roots)": [],
+   "vetoed in force": [],
+   "objected keys": [],
+   "answers counted (hub, nonce)": [
+    [
+     "h1",
+     1
+    ]
+   ]
+  }
+ }
+}

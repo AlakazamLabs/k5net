@@ -1,0 +1,45 @@
+{
+ "id": "T2-KS-16",
+ "rows": "CN123 (its last clause), section 3.4 (draft 49)",
+ "what": "a signer that starts without its records: a hub's binding is refused from the network until longest_absence of signer time after its start, then co-signed",
+ "note": "it counts every hub's last binding as made at its start. The refusal is SUBMIT_RESULT code 7",
+ "definitions": [
+  "HUB h1 behind",
+  "HUB h2 behind",
+  "NHUBS 2",
+  "SIGNER p0 1000 s1",
+  "ABSENCE 7200",
+  "BODY ba p0 bindhub h2"
+ ],
+ "events": [
+  "START lost",
+  "HEADFROM h1",
+  "HEADFROM h2",
+  "SUBMIT ba net",
+  "TICKS 7200",
+  "HEADFROM h1",
+  "HEADFROM h2",
+  "SUBMIT ba net"
+ ],
+ "trace": [
+  "START lost",
+  "HEADFROM h1",
+  "> CAUGHTUP",
+  "HEADFROM h2",
+  "SUBMIT ba net",
+  "> REFUSE ba",
+  "# 7200 TICK lines (one a second); in them 120 > HEARTBEAT line(s), and these others:",
+  "# (none)",
+  "HEADFROM h1",
+  "HEADFROM h2",
+  "SUBMIT ba net",
+  "> COSIGN ba"
+ ],
+ "at the end": {
+  "head": "ba",
+  "signer time": 8200,
+  "caught up": true,
+  "holds (held re-roots)": [],
+  "hubs ignored": []
+ }
+}

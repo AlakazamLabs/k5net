@@ -1,0 +1,62 @@
+{
+ "record": "r3-pacing-stale",
+ "spec rows": [
+  "PN37 (a restart's count taken; a late report ignored)",
+  "PN42 (lane records ignored and counted: (a) to (d))",
+  "PA7.22 (\u00a77.3: loss from lane records)",
+  "PA7.24, PA7.25 (which records reach a pacer; stale and impossible ones)",
+  "PA7.26 (the floor)",
+  "PA7.27 (probes and control frames never wait on a pacer)"
+ ],
+ "what": "tag records across a peer's restart; lane records, four of them stale or impossible; the floor; a pacer holding IP packets while a probe and a control frame are due",
+ "required": "the restart's count taken, the late one ignored; the four lane records ignored and counted, the good ones giving the loss; no rate below 1 Mbit/s; the probe and the control frame go when due",
+ "tag records": {
+  "rx_packets 5,000 on session 1": "taken",
+  "10 on session 2 (the peer restarted)": "restart",
+  "4,000 on session 1, late": "stale"
+ },
+ "lane records": {
+  "settled 100, count 95": "taken",
+  "settled 200, count 190": "taken (loss 5)",
+  "(a) settled 150, below the last taken": "ignored: settled below the last taken",
+  "(b) settled 1000, not below the next counter": "ignored: settled not below the next counter",
+  "(c) settled 250, count grown by 60 in 50": "ignored: count grew more than was sent",
+  "(d) lane 9": "ignored: no such lane"
+ },
+ "counters": {
+  "a stale tag record": 1,
+  "a stale lane record": 1,
+  "an impossible lane record": 2,
+  "a lane record for a lane the session doesn't have": 1
+ },
+ "rates (bit/s) after the floor": {
+  "200000": 1000000,
+  "5000000": 5000000
+ },
+ "sent at (ms)": [
+  [
+   "ip",
+   0
+  ],
+  [
+   "ip",
+   10
+  ],
+  [
+   "probe",
+   0
+  ],
+  [
+   "control",
+   0
+  ],
+  [
+   "ip",
+   20
+  ]
+ ],
+ "lines": [
+  "     10 > RESTART tag 41414141 (a lower count on a newer session: the peer began counting again)",
+  "     20 > IGNORE tag record 41414141 (lower on the same session, or on an older one: stale)"
+ ]
+}

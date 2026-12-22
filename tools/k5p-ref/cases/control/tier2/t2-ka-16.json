@@ -1,0 +1,30 @@
+{
+ "id": "T2-KA-16",
+ "rows": "section 2.4, 4.1 (draft 47), order 3",
+ "what": "the same three entries with the parent first: the wrong-epoch body arrives built on the machine's HEAD and is kept, not rejected; when the true next entry is accepted the machine freezes. (T2-KA-14 is order 2: the body arrives beside the chain.) Every order ends frozen on the same parent",
+ "definitions": [
+  "DEF e0 - 0 birth:alpha=ka,bravo=kb,charlie=kc ok",
+  "DEF e1 e0 1 bind:alpha=ka2 ok",
+  "DEF x2 e1 7 remove:bravo ok",
+  "DEF e2 e1 2 add:xray=kx ok",
+  "BASE m1 e0",
+  "START m1 e0"
+ ],
+ "events": [
+  "DELIVER m1 e1",
+  "DELIVER m1 x2",
+  "DELIVER m1 e2"
+ ],
+ "trace": [
+  "DELIVER m1 e1",
+  "> ACCEPT m1 e1",
+  "> STATE m1 e1 82f90f41 0 alpha,bravo,charlie",
+  "DELIVER m1 x2",
+  "> KEEP m1 x2",
+  "> STATE m1 e1 82f90f41 0 alpha,bravo,charlie",
+  "DELIVER m1 e2",
+  "> ACCEPT m1 e2",
+  "> FREEZE m1 e1",
+  "> STATE m1 e2 fcc7d960 1 alpha,bravo,charlie,xray"
+ ]
+}

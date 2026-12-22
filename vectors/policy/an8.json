@@ -1,0 +1,119 @@
+{
+ "id": "AN8",
+ "input": "malformed packets",
+ "required (\u00a78)": "dropped; the daemon keeps running",
+ "steps": [
+  {
+   "t": 0,
+   "what": "a truncated IPv4 header",
+   "at": "B (in, the session with A)",
+   "packet": "45000028100000004006",
+   "verdict": {
+    "verdict": "drop",
+    "reason": "form: truncated header"
+   }
+  },
+  {
+   "t": 0,
+   "what": "a total length beyond the bytes present",
+   "at": "B (in, the session with A)",
+   "packet": "4500006410000000400656310a00005a0a00000a9c400016000003e8000000005002faf000500000",
+   "verdict": {
+    "verdict": "drop",
+    "reason": "form: total length"
+   }
+  },
+  {
+   "t": 0,
+   "what": "version 5",
+   "at": "B (in, the session with A)",
+   "packet": "55000028100000004006566d0a00005a0a00000a9c400016000003e8000000005002faf000500000",
+   "verdict": {
+    "verdict": "drop",
+    "reason": "form: version"
+   }
+  },
+  {
+   "t": 0,
+   "what": "IPv4 with header length 24 (an option)",
+   "at": "B (in, the session with A)",
+   "packet": "4600002c10000000400653670a00005a0a00000a010101019c400016000003e8000000005002faf000500000",
+   "verdict": {
+    "verdict": "drop",
+    "reason": "form: IPv4 header length not 20 (options)"
+   }
+  },
+  {
+   "t": 0,
+   "what": "IPv4 with header length 60 and total length 40",
+   "at": "B (in, the session with A)",
+   "packet": "4f0000281000000040064c6d0a00005a0a00000a9c400016000003e8000000005002faf000500000",
+   "verdict": {
+    "verdict": "drop",
+    "reason": "form: IPv4 header length not 20 (options)"
+   }
+  },
+  {
+   "t": 0,
+   "what": "IPv4 with total length 19",
+   "at": "B (in, the session with A)",
+   "packet": "4500001310000000400656820a00005a0a00000a9c400016000003e8000000005002faf000500000",
+   "verdict": {
+    "verdict": "drop",
+    "reason": "form: total length"
+   }
+  },
+  {
+   "t": 0,
+   "what": "IPv6 with payload length 0",
+   "at": "B (in, the session with A)",
+   "packet": "6000000000000640200100020000000a0000000000000001200100020000000b00000000000000019c400016000003e8000000005002faf0d4960000",
+   "verdict": {
+    "verdict": "drop",
+    "reason": "form: payload length"
+   }
+  },
+  {
+   "t": 0,
+   "what": "an extension header that runs past the payload",
+   "at": "B (in, the session with A)",
+   "packet": "6000000000103c40200100020000000a0000000000000001200100020000000b000000000000000106020114000000000000000000000000",
+   "verdict": {
+    "verdict": "drop",
+    "reason": "form: an extension header runs past the payload"
+   }
+  },
+  {
+   "t": 0,
+   "what": "two fragment headers",
+   "at": "B (in, the session with A)",
+   "packet": "6000000000242c40200100020000000a0000000000000001200100020000000b00000000000000012c0000010000000106000001000000029c400016000003e8000000005002faf0d4960000",
+   "verdict": {
+    "verdict": "drop",
+    "reason": "form: two fragment headers"
+   }
+  },
+  {
+   "t": 0,
+   "what": "hop-by-hop after another header",
+   "at": "B (in, the session with A)",
+   "packet": "6000000000243c40200100020000000a0000000000000001200100020000000b0000000000000001000001040000000006000104000000009c400016000003e8000000005002faf0d4960000",
+   "verdict": {
+    "verdict": "drop",
+    "reason": "form: hop-by-hop not first"
+   }
+  },
+  {
+   "t": 0,
+   "what": "a TCP packet 2 bytes long past its IP header",
+   "at": "B (in, the session with A)",
+   "packet": "45000016100000004006567f0a00005a0a00000a9c40",
+   "verdict": {
+    "verdict": "drop",
+    "reason": "form: upper header too short"
+   }
+  }
+ ],
+ "the daemon keeps running": "every check returned a verdict; none raised",
+ "world": "the \u00a78 world (world.json), unless the vector names other rules"
+}

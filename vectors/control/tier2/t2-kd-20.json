@@ -1,0 +1,31 @@
+{
+ "id": "T2-KD-20",
+ "rows": "CN41",
+ "what": "a notice stamped 2^61 by one token: kept as any notice of an unknown epoch is, never acted on, dropped after 600 seconds",
+ "definitions": [
+  "ROOT e1 0 - tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 -",
+  "NOTICE nbig bravo 2305843009213693952 tokA",
+  "MACHINE charlie e1"
+ ],
+ "events": [
+  "GIVE nbig s1",
+  "TICKS 600"
+ ],
+ "trace": [
+  "GIVE charlie nbig s1",
+  "> KEEP charlie nbig",
+  "> OUT charlie -",
+  "# 600 TICK lines (one a second), each followed by its > lines; the last few:",
+  "TICK charlie",
+  "> DROPKEPT charlie nbig",
+  "> OUT charlie -"
+ ],
+ "at the end": {
+  "last re-root": "e1",
+  "entries since": [],
+  "in force": [],
+  "kept": [],
+  "admits nothing from": [],
+  "passes honoured": []
+ }
+}

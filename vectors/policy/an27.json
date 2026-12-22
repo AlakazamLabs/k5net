@@ -1,0 +1,20 @@
+{
+ "id": "AN27",
+ "input": "AN24's connection after the A -> B rule is removed: A sends a fresh SYN on the same four ports",
+ "required (\u00a78)": "dropped: A is no longer an opener",
+ "steps": [
+  {
+   "t": 5,
+   "what": "A sends a fresh SYN on the same four ports",
+   "at": "B (in, the session with A)",
+   "packet": "45000028100000004006566d0a00005a0a00000aafc80016000003e8000000005002faf0ecc70000",
+   "verdict": {
+    "verdict": "drop",
+    "reason": "no rule",
+    "refusal record": "no rule",
+    "answer": "ICMP administratively prohibited to the peer, from this machine's address"
+   }
+  }
+ ],
+ "world": "the \u00a78 world (world.json), unless the vector names other rules"
+}

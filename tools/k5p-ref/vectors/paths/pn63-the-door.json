@@ -1,0 +1,1652 @@
+{
+ "record": "pn63-the-door",
+ "spec rows": [
+  "PN63 (paths draft 32, \u00a77.1; K5P draft 109, \u00a72; control drafts 146 and 147, \u00a77)"
+ ],
+ "what": "M is behind a NAT that shows it at X:p1 (198.18.0.10:40001); its own address behind the NAT is 198.19.0.5:51820, which leads H nowhere. H is its one hub (198.18.1.1:51820). Every packet is 1 ms on its way; a handshake's INIT, RESP, CONF and ACK each take one, so H, the responder, holds the session from the CONF (3 ms after the INIT) and M from the ACK (4 ms). Before 0 s M and H hold a pair key and a normal session S0, and H's path to X:p1 is Validated in its pair table; M's path to H's roster address is Validated, its last request went at 0 s and is answered. M's list for H on S0 is its host record and X:p1, reflexive. At 1 s a notice against M comes into force at H, and H erases that session; nobody tells M. At 5 s M sends H a HEAD on S0. On each new session M's first request on its path to H goes in the instant the session is Established at M. At 60 s H applies a reinstate that lifts the notice (its entry is E1; both held E0 before). Nothing is carried to M by hand. The run goes to 61 s.",
+ "required (\u00a711)": "M's list, both records, reaches H at 20.007 s. H probes X:p1 at once and it is Validated at 20.009 s; in that instant H sends the HEAD, the notice and the CAND_ACK. At 20.010 s the notice is in force at M, and M asks GET_HELD on that session (Control \u00a77, draft 147); H's answer, a HEAD and the HELD_END, reaches M at 20.012 s. M sends no new list for it: it would hold the same two records. No handshake starts from then until the reinstate. At 60 s H sends its new HEAD on the door and erases its end; at 60.001 s M, which does not hold that head, starts a handshake (Control \u00a77, \"Back through the door\"): normal at H at 60.004 s, control-only at M at 60.005 s. On it M asks GET_HELD and gives the notice against itself, and as it gives that notice to H a first time, it starts a handshake with H at once (Control \u00a77, draft 104): normal at H at 60.008 s, control-only at M at 60.009 s, where it takes the first one's place (K5P \u00a75: one slot); on it M asks and gives the notice again, and starts no other handshake. H refuses the notice each time: it holds it lifted (Control \u00a73.6). M's list on the first reaches H at 60.008 s, H's path to X:p1 is Validated at 60.030 s (the host record's path is made first, on a normal session, and this one 20 ms after it), and what H made on its two sessions goes then: on the first, the HEAD of 60.004 s, the answer to the ask of 60.005 s and the CAND_ACK, which M drops, its end of that session being gone; on the second, the HEAD of 60.008 s, the answer to the ask of 60.009 s and the CAND_ACK. M asks for the entry once, at 60.031 s, has it at 60.033 s and is no longer suspended. It starts a new handshake at that instant, and the session is normal at both ends at 60.037 s",
+ "readings": [
+  "the handshake's packets are carried one way each, 1 ms apart, with nothing lost and no INIT resent; a RESP and an ACK go to the source of the packet they answer (K5P); a session is named by M's INIT time",
+  "M's first list on a session goes when H's observed for that session is known, at the response to M's first request there: on a limited session with a hub paths \u00a77.1 'Sending' says so (60.007 and 60.011 s); on the normal session of 20.004 s (M not told) it is a reading, and the row's time (20.007 s at H) is that",
+  "H sends its HEAD to each new session (control \u00a78.2) and, on the door, the notice in force against M, in that order, and every frame it has for a session waits for a Validated path in that session's table (paths \u00a73: nothing but probes before its own token round trip); the CAND_ACK, 'at once', waits the same way",
+  "M's notice is given on each session it makes while the notice is in force at it, after its GET_HELD (control \u00a77: 'every notice it holds in force it gives to each new session', 'it asks before it gives the hub the notice against itself'); the first time it sends the notice against itself to H it starts a handshake with H at once (control \u00a77, draft 147: whatever the session). In this run that first time is at 60.005 s (the notice came to M on H's own session at 20.010 s, so it was passed on to no session then): M's second handshake of 60.005 s, as the row has it",
+  "K5P \u00a75 (draft 109): M's control-only session of 60.009 s takes the place of the one of 60.005 s in its slot, which is erased at M at that instant; what H sealed on its end of the older one reaches M at 60.031 s and is dropped and counted (K5P \u00a76), so M asks for the entry once, on the newer session. H's two ends are normal sessions, and the older stays H's previous one",
+  "control draft 147: M asks H GET_HELD when the notice comes into force at it (20.010 s) and on each later session while it is in force (60.005 s and 60.009 s); nothing is on hold, so each answer is whole at once; H's answer is its HEAD and HELD_END (control \u00a78.1)",
+  "'every session it holds but the one the notice came on' is read per peer: the session K5P \u00a75 sends on (M's older session S0, a previous one at M, is not sent the notice at 20.010 s)",
+  "H takes no keepalive, no measurement request (paths \u00a76) and no 60-second HEAD into the run (the row names none); M's requests are the row's, paths \u00a76's 25 seconds, and paths \u00a76's request with the first INIT of a handshake with a hub it holds a session with (sealed under its current session, which H has erased each time: lost)",
+  "M's control-only sessions (60.005 and 60.009 s) have their own table at M, empty at first: its GET_HELD and the notice wait there for the response to M's first request, which validates its path to H's roster address, and go in that instant before its list (60.007 and 60.011 s); on its normal session of 20.004 s M uses the pair table, whose path to H is Validated throughout",
+  "on the door H's table is the door's own (paths \u00a71): it is erased with the door; H's pair table is empty from 1 s (admit no) until M's list on the normal session of 60.004 s; a request on a pair-table path goes under H's current session with M (from 60.008 s the one of 60.008 s), and M answers it on that session"
+ ],
+ "the run": {
+  "handshakes M started (s, why)": [
+   [
+    20.0,
+    "DEAD_AFTER (K5P \u00a75)"
+   ],
+   [
+    60.001,
+    "a HEAD names a head it does not hold (control \u00a77, rule 2)"
+   ],
+   [
+    60.005,
+    "the first time it sends the notice against itself to H (control \u00a77)"
+   ],
+   [
+    60.033,
+    "the suspension has ended here (K5P \u00a72)"
+   ]
+  ],
+  "sessions Established (s, at, session, kind)": [
+   [
+    20.003,
+    "H",
+    "s20",
+    "control-only"
+   ],
+   [
+    20.004,
+    "M",
+    "s20",
+    "normal"
+   ],
+   [
+    60.004,
+    "H",
+    "s60.001",
+    "normal"
+   ],
+   [
+    60.005,
+    "M",
+    "s60.001",
+    "control-only"
+   ],
+   [
+    60.008,
+    "H",
+    "s60.005",
+    "normal"
+   ],
+   [
+    60.009,
+    "M",
+    "s60.005",
+    "control-only"
+   ],
+   [
+    60.036,
+    "H",
+    "s60.033",
+    "normal"
+   ],
+   [
+    60.037,
+    "M",
+    "s60.033",
+    "normal"
+   ]
+  ],
+  "M's requests on its path to H (s, session, why)": [
+   [
+    0.0,
+    "s0",
+    "(its last request before the notice: the row's input)"
+   ],
+   [
+    20.0,
+    "s0",
+    "(with the first INIT of a handshake with a hub it holds a session with, paths \u00a76)"
+   ],
+   [
+    20.004,
+    "s20",
+    "(its first request on its path to H on this session: the row's input)"
+   ],
+   [
+    45.004,
+    "s20",
+    "(none on this path for 25 s, paths \u00a76)"
+   ],
+   [
+    60.001,
+    "s20",
+    "(with the first INIT of a handshake with a hub it holds a session with, paths \u00a76)"
+   ],
+   [
+    60.005,
+    "s60.001",
+    "(its first request on its path to H on this session: the row's input)"
+   ],
+   [
+    60.005,
+    "s20",
+    "(with the first INIT of a handshake with a hub it holds a session with, paths \u00a76)"
+   ],
+   [
+    60.009,
+    "s60.005",
+    "(its first request on its path to H on this session: the row's input)"
+   ],
+   [
+    60.037,
+    "s60.033",
+    "(its first request on its path to H on this session: the row's input)"
+   ]
+  ],
+  "lists M sent (s, session, gen, records, why)": [
+   [
+    20.006,
+    "s20",
+    1,
+    [
+     "198.19.0.5:51820",
+     "X:p1"
+    ],
+    "sent"
+   ],
+   [
+    60.007,
+    "s60.001",
+    1,
+    [
+     "X:p1",
+     "198.19.0.5:51820"
+    ],
+    "sent"
+   ],
+   [
+    60.011,
+    "s60.005",
+    1,
+    [
+     "X:p1",
+     "198.19.0.5:51820"
+    ],
+    "sent"
+   ],
+   [
+    60.039,
+    "s60.033",
+    1,
+    [
+     "198.19.0.5:51820",
+     "X:p1"
+    ],
+    "sent"
+   ]
+  ],
+  "lists at H (s, session, gen, records, what H did)": [
+   [
+    20.007,
+    "s20",
+    1,
+    [
+     "198.19.0.5:51820",
+     "X:p1"
+    ],
+    "applied"
+   ],
+   [
+    60.008,
+    "s60.001",
+    1,
+    [
+     "X:p1",
+     "198.19.0.5:51820"
+    ],
+    "applied"
+   ],
+   [
+    60.012,
+    "s60.005",
+    1,
+    [
+     "X:p1",
+     "198.19.0.5:51820"
+    ],
+    "waiting"
+   ],
+   [
+    60.04,
+    "s60.033",
+    1,
+    [
+     "198.19.0.5:51820",
+     "X:p1"
+    ],
+    "waiting"
+   ]
+  ],
+  "paths H made (s, table, address)": [
+   [
+    20.007,
+    "door:s20",
+    "X:p1"
+   ],
+   [
+    20.027,
+    "door:s20",
+    "198.19.0.5:51820"
+   ],
+   [
+    60.008,
+    "pair",
+    "198.19.0.5:51820"
+   ],
+   [
+    60.028,
+    "pair",
+    "X:p1"
+   ]
+  ],
+  "H's paths at the end (table, address, made at, Validated at, requests sent at)": [
+   [
+    "pair",
+    "198.19.0.5:51820",
+    60.008,
+    null,
+    [
+     60.008,
+     60.308,
+     60.608
+    ]
+   ],
+   [
+    "pair",
+    "X:p1",
+    60.028,
+    60.03,
+    [
+     60.028
+    ]
+   ]
+  ],
+  "frames H sent (s, session, frame, made at)": [
+   [
+    20.009,
+    "s20",
+    "HEAD",
+    20.003
+   ],
+   [
+    20.009,
+    "s20",
+    "SUSPENSION",
+    20.003
+   ],
+   [
+    20.009,
+    "s20",
+    "CAND_ACK",
+    20.007
+   ],
+   [
+    20.011,
+    "s20",
+    "HEAD",
+    20.011
+   ],
+   [
+    20.011,
+    "s20",
+    "HELD_END",
+    20.011
+   ],
+   [
+    60.0,
+    "s20",
+    "HEAD",
+    60.0
+   ],
+   [
+    60.03,
+    "s60.001",
+    "HEAD",
+    60.004
+   ],
+   [
+    60.03,
+    "s60.001",
+    "HEAD",
+    60.008
+   ],
+   [
+    60.03,
+    "s60.001",
+    "HELD_END",
+    60.008
+   ],
+   [
+    60.03,
+    "s60.001",
+    "CAND_ACK",
+    60.008
+   ],
+   [
+    60.03,
+    "s60.005",
+    "HEAD",
+    60.008
+   ],
+   [
+    60.03,
+    "s60.005",
+    "HEAD",
+    60.012
+   ],
+   [
+    60.03,
+    "s60.005",
+    "HELD_END",
+    60.012
+   ],
+   [
+    60.03,
+    "s60.005",
+    "CAND_ACK",
+    60.012
+   ],
+   [
+    60.032,
+    "s60.005",
+    "ENTRY",
+    60.032
+   ],
+   [
+    60.036,
+    "s60.033",
+    "HEAD",
+    60.036
+   ],
+   [
+    60.04,
+    "s60.033",
+    "CAND_ACK",
+    60.04
+   ]
+  ],
+  "frames H took (s, session, frame)": [
+   [
+    20.007,
+    "s20",
+    "CAND"
+   ],
+   [
+    20.011,
+    "s20",
+    "GET_HELD"
+   ],
+   [
+    60.008,
+    "s60.001",
+    "GET_HELD"
+   ],
+   [
+    60.008,
+    "s60.001",
+    "SUSPENSION"
+   ],
+   [
+    60.008,
+    "s60.001",
+    "CAND"
+   ],
+   [
+    60.012,
+    "s60.005",
+    "GET_HELD"
+   ],
+   [
+    60.012,
+    "s60.005",
+    "SUSPENSION"
+   ],
+   [
+    60.012,
+    "s60.005",
+    "CAND"
+   ],
+   [
+    60.032,
+    "s60.005",
+    "GET_ENTRIES"
+   ],
+   [
+    60.04,
+    "s60.033",
+    "CAND"
+   ]
+  ],
+  "frames M sent (s, session, frame, made at if earlier)": [
+   [
+    5.0,
+    "s0",
+    "HEAD"
+   ],
+   [
+    20.006,
+    "s20",
+    "CAND"
+   ],
+   [
+    20.01,
+    "s20",
+    "GET_HELD"
+   ],
+   [
+    60.007,
+    "s60.001",
+    "GET_HELD",
+    60.005
+   ],
+   [
+    60.007,
+    "s60.001",
+    "SUSPENSION",
+    60.005
+   ],
+   [
+    60.007,
+    "s60.001",
+    "CAND"
+   ],
+   [
+    60.011,
+    "s60.005",
+    "GET_HELD",
+    60.009
+   ],
+   [
+    60.011,
+    "s60.005",
+    "SUSPENSION",
+    60.009
+   ],
+   [
+    60.011,
+    "s60.005",
+    "CAND"
+   ],
+   [
+    60.031,
+    "s60.005",
+    "GET_ENTRIES"
+   ],
+   [
+    60.039,
+    "s60.033",
+    "CAND"
+   ]
+  ],
+  "frames M took (s, session, frame)": [
+   [
+    20.01,
+    "s20",
+    "HEAD"
+   ],
+   [
+    20.01,
+    "s20",
+    "SUSPENSION"
+   ],
+   [
+    20.01,
+    "s20",
+    "CAND_ACK"
+   ],
+   [
+    20.012,
+    "s20",
+    "HEAD"
+   ],
+   [
+    20.012,
+    "s20",
+    "HELD_END"
+   ],
+   [
+    60.001,
+    "s20",
+    "HEAD"
+   ],
+   [
+    60.031,
+    "s60.005",
+    "HEAD"
+   ],
+   [
+    60.031,
+    "s60.005",
+    "HEAD"
+   ],
+   [
+    60.031,
+    "s60.005",
+    "HELD_END"
+   ],
+   [
+    60.031,
+    "s60.005",
+    "CAND_ACK"
+   ],
+   [
+    60.033,
+    "s60.005",
+    "ENTRY"
+   ],
+   [
+    60.037,
+    "s60.033",
+    "HEAD"
+   ],
+   [
+    60.041,
+    "s60.033",
+    "CAND_ACK"
+   ]
+  ],
+  "the notice in force at M at (s)": [
+   20.01
+  ],
+  "M's GET_HELD asks (s made, session, nonce)": [
+   [
+    20.01,
+    "s20",
+    1
+   ],
+   [
+    60.005,
+    "s60.001",
+    2
+   ],
+   [
+    60.009,
+    "s60.005",
+    3
+   ]
+  ],
+  "M's GET_ENTRIES from behind the door (s, session)": [
+   [
+    60.031,
+    "s60.005"
+   ]
+  ],
+  "M applied (s, head)": [
+   [
+    60.033,
+    "E1"
+   ]
+  ],
+  "the notice against M at H, given by M (s, session, verdict)": [
+   [
+    60.008,
+    "s60.001",
+    "refused: lifted"
+   ],
+   [
+    60.012,
+    "s60.005",
+    "refused: lifted"
+   ]
+  ],
+  "dropped and counted on the door: at H, at M": [
+   0,
+   0
+  ],
+  "frames for a session M no longer holds, dropped and counted at M (s, session, frame)": [
+   [
+    60.031,
+    "s60.001",
+    "HEAD"
+   ],
+   [
+    60.031,
+    "s60.001",
+    "HEAD"
+   ],
+   [
+    60.031,
+    "s60.001",
+    "HELD_END"
+   ],
+   [
+    60.031,
+    "s60.001",
+    "CAND_ACK"
+   ]
+  ],
+  "lines (s, who, what)": [
+   [
+    0.0,
+    "M",
+    "REQUEST to H on",
+    "s0",
+    "(its last request before the notice: the row's input)"
+   ],
+   [
+    0.002,
+    "M",
+    "RESPONSE from H on",
+    "s0",
+    "observed",
+    "X:p1"
+   ],
+   [
+    0.002,
+    "M",
+    "its list for H would hold the same records: no new list"
+   ],
+   [
+    1.0,
+    "H",
+    "erases",
+    "s0",
+    "(the notice against M is in force here)"
+   ],
+   [
+    1.0,
+    "H",
+    "admit no for M: every path to M erased; the pair key kept"
+   ],
+   [
+    5.0,
+    "M",
+    "sends",
+    "HEAD",
+    "on",
+    "s0"
+   ],
+   [
+    5.001,
+    "H",
+    "HEAD",
+    "on",
+    "s0",
+    ": no session there: dropped"
+   ],
+   [
+    20.0,
+    "M",
+    "starts a handshake with H (INIT,",
+    "s20):",
+    "DEAD_AFTER (K5P \u00a75)"
+   ],
+   [
+    20.0,
+    "M",
+    "REQUEST to H on",
+    "s0",
+    "(with the first INIT of a handshake with a hub it holds a session with, paths \u00a76)"
+   ],
+   [
+    20.001,
+    "H",
+    "INIT",
+    "s20",
+    "from",
+    "X:p1",
+    ": RESP to its source"
+   ],
+   [
+    20.001,
+    "H",
+    "a request on",
+    "s0",
+    ": no session there (it cannot be opened): dropped"
+   ],
+   [
+    20.003,
+    "H",
+    "Established",
+    "s20",
+    "(the door: control-only, limited to control \u00a77's frames)"
+   ],
+   [
+    20.003,
+    "H",
+    "has",
+    "HEAD",
+    "to send on",
+    "s20",
+    "(no Validated path to M in its door:s20 table: it waits)"
+   ],
+   [
+    20.003,
+    "H",
+    "has",
+    "SUSPENSION",
+    "to send on",
+    "s20",
+    "(no Validated path to M in its door:s20 table: it waits)"
+   ],
+   [
+    20.004,
+    "M",
+    "Established",
+    "s20",
+    "(normal)"
+   ],
+   [
+    20.004,
+    "M",
+    "REQUEST to H on",
+    "s20",
+    "(its first request on its path to H on this session: the row's input)"
+   ],
+   [
+    20.006,
+    "M",
+    "RESPONSE from H on",
+    "s20",
+    "observed",
+    "X:p1"
+   ],
+   [
+    20.006,
+    "M",
+    "sends",
+    "CAND",
+    "on",
+    "s20"
+   ],
+   [
+    20.007,
+    "H",
+    "CAND gen",
+    "1",
+    "on",
+    "s20",
+    ":",
+    "applied"
+   ],
+   [
+    20.007,
+    "H",
+    "has",
+    "CAND_ACK",
+    "to send on",
+    "s20",
+    "(no Validated path to M in its door:s20 table: it waits)"
+   ],
+   [
+    20.007,
+    "H",
+    "PATH in its",
+    "door:s20",
+    "table to",
+    "X:p1",
+    "(Probing)"
+   ],
+   [
+    20.007,
+    "H",
+    "REQUEST on its",
+    "door:s20",
+    "path to",
+    "X:p1",
+    "sealed under",
+    "s20"
+   ],
+   [
+    20.009,
+    "H",
+    "path to",
+    "X:p1",
+    "in its",
+    "door:s20",
+    "table Validated (its own token round trip)"
+   ],
+   [
+    20.009,
+    "H",
+    "sends",
+    "HEAD",
+    "on",
+    "s20",
+    "to",
+    "X:p1",
+    "(made at 20.003 s)"
+   ],
+   [
+    20.009,
+    "H",
+    "sends",
+    "SUSPENSION",
+    "on",
+    "s20",
+    "to",
+    "X:p1",
+    "(made at 20.003 s)"
+   ],
+   [
+    20.009,
+    "H",
+    "sends",
+    "CAND_ACK",
+    "on",
+    "s20",
+    "to",
+    "X:p1",
+    "(made at 20.007 s)"
+   ],
+   [
+    20.01,
+    "M",
+    "the notice against itself is in force here: its end of every session with H is the door's"
+   ],
+   [
+    20.01,
+    "M",
+    "sends",
+    "GET_HELD",
+    "on",
+    "s20"
+   ],
+   [
+    20.01,
+    "M",
+    "its list for H would hold the same records: no new list"
+   ],
+   [
+    20.011,
+    "H",
+    "GET_HELD on",
+    "s20",
+    ": nothing is on hold; HEAD and HELD_END"
+   ],
+   [
+    20.011,
+    "H",
+    "sends",
+    "HEAD",
+    "on",
+    "s20",
+    "to",
+    "X:p1"
+   ],
+   [
+    20.011,
+    "H",
+    "sends",
+    "HELD_END",
+    "on",
+    "s20",
+    "to",
+    "X:p1"
+   ],
+   [
+    20.012,
+    "M",
+    "the answer to its GET_HELD on",
+    "s20",
+    "is whole: nothing is on hold"
+   ],
+   [
+    20.027,
+    "H",
+    "PATH in its",
+    "door:s20",
+    "table to",
+    "198.19.0.5:51820",
+    "(Probing)"
+   ],
+   [
+    20.027,
+    "H",
+    "REQUEST on its",
+    "door:s20",
+    "path to",
+    "198.19.0.5:51820",
+    "sealed under",
+    "s20"
+   ],
+   [
+    20.327,
+    "H",
+    "REQUEST on its",
+    "door:s20",
+    "path to",
+    "198.19.0.5:51820",
+    "sealed under",
+    "s20"
+   ],
+   [
+    20.627,
+    "H",
+    "REQUEST on its",
+    "door:s20",
+    "path to",
+    "198.19.0.5:51820",
+    "sealed under",
+    "s20"
+   ],
+   [
+    21.627,
+    "H",
+    "REQUEST on its",
+    "door:s20",
+    "path to",
+    "198.19.0.5:51820",
+    "sealed under",
+    "s20"
+   ],
+   [
+    23.627,
+    "H",
+    "REQUEST on its",
+    "door:s20",
+    "path to",
+    "198.19.0.5:51820",
+    "sealed under",
+    "s20"
+   ],
+   [
+    27.627,
+    "H",
+    "REQUEST on its",
+    "door:s20",
+    "path to",
+    "198.19.0.5:51820",
+    "sealed under",
+    "s20"
+   ],
+   [
+    35.627,
+    "H",
+    "REQUEST on its",
+    "door:s20",
+    "path to",
+    "198.19.0.5:51820",
+    "sealed under",
+    "s20"
+   ],
+   [
+    45.004,
+    "M",
+    "REQUEST to H on",
+    "s20",
+    "(none on this path for 25 s, paths \u00a76)"
+   ],
+   [
+    45.006,
+    "M",
+    "RESPONSE from H on",
+    "s20",
+    "observed",
+    "X:p1"
+   ],
+   [
+    45.006,
+    "M",
+    "its list for H would hold the same records: no new list"
+   ],
+   [
+    51.627,
+    "H",
+    "REQUEST on its",
+    "door:s20",
+    "path to",
+    "198.19.0.5:51820",
+    "sealed under",
+    "s20"
+   ],
+   [
+    60.0,
+    "H",
+    "sends",
+    "HEAD",
+    "on",
+    "s20",
+    "to",
+    "X:p1"
+   ],
+   [
+    60.0,
+    "H",
+    "erases",
+    "s20",
+    "(the suspension has ended here)"
+   ],
+   [
+    60.001,
+    "M",
+    "a HEAD names",
+    "E1",
+    ", which it does not hold: remembered; a handshake at once (control \u00a77 rule 2)"
+   ],
+   [
+    60.001,
+    "M",
+    "starts a handshake with H (INIT,",
+    "s60.001):",
+    "a HEAD names a head it does not hold (control \u00a77, rule 2)"
+   ],
+   [
+    60.001,
+    "M",
+    "REQUEST to H on",
+    "s20",
+    "(with the first INIT of a handshake with a hub it holds a session with, paths \u00a76)"
+   ],
+   [
+    60.002,
+    "H",
+    "INIT",
+    "s60.001",
+    "from",
+    "X:p1",
+    ": RESP to its source"
+   ],
+   [
+    60.002,
+    "H",
+    "a request on",
+    "s20",
+    ": no session there (it cannot be opened): dropped"
+   ],
+   [
+    60.004,
+    "H",
+    "Established",
+    "s60.001",
+    "(a normal session)"
+   ],
+   [
+    60.004,
+    "H",
+    "has",
+    "HEAD",
+    "to send on",
+    "s60.001",
+    "(no Validated path to M in its pair table: it waits)"
+   ],
+   [
+    60.005,
+    "M",
+    "Established",
+    "s60.001",
+    "(control-only, its end the door's)"
+   ],
+   [
+    60.005,
+    "M",
+    "REQUEST to H on",
+    "s60.001",
+    "(its first request on its path to H on this session: the row's input)"
+   ],
+   [
+    60.005,
+    "M",
+    "has",
+    "GET_HELD",
+    "to send on",
+    "s60.001",
+    "(no Validated path in that session's table yet: it waits)"
+   ],
+   [
+    60.005,
+    "M",
+    "has",
+    "SUSPENSION",
+    "to send on",
+    "s60.001",
+    "(no Validated path in that session's table yet: it waits)"
+   ],
+   [
+    60.005,
+    "M",
+    "starts a handshake with H (INIT,",
+    "s60.005):",
+    "the first time it sends the notice against itself to H (control \u00a77)"
+   ],
+   [
+    60.005,
+    "M",
+    "REQUEST to H on",
+    "s20",
+    "(with the first INIT of a handshake with a hub it holds a session with, paths \u00a76)"
+   ],
+   [
+    60.006,
+    "H",
+    "INIT",
+    "s60.005",
+    "from",
+    "X:p1",
+    ": RESP to its source"
+   ],
+   [
+    60.006,
+    "H",
+    "a request on",
+    "s20",
+    ": no session there (it cannot be opened): dropped"
+   ],
+   [
+    60.007,
+    "M",
+    "RESPONSE from H on",
+    "s60.001",
+    "observed",
+    "X:p1"
+   ],
+   [
+    60.007,
+    "M",
+    "sends",
+    "GET_HELD",
+    "on",
+    "s60.001",
+    "(made at 60.005 s)"
+   ],
+   [
+    60.007,
+    "M",
+    "sends",
+    "SUSPENSION",
+    "on",
+    "s60.001",
+    "(made at 60.005 s)"
+   ],
+   [
+    60.007,
+    "M",
+    "sends",
+    "CAND",
+    "on",
+    "s60.001"
+   ],
+   [
+    60.008,
+    "H",
+    "GET_HELD on",
+    "s60.001",
+    ": nothing is on hold; HEAD and HELD_END"
+   ],
+   [
+    60.008,
+    "H",
+    "has",
+    "HEAD",
+    "to send on",
+    "s60.001",
+    "(no Validated path to M in its pair table: it waits)"
+   ],
+   [
+    60.008,
+    "H",
+    "has",
+    "HELD_END",
+    "to send on",
+    "s60.001",
+    "(no Validated path to M in its pair table: it waits)"
+   ],
+   [
+    60.008,
+    "H",
+    "the notice against M: lifted here (control \u00a73.6): refused"
+   ],
+   [
+    60.008,
+    "H",
+    "CAND gen",
+    "1",
+    "on",
+    "s60.001",
+    ":",
+    "applied"
+   ],
+   [
+    60.008,
+    "H",
+    "has",
+    "CAND_ACK",
+    "to send on",
+    "s60.001",
+    "(no Validated path to M in its pair table: it waits)"
+   ],
+   [
+    60.008,
+    "H",
+    "Established",
+    "s60.005",
+    "(a normal session)"
+   ],
+   [
+    60.008,
+    "H",
+    "has",
+    "HEAD",
+    "to send on",
+    "s60.005",
+    "(no Validated path to M in its pair table: it waits)"
+   ],
+   [
+    60.008,
+    "H",
+    "PATH in its",
+    "pair",
+    "table to",
+    "198.19.0.5:51820",
+    "(Probing)"
+   ],
+   [
+    60.008,
+    "H",
+    "REQUEST on its",
+    "pair",
+    "path to",
+    "198.19.0.5:51820",
+    "sealed under",
+    "s60.005"
+   ],
+   [
+    60.009,
+    "M",
+    "erases",
+    "s60.001",
+    "(K5P \u00a75: the control-only session",
+    "s60.005",
+    "takes its place in the slot)"
+   ],
+   [
+    60.009,
+    "M",
+    "Established",
+    "s60.005",
+    "(control-only, its end the door's)"
+   ],
+   [
+    60.009,
+    "M",
+    "REQUEST to H on",
+    "s60.005",
+    "(its first request on its path to H on this session: the row's input)"
+   ],
+   [
+    60.009,
+    "M",
+    "has",
+    "GET_HELD",
+    "to send on",
+    "s60.005",
+    "(no Validated path in that session's table yet: it waits)"
+   ],
+   [
+    60.009,
+    "M",
+    "has",
+    "SUSPENSION",
+    "to send on",
+    "s60.005",
+    "(no Validated path in that session's table yet: it waits)"
+   ],
+   [
+    60.011,
+    "M",
+    "RESPONSE from H on",
+    "s60.005",
+    "observed",
+    "X:p1"
+   ],
+   [
+    60.011,
+    "M",
+    "sends",
+    "GET_HELD",
+    "on",
+    "s60.005",
+    "(made at 60.009 s)"
+   ],
+   [
+    60.011,
+    "M",
+    "sends",
+    "SUSPENSION",
+    "on",
+    "s60.005",
+    "(made at 60.009 s)"
+   ],
+   [
+    60.011,
+    "M",
+    "sends",
+    "CAND",
+    "on",
+    "s60.005"
+   ],
+   [
+    60.012,
+    "H",
+    "GET_HELD on",
+    "s60.005",
+    ": nothing is on hold; HEAD and HELD_END"
+   ],
+   [
+    60.012,
+    "H",
+    "has",
+    "HEAD",
+    "to send on",
+    "s60.005",
+    "(no Validated path to M in its pair table: it waits)"
+   ],
+   [
+    60.012,
+    "H",
+    "has",
+    "HELD_END",
+    "to send on",
+    "s60.005",
+    "(no Validated path to M in its pair table: it waits)"
+   ],
+   [
+    60.012,
+    "H",
+    "the notice against M: lifted here (control \u00a73.6): refused"
+   ],
+   [
+    60.012,
+    "H",
+    "CAND gen",
+    "1",
+    "on",
+    "s60.005",
+    ":",
+    "waiting"
+   ],
+   [
+    60.012,
+    "H",
+    "has",
+    "CAND_ACK",
+    "to send on",
+    "s60.005",
+    "(no Validated path to M in its pair table: it waits)"
+   ],
+   [
+    60.028,
+    "H",
+    "PATH in its",
+    "pair",
+    "table to",
+    "X:p1",
+    "(Probing)"
+   ],
+   [
+    60.028,
+    "H",
+    "REQUEST on its",
+    "pair",
+    "path to",
+    "X:p1",
+    "sealed under",
+    "s60.005"
+   ],
+   [
+    60.03,
+    "H",
+    "path to",
+    "X:p1",
+    "in its",
+    "pair",
+    "table Validated (its own token round trip)"
+   ],
+   [
+    60.03,
+    "H",
+    "sends",
+    "HEAD",
+    "on",
+    "s60.001",
+    "to",
+    "X:p1",
+    "(made at 60.004 s)"
+   ],
+   [
+    60.03,
+    "H",
+    "sends",
+    "HEAD",
+    "on",
+    "s60.001",
+    "to",
+    "X:p1",
+    "(made at 60.008 s)"
+   ],
+   [
+    60.03,
+    "H",
+    "sends",
+    "HELD_END",
+    "on",
+    "s60.001",
+    "to",
+    "X:p1",
+    "(made at 60.008 s)"
+   ],
+   [
+    60.03,
+    "H",
+    "sends",
+    "CAND_ACK",
+    "on",
+    "s60.001",
+    "to",
+    "X:p1",
+    "(made at 60.008 s)"
+   ],
+   [
+    60.03,
+    "H",
+    "sends",
+    "HEAD",
+    "on",
+    "s60.005",
+    "to",
+    "X:p1",
+    "(made at 60.008 s)"
+   ],
+   [
+    60.03,
+    "H",
+    "sends",
+    "HEAD",
+    "on",
+    "s60.005",
+    "to",
+    "X:p1",
+    "(made at 60.012 s)"
+   ],
+   [
+    60.03,
+    "H",
+    "sends",
+    "HELD_END",
+    "on",
+    "s60.005",
+    "to",
+    "X:p1",
+    "(made at 60.012 s)"
+   ],
+   [
+    60.03,
+    "H",
+    "sends",
+    "CAND_ACK",
+    "on",
+    "s60.005",
+    "to",
+    "X:p1",
+    "(made at 60.012 s)"
+   ],
+   [
+    60.031,
+    "M",
+    "HEAD",
+    "on",
+    "s60.001",
+    ": no session here (erased): dropped and counted (K5P \u00a76)"
+   ],
+   [
+    60.031,
+    "M",
+    "HEAD",
+    "on",
+    "s60.001",
+    ": no session here (erased): dropped and counted (K5P \u00a76)"
+   ],
+   [
+    60.031,
+    "M",
+    "HELD_END",
+    "on",
+    "s60.001",
+    ": no session here (erased): dropped and counted (K5P \u00a76)"
+   ],
+   [
+    60.031,
+    "M",
+    "CAND_ACK",
+    "on",
+    "s60.001",
+    ": no session here (erased): dropped and counted (K5P \u00a76)"
+   ],
+   [
+    60.031,
+    "M",
+    "sends",
+    "GET_ENTRIES",
+    "on",
+    "s60.005"
+   ],
+   [
+    60.031,
+    "M",
+    "the answer to its GET_HELD on",
+    "s60.005",
+    "is whole: nothing is on hold"
+   ],
+   [
+    60.032,
+    "H",
+    "sends",
+    "ENTRY",
+    "on",
+    "s60.005",
+    "to",
+    "X:p1"
+   ],
+   [
+    60.033,
+    "M",
+    "applies",
+    "E1",
+    ": the suspension has ended here; every session with H erased"
+   ],
+   [
+    60.033,
+    "M",
+    "starts a handshake with H (INIT,",
+    "s60.033):",
+    "the suspension has ended here (K5P \u00a72)"
+   ],
+   [
+    60.034,
+    "H",
+    "INIT",
+    "s60.033",
+    "from",
+    "X:p1",
+    ": RESP to its source"
+   ],
+   [
+    60.036,
+    "H",
+    "Established",
+    "s60.033",
+    "(a normal session)"
+   ],
+   [
+    60.036,
+    "H",
+    "sends",
+    "HEAD",
+    "on",
+    "s60.033",
+    "to",
+    "X:p1"
+   ],
+   [
+    60.037,
+    "M",
+    "Established",
+    "s60.033",
+    "(normal)"
+   ],
+   [
+    60.037,
+    "M",
+    "REQUEST to H on",
+    "s60.033",
+    "(its first request on its path to H on this session: the row's input)"
+   ],
+   [
+    60.039,
+    "M",
+    "RESPONSE from H on",
+    "s60.033",
+    "observed",
+    "X:p1"
+   ],
+   [
+    60.039,
+    "M",
+    "sends",
+    "CAND",
+    "on",
+    "s60.033"
+   ],
+   [
+    60.04,
+    "H",
+    "CAND gen",
+    "1",
+    "on",
+    "s60.033",
+    ":",
+    "waiting"
+   ],
+   [
+    60.04,
+    "H",
+    "sends",
+    "CAND_ACK",
+    "on",
+    "s60.033",
+    "to",
+    "X:p1"
+   ],
+   [
+    60.308,
+    "H",
+    "REQUEST on its",
+    "pair",
+    "path to",
+    "198.19.0.5:51820",
+    "sealed under",
+    "s60.033"
+   ],
+   [
+    60.608,
+    "H",
+    "REQUEST on its",
+    "pair",
+    "path to",
+    "198.19.0.5:51820",
+    "sealed under",
+    "s60.033"
+   ]
+  ]
+ }
+}

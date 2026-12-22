@@ -1,0 +1,46 @@
+{
+ "id": "T2-KB-13",
+ "rows": "CN101, section 4.3 (drafts 34, 35)",
+ "what": "a machine that holds two ordinary entries is given a re-root by keys that are not in its admin list, with an epoch above its last re-root's and not above its head's: refused, and the conflict alarm shows; once the machine is on a two-token re-root above them, the same bytes and another such re-root below its own are refused with no alarm",
+ "note": "the first refusal alarms because the re-root is above the machine's own last re-root, so it can't be an old one; after `own` both are at or below its own. (A held re-root dropped on a veto and offered again, CN101's last part, is T2-KB-03: refused, no alarm.)",
+ "definitions": [
+  "DEF e0 0 - s1 t1,t2,t3 s1,s2",
+  "DEF own 5 t1,t2 s1 t1,t2,t4 s1,s2",
+  "DEF bad 1 t8,t9 s1 t8,t9 s1,s2",
+  "DEF low 3 t8,t9 s1 t8,t9 s1,s2",
+  "ORD x1 e0 1 s1",
+  "ORD x2 x1 2 s1",
+  "BASE m1 e0"
+ ],
+ "events": [
+  "m1 DELIVER x1",
+  "m1 DELIVER x2",
+  "m1 DELIVER bad",
+  "m1 DELIVER own",
+  "m1 DELIVER bad",
+  "m1 DELIVER low"
+ ],
+ "trace": [
+  "DELIVER m1 x1",
+  "> ACCEPT m1 x1",
+  "DELIVER m1 x2",
+  "> ACCEPT m1 x2",
+  "DELIVER m1 bad",
+  "> REFUSE m1 bad",
+  "> ALARM m1 conflict bad",
+  "DELIVER m1 own",
+  "> APPLY m1 own",
+  "DELIVER m1 bad",
+  "> REFUSE m1 bad",
+  "DELIVER m1 low",
+  "> REFUSE m1 low"
+ ],
+ "at the end": {
+  "m1": {
+   "last re-root": "own",
+   "head": "own",
+   "holds (held re-roots)": [],
+   "dropped for good": []
+  }
+ }
+}

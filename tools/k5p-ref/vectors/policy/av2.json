@@ -1,0 +1,23 @@
+{
+ "id": "AV2",
+ "input": "C to B, TCP 443",
+ "required (\u00a78)": "R2",
+ "steps": [
+  {
+   "t": 0,
+   "what": "C to B, TCP SYN to port 443",
+   "from": "C",
+   "to": "B",
+   "packet": "45000028100000004006566c0a00005b0a00000a9c4001bb000003e8000000005002faf0fea90000",
+   "at C (out)": {
+    "verdict": "pass",
+    "by": "a rule (a new entry, opened by this machine)"
+   },
+   "at B (in)": {
+    "verdict": "pass",
+    "by": "a rule (a new entry, opened by the peer)"
+   }
+  }
+ ],
+ "world": "the \u00a78 world (world.json), unless the vector names other rules"
+}

@@ -1,0 +1,44 @@
+{
+ "id": "T2-KS-09",
+ "rows": "C16d, section 4.3",
+ "what": "a thief's held re-root is co-signed; the owner's two-token re-root for the same prev is refused until the signer holds a veto of the thief's key; an ordinary entry is refused while the held one is live",
+ "definitions": [
+  "HUB h1 behind",
+  "NHUBS 1",
+  "SIGNER p0 1000 s1",
+  "BODY thief p0 rrh tokC",
+  "BODY owner p0 rr2 - tokC",
+  "BODY y1 p0 ord -"
+ ],
+ "events": [
+  "START clean",
+  "HEADFROM h1",
+  "SUBMIT thief net",
+  "SUBMIT y1 net",
+  "SUBMIT owner net",
+  "VETO tokC",
+  "SUBMIT owner net"
+ ],
+ "trace": [
+  "START clean",
+  "HEADFROM h1",
+  "> CAUGHTUP",
+  "SUBMIT thief net",
+  "> COSIGN thief",
+  "SUBMIT y1 net",
+  "> REFUSE y1",
+  "SUBMIT owner net",
+  "> REFUSE owner",
+  "VETO tokC",
+  "SUBMIT owner net",
+  "> COSIGN owner",
+  "> HEARTBEAT"
+ ],
+ "at the end": {
+  "head": "owner",
+  "signer time": 1000,
+  "caught up": true,
+  "holds (held re-roots)": [],
+  "hubs ignored": []
+ }
+}

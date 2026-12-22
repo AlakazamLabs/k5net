@@ -1,0 +1,30 @@
+{
+ "id": "T2-KA-08",
+ "rows": "section 4.1, C4c",
+ "what": "an invalid entry beside a valid one on one parent is half of no proof: no freeze; a second VALID entry there is a proof",
+ "definitions": [
+  "DEF e0 - 0 birth:alpha=ka,bravo=kb,charlie=kc ok",
+  "DEF e1 e0 1 remove:charlie ok",
+  "DEF g1 e0 1 add:yoke=ky badsig",
+  "DEF f1 e0 1 add:xray=kx ok",
+  "BASE m1 e0",
+  "START m1 e0"
+ ],
+ "events": [
+  "DELIVER m1 e1",
+  "DELIVER m1 g1",
+  "DELIVER m1 f1"
+ ],
+ "trace": [
+  "DELIVER m1 e1",
+  "> ACCEPT m1 e1",
+  "> STATE m1 e1 20361413 0 alpha,bravo",
+  "DELIVER m1 g1",
+  "> REJECT m1 g1",
+  "> STATE m1 e1 20361413 0 alpha,bravo",
+  "DELIVER m1 f1",
+  "> KEEP m1 f1",
+  "> FREEZE m1 e0",
+  "> STATE m1 e1 20361413 1 alpha,bravo"
+ ]
+}

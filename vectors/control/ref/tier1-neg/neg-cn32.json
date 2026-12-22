@@ -1,0 +1,60 @@
+{
+ "case": "NEG-CN32",
+ "spec": "4.1 'Limits on what is kept'; 4.3",
+ "what": "what a machine keeps when it is given more than the limits allow, and that a re-root is still accepted",
+ "provisional": {
+  "neg-cn32 layouts": "variant 2: an own chain c2..c10 on e1, then nine forks, one at each of its positions (prev e1, c2, ..., c9), each a lease change; variant 3: an own chain c2 on e1, then b1..b5000, b1 on e1"
+ },
+ "variants": [
+  {
+   "expect": "the first becomes the head; the second is kept (a fork proof: the machine freezes); the third is NOT kept: at most 2 bodies for one position",
+   "n": 1,
+   "results": [
+    "accepted: the head",
+    "kept: a fork proof on its own chain: frozen",
+    "not kept: 2 bodies already at that position"
+   ],
+   "frozen": true
+  },
+  {
+   "expect": "at most 8 branches are kept; beyond that the machine keeps its own chain and every removal entry of every branch, drops the rest, and raises an alarm",
+   "n": 2,
+   "branch_results": [
+    "kept: a fork proof on its own chain: frozen",
+    "kept",
+    "kept",
+    "kept",
+    "kept",
+    "kept",
+    "kept",
+    "kept",
+    "not kept: 8 branches already (alarm)"
+   ],
+   "branches_kept": 8,
+   "alarms": [
+    "a ninth branch: own chain and removal entries kept, the rest dropped"
+   ],
+   "frozen": true,
+   "then_reroot": "accepted at once",
+   "reroot_why": null
+  },
+  {
+   "expect": "the first 4,096 are kept on that branch; an alarm",
+   "n": 3,
+   "results": {
+    "kept": 4096,
+    "not kept": 904
+   },
+   "first_entry_not_kept": 4097,
+   "kept_on_branch": [
+    4096
+   ],
+   "alarms": [
+    "a branch over 4,096 entries: its first 4,096 kept, the rest dropped"
+   ],
+   "frozen": true,
+   "then_reroot": "accepted at once",
+   "reroot_why": null
+  }
+ ]
+}

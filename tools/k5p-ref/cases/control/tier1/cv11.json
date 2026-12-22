@@ -1,0 +1,69 @@
+{
+ "id": "CV11",
+ "spec": "section 12 CV11; 5.1 (draft 30), K5P 8.1",
+ "what": "objects exported to files and imported on another machine: one segment, and four",
+ "build": [
+  {
+   "object": "file",
+   "name": "f1",
+   "holds": "the control message ENTRY (ctype 0x12) carrying @CV2.e1's signed entry, in K5P 8.1's container: marker, ctype, reserved 0, msg_no 0, seg_index 0, seg_total 1, len, body; unpadded, unsealed"
+  },
+  {
+   "object": "file",
+   "name": "f2",
+   "holds": "the control message carrying @CV6.n1, the same way (one segment, msg_no 0)"
+  },
+  {
+   "object": "entry",
+   "name": "big",
+   "change_type": "0x0D",
+   "prev": "@CV2.e8.entry_id",
+   "epoch": "2^40 + 10",
+   "change": {
+    "flags": 0,
+    "time": 1000,
+    "base_epoch": 0,
+    "state": "the state after CV2's e8, with 27 more members so that it lists 30: names m04 to m30, role 2, v4 198.18.0.(10 + i), v6 2001:2:0:(16 + i)::1 for i = 4..30 (the fourth hextet in hex), device seed, X25519 secret and ML-KEM seed each the byte (0x80 + i) repeated to length, counter 0, suites 1"
+   },
+   "approvals": [
+    "tokA",
+    "tokB"
+   ],
+   "cosign": "signer_active",
+   "note": "an alternative to CV2's e9 at the same prev; it is here only to be large"
+  },
+  {
+   "object": "file",
+   "name": "f3",
+   "holds": "the control message ENTRY carrying `big`, cut as a file is cut: segments of 32,768 bytes of body, the last shorter; msg_no 0 in every segment; seg_total as it comes out (expected 4)"
+  },
+  {
+   "object": "entry",
+   "name": "big4",
+   "holds": "NEG-CN31's large re-root: on CV2's e1, the state after e1 with 60 more members (m04 to m63, built as `big`'s), tokA and tokB, time 1000, signer_active co-signs; more than 196,608 bytes"
+  },
+  {
+   "object": "file",
+   "name": "f4",
+   "holds": "`big4` as a file holds an entry of more than 196,608 bytes (5.1): its ENTRY_BIG message (msg_no 0), then its ENTRY_PART messages in order (msg_no 1 and up), each message cut as every file is cut, so a full part (37 + 32,768 bytes of body) takes two segments"
+  }
+ ],
+ "bytes_wanted": [
+  "each file, whole",
+  "for f3: the signed entry's length, seg_total, and each segment's len",
+  "for f4: the entry's length and entry_id, the count of parts, messages and segments, each segment's header, the file's length and SHA-256"
+ ],
+ "expect": {
+  "a machine at e0 that imports f1": "accepts e1 exactly as from a frame, and passes it on",
+  "a machine at e0 that imports f2": "acts on n1, and passes it on",
+  "a machine at e8 that imports f3": "joins the four segments and applies the re-root",
+  "the same machine given f3's bytes cut into segments of 1,200 bytes of body instead": "the same (an importer MAY accept any valid cut; this one does)",
+  "a machine at e1 that imports f4": "joins the ENTRY_BIG and its parts in order, finds that the joined bytes hash to entry_id, treats them as an ENTRY and applies the re-root at once (two tokens)"
+ },
+ "open": [
+  "`big` must come out between 98,305 and 131,072 bytes for four segments; if the generator's length says otherwise, the member count here is wrong and is corrected, not the spec"
+ ],
+ "settled_in_draft_30": [
+  "a file is K5P 8.1's container cut one fixed way; the frame layout is K5P's 14-byte header"
+ ]
+}

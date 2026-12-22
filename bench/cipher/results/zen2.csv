@@ -1,0 +1,177 @@
+label,provider,build,suite,op,bytes,rounds,ops_per_round,ns_median,ns_min,ns_max,gbps_median,gbps_min,gbps_max
+generic,baseline,copy_from_slice of the sealed packet (included in every open row),memcpy,copy,64,15,39092457,2.58,2.58,2.58,24.8035,24.7702,24.8527
+generic,baseline,copy_from_slice of the sealed packet (included in every open row),memcpy,copy,576,15,14578883,6.81,6.77,6.85,84.6097,84.0680,85.0266
+generic,baseline,copy_from_slice of the sealed packet (included in every open row),memcpy,copy,1408,15,7741208,12.94,12.92,12.99,108.7910,108.3805,108.9690
+generic,baseline,copy_from_slice of the sealed packet (included in every open row),memcpy,copy,8192,15,1584717,63.18,63.08,63.33,129.6670,129.3493,129.8694
+generic,rustcrypto,pure Rust (aes + ghash/polyval; CPU intrinsics chosen at run time),aes-256-gcm,seal,64,15,985326,100.00,99.79,100.33,0.6400,0.6379,0.6413
+generic,rustcrypto,pure Rust (aes + ghash/polyval; CPU intrinsics chosen at run time),aes-256-gcm,open,64,15,919095,108.30,107.98,108.81,0.5909,0.5882,0.5927
+generic,rustcrypto,pure Rust (aes + ghash/polyval; CPU intrinsics chosen at run time),aes-256-gcm,seal,576,15,320759,311.81,310.65,314.12,1.8473,1.8337,1.8542
+generic,rustcrypto,pure Rust (aes + ghash/polyval; CPU intrinsics chosen at run time),aes-256-gcm,open,576,15,306262,325.82,324.37,328.02,1.7679,1.7560,1.7758
+generic,rustcrypto,pure Rust (aes + ghash/polyval; CPU intrinsics chosen at run time),aes-256-gcm,seal,1408,15,153579,650.85,649.34,653.35,2.1633,2.1551,2.1684
+generic,rustcrypto,pure Rust (aes + ghash/polyval; CPU intrinsics chosen at run time),aes-256-gcm,open,1408,15,149159,671.05,668.19,672.80,2.0982,2.0928,2.1072
+generic,rustcrypto,pure Rust (aes + ghash/polyval; CPU intrinsics chosen at run time),aes-256-gcm,seal,8192,15,29214,3417.00,3412.80,3434.31,2.3974,2.3853,2.4004
+generic,rustcrypto,pure Rust (aes + ghash/polyval; CPU intrinsics chosen at run time),aes-256-gcm,open,8192,15,28374,3490.97,3481.28,3505.39,2.3466,2.3370,2.3532
+generic,ring,assembly behind Rust (BoringSSL-derived perlasm),aes-256-gcm,seal,64,15,1255083,79.41,79.16,79.64,0.8059,0.8037,0.8085
+generic,ring,assembly behind Rust (BoringSSL-derived perlasm),aes-256-gcm,open,64,15,1138266,88.52,88.20,88.77,0.7230,0.7209,0.7256
+generic,ring,assembly behind Rust (BoringSSL-derived perlasm),aes-256-gcm,seal,576,15,549530,182.41,181.69,183.77,3.1577,3.1344,3.1703
+generic,ring,assembly behind Rust (BoringSSL-derived perlasm),aes-256-gcm,open,576,15,523880,190.96,190.55,191.19,3.0163,3.0128,3.0228
+generic,ring,assembly behind Rust (BoringSSL-derived perlasm),aes-256-gcm,seal,1408,15,267752,374.13,373.32,375.28,3.7634,3.7518,3.7716
+generic,ring,assembly behind Rust (BoringSSL-derived perlasm),aes-256-gcm,open,1408,15,255534,389.51,388.72,390.17,3.6148,3.6087,3.6221
+generic,ring,assembly behind Rust (BoringSSL-derived perlasm),aes-256-gcm,seal,8192,15,54867,1828.08,1825.41,1830.92,4.4812,4.4742,4.4878
+generic,ring,assembly behind Rust (BoringSSL-derived perlasm),aes-256-gcm,open,8192,15,52448,1896.45,1893.01,1900.87,4.3197,4.3096,4.3275
+generic,aws-lc-rs,C and assembly behind Rust (AWS-LC via aws-lc-sys),aes-256-gcm,seal,64,15,755016,131.43,128.35,133.15,0.4870,0.4807,0.4986
+generic,aws-lc-rs,C and assembly behind Rust (AWS-LC via aws-lc-sys),aes-256-gcm,open,64,15,786500,127.42,127.12,128.22,0.5023,0.4991,0.5035
+generic,aws-lc-rs,C and assembly behind Rust (AWS-LC via aws-lc-sys),aes-256-gcm,seal,576,15,417185,240.52,238.40,241.56,2.3948,2.3845,2.4161
+generic,aws-lc-rs,C and assembly behind Rust (AWS-LC via aws-lc-sys),aes-256-gcm,open,576,15,425941,235.18,234.56,235.99,2.4492,2.4407,2.4557
+generic,aws-lc-rs,C and assembly behind Rust (AWS-LC via aws-lc-sys),aes-256-gcm,seal,1408,15,235459,424.65,422.93,426.40,3.3157,3.3021,3.3292
+generic,aws-lc-rs,C and assembly behind Rust (AWS-LC via aws-lc-sys),aes-256-gcm,open,1408,15,231400,432.16,430.96,434.89,3.2581,3.2376,3.2672
+generic,aws-lc-rs,C and assembly behind Rust (AWS-LC via aws-lc-sys),aes-256-gcm,seal,8192,15,53265,1878.24,1875.32,1882.20,4.3615,4.3523,4.3683
+generic,aws-lc-rs,C and assembly behind Rust (AWS-LC via aws-lc-sys),aes-256-gcm,open,8192,15,51577,1938.70,1936.27,1941.13,4.2255,4.2202,4.2308
+generic,rustcrypto,pure Rust (chacha20 + poly1305; SIMD chosen at run time on x86),chacha20-poly1305,seal,64,15,67137,1459.48,1449.31,1462.03,0.0439,0.0438,0.0442
+generic,rustcrypto,pure Rust (chacha20 + poly1305; SIMD chosen at run time on x86),chacha20-poly1305,open,64,15,69507,1431.11,1429.11,1437.97,0.0447,0.0445,0.0448
+generic,rustcrypto,pure Rust (chacha20 + poly1305; SIMD chosen at run time on x86),chacha20-poly1305,seal,576,15,56710,1771.46,1764.61,1779.04,0.3252,0.3238,0.3264
+generic,rustcrypto,pure Rust (chacha20 + poly1305; SIMD chosen at run time on x86),chacha20-poly1305,open,576,15,55827,1768.72,1761.34,1774.86,0.3257,0.3245,0.3270
+generic,rustcrypto,pure Rust (chacha20 + poly1305; SIMD chosen at run time on x86),chacha20-poly1305,seal,1408,15,42894,2329.48,2326.19,2338.46,0.6044,0.6021,0.6053
+generic,rustcrypto,pure Rust (chacha20 + poly1305; SIMD chosen at run time on x86),chacha20-poly1305,open,1408,15,43050,2326.40,2322.41,2337.79,0.6052,0.6023,0.6063
+generic,rustcrypto,pure Rust (chacha20 + poly1305; SIMD chosen at run time on x86),chacha20-poly1305,seal,8192,15,15794,6343.73,6331.45,6355.40,1.2914,1.2890,1.2939
+generic,rustcrypto,pure Rust (chacha20 + poly1305; SIMD chosen at run time on x86),chacha20-poly1305,open,8192,15,15648,6396.88,6386.37,6410.83,1.2806,1.2778,1.2827
+generic,ring,assembly behind Rust (BoringSSL-derived perlasm),chacha20-poly1305,seal,64,15,687304,146.00,145.40,146.78,0.4384,0.4360,0.4402
+generic,ring,assembly behind Rust (BoringSSL-derived perlasm),chacha20-poly1305,open,64,15,658048,153.81,153.13,154.55,0.4161,0.4141,0.4179
+generic,ring,assembly behind Rust (BoringSSL-derived perlasm),chacha20-poly1305,seal,576,15,300329,333.72,332.73,334.93,1.7260,1.7198,1.7311
+generic,ring,assembly behind Rust (BoringSSL-derived perlasm),chacha20-poly1305,open,576,15,321471,313.81,312.93,314.78,1.8355,1.8298,1.8407
+generic,ring,assembly behind Rust (BoringSSL-derived perlasm),chacha20-poly1305,seal,1408,15,151425,658.09,656.99,658.89,2.1395,2.1369,2.1431
+generic,ring,assembly behind Rust (BoringSSL-derived perlasm),chacha20-poly1305,open,1408,15,159729,631.74,631.08,633.34,2.2288,2.2231,2.2311
+generic,ring,assembly behind Rust (BoringSSL-derived perlasm),chacha20-poly1305,seal,8192,15,33591,2986.65,2979.95,2989.43,2.7429,2.7403,2.7490
+generic,ring,assembly behind Rust (BoringSSL-derived perlasm),chacha20-poly1305,open,8192,15,28782,2951.84,2942.64,2955.94,2.7752,2.7714,2.7839
+generic,aws-lc-rs,C and assembly behind Rust (AWS-LC via aws-lc-sys),chacha20-poly1305,seal,64,15,593222,166.18,165.16,166.87,0.3851,0.3835,0.3875
+generic,aws-lc-rs,C and assembly behind Rust (AWS-LC via aws-lc-sys),chacha20-poly1305,open,64,15,663670,151.30,150.67,151.70,0.4230,0.4219,0.4248
+generic,aws-lc-rs,C and assembly behind Rust (AWS-LC via aws-lc-sys),chacha20-poly1305,seal,576,15,283596,352.26,351.63,354.57,1.6351,1.6245,1.6381
+generic,aws-lc-rs,C and assembly behind Rust (AWS-LC via aws-lc-sys),chacha20-poly1305,open,576,15,326145,307.99,306.95,309.35,1.8702,1.8620,1.8765
+generic,aws-lc-rs,C and assembly behind Rust (AWS-LC via aws-lc-sys),chacha20-poly1305,seal,1408,15,149289,672.17,671.29,674.96,2.0947,2.0860,2.0975
+generic,aws-lc-rs,C and assembly behind Rust (AWS-LC via aws-lc-sys),chacha20-poly1305,open,1408,15,159966,625.38,624.28,626.24,2.2514,2.2483,2.2554
+generic,aws-lc-rs,C and assembly behind Rust (AWS-LC via aws-lc-sys),chacha20-poly1305,seal,8192,15,33244,3010.84,3002.38,3016.70,2.7208,2.7155,2.7285
+generic,aws-lc-rs,C and assembly behind Rust (AWS-LC via aws-lc-sys),chacha20-poly1305,open,8192,15,33562,2962.61,2955.44,2976.36,2.7651,2.7524,2.7718
+generic,aegis-c,"C behind Rust (bundled libaegis, cc -O3, run-time CPU dispatch)",aegis-128l,seal,64,15,2496982,38.78,38.71,38.93,1.6504,1.6440,1.6535
+generic,aegis-c,"C behind Rust (bundled libaegis, cc -O3, run-time CPU dispatch)",aegis-128l,open,64,15,2700995,35.64,35.33,35.82,1.7955,1.7865,1.8113
+generic,aegis-c,"C behind Rust (bundled libaegis, cc -O3, run-time CPU dispatch)",aegis-128l,seal,576,15,1514225,66.29,66.13,66.43,8.6884,8.6713,8.7105
+generic,aegis-c,"C behind Rust (bundled libaegis, cc -O3, run-time CPU dispatch)",aegis-128l,open,576,15,1371172,71.84,71.63,72.09,8.0183,7.9898,8.0416
+generic,aegis-c,"C behind Rust (bundled libaegis, cc -O3, run-time CPU dispatch)",aegis-128l,seal,1408,15,903674,110.41,110.23,110.57,12.7525,12.7345,12.7731
+generic,aegis-c,"C behind Rust (bundled libaegis, cc -O3, run-time CPU dispatch)",aegis-128l,open,1408,15,790191,125.62,124.13,126.43,11.2085,11.1370,11.3432
+generic,aegis-c,"C behind Rust (bundled libaegis, cc -O3, run-time CPU dispatch)",aegis-128l,seal,8192,15,210776,474.23,473.08,475.28,17.2742,17.2361,17.3163
+generic,aegis-c,"C behind Rust (bundled libaegis, cc -O3, run-time CPU dispatch)",aegis-128l,open,8192,15,184743,538.25,537.48,541.39,15.2196,15.1314,15.2415
+generic,aegis-c,"C behind Rust (bundled libaegis, cc -O3, run-time CPU dispatch)",aegis-256,seal,64,15,2307375,42.53,42.38,42.68,1.5048,1.4995,1.5100
+generic,aegis-c,"C behind Rust (bundled libaegis, cc -O3, run-time CPU dispatch)",aegis-256,open,64,15,2610830,38.46,38.32,38.72,1.6639,1.6530,1.6700
+generic,aegis-c,"C behind Rust (bundled libaegis, cc -O3, run-time CPU dispatch)",aegis-256,seal,576,15,1165738,85.68,85.25,85.76,6.7230,6.7161,6.7562
+generic,aegis-c,"C behind Rust (bundled libaegis, cc -O3, run-time CPU dispatch)",aegis-256,open,576,15,1067276,95.51,95.13,95.84,6.0305,6.0102,6.0550
+generic,aegis-c,"C behind Rust (bundled libaegis, cc -O3, run-time CPU dispatch)",aegis-256,seal,1408,15,638832,157.30,156.64,157.92,8.9511,8.9161,8.9889
+generic,aegis-c,"C behind Rust (bundled libaegis, cc -O3, run-time CPU dispatch)",aegis-256,open,1408,15,582156,171.98,171.66,172.73,8.1871,8.1515,8.2024
+generic,aegis-c,"C behind Rust (bundled libaegis, cc -O3, run-time CPU dispatch)",aegis-256,seal,8192,15,136111,732.06,730.24,734.75,11.1903,11.1493,11.2182
+generic,aegis-c,"C behind Rust (bundled libaegis, cc -O3, run-time CPU dispatch)",aegis-256,open,8192,15,123218,811.07,808.30,813.74,10.1002,10.0671,10.1348
+v3,baseline,copy_from_slice of the sealed packet (included in every open row),memcpy,copy,64,15,38938795,2.36,2.36,2.37,27.0620,26.9990,27.1192
+v3,baseline,copy_from_slice of the sealed packet (included in every open row),memcpy,copy,576,15,14852391,6.59,6.55,6.67,87.3391,86.3719,87.8891
+v3,baseline,copy_from_slice of the sealed packet (included in every open row),memcpy,copy,1408,15,7825300,12.76,12.74,12.81,110.3513,109.9143,110.4875
+v3,baseline,copy_from_slice of the sealed packet (included in every open row),memcpy,copy,8192,15,1577758,62.97,62.80,63.21,130.0855,129.6099,130.4469
+v3,rustcrypto,pure Rust (aes + ghash/polyval; CPU intrinsics chosen at run time),aes-256-gcm,seal,64,15,1168708,83.65,83.36,84.12,0.7651,0.7608,0.7678
+v3,rustcrypto,pure Rust (aes + ghash/polyval; CPU intrinsics chosen at run time),aes-256-gcm,open,64,15,1022353,98.00,97.62,98.19,0.6531,0.6518,0.6556
+v3,rustcrypto,pure Rust (aes + ghash/polyval; CPU intrinsics chosen at run time),aes-256-gcm,seal,576,15,310555,318.68,317.66,319.75,1.8075,1.8014,1.8132
+v3,rustcrypto,pure Rust (aes + ghash/polyval; CPU intrinsics chosen at run time),aes-256-gcm,open,576,15,298171,337.26,335.80,338.51,1.7079,1.7016,1.7153
+v3,rustcrypto,pure Rust (aes + ghash/polyval; CPU intrinsics chosen at run time),aes-256-gcm,seal,1408,15,142623,699.06,698.29,702.32,2.0141,2.0048,2.0163
+v3,rustcrypto,pure Rust (aes + ghash/polyval; CPU intrinsics chosen at run time),aes-256-gcm,open,1408,15,138897,722.76,720.03,724.73,1.9481,1.9428,1.9555
+v3,rustcrypto,pure Rust (aes + ghash/polyval; CPU intrinsics chosen at run time),aes-256-gcm,seal,8192,15,26256,3807.46,3799.89,3822.59,2.1516,2.1430,2.1559
+v3,rustcrypto,pure Rust (aes + ghash/polyval; CPU intrinsics chosen at run time),aes-256-gcm,open,8192,15,25911,3873.99,3858.09,3886.57,2.1146,2.1078,2.1233
+v3,ring,assembly behind Rust (BoringSSL-derived perlasm),aes-256-gcm,seal,64,15,1184173,83.99,83.87,84.19,0.7620,0.7601,0.7631
+v3,ring,assembly behind Rust (BoringSSL-derived perlasm),aes-256-gcm,open,64,15,1135645,88.02,87.85,88.21,0.7271,0.7255,0.7285
+v3,ring,assembly behind Rust (BoringSSL-derived perlasm),aes-256-gcm,seal,576,15,538560,185.65,185.13,186.03,3.1026,3.0962,3.1114
+v3,ring,assembly behind Rust (BoringSSL-derived perlasm),aes-256-gcm,open,576,15,511208,195.77,195.04,197.56,2.9422,2.9155,2.9533
+v3,ring,assembly behind Rust (BoringSSL-derived perlasm),aes-256-gcm,seal,1408,15,265699,377.27,376.26,378.48,3.7320,3.7202,3.7421
+v3,ring,assembly behind Rust (BoringSSL-derived perlasm),aes-256-gcm,open,1408,15,255616,391.86,391.05,394.11,3.5931,3.5726,3.6005
+v3,ring,assembly behind Rust (BoringSSL-derived perlasm),aes-256-gcm,seal,8192,15,54325,1832.35,1830.29,1836.79,4.4707,4.4600,4.4758
+v3,ring,assembly behind Rust (BoringSSL-derived perlasm),aes-256-gcm,open,8192,15,52843,1897.42,1894.25,1899.36,4.3174,4.3130,4.3247
+v3,aws-lc-rs,C and assembly behind Rust (AWS-LC via aws-lc-sys),aes-256-gcm,seal,64,15,781299,127.13,126.36,127.84,0.5034,0.5006,0.5065
+v3,aws-lc-rs,C and assembly behind Rust (AWS-LC via aws-lc-sys),aes-256-gcm,open,64,15,793580,128.32,127.70,128.57,0.4987,0.4978,0.5012
+v3,aws-lc-rs,C and assembly behind Rust (AWS-LC via aws-lc-sys),aes-256-gcm,seal,576,15,428073,233.74,233.16,234.36,2.4643,2.4577,2.4705
+v3,aws-lc-rs,C and assembly behind Rust (AWS-LC via aws-lc-sys),aes-256-gcm,open,576,15,423647,237.03,236.72,237.51,2.4301,2.4251,2.4332
+v3,aws-lc-rs,C and assembly behind Rust (AWS-LC via aws-lc-sys),aes-256-gcm,seal,1408,15,237147,420.28,418.39,422.03,3.3502,3.3363,3.3653
+v3,aws-lc-rs,C and assembly behind Rust (AWS-LC via aws-lc-sys),aes-256-gcm,open,1408,15,231364,433.37,430.67,435.10,3.2490,3.2360,3.2693
+v3,aws-lc-rs,C and assembly behind Rust (AWS-LC via aws-lc-sys),aes-256-gcm,seal,8192,15,53259,1877.99,1874.85,1882.99,4.3621,4.3505,4.3694
+v3,aws-lc-rs,C and assembly behind Rust (AWS-LC via aws-lc-sys),aes-256-gcm,open,8192,15,51502,1939.87,1936.24,1944.16,4.2230,4.2136,4.2309
+v3,rustcrypto,pure Rust (chacha20 + poly1305; SIMD chosen at run time on x86),chacha20-poly1305,seal,64,15,293161,336.46,334.54,337.30,0.1902,0.1897,0.1913
+v3,rustcrypto,pure Rust (chacha20 + poly1305; SIMD chosen at run time on x86),chacha20-poly1305,open,64,15,311716,321.53,320.51,323.16,0.1990,0.1980,0.1997
+v3,rustcrypto,pure Rust (chacha20 + poly1305; SIMD chosen at run time on x86),chacha20-poly1305,seal,576,15,158450,637.44,636.34,639.45,0.9036,0.9008,0.9052
+v3,rustcrypto,pure Rust (chacha20 + poly1305; SIMD chosen at run time on x86),chacha20-poly1305,open,576,15,157688,635.86,633.84,638.04,0.9059,0.9028,0.9088
+v3,rustcrypto,pure Rust (chacha20 + poly1305; SIMD chosen at run time on x86),chacha20-poly1305,seal,1408,15,84418,1172.90,1169.83,1177.66,1.2004,1.1956,1.2036
+v3,rustcrypto,pure Rust (chacha20 + poly1305; SIMD chosen at run time on x86),chacha20-poly1305,open,1408,15,84623,1182.56,1179.09,1187.44,1.1906,1.1857,1.1941
+v3,rustcrypto,pure Rust (chacha20 + poly1305; SIMD chosen at run time on x86),chacha20-poly1305,seal,8192,15,19995,4975.13,4957.08,4990.13,1.6466,1.6416,1.6526
+v3,rustcrypto,pure Rust (chacha20 + poly1305; SIMD chosen at run time on x86),chacha20-poly1305,open,8192,15,19606,5108.95,5097.87,5125.01,1.6035,1.5984,1.6069
+v3,ring,assembly behind Rust (BoringSSL-derived perlasm),chacha20-poly1305,seal,64,15,690972,143.63,143.35,144.21,0.4456,0.4438,0.4464
+v3,ring,assembly behind Rust (BoringSSL-derived perlasm),chacha20-poly1305,open,64,15,649752,152.94,151.98,153.99,0.4185,0.4156,0.4211
+v3,ring,assembly behind Rust (BoringSSL-derived perlasm),chacha20-poly1305,seal,576,15,305357,329.15,327.74,331.87,1.7500,1.7356,1.7575
+v3,ring,assembly behind Rust (BoringSSL-derived perlasm),chacha20-poly1305,open,576,15,323062,308.88,307.90,310.45,1.8648,1.8553,1.8707
+v3,ring,assembly behind Rust (BoringSSL-derived perlasm),chacha20-poly1305,seal,1408,15,152045,676.42,672.43,678.72,2.0815,2.0745,2.0939
+v3,ring,assembly behind Rust (BoringSSL-derived perlasm),chacha20-poly1305,open,1408,15,159086,629.29,628.03,630.55,2.2374,2.2330,2.2419
+v3,ring,assembly behind Rust (BoringSSL-derived perlasm),chacha20-poly1305,seal,8192,15,33442,2985.16,2978.21,2988.70,2.7442,2.7410,2.7506
+v3,ring,assembly behind Rust (BoringSSL-derived perlasm),chacha20-poly1305,open,8192,15,33795,2955.36,2945.40,2958.53,2.7719,2.7689,2.7813
+v3,aws-lc-rs,C and assembly behind Rust (AWS-LC via aws-lc-sys),chacha20-poly1305,seal,64,15,600997,163.84,163.41,164.44,0.3906,0.3892,0.3917
+v3,aws-lc-rs,C and assembly behind Rust (AWS-LC via aws-lc-sys),chacha20-poly1305,open,64,15,652903,153.49,153.09,153.98,0.4170,0.4156,0.4181
+v3,aws-lc-rs,C and assembly behind Rust (AWS-LC via aws-lc-sys),chacha20-poly1305,seal,576,15,285262,350.72,349.44,351.95,1.6423,1.6366,1.6484
+v3,aws-lc-rs,C and assembly behind Rust (AWS-LC via aws-lc-sys),chacha20-poly1305,open,576,15,323806,308.53,307.07,309.92,1.8669,1.8585,1.8758
+v3,aws-lc-rs,C and assembly behind Rust (AWS-LC via aws-lc-sys),chacha20-poly1305,seal,1408,15,149727,668.26,667.21,670.04,2.1070,2.1014,2.1103
+v3,aws-lc-rs,C and assembly behind Rust (AWS-LC via aws-lc-sys),chacha20-poly1305,open,1408,15,159741,627.49,626.07,628.33,2.2439,2.2409,2.2490
+v3,aws-lc-rs,C and assembly behind Rust (AWS-LC via aws-lc-sys),chacha20-poly1305,seal,8192,15,33402,3003.84,2994.02,3009.25,2.7272,2.7223,2.7361
+v3,aws-lc-rs,C and assembly behind Rust (AWS-LC via aws-lc-sys),chacha20-poly1305,open,8192,15,33856,2959.18,2950.47,2964.01,2.7683,2.7638,2.7765
+v3,aegis-c,"C behind Rust (bundled libaegis, cc -O3, run-time CPU dispatch)",aegis-128l,seal,64,15,2541034,39.15,39.06,39.43,1.6347,1.6229,1.6387
+v3,aegis-c,"C behind Rust (bundled libaegis, cc -O3, run-time CPU dispatch)",aegis-128l,open,64,15,2837981,35.43,35.29,35.61,1.8062,1.7975,1.8136
+v3,aegis-c,"C behind Rust (bundled libaegis, cc -O3, run-time CPU dispatch)",aegis-128l,seal,576,15,1497432,66.00,65.61,66.37,8.7267,8.6781,8.7797
+v3,aegis-c,"C behind Rust (bundled libaegis, cc -O3, run-time CPU dispatch)",aegis-128l,open,576,15,1365952,72.81,72.54,73.04,7.9110,7.8858,7.9403
+v3,aegis-c,"C behind Rust (bundled libaegis, cc -O3, run-time CPU dispatch)",aegis-128l,seal,1408,15,902431,110.29,109.88,110.48,12.7667,12.7448,12.8135
+v3,aegis-c,"C behind Rust (bundled libaegis, cc -O3, run-time CPU dispatch)",aegis-128l,open,1408,15,813892,122.51,121.11,123.14,11.4934,11.4337,11.6256
+v3,aegis-c,"C behind Rust (bundled libaegis, cc -O3, run-time CPU dispatch)",aegis-128l,seal,8192,15,209514,469.04,467.91,469.69,17.4653,17.4414,17.5078
+v3,aegis-c,"C behind Rust (bundled libaegis, cc -O3, run-time CPU dispatch)",aegis-128l,open,8192,15,186565,538.25,536.76,539.44,15.2196,15.1860,15.2619
+v3,aegis-c,"C behind Rust (bundled libaegis, cc -O3, run-time CPU dispatch)",aegis-256,seal,64,15,2230137,43.97,43.87,44.12,1.4556,1.4508,1.4590
+v3,aegis-c,"C behind Rust (bundled libaegis, cc -O3, run-time CPU dispatch)",aegis-256,open,64,15,2530271,38.06,37.90,38.71,1.6815,1.6534,1.6888
+v3,aegis-c,"C behind Rust (bundled libaegis, cc -O3, run-time CPU dispatch)",aegis-256,seal,576,15,1141798,87.74,87.38,87.95,6.5650,6.5494,6.5921
+v3,aegis-c,"C behind Rust (bundled libaegis, cc -O3, run-time CPU dispatch)",aegis-256,open,576,15,1076848,93.25,93.00,95.21,6.1767,6.0498,6.1938
+v3,aegis-c,"C behind Rust (bundled libaegis, cc -O3, run-time CPU dispatch)",aegis-256,seal,1408,15,630805,158.87,158.82,159.59,8.8624,8.8229,8.8656
+v3,aegis-c,"C behind Rust (bundled libaegis, cc -O3, run-time CPU dispatch)",aegis-256,open,1408,15,579932,173.26,172.33,174.05,8.1264,8.0896,8.1705
+v3,aegis-c,"C behind Rust (bundled libaegis, cc -O3, run-time CPU dispatch)",aegis-256,seal,8192,15,135701,736.77,735.85,738.50,11.1189,11.0927,11.1327
+v3,aegis-c,"C behind Rust (bundled libaegis, cc -O3, run-time CPU dispatch)",aegis-256,open,8192,15,123794,813.66,812.13,816.70,10.0681,10.0306,10.0871
+generic-aegis-rust,baseline,copy_from_slice of the sealed packet (included in every open row),memcpy,copy,64,15,39224507,2.58,2.57,2.59,24.8276,24.7499,24.9299
+generic-aegis-rust,baseline,copy_from_slice of the sealed packet (included in every open row),memcpy,copy,576,15,14052096,7.10,7.08,7.11,81.1301,80.9918,81.3152
+generic-aegis-rust,baseline,copy_from_slice of the sealed packet (included in every open row),memcpy,copy,1408,15,8185914,12.20,12.17,12.24,115.4177,115.0641,115.6672
+generic-aegis-rust,baseline,copy_from_slice of the sealed packet (included in every open row),memcpy,copy,8192,15,1586017,62.72,62.47,63.88,130.6195,128.2419,131.1416
+generic-aegis-rust,aegis-rust,"pure Rust, SOFTWARE AES (target_feature=aes not enabled at compile time)",aegis-128l,seal,64,15,32821,3020.28,3004.18,3033.05,0.0212,0.0211,0.0213
+generic-aegis-rust,aegis-rust,"pure Rust, SOFTWARE AES (target_feature=aes not enabled at compile time)",aegis-128l,open,64,15,33027,3019.86,3012.21,3024.24,0.0212,0.0212,0.0212
+generic-aegis-rust,aegis-rust,"pure Rust, SOFTWARE AES (target_feature=aes not enabled at compile time)",aegis-128l,seal,576,15,18243,5499.84,5491.04,5513.57,0.1047,0.1045,0.1049
+generic-aegis-rust,aegis-rust,"pure Rust, SOFTWARE AES (target_feature=aes not enabled at compile time)",aegis-128l,open,576,15,18132,5486.66,5471.57,5500.50,0.1050,0.1047,0.1053
+generic-aegis-rust,aegis-rust,"pure Rust, SOFTWARE AES (target_feature=aes not enabled at compile time)",aegis-128l,seal,1408,15,10518,9542.84,9516.94,9564.00,0.1475,0.1472,0.1479
+generic-aegis-rust,aegis-rust,"pure Rust, SOFTWARE AES (target_feature=aes not enabled at compile time)",aegis-128l,open,1408,15,10392,9495.61,9467.55,9538.47,0.1483,0.1476,0.1487
+generic-aegis-rust,aegis-rust,"pure Rust, SOFTWARE AES (target_feature=aes not enabled at compile time)",aegis-128l,seal,8192,15,2364,42440.83,42349.46,42567.46,0.1930,0.1924,0.1934
+generic-aegis-rust,aegis-rust,"pure Rust, SOFTWARE AES (target_feature=aes not enabled at compile time)",aegis-128l,open,8192,15,2364,42224.26,42133.81,42347.12,0.1940,0.1934,0.1944
+generic-aegis-rust,aegis-rust,"pure Rust, SOFTWARE AES (target_feature=aes not enabled at compile time)",aegis-256,seal,64,15,31162,3159.14,3146.29,3168.67,0.0203,0.0202,0.0203
+generic-aegis-rust,aegis-rust,"pure Rust, SOFTWARE AES (target_feature=aes not enabled at compile time)",aegis-256,open,64,15,31230,3194.52,3182.32,3201.64,0.0200,0.0200,0.0201
+generic-aegis-rust,aegis-rust,"pure Rust, SOFTWARE AES (target_feature=aes not enabled at compile time)",aegis-256,seal,576,15,14571,6839.62,6820.87,7041.49,0.0842,0.0818,0.0844
+generic-aegis-rust,aegis-rust,"pure Rust, SOFTWARE AES (target_feature=aes not enabled at compile time)",aegis-256,open,576,15,14597,6863.80,6831.85,6949.41,0.0839,0.0829,0.0843
+generic-aegis-rust,aegis-rust,"pure Rust, SOFTWARE AES (target_feature=aes not enabled at compile time)",aegis-256,seal,1408,15,7822,12733.28,12687.37,12769.36,0.1106,0.1103,0.1110
+generic-aegis-rust,aegis-rust,"pure Rust, SOFTWARE AES (target_feature=aes not enabled at compile time)",aegis-256,open,1408,15,7850,12732.36,12693.74,12770.22,0.1106,0.1103,0.1109
+generic-aegis-rust,aegis-rust,"pure Rust, SOFTWARE AES (target_feature=aes not enabled at compile time)",aegis-256,seal,8192,15,1638,61007.46,60806.05,61448.06,0.1343,0.1333,0.1347
+generic-aegis-rust,aegis-rust,"pure Rust, SOFTWARE AES (target_feature=aes not enabled at compile time)",aegis-256,open,8192,15,1651,60702.49,60483.82,61770.13,0.1350,0.1326,0.1354
+v3aes-aegis-rust,baseline,copy_from_slice of the sealed packet (included in every open row),memcpy,copy,64,15,38979614,2.37,2.36,2.37,27.0337,26.9824,27.1169
+v3aes-aegis-rust,baseline,copy_from_slice of the sealed packet (included in every open row),memcpy,copy,576,15,14132607,7.10,7.09,7.12,81.0960,80.9312,81.2374
+v3aes-aegis-rust,baseline,copy_from_slice of the sealed packet (included in every open row),memcpy,copy,1408,15,8130199,12.20,12.17,12.26,115.3872,114.8094,115.7077
+v3aes-aegis-rust,baseline,copy_from_slice of the sealed packet (included in every open row),memcpy,copy,8192,15,1595123,62.51,62.37,62.75,131.0601,130.5558,131.3456
+v3aes-aegis-rust,aegis-rust,"pure Rust, hardware AES (compile-time target_feature=aes)",aegis-128l,seal,64,15,2649230,37.51,37.43,37.61,1.7064,1.7018,1.7098
+v3aes-aegis-rust,aegis-rust,"pure Rust, hardware AES (compile-time target_feature=aes)",aegis-128l,open,64,15,3097038,31.56,31.50,31.70,2.0280,2.0188,2.0317
+v3aes-aegis-rust,aegis-rust,"pure Rust, hardware AES (compile-time target_feature=aes)",aegis-128l,seal,576,15,726278,135.43,134.78,136.36,4.2530,4.2241,4.2736
+v3aes-aegis-rust,aegis-rust,"pure Rust, hardware AES (compile-time target_feature=aes)",aegis-128l,open,576,15,752684,131.35,131.10,131.89,4.3854,4.3673,4.3937
+v3aes-aegis-rust,aegis-rust,"pure Rust, hardware AES (compile-time target_feature=aes)",aegis-128l,seal,1408,15,350970,285.45,283.46,286.78,4.9326,4.9097,4.9672
+v3aes-aegis-rust,aegis-rust,"pure Rust, hardware AES (compile-time target_feature=aes)",aegis-128l,open,1408,15,341692,291.82,290.73,293.03,4.8249,4.8050,4.8429
+v3aes-aegis-rust,aegis-rust,"pure Rust, hardware AES (compile-time target_feature=aes)",aegis-128l,seal,8192,15,65244,1535.86,1532.52,1541.63,5.3338,5.3139,5.3454
+v3aes-aegis-rust,aegis-rust,"pure Rust, hardware AES (compile-time target_feature=aes)",aegis-128l,open,8192,15,62815,1595.28,1590.76,1600.42,5.1351,5.1186,5.1497
+v3aes-aegis-rust,aegis-rust,"pure Rust, hardware AES (compile-time target_feature=aes)",aegis-256,seal,64,15,2523078,39.59,39.50,39.71,1.6167,1.6115,1.6204
+v3aes-aegis-rust,aegis-rust,"pure Rust, hardware AES (compile-time target_feature=aes)",aegis-256,open,64,15,2799303,35.38,35.22,35.82,1.8087,1.7866,1.8172
+v3aes-aegis-rust,aegis-rust,"pure Rust, hardware AES (compile-time target_feature=aes)",aegis-256,seal,576,15,1191445,84.24,83.92,84.47,6.8378,6.8190,6.8635
+v3aes-aegis-rust,aegis-rust,"pure Rust, hardware AES (compile-time target_feature=aes)",aegis-256,open,576,15,1133486,88.86,88.39,90.35,6.4821,6.3753,6.5163
+v3aes-aegis-rust,aegis-rust,"pure Rust, hardware AES (compile-time target_feature=aes)",aegis-256,seal,1408,15,641981,156.05,155.68,156.40,9.0230,9.0024,9.0444
+v3aes-aegis-rust,aegis-rust,"pure Rust, hardware AES (compile-time target_feature=aes)",aegis-256,open,1408,15,569086,176.14,175.66,177.44,7.9936,7.9349,8.0153
+v3aes-aegis-rust,aegis-rust,"pure Rust, hardware AES (compile-time target_feature=aes)",aegis-256,seal,8192,15,133940,742.95,741.86,747.03,11.0264,10.9661,11.0425
+v3aes-aegis-rust,aegis-rust,"pure Rust, hardware AES (compile-time target_feature=aes)",aegis-256,open,8192,15,116363,862.44,859.15,864.77,9.4987,9.4731,9.5350

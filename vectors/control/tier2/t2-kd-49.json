@@ -1,0 +1,52 @@
+{
+ "id": "T2-KD-49",
+ "rows": "CN174 (f), C6",
+ "what": "while the holder holds a pass that names alpha and bravo, a notice against bravo comes into force: its own side stays open to alpha and is open to bravo no longer; a new session with bravo is presented nothing; the pass stays held",
+ "note": "a target that is out is out, pass or no pass",
+ "definitions": [
+  "ROOT e1 0 - tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 -",
+  "RULE bravo charlie",
+  "PASS h1 0 charlie tokA,tokB alpha,bravo 150",
+  "NOTICE nb bravo 0 tokA",
+  "MACHINE charlie e1"
+ ],
+ "events": [
+  "GIVE h1 file",
+  "GIVE nb s1",
+  "SESSION bravo",
+  "SESSION alpha"
+ ],
+ "trace": [
+  "GIVE charlie h1 file",
+  "> TAKEN charlie h1",
+  "> OUT charlie -",
+  "> OPENTO charlie alpha,bravo",
+  "GIVE charlie nb s1",
+  "> ACT charlie nb",
+  "> PASSON charlie nb",
+  "> OUT charlie bravo",
+  "> OPENTO charlie alpha",
+  "SESSION charlie bravo",
+  "> OUT charlie bravo",
+  "> OPENTO charlie alpha",
+  "SESSION charlie alpha",
+  "> PRESENT charlie h1 alpha",
+  "> OUT charlie bravo",
+  "> OPENTO charlie alpha"
+ ],
+ "at the end": {
+  "last re-root": "e1",
+  "entries since": [],
+  "in force": [
+   "nb"
+  ],
+  "kept": [],
+  "admits nothing from": [
+   "bravo"
+  ],
+  "passes honoured": [],
+  "passes held as holder": [
+   "h1"
+  ]
+ }
+}

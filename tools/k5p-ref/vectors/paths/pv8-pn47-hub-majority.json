@@ -1,0 +1,52 @@
+{
+ "record": "pv8-pn47-hub-majority",
+ "spec rows": [
+  "PV8",
+  "PN47",
+  "\u00a77.1 (reflexive candidates from hubs)"
+ ],
+ "what": "a hub-reported list: two hubs agreeing; differing in port; differing in IP; two and two; three and two",
+ "required (\u00a711)": "agreeing: that address; ports differ: the agreeing hub with the smallest peer_id; IPs differ, or a tie: none; three against two: the three's",
+ "cases": {
+  "two hubs agreeing": {
+   "reports": {
+    "hA": "198.51.100.7:40000",
+    "hB": "198.51.100.7:40000"
+   },
+   "hub-reported address": "198.51.100.7:40000"
+  },
+  "two hubs differing in port": {
+   "reports": {
+    "hB": "198.51.100.7:40001",
+    "hA": "198.51.100.7:40000"
+   },
+   "hub-reported address": "198.51.100.7:40000"
+  },
+  "two hubs differing in IP": {
+   "reports": {
+    "hA": "198.51.100.7:40000",
+    "hB": "198.51.100.8:40000"
+   },
+   "hub-reported address": "none: no reflexive candidate"
+  },
+  "four hubs, two and two (PN47)": {
+   "reports": {
+    "hA": "198.51.100.7:1",
+    "hB": "198.51.100.7:1",
+    "hC": "198.51.100.8:1",
+    "hD": "198.51.100.8:1"
+   },
+   "hub-reported address": "none: no reflexive candidate"
+  },
+  "then a fifth reports the first (PN47)": {
+   "reports": {
+    "hA": "198.51.100.7:1",
+    "hB": "198.51.100.7:1",
+    "hC": "198.51.100.8:1",
+    "hD": "198.51.100.8:1",
+    "hE": "198.51.100.7:1"
+   },
+   "hub-reported address": "198.51.100.7:1"
+  }
+ }
+}

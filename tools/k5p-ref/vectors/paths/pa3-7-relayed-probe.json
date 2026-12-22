@@ -1,0 +1,41 @@
+{
+ "record": "pa3-7-relayed-probe",
+ "spec rows": [
+  "PA3.7 (\u00a73: 'A relayed path is validated the same way, by a probe through it')",
+  "\u00a71 cause 2 (a grant creates a relayed path in Probing)",
+  "\u00a71 (a pair's first contact: the restricted session's limited table, the granted relayed path in it)",
+  "\u00a72 (on a relayed path observed is zeros; the response back along the same relayed path)"
+ ],
+ "what": "a relayed path granted by the hub; a probe request sealed under the pair's restricted session, carried in a relay envelope through the hub; its response back the same way",
+ "input: frames given by hand": [
+  {
+   "at (s)": 0.0,
+   "by": "78f07302c53e719f7152ab8bcd7f1bca",
+   "ctype": "0x38 RELAY_OPEN",
+   "on": "the relay layer: given to Hub.on_open",
+   "body (hex)": "0700000073ac7123852d227abc7f34d543afbed901000000",
+   "built from": {
+    "req": 7,
+    "peer_id": "73ac7123852d227abc7f34d543afbed9",
+    "lanes": 1,
+    "reserved": "000000"
+   }
+  }
+ ],
+ "required (\u00a711)": "the path stays in Probing at the grant, and nothing but probes go on it; the response through it validates it",
+ "request (K5P, sealed)": "060400000e0f101101000000000000006bc489416681dafb67d74c96b3057e7ab2dea82c3822657d20429dbdd3e3b5e030281525b258ba50d2be5983a617128205bd951a966662b06ed741dc7116862e",
+ "request in its envelope, A to the hub": "08004242424242424242060400000e0f101101000000000000006bc489416681dafb67d74c96b3057e7ab2dea82c3822657d20429dbdd3e3b5e030281525b258ba50d2be5983a617128205bd951a966662b06ed741dc7116862e",
+ "as the hub sent it on to B": "08004242424242424242060400000e0f101101000000000000006bc489416681dafb67d74c96b3057e7ab2dea82c3822657d20429dbdd3e3b5e030281525b258ba50d2be5983a617128205bd951a966662b06ed741dc7116862e",
+ "response (K5P, sealed)": "060400000a0b0c0d01000000000000004602e4c2a2b7e7d8f443d02853173989f5e08b913f65600c76782cfc4c44eefe5b5680ee98424655c1e3ebcd5c11007ad0b5c6018bef79c219c8877c2e9cf10b",
+ "response in its envelope, B to the hub": "08004343434343434343060400000a0b0c0d01000000000000004602e4c2a2b7e7d8f443d02853173989f5e08b913f65600c76782cfc4c44eefe5b5680ee98424655c1e3ebcd5c11007ad0b5c6018bef79c219c8877c2e9cf10b",
+ "as the hub sent it on to A": "08004343434343434343060400000a0b0c0d01000000000000004602e4c2a2b7e7d8f443d02853173989f5e08b913f65600c76782cfc4c44eefe5b5680ee98424655c1e3ebcd5c11007ad0b5c6018bef79c219c8877c2e9cf10b",
+ "A's lines": [
+  "      0 > A PATH p1 B limited:v1 relayed the hub's relayed path to B, lane 0 lane 0 Probing (a relayed grant)",
+  "      1 > A REFUSE data on p1 (Probing: only probes)",
+  "     30 > A VALIDATED p1 (a token round trip)",
+  "     31 > A SEND data on p1"
+ ],
+ "B's lines": [
+  "     20 > B RESPONSE back along the relayed path (80 bytes on the wire) table limited:v1"
+ ]
+}

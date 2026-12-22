@@ -1,0 +1,1314 @@
+{
+ "case": "AV5",
+ "spec": "k5net-policy-v1.md draft 6: §1 (may_talk), §2 (which sessions exist), §8 (AV5)",
+ "what": "may_talk for every ordered pair of §8's fixed world, with the rules that connect the pair (and their direction) or why it is false; and §2's row at a for a session with b",
+ "provisional": {
+  "peer_ids": "§8 fixes none: each machine's peer_id is one byte repeated 16 times (A A1, B B2, C C3, D D4, E E5, the hub H 48); the reference's choice",
+  "addresses": "§8's addresses are not used: may_talk looks at no address",
+  "pairs": "§8 says 'every pair': every ordered pair of A to E and H, a machine with itself included; may_talk is never asked about a hub (§1), and its rows say so"
+ },
+ "expect (§8)": "true for A-B, A-C, A-E, B-C; false for every pair with D, and for B-E, C-E",
+ "world": {
+  "members": {
+   "A": {
+    "peer_id": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+    "role": 1
+   },
+   "B": {
+    "peer_id": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+    "role": 2
+   },
+   "C": {
+    "peer_id": "c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+    "role": 4
+   },
+   "D": {
+    "peer_id": "d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4",
+    "role": 5
+   },
+   "E": {
+    "peer_id": "e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5",
+    "role": 3
+   }
+  },
+  "hubs": {
+   "H": {
+    "peer_id": "48484848484848484848484848484848"
+   }
+  },
+  "carried-removal list (of the machine asking)": [],
+  "rules": {
+   "R1": {
+    "rule": "role 1 -> any, TCP 22",
+    "bytes": "010100000000000000000000000000000000000000000000000000000000000000000616001600"
+   },
+   "R2": {
+    "rule": "role 4 -> role 2, TCP 443",
+    "bytes": "0104000000000000000000000000000000010200000000000000000000000000000006bb01bb01"
+   },
+   "R3": {
+    "rule": "role 1 -> any, ICMP echo",
+    "bytes": "010100000000000000000000000000000000000000000000000000000000000000000100000000"
+   },
+   "R4": {
+    "rule": "member A -> member B, UDP 5000-5010",
+    "bytes": "02a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a102b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b21188139213"
+   },
+   "R5": {
+    "rule": "role 4 -> role 2, proto 0, 8443-8443",
+    "bytes": "0104000000000000000000000000000000010200000000000000000000000000000000fb20fb20"
+   }
+  }
+ },
+ "pairs": [
+  {
+   "a": "A",
+   "b": "A",
+   "may_talk": false,
+   "why false": [
+    "the same machine"
+   ],
+   "§2 at a, for a session with b": "no session with itself"
+  },
+  {
+   "a": "A",
+   "b": "B",
+   "may_talk": true,
+   "rules": [
+    "R1 A->B",
+    "R3 A->B",
+    "R4 A->B"
+   ],
+   "§2 at a, for a session with b": "a member, and may_talk(self, peer): admit at most yes"
+  },
+  {
+   "a": "A",
+   "b": "C",
+   "may_talk": true,
+   "rules": [
+    "R1 A->C",
+    "R3 A->C"
+   ],
+   "§2 at a, for a session with b": "a member, and may_talk(self, peer): admit at most yes"
+  },
+  {
+   "a": "A",
+   "b": "D",
+   "may_talk": false,
+   "why false": [
+    "D is the signer's machine (role 5)"
+   ],
+   "§2 at a, for a session with b": "a member whose role is signer, or any member when this machine's role is signer: admit at most no"
+  },
+  {
+   "a": "A",
+   "b": "E",
+   "may_talk": true,
+   "rules": [
+    "R1 A->E",
+    "R3 A->E"
+   ],
+   "§2 at a, for a session with b": "a member, and may_talk(self, peer): admit at most yes"
+  },
+  {
+   "a": "A",
+   "b": "H",
+   "may_talk": false,
+   "why false": [
+    "H is a hub (may_talk is never asked about a hub)"
+   ],
+   "§2 at a, for a session with b": "the peer is a hub: admit at most yes"
+  },
+  {
+   "a": "B",
+   "b": "A",
+   "may_talk": true,
+   "rules": [
+    "R1 A->B",
+    "R3 A->B",
+    "R4 A->B"
+   ],
+   "§2 at a, for a session with b": "a member, and may_talk(self, peer): admit at most yes"
+  },
+  {
+   "a": "B",
+   "b": "B",
+   "may_talk": false,
+   "why false": [
+    "the same machine"
+   ],
+   "§2 at a, for a session with b": "no session with itself"
+  },
+  {
+   "a": "B",
+   "b": "C",
+   "may_talk": true,
+   "rules": [
+    "R2 C->B",
+    "R5 C->B"
+   ],
+   "§2 at a, for a session with b": "a member, and may_talk(self, peer): admit at most yes"
+  },
+  {
+   "a": "B",
+   "b": "D",
+   "may_talk": false,
+   "why false": [
+    "D is the signer's machine (role 5)"
+   ],
+   "§2 at a, for a session with b": "a member whose role is signer, or any member when this machine's role is signer: admit at most no"
+  },
+  {
+   "a": "B",
+   "b": "E",
+   "may_talk": false,
+   "why false": [
+    "no rule connects them"
+   ],
+   "§2 at a, for a session with b": "any other member (no rule connects the two): admit at most no"
+  },
+  {
+   "a": "B",
+   "b": "H",
+   "may_talk": false,
+   "why false": [
+    "H is a hub (may_talk is never asked about a hub)"
+   ],
+   "§2 at a, for a session with b": "the peer is a hub: admit at most yes"
+  },
+  {
+   "a": "C",
+   "b": "A",
+   "may_talk": true,
+   "rules": [
+    "R1 A->C",
+    "R3 A->C"
+   ],
+   "§2 at a, for a session with b": "a member, and may_talk(self, peer): admit at most yes"
+  },
+  {
+   "a": "C",
+   "b": "B",
+   "may_talk": true,
+   "rules": [
+    "R2 C->B",
+    "R5 C->B"
+   ],
+   "§2 at a, for a session with b": "a member, and may_talk(self, peer): admit at most yes"
+  },
+  {
+   "a": "C",
+   "b": "C",
+   "may_talk": false,
+   "why false": [
+    "the same machine"
+   ],
+   "§2 at a, for a session with b": "no session with itself"
+  },
+  {
+   "a": "C",
+   "b": "D",
+   "may_talk": false,
+   "why false": [
+    "D is the signer's machine (role 5)"
+   ],
+   "§2 at a, for a session with b": "a member whose role is signer, or any member when this machine's role is signer: admit at most no"
+  },
+  {
+   "a": "C",
+   "b": "E",
+   "may_talk": false,
+   "why false": [
+    "no rule connects them"
+   ],
+   "§2 at a, for a session with b": "any other member (no rule connects the two): admit at most no"
+  },
+  {
+   "a": "C",
+   "b": "H",
+   "may_talk": false,
+   "why false": [
+    "H is a hub (may_talk is never asked about a hub)"
+   ],
+   "§2 at a, for a session with b": "the peer is a hub: admit at most yes"
+  },
+  {
+   "a": "D",
+   "b": "A",
+   "may_talk": false,
+   "why false": [
+    "D is the signer's machine (role 5)"
+   ],
+   "§2 at a, for a session with b": "a member whose role is signer, or any member when this machine's role is signer: admit at most no"
+  },
+  {
+   "a": "D",
+   "b": "B",
+   "may_talk": false,
+   "why false": [
+    "D is the signer's machine (role 5)"
+   ],
+   "§2 at a, for a session with b": "a member whose role is signer, or any member when this machine's role is signer: admit at most no"
+  },
+  {
+   "a": "D",
+   "b": "C",
+   "may_talk": false,
+   "why false": [
+    "D is the signer's machine (role 5)"
+   ],
+   "§2 at a, for a session with b": "a member whose role is signer, or any member when this machine's role is signer: admit at most no"
+  },
+  {
+   "a": "D",
+   "b": "D",
+   "may_talk": false,
+   "why false": [
+    "the same machine"
+   ],
+   "§2 at a, for a session with b": "no session with itself"
+  },
+  {
+   "a": "D",
+   "b": "E",
+   "may_talk": false,
+   "why false": [
+    "D is the signer's machine (role 5)"
+   ],
+   "§2 at a, for a session with b": "a member whose role is signer, or any member when this machine's role is signer: admit at most no"
+  },
+  {
+   "a": "D",
+   "b": "H",
+   "may_talk": false,
+   "why false": [
+    "D is the signer's machine (role 5)",
+    "H is a hub (may_talk is never asked about a hub)"
+   ],
+   "§2 at a, for a session with b": "the peer is a hub: admit at most yes"
+  },
+  {
+   "a": "E",
+   "b": "A",
+   "may_talk": true,
+   "rules": [
+    "R1 A->E",
+    "R3 A->E"
+   ],
+   "§2 at a, for a session with b": "a member, and may_talk(self, peer): admit at most yes"
+  },
+  {
+   "a": "E",
+   "b": "B",
+   "may_talk": false,
+   "why false": [
+    "no rule connects them"
+   ],
+   "§2 at a, for a session with b": "any other member (no rule connects the two): admit at most no"
+  },
+  {
+   "a": "E",
+   "b": "C",
+   "may_talk": false,
+   "why false": [
+    "no rule connects them"
+   ],
+   "§2 at a, for a session with b": "any other member (no rule connects the two): admit at most no"
+  },
+  {
+   "a": "E",
+   "b": "D",
+   "may_talk": false,
+   "why false": [
+    "D is the signer's machine (role 5)"
+   ],
+   "§2 at a, for a session with b": "a member whose role is signer, or any member when this machine's role is signer: admit at most no"
+  },
+  {
+   "a": "E",
+   "b": "E",
+   "may_talk": false,
+   "why false": [
+    "the same machine"
+   ],
+   "§2 at a, for a session with b": "no session with itself"
+  },
+  {
+   "a": "E",
+   "b": "H",
+   "may_talk": false,
+   "why false": [
+    "H is a hub (may_talk is never asked about a hub)"
+   ],
+   "§2 at a, for a session with b": "the peer is a hub: admit at most yes"
+  },
+  {
+   "a": "H",
+   "b": "A",
+   "may_talk": false,
+   "why false": [
+    "H is a hub (may_talk is never asked about a hub)"
+   ],
+   "§2 at a, for a session with b": "at a hub, admit is the control plane's answer alone (not this table)"
+  },
+  {
+   "a": "H",
+   "b": "B",
+   "may_talk": false,
+   "why false": [
+    "H is a hub (may_talk is never asked about a hub)"
+   ],
+   "§2 at a, for a session with b": "at a hub, admit is the control plane's answer alone (not this table)"
+  },
+  {
+   "a": "H",
+   "b": "C",
+   "may_talk": false,
+   "why false": [
+    "H is a hub (may_talk is never asked about a hub)"
+   ],
+   "§2 at a, for a session with b": "at a hub, admit is the control plane's answer alone (not this table)"
+  },
+  {
+   "a": "H",
+   "b": "D",
+   "may_talk": false,
+   "why false": [
+    "H is a hub (may_talk is never asked about a hub)",
+    "D is the signer's machine (role 5)"
+   ],
+   "§2 at a, for a session with b": "at a hub, admit is the control plane's answer alone (not this table)"
+  },
+  {
+   "a": "H",
+   "b": "E",
+   "may_talk": false,
+   "why false": [
+    "H is a hub (may_talk is never asked about a hub)"
+   ],
+   "§2 at a, for a session with b": "at a hub, admit is the control plane's answer alone (not this table)"
+  },
+  {
+   "a": "H",
+   "b": "H",
+   "may_talk": false,
+   "why false": [
+    "the same machine"
+   ],
+   "§2 at a, for a session with b": "no session with itself"
+  }
+ ],
+ "more (the reference's own, not AV5)": {
+  "world 2": {
+   "what": "§8's world with AN17's three kind-2 rules (a peer_id that is not a member, the signer's machine, a hub) and a member F of role 1 that is on the asking machine's carried-removal list (still listed in the state, as a re-root can list it, Control §4.3): the same answers as AV5, and F talks to no one",
+   "world": {
+    "members": {
+     "A": {
+      "peer_id": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+      "role": 1
+     },
+     "B": {
+      "peer_id": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+      "role": 2
+     },
+     "C": {
+      "peer_id": "c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+      "role": 4
+     },
+     "D": {
+      "peer_id": "d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4",
+      "role": 5
+     },
+     "E": {
+      "peer_id": "e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5",
+      "role": 3
+     },
+     "F": {
+      "peer_id": "f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6",
+      "role": 1
+     }
+    },
+    "hubs": {
+     "H": {
+      "peer_id": "48484848484848484848484848484848"
+     }
+    },
+    "carried-removal list (of the machine asking)": [
+     "F"
+    ],
+    "rules": {
+     "R1": {
+      "rule": "role 1 -> any, TCP 22",
+      "bytes": "010100000000000000000000000000000000000000000000000000000000000000000616001600"
+     },
+     "R2": {
+      "rule": "role 4 -> role 2, TCP 443",
+      "bytes": "0104000000000000000000000000000000010200000000000000000000000000000006bb01bb01"
+     },
+     "R3": {
+      "rule": "role 1 -> any, ICMP echo",
+      "bytes": "010100000000000000000000000000000000000000000000000000000000000000000100000000"
+     },
+     "R4": {
+      "rule": "member A -> member B, UDP 5000-5010",
+      "bytes": "02a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a102b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b21188139213"
+     },
+     "R5": {
+      "rule": "role 4 -> role 2, proto 0, 8443-8443",
+      "bytes": "0104000000000000000000000000000000010200000000000000000000000000000000fb20fb20"
+     },
+     "R6": {
+      "rule": "member X (not a member) -> member E, TCP 1",
+      "bytes": "025858585858585858585858585858585802e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e50601000100"
+     },
+     "R7": {
+      "rule": "member D (the signer's machine) -> member E, TCP 1",
+      "bytes": "02d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d402e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e50601000100"
+     },
+     "R8": {
+      "rule": "member H (a hub) -> member E, TCP 1",
+      "bytes": "024848484848484848484848484848484802e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e50601000100"
+     }
+    }
+   },
+   "pairs": [
+    {
+     "a": "A",
+     "b": "A",
+     "may_talk": false,
+     "why false": [
+      "the same machine"
+     ],
+     "§2 at a, for a session with b": "no session with itself"
+    },
+    {
+     "a": "A",
+     "b": "B",
+     "may_talk": true,
+     "rules": [
+      "R1 A->B",
+      "R3 A->B",
+      "R4 A->B"
+     ],
+     "§2 at a, for a session with b": "a member, and may_talk(self, peer): admit at most yes"
+    },
+    {
+     "a": "A",
+     "b": "C",
+     "may_talk": true,
+     "rules": [
+      "R1 A->C",
+      "R3 A->C"
+     ],
+     "§2 at a, for a session with b": "a member, and may_talk(self, peer): admit at most yes"
+    },
+    {
+     "a": "A",
+     "b": "D",
+     "may_talk": false,
+     "why false": [
+      "D is the signer's machine (role 5)"
+     ],
+     "§2 at a, for a session with b": "a member whose role is signer, or any member when this machine's role is signer: admit at most no"
+    },
+    {
+     "a": "A",
+     "b": "E",
+     "may_talk": true,
+     "rules": [
+      "R1 A->E",
+      "R3 A->E"
+     ],
+     "§2 at a, for a session with b": "a member, and may_talk(self, peer): admit at most yes"
+    },
+    {
+     "a": "A",
+     "b": "H",
+     "may_talk": false,
+     "why false": [
+      "H is a hub (may_talk is never asked about a hub)"
+     ],
+     "§2 at a, for a session with b": "the peer is a hub: admit at most yes"
+    },
+    {
+     "a": "A",
+     "b": "F",
+     "may_talk": false,
+     "why false": [
+      "F is on the carried-removal list (no member)"
+     ],
+     "§2 at a, for a session with b": "any other member (no rule connects the two): admit at most no"
+    },
+    {
+     "a": "B",
+     "b": "A",
+     "may_talk": true,
+     "rules": [
+      "R1 A->B",
+      "R3 A->B",
+      "R4 A->B"
+     ],
+     "§2 at a, for a session with b": "a member, and may_talk(self, peer): admit at most yes"
+    },
+    {
+     "a": "B",
+     "b": "B",
+     "may_talk": false,
+     "why false": [
+      "the same machine"
+     ],
+     "§2 at a, for a session with b": "no session with itself"
+    },
+    {
+     "a": "B",
+     "b": "C",
+     "may_talk": true,
+     "rules": [
+      "R2 C->B",
+      "R5 C->B"
+     ],
+     "§2 at a, for a session with b": "a member, and may_talk(self, peer): admit at most yes"
+    },
+    {
+     "a": "B",
+     "b": "D",
+     "may_talk": false,
+     "why false": [
+      "D is the signer's machine (role 5)"
+     ],
+     "§2 at a, for a session with b": "a member whose role is signer, or any member when this machine's role is signer: admit at most no"
+    },
+    {
+     "a": "B",
+     "b": "E",
+     "may_talk": false,
+     "why false": [
+      "no rule connects them"
+     ],
+     "§2 at a, for a session with b": "any other member (no rule connects the two): admit at most no"
+    },
+    {
+     "a": "B",
+     "b": "H",
+     "may_talk": false,
+     "why false": [
+      "H is a hub (may_talk is never asked about a hub)"
+     ],
+     "§2 at a, for a session with b": "the peer is a hub: admit at most yes"
+    },
+    {
+     "a": "B",
+     "b": "F",
+     "may_talk": false,
+     "why false": [
+      "F is on the carried-removal list (no member)"
+     ],
+     "§2 at a, for a session with b": "any other member (no rule connects the two): admit at most no"
+    },
+    {
+     "a": "C",
+     "b": "A",
+     "may_talk": true,
+     "rules": [
+      "R1 A->C",
+      "R3 A->C"
+     ],
+     "§2 at a, for a session with b": "a member, and may_talk(self, peer): admit at most yes"
+    },
+    {
+     "a": "C",
+     "b": "B",
+     "may_talk": true,
+     "rules": [
+      "R2 C->B",
+      "R5 C->B"
+     ],
+     "§2 at a, for a session with b": "a member, and may_talk(self, peer): admit at most yes"
+    },
+    {
+     "a": "C",
+     "b": "C",
+     "may_talk": false,
+     "why false": [
+      "the same machine"
+     ],
+     "§2 at a, for a session with b": "no session with itself"
+    },
+    {
+     "a": "C",
+     "b": "D",
+     "may_talk": false,
+     "why false": [
+      "D is the signer's machine (role 5)"
+     ],
+     "§2 at a, for a session with b": "a member whose role is signer, or any member when this machine's role is signer: admit at most no"
+    },
+    {
+     "a": "C",
+     "b": "E",
+     "may_talk": false,
+     "why false": [
+      "no rule connects them"
+     ],
+     "§2 at a, for a session with b": "any other member (no rule connects the two): admit at most no"
+    },
+    {
+     "a": "C",
+     "b": "H",
+     "may_talk": false,
+     "why false": [
+      "H is a hub (may_talk is never asked about a hub)"
+     ],
+     "§2 at a, for a session with b": "the peer is a hub: admit at most yes"
+    },
+    {
+     "a": "C",
+     "b": "F",
+     "may_talk": false,
+     "why false": [
+      "F is on the carried-removal list (no member)"
+     ],
+     "§2 at a, for a session with b": "any other member (no rule connects the two): admit at most no"
+    },
+    {
+     "a": "D",
+     "b": "A",
+     "may_talk": false,
+     "why false": [
+      "D is the signer's machine (role 5)"
+     ],
+     "§2 at a, for a session with b": "a member whose role is signer, or any member when this machine's role is signer: admit at most no"
+    },
+    {
+     "a": "D",
+     "b": "B",
+     "may_talk": false,
+     "why false": [
+      "D is the signer's machine (role 5)"
+     ],
+     "§2 at a, for a session with b": "a member whose role is signer, or any member when this machine's role is signer: admit at most no"
+    },
+    {
+     "a": "D",
+     "b": "C",
+     "may_talk": false,
+     "why false": [
+      "D is the signer's machine (role 5)"
+     ],
+     "§2 at a, for a session with b": "a member whose role is signer, or any member when this machine's role is signer: admit at most no"
+    },
+    {
+     "a": "D",
+     "b": "D",
+     "may_talk": false,
+     "why false": [
+      "the same machine"
+     ],
+     "§2 at a, for a session with b": "no session with itself"
+    },
+    {
+     "a": "D",
+     "b": "E",
+     "may_talk": false,
+     "why false": [
+      "D is the signer's machine (role 5)"
+     ],
+     "§2 at a, for a session with b": "a member whose role is signer, or any member when this machine's role is signer: admit at most no"
+    },
+    {
+     "a": "D",
+     "b": "H",
+     "may_talk": false,
+     "why false": [
+      "D is the signer's machine (role 5)",
+      "H is a hub (may_talk is never asked about a hub)"
+     ],
+     "§2 at a, for a session with b": "the peer is a hub: admit at most yes"
+    },
+    {
+     "a": "D",
+     "b": "F",
+     "may_talk": false,
+     "why false": [
+      "D is the signer's machine (role 5)",
+      "F is on the carried-removal list (no member)"
+     ],
+     "§2 at a, for a session with b": "a member whose role is signer, or any member when this machine's role is signer: admit at most no"
+    },
+    {
+     "a": "E",
+     "b": "A",
+     "may_talk": true,
+     "rules": [
+      "R1 A->E",
+      "R3 A->E"
+     ],
+     "§2 at a, for a session with b": "a member, and may_talk(self, peer): admit at most yes"
+    },
+    {
+     "a": "E",
+     "b": "B",
+     "may_talk": false,
+     "why false": [
+      "no rule connects them"
+     ],
+     "§2 at a, for a session with b": "any other member (no rule connects the two): admit at most no"
+    },
+    {
+     "a": "E",
+     "b": "C",
+     "may_talk": false,
+     "why false": [
+      "no rule connects them"
+     ],
+     "§2 at a, for a session with b": "any other member (no rule connects the two): admit at most no"
+    },
+    {
+     "a": "E",
+     "b": "D",
+     "may_talk": false,
+     "why false": [
+      "D is the signer's machine (role 5)"
+     ],
+     "§2 at a, for a session with b": "a member whose role is signer, or any member when this machine's role is signer: admit at most no"
+    },
+    {
+     "a": "E",
+     "b": "E",
+     "may_talk": false,
+     "why false": [
+      "the same machine"
+     ],
+     "§2 at a, for a session with b": "no session with itself"
+    },
+    {
+     "a": "E",
+     "b": "H",
+     "may_talk": false,
+     "why false": [
+      "H is a hub (may_talk is never asked about a hub)"
+     ],
+     "§2 at a, for a session with b": "the peer is a hub: admit at most yes"
+    },
+    {
+     "a": "E",
+     "b": "F",
+     "may_talk": false,
+     "why false": [
+      "F is on the carried-removal list (no member)"
+     ],
+     "§2 at a, for a session with b": "any other member (no rule connects the two): admit at most no"
+    },
+    {
+     "a": "H",
+     "b": "A",
+     "may_talk": false,
+     "why false": [
+      "H is a hub (may_talk is never asked about a hub)"
+     ],
+     "§2 at a, for a session with b": "at a hub, admit is the control plane's answer alone (not this table)"
+    },
+    {
+     "a": "H",
+     "b": "B",
+     "may_talk": false,
+     "why false": [
+      "H is a hub (may_talk is never asked about a hub)"
+     ],
+     "§2 at a, for a session with b": "at a hub, admit is the control plane's answer alone (not this table)"
+    },
+    {
+     "a": "H",
+     "b": "C",
+     "may_talk": false,
+     "why false": [
+      "H is a hub (may_talk is never asked about a hub)"
+     ],
+     "§2 at a, for a session with b": "at a hub, admit is the control plane's answer alone (not this table)"
+    },
+    {
+     "a": "H",
+     "b": "D",
+     "may_talk": false,
+     "why false": [
+      "H is a hub (may_talk is never asked about a hub)",
+      "D is the signer's machine (role 5)"
+     ],
+     "§2 at a, for a session with b": "at a hub, admit is the control plane's answer alone (not this table)"
+    },
+    {
+     "a": "H",
+     "b": "E",
+     "may_talk": false,
+     "why false": [
+      "H is a hub (may_talk is never asked about a hub)"
+     ],
+     "§2 at a, for a session with b": "at a hub, admit is the control plane's answer alone (not this table)"
+    },
+    {
+     "a": "H",
+     "b": "H",
+     "may_talk": false,
+     "why false": [
+      "the same machine"
+     ],
+     "§2 at a, for a session with b": "no session with itself"
+    },
+    {
+     "a": "H",
+     "b": "F",
+     "may_talk": false,
+     "why false": [
+      "H is a hub (may_talk is never asked about a hub)",
+      "F is on the carried-removal list (no member)"
+     ],
+     "§2 at a, for a session with b": "at a hub, admit is the control plane's answer alone (not this table)"
+    },
+    {
+     "a": "F",
+     "b": "A",
+     "may_talk": false,
+     "why false": [
+      "F is on the carried-removal list (no member)"
+     ],
+     "§2 at a, for a session with b": "any other member (no rule connects the two): admit at most no"
+    },
+    {
+     "a": "F",
+     "b": "B",
+     "may_talk": false,
+     "why false": [
+      "F is on the carried-removal list (no member)"
+     ],
+     "§2 at a, for a session with b": "any other member (no rule connects the two): admit at most no"
+    },
+    {
+     "a": "F",
+     "b": "C",
+     "may_talk": false,
+     "why false": [
+      "F is on the carried-removal list (no member)"
+     ],
+     "§2 at a, for a session with b": "any other member (no rule connects the two): admit at most no"
+    },
+    {
+     "a": "F",
+     "b": "D",
+     "may_talk": false,
+     "why false": [
+      "F is on the carried-removal list (no member)",
+      "D is the signer's machine (role 5)"
+     ],
+     "§2 at a, for a session with b": "a member whose role is signer, or any member when this machine's role is signer: admit at most no"
+    },
+    {
+     "a": "F",
+     "b": "E",
+     "may_talk": false,
+     "why false": [
+      "F is on the carried-removal list (no member)"
+     ],
+     "§2 at a, for a session with b": "any other member (no rule connects the two): admit at most no"
+    },
+    {
+     "a": "F",
+     "b": "H",
+     "may_talk": false,
+     "why false": [
+      "F is on the carried-removal list (no member)",
+      "H is a hub (may_talk is never asked about a hub)"
+     ],
+     "§2 at a, for a session with b": "the peer is a hub: admit at most yes"
+    },
+    {
+     "a": "F",
+     "b": "F",
+     "may_talk": false,
+     "why false": [
+      "the same machine"
+     ],
+     "§2 at a, for a session with b": "no session with itself"
+    }
+   ]
+  },
+  "world 3": {
+   "what": "§8's members and hub under AN20's single rule {any -> any, proto 0, 0-65535}: every pair of different members is true but those with D; the hub's are false",
+   "world": {
+    "members": {
+     "A": {
+      "peer_id": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+      "role": 1
+     },
+     "B": {
+      "peer_id": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+      "role": 2
+     },
+     "C": {
+      "peer_id": "c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+      "role": 4
+     },
+     "D": {
+      "peer_id": "d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4",
+      "role": 5
+     },
+     "E": {
+      "peer_id": "e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5",
+      "role": 3
+     }
+    },
+    "hubs": {
+     "H": {
+      "peer_id": "48484848484848484848484848484848"
+     }
+    },
+    "carried-removal list (of the machine asking)": [],
+    "rules": {
+     "R9": {
+      "rule": "any -> any, proto 0, 0-65535",
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000ffff"
+     }
+    }
+   },
+   "pairs": [
+    {
+     "a": "A",
+     "b": "A",
+     "may_talk": false,
+     "why false": [
+      "the same machine"
+     ],
+     "§2 at a, for a session with b": "no session with itself"
+    },
+    {
+     "a": "A",
+     "b": "B",
+     "may_talk": true,
+     "rules": [
+      "R9 A->B",
+      "R9 B->A"
+     ],
+     "§2 at a, for a session with b": "a member, and may_talk(self, peer): admit at most yes"
+    },
+    {
+     "a": "A",
+     "b": "C",
+     "may_talk": true,
+     "rules": [
+      "R9 A->C",
+      "R9 C->A"
+     ],
+     "§2 at a, for a session with b": "a member, and may_talk(self, peer): admit at most yes"
+    },
+    {
+     "a": "A",
+     "b": "D",
+     "may_talk": false,
+     "why false": [
+      "D is the signer's machine (role 5)"
+     ],
+     "§2 at a, for a session with b": "a member whose role is signer, or any member when this machine's role is signer: admit at most no"
+    },
+    {
+     "a": "A",
+     "b": "E",
+     "may_talk": true,
+     "rules": [
+      "R9 A->E",
+      "R9 E->A"
+     ],
+     "§2 at a, for a session with b": "a member, and may_talk(self, peer): admit at most yes"
+    },
+    {
+     "a": "A",
+     "b": "H",
+     "may_talk": false,
+     "why false": [
+      "H is a hub (may_talk is never asked about a hub)"
+     ],
+     "§2 at a, for a session with b": "the peer is a hub: admit at most yes"
+    },
+    {
+     "a": "B",
+     "b": "A",
+     "may_talk": true,
+     "rules": [
+      "R9 B->A",
+      "R9 A->B"
+     ],
+     "§2 at a, for a session with b": "a member, and may_talk(self, peer): admit at most yes"
+    },
+    {
+     "a": "B",
+     "b": "B",
+     "may_talk": false,
+     "why false": [
+      "the same machine"
+     ],
+     "§2 at a, for a session with b": "no session with itself"
+    },
+    {
+     "a": "B",
+     "b": "C",
+     "may_talk": true,
+     "rules": [
+      "R9 B->C",
+      "R9 C->B"
+     ],
+     "§2 at a, for a session with b": "a member, and may_talk(self, peer): admit at most yes"
+    },
+    {
+     "a": "B",
+     "b": "D",
+     "may_talk": false,
+     "why false": [
+      "D is the signer's machine (role 5)"
+     ],
+     "§2 at a, for a session with b": "a member whose role is signer, or any member when this machine's role is signer: admit at most no"
+    },
+    {
+     "a": "B",
+     "b": "E",
+     "may_talk": true,
+     "rules": [
+      "R9 B->E",
+      "R9 E->B"
+     ],
+     "§2 at a, for a session with b": "a member, and may_talk(self, peer): admit at most yes"
+    },
+    {
+     "a": "B",
+     "b": "H",
+     "may_talk": false,
+     "why false": [
+      "H is a hub (may_talk is never asked about a hub)"
+     ],
+     "§2 at a, for a session with b": "the peer is a hub: admit at most yes"
+    },
+    {
+     "a": "C",
+     "b": "A",
+     "may_talk": true,
+     "rules": [
+      "R9 C->A",
+      "R9 A->C"
+     ],
+     "§2 at a, for a session with b": "a member, and may_talk(self, peer): admit at most yes"
+    },
+    {
+     "a": "C",
+     "b": "B",
+     "may_talk": true,
+     "rules": [
+      "R9 C->B",
+      "R9 B->C"
+     ],
+     "§2 at a, for a session with b": "a member, and may_talk(self, peer): admit at most yes"
+    },
+    {
+     "a": "C",
+     "b": "C",
+     "may_talk": false,
+     "why false": [
+      "the same machine"
+     ],
+     "§2 at a, for a session with b": "no session with itself"
+    },
+    {
+     "a": "C",
+     "b": "D",
+     "may_talk": false,
+     "why false": [
+      "D is the signer's machine (role 5)"
+     ],
+     "§2 at a, for a session with b": "a member whose role is signer, or any member when this machine's role is signer: admit at most no"
+    },
+    {
+     "a": "C",
+     "b": "E",
+     "may_talk": true,
+     "rules": [
+      "R9 C->E",
+      "R9 E->C"
+     ],
+     "§2 at a, for a session with b": "a member, and may_talk(self, peer): admit at most yes"
+    },
+    {
+     "a": "C",
+     "b": "H",
+     "may_talk": false,
+     "why false": [
+      "H is a hub (may_talk is never asked about a hub)"
+     ],
+     "§2 at a, for a session with b": "the peer is a hub: admit at most yes"
+    },
+    {
+     "a": "D",
+     "b": "A",
+     "may_talk": false,
+     "why false": [
+      "D is the signer's machine (role 5)"
+     ],
+     "§2 at a, for a session with b": "a member whose role is signer, or any member when this machine's role is signer: admit at most no"
+    },
+    {
+     "a": "D",
+     "b": "B",
+     "may_talk": false,
+     "why false": [
+      "D is the signer's machine (role 5)"
+     ],
+     "§2 at a, for a session with b": "a member whose role is signer, or any member when this machine's role is signer: admit at most no"
+    },
+    {
+     "a": "D",
+     "b": "C",
+     "may_talk": false,
+     "why false": [
+      "D is the signer's machine (role 5)"
+     ],
+     "§2 at a, for a session with b": "a member whose role is signer, or any member when this machine's role is signer: admit at most no"
+    },
+    {
+     "a": "D",
+     "b": "D",
+     "may_talk": false,
+     "why false": [
+      "the same machine"
+     ],
+     "§2 at a, for a session with b": "no session with itself"
+    },
+    {
+     "a": "D",
+     "b": "E",
+     "may_talk": false,
+     "why false": [
+      "D is the signer's machine (role 5)"
+     ],
+     "§2 at a, for a session with b": "a member whose role is signer, or any member when this machine's role is signer: admit at most no"
+    },
+    {
+     "a": "D",
+     "b": "H",
+     "may_talk": false,
+     "why false": [
+      "D is the signer's machine (role 5)",
+      "H is a hub (may_talk is never asked about a hub)"
+     ],
+     "§2 at a, for a session with b": "the peer is a hub: admit at most yes"
+    },
+    {
+     "a": "E",
+     "b": "A",
+     "may_talk": true,
+     "rules": [
+      "R9 E->A",
+      "R9 A->E"
+     ],
+     "§2 at a, for a session with b": "a member, and may_talk(self, peer): admit at most yes"
+    },
+    {
+     "a": "E",
+     "b": "B",
+     "may_talk": true,
+     "rules": [
+      "R9 E->B",
+      "R9 B->E"
+     ],
+     "§2 at a, for a session with b": "a member, and may_talk(self, peer): admit at most yes"
+    },
+    {
+     "a": "E",
+     "b": "C",
+     "may_talk": true,
+     "rules": [
+      "R9 E->C",
+      "R9 C->E"
+     ],
+     "§2 at a, for a session with b": "a member, and may_talk(self, peer): admit at most yes"
+    },
+    {
+     "a": "E",
+     "b": "D",
+     "may_talk": false,
+     "why false": [
+      "D is the signer's machine (role 5)"
+     ],
+     "§2 at a, for a session with b": "a member whose role is signer, or any member when this machine's role is signer: admit at most no"
+    },
+    {
+     "a": "E",
+     "b": "E",
+     "may_talk": false,
+     "why false": [
+      "the same machine"
+     ],
+     "§2 at a, for a session with b": "no session with itself"
+    },
+    {
+     "a": "E",
+     "b": "H",
+     "may_talk": false,
+     "why false": [
+      "H is a hub (may_talk is never asked about a hub)"
+     ],
+     "§2 at a, for a session with b": "the peer is a hub: admit at most yes"
+    },
+    {
+     "a": "H",
+     "b": "A",
+     "may_talk": false,
+     "why false": [
+      "H is a hub (may_talk is never asked about a hub)"
+     ],
+     "§2 at a, for a session with b": "at a hub, admit is the control plane's answer alone (not this table)"
+    },
+    {
+     "a": "H",
+     "b": "B",
+     "may_talk": false,
+     "why false": [
+      "H is a hub (may_talk is never asked about a hub)"
+     ],
+     "§2 at a, for a session with b": "at a hub, admit is the control plane's answer alone (not this table)"
+    },
+    {
+     "a": "H",
+     "b": "C",
+     "may_talk": false,
+     "why false": [
+      "H is a hub (may_talk is never asked about a hub)"
+     ],
+     "§2 at a, for a session with b": "at a hub, admit is the control plane's answer alone (not this table)"
+    },
+    {
+     "a": "H",
+     "b": "D",
+     "may_talk": false,
+     "why false": [
+      "H is a hub (may_talk is never asked about a hub)",
+      "D is the signer's machine (role 5)"
+     ],
+     "§2 at a, for a session with b": "at a hub, admit is the control plane's answer alone (not this table)"
+    },
+    {
+     "a": "H",
+     "b": "E",
+     "may_talk": false,
+     "why false": [
+      "H is a hub (may_talk is never asked about a hub)"
+     ],
+     "§2 at a, for a session with b": "at a hub, admit is the control plane's answer alone (not this table)"
+    },
+    {
+     "a": "H",
+     "b": "H",
+     "may_talk": false,
+     "why false": [
+      "the same machine"
+     ],
+     "§2 at a, for a session with b": "no session with itself"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "id": "T2-KD-32",
+ "rows": "CN78",
+ "what": "with remove_need 1 and routine_need 1: a one-token removal of an admin member is rejected; a one-token key replacement of it is rejected, with two tokens accepted; a one-token suspension of an admin member is acted on; a one-token removal of an ordinary member is accepted",
+ "note": "the two-token key replacement of alpha ends the notice against it (draft 32: no carry-over)",
+ "definitions": [
+  "ROOT e1 0 - tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 1 -",
+  "REMOVE ra e1 alpha tokC",
+  "REKEY ka1 e1 alpha alpha2 tokC",
+  "NOTICE na alpha 0 tokC",
+  "REMOVE rb e1 bravo tokC",
+  "REKEY ka2 rb alpha alpha2 tokA,tokB",
+  "MACHINE charlie e1"
+ ],
+ "events": [
+  "GIVE ra s1",
+  "GIVE ka1 s1",
+  "GIVE na s1",
+  "GIVE rb s1",
+  "GIVE ka2 s1"
+ ],
+ "trace": [
+  "GIVE charlie ra s1",
+  "> REFUSE charlie ra",
+  "> OUT charlie alpha2",
+  "GIVE charlie ka1 s1",
+  "> REFUSE charlie ka1",
+  "> OUT charlie alpha2",
+  "GIVE charlie na s1",
+  "> ACT charlie na",
+  "> PASSON charlie na",
+  "> OUT charlie alpha,alpha2",
+  "GIVE charlie rb s1",
+  "> ACCEPT charlie rb",
+  "> OUT charlie alpha,alpha2,bravo",
+  "GIVE charlie ka2 s1",
+  "> ACCEPT charlie ka2",
+  "> END charlie na",
+  "> OUT charlie alpha,bravo"
+ ],
+ "at the end": {
+  "last re-root": "e1",
+  "entries since": [
+   "rb",
+   "ka2"
+  ],
+  "in force": [],
+  "kept": [],
+  "admits nothing from": [
+   "alpha",
+   "bravo"
+  ],
+  "passes honoured": []
+ }
+}

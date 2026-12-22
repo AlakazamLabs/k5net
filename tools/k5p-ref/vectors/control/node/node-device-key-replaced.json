@@ -1,0 +1,250 @@
+{
+ "record": "node-device-key-replaced",
+ "rows": "CN196 (control draft 136, \u00a73.4 'The machine whose device key is replaced')",
+ "what": "M holds the device key D (its peer_id is P(D), the hash of its device keys) and, on disk beside it, a next key D' it made itself; only D' public half left the machine, for the record. M holds a session with its hub H and one with a member Q, and a pair key with each. Its record's counter is 4. At 100 s M applies an entry 0x04 that replaces its key. (a) The record the entry carries has the device key D'. (b) As (a), but M stops in the step in which it applies the entry, before it has taken D' up, and starts again at 110 s. (c) The record has another device key, D''. (d) As (a), with a binding of M's pending since 0 s (CN192 (b)'s, refused with code 7); at 200 s M begins a new rotation. The 0x04 is the entry E6 on E5; the signer co-signed it, and its head is E6 from 100 s. Each run goes to 300 s; at 150 s M starts a handshake with Q.",
+ "required": "(a) until the step in which it applies the entry M is its old peer_id. From that step it is the new one: D' is its device key and D's private half is erased, every session it held is erased, and its next handshake with each peer is a first contact with no pair key. (b) the entry is applied in what M kept; at its start M finds its own peer_id no longer in the roster and its next key's in it, and takes D' up then, as in (a). (c) M is removed, as by a removal: it raises an alarm and holds no session. (d) the pending binding is dropped and submitted no more, and its new static keys are erased; a rotation begun after that, under the new peer_id, is built with the new record's counter plus one",
+ "readings": [
+  "names, not bytes: the device keys, peer_ids, sessions and pair keys are named; P(x) is the peer_id made from the device key x (K5P \u00a72)",
+  "a 0x04 keeps everything of the record but the device key, the counter among them (\u00a73.4), so the new record's counter is 4 and the rotation of (d)'s 200 s names 5",
+  "(d): the signer's limit on bindings counts M's last binding at -1,000 s, so a submission at 200 s is refused with 7 as at 0 s; the row asks only what it is built with"
+ ],
+ "cases": {
+  "(a)": {
+   "M at the end": {
+    "peer_id": "P(D')",
+    "device key": "D'",
+    "next key": null,
+    "private keys held": [
+     "D'"
+    ],
+    "sessions": [],
+    "pair keys": [],
+    "removed": false
+   },
+   "the handshake with Q at 150 s (t, peer, as, the pair key it names)": [
+    150,
+    "Q",
+    "P(D')",
+    null
+   ],
+   "alarms": [],
+   "M's chain from E5": [
+    "E5",
+    "E6"
+   ],
+   "submissions (t, body, SUBMIT_RESULT)": [],
+   "lines (t, who, what)": [
+    [
+     100,
+     "M",
+     "applies the 0x04: it is P(D'); D' is its device key; the old private key erased; sessions S1, S2 erased; its pair keys start again"
+    ],
+    [
+     150,
+     "M",
+     "a handshake with Q as P(D'): a first contact, naming no pair key"
+    ]
+   ]
+  },
+  "(b)": {
+   "M at the end": {
+    "peer_id": "P(D')",
+    "device key": "D'",
+    "next key": null,
+    "private keys held": [
+     "D'"
+    ],
+    "sessions": [],
+    "pair keys": [],
+    "removed": false
+   },
+   "the handshake with Q at 150 s (t, peer, as, the pair key it names)": [
+    150,
+    "Q",
+    "P(D')",
+    null
+   ],
+   "alarms": [],
+   "M's chain from E5": [
+    "E5",
+    "E6"
+   ],
+   "submissions (t, body, SUBMIT_RESULT)": [],
+   "lines (t, who, what)": [
+    [
+     100,
+     "M",
+     "applies the 0x04 in what it keeps, and stops in that step, before taking D' up"
+    ],
+    [
+     110,
+     "M",
+     "starts: its own peer_id P(D) is no longer in the roster and its next key's is"
+    ],
+    [
+     110,
+     "M",
+     "applies the 0x04: it is P(D'); D' is its device key; the old private key erased; sessions S1, S2 erased; its pair keys start again"
+    ],
+    [
+     150,
+     "M",
+     "a handshake with Q as P(D'): a first contact, naming no pair key"
+    ]
+   ]
+  },
+  "(c)": {
+   "M at the end": {
+    "peer_id": "P(D)",
+    "device key": "D",
+    "next key": "D'",
+    "private keys held": [
+     "D",
+     "D'"
+    ],
+    "sessions": [],
+    "pair keys": [],
+    "removed": true
+   },
+   "the handshake with Q at 150 s (t, peer, as, the pair key it names)": null,
+   "alarms": [
+    [
+     100,
+     "an entry replaced its key with one it does not hold"
+    ]
+   ],
+   "M's chain from E5": [
+    "E5",
+    "E6"
+   ],
+   "submissions (t, body, SUBMIT_RESULT)": [],
+   "lines (t, who, what)": [
+    [
+     100,
+     "M",
+     "ALARM: a 0x04 names a device key it does not hold: removed, as by a removal (until it joins again)"
+    ],
+    [
+     150,
+     "M",
+     "no handshake with Q: removed"
+    ]
+   ]
+  },
+  "(d)": {
+   "M at the end": {
+    "peer_id": "P(D')",
+    "device key": "D'",
+    "next key": null,
+    "private keys held": [
+     "D'"
+    ],
+    "sessions": [],
+    "pair keys": [],
+    "removed": false
+   },
+   "the handshake with Q at 150 s (t, peer, as, the pair key it names)": [
+    150,
+    "Q",
+    "P(D')",
+    null
+   ],
+   "alarms": [],
+   "M's chain from E5": [
+    "E5",
+    "E6"
+   ],
+   "submissions (t, body, SUBMIT_RESULT)": [
+    [
+     0,
+     "B1 (on E5, counter 5, K')",
+     7
+    ],
+    [
+     200,
+     "B2 (on E6, counter 5, K')",
+     7
+    ]
+   ],
+   "lines (t, who, what)": [
+    [
+     0,
+     "M",
+     "makes K' and keeps it on disk beside K"
+    ],
+    [
+     0,
+     "M",
+     "builds",
+     "B1 (on E5, counter 5, K')",
+     "and signs it with its device key"
+    ],
+    [
+     0,
+     "signer",
+     "ALARM a second binding of M's inside 3,600 s"
+    ],
+    [
+     0,
+     "M",
+     "submits",
+     "B1",
+     ": SUBMIT_RESULT 7"
+    ],
+    [
+     0,
+     "M",
+     "submits again at",
+     "3600",
+     "s (its binding waits on a limit)"
+    ],
+    [
+     100,
+     "M",
+     "applies the 0x04: it is P(D'); D' is its device key; the old private key erased; sessions S1, S2 erased; its pair keys start again"
+    ],
+    [
+     100,
+     "M",
+     "its pending rotation names P(D), no longer in the roster: dropped; K' erased"
+    ],
+    [
+     150,
+     "M",
+     "a handshake with Q as P(D'): a first contact, naming no pair key"
+    ],
+    [
+     200,
+     "M",
+     "makes K' and keeps it on disk beside K"
+    ],
+    [
+     200,
+     "M",
+     "builds",
+     "B2 (on E6, counter 5, K')",
+     "and signs it with its device key"
+    ],
+    [
+     200,
+     "signer",
+     "ALARM a second binding of M's inside 3,600 s"
+    ],
+    [
+     200,
+     "M",
+     "submits",
+     "B2",
+     ": SUBMIT_RESULT 7"
+    ],
+    [
+     200,
+     "M",
+     "submits again at",
+     "3800",
+     "s (its binding waits on a limit)"
+    ]
+   ]
+  }
+ }
+}

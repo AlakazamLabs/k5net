@@ -1,0 +1,547 @@
+/* Glass: K2's look on the desktop. Two materials, kept strictly
+ * apart (prd-themes-terminal-glass-v1 §3.2):
+ *
+ *   FROST  floating chrome with content behind it (menus, popovers, the
+ *          command palette, floating pills, top-bar icon buttons, search
+ *          fields). See-through fill over a live blur. An element gets it
+ *          only by carrying data-material="frost".
+ *   TILE   content (panes, sidebars, Settings cards, dialogs, composer,
+ *          activity drawer). Solid; the glass is the edge. <Surface
+ *          material="tile"> (or "raised") or data-material="tile".
+ *   SOLID  Thread bubbles, terminals, editors, diffs. Never frosted.
+ *
+ * No aurora and no wash on the canvas: the phone's look comes from content
+ * moving behind glass, not a coloured background.
+ *
+ * The press spring lives in ui/usePressSpring.ts and reads
+ * --motion-press-scale; the progressive header blur and the keyframes are in
+ * globals.css.
+ */
+
+/* ── The accent ──────────────────────────────────────────────────────────
+ * Change this one line to recolour Glass: every blue in both palettes
+ * (accent, its hover and soft mixes, the working status, Thread bubbles from
+ * me, focus rings, on-state switches and checkmarks) follows it. */
+[data-style="glass"] {
+  --glass-accent: #0a84ff;
+  /* A tile's rim. Rows level with an unframed bar beside a tile (the
+     Projects nav's top row and the chat's header) are this much shorter,
+     so their bottom lines meet the bar's. */
+  --tile-edge-width: 1px;
+}
+
+/* k5net: K5's rules stop at a Garden root ([data-zen-root]); k5net has no
+ * Gardens, so those clauses are left out. K5-only rules (the top bar, page
+ * tabs, drawers, the Thread, Projects, Settings' own rows) are left out too. */
+
+/* ── FROST: only ever data-material="frost" ─────────────────────────────── */
+[data-style="glass"] [data-material="frost"] {
+  background: var(--material-tint);
+  -webkit-backdrop-filter: blur(var(--material-blur)) saturate(var(--material-saturate));
+  backdrop-filter: blur(var(--material-blur)) saturate(var(--material-saturate));
+  border: 0.5px solid var(--material-edge);
+  border-radius: var(--radius-box);
+  box-shadow: var(--material-sheen);
+}
+/* Veil's frost dims what's behind it a little (--k2-veil-frost-filter, with
+   its other values in the Veil recipe below). Kept right here, ahead of the
+   rules that turn the blur off (frost inside frost) or up (menus), so those
+   still win. */
+[data-style="glass"][data-palette="veil"] [data-material="frost"] {
+  -webkit-backdrop-filter: var(--k2-veil-frost-filter);
+  backdrop-filter: var(--k2-veil-frost-filter);
+}
+[data-style="glass"] [data-frost-shape="pill"] { border-radius: var(--radius-pill); }
+[data-style="glass"] [data-frost-shape="round"] { border-radius: var(--radius-selector); }
+[data-style="glass"] [data-frost-shape="field"] { border-radius: var(--radius-field); }
+/* Frost inside frost would double the blur. */
+[data-style="glass"] [data-material="frost"] [data-material="frost"] {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* ── Floating surfaces: menus, popovers, the command palette ─────────────
+   Which of them is Frost is one line: FLOAT_MATERIAL in
+   components/ui/float-material.ts. When frosted, a menu is solid enough to
+   read cleanly, as the phone's hold menu is: a 97% fill over a heavier blur,
+   so the rows underneath never read as words, even under the menu's last
+   line and even where a webview draws no blur at all. It keeps the bright
+   rim. As a tile it takes the raised tile rule below. */
+[data-style="glass"] [data-material="frost"][data-float] {
+  background: rgba(32, 32, 36, 0.97);
+  -webkit-backdrop-filter: blur(48px) saturate(180%);
+  backdrop-filter: blur(48px) saturate(180%);
+  box-shadow: var(--material-sheen), var(--shadow-3);
+}
+/* A clear float (FLOAT_CLEAR in float-material.ts; the Home nav's agent
+   menu, the design's round mp-4): an 86% fill over a 24px blur, so the list it
+   belongs to shows through, blurred past reading. Only where the blur
+   works: the tile fallback keeps its solid tile. */
+[data-style="glass"]:not([data-frost="tile"]) [data-material="frost"][data-float][data-float-clear] {
+  background: rgba(32, 32, 36, 0.86);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+}
+[data-style="glass"][data-palette="veil"]:not([data-frost="tile"]) [data-material="frost"][data-float][data-float-clear] {
+  background: rgba(255, 255, 255, 0.86);
+}
+/* A menu's rows stay inside its rounded corners. Excludes menus with flyouts
+   outside the box and panels that scroll on their own (those already clip). */
+[data-style="glass"] [data-float]:not([data-context-menu], [data-context-submenu], [class*="overflow-"]) {
+  overflow: hidden;
+}
+
+/* Menu separators (ContextMenu, OverflowMenu): --color-border all but
+   vanishes on a raised or frosted menu (about 1.1:1), so the line between a
+   menu's groups takes the divider pulled a quarter of the way to the control
+   edge: about 2:1 or better on the menu in every Glass palette (Obsidian
+   2.1:1 raised, 2.4:1 frosted). Each separator reads the variable inline. */
+[data-style="glass"] [data-menu-separator] {
+  --k2-menu-separator: color-mix(in srgb, var(--color-divider) 75%, var(--color-control-edge));
+}
+
+/* ── Veil: the light glass recipe ───────────────────────────────────────
+   K2's light glass, value for value. Every glass object (everything
+   Frost: the top-bar capsules, pills, round buttons, search fields, the
+   Thread's floating objects, segmented tracks; and the Thread's round Send)
+   has one even thin edge (the palette's frost-edge: dark on light where
+   Obsidian's is light on dark), only a soft lift under it (no contact line,
+   no light catch), and a frost a shade darker than the page: the backdrop
+   dimmed to 0.94 under the palette's 55% white. Tiles and cards don't: they
+   keep their border and soft drop. */
+[data-style="glass"][data-palette="veil"] {
+  --k2-veil-lift-y: 3px;
+  --k2-veil-lift-blur: 10px;
+  --k2-veil-lift-color: rgba(0, 0, 0, 0.08);
+  --k2-veil-lift: 0 var(--k2-veil-lift-y) var(--k2-veil-lift-blur) var(--k2-veil-lift-color);
+  --k2-veil-frost-brightness: 0.94;
+  --k2-veil-frost-filter: blur(var(--material-blur)) saturate(var(--material-saturate)) brightness(var(--k2-veil-frost-brightness));
+}
+[data-style="glass"][data-palette="veil"] [data-material="frost"] {
+  box-shadow: var(--k2-veil-lift);
+}
+[data-style="glass"][data-palette="veil"] [data-material="frost"][data-float] { background: rgba(255, 255, 255, 0.97); }
+/* On a white tile (the nav, a drawer, a card, a menu, a pane) glass would
+   vanish, so it keeps the rim and its fill becomes a grey wash. Hover and lit
+   sit on top of that wash. The wash is its grey, so the frost doesn't dim the
+   white tile behind it as well (that would take muted text under it below
+   4.5:1). The Settings page's content pane is the page, not a tile. */
+[data-style="glass"][data-palette="veil"] :is([data-material="tile"], [data-material="raised"], [data-drawer-side]):not([data-settings-shell] > [data-material="tile"]:not([data-clip])) [data-material="frost"] {
+  --material-tint: rgba(0, 0, 0, 0.05);
+  --k2-float-fill-hover: rgba(0, 0, 0, 0.09);
+  --k2-float-fill-lit: rgba(0, 0, 0, 0.12);
+  --k2-veil-frost-filter: blur(var(--material-blur)) saturate(var(--material-saturate));
+}
+/* Veil's glass objects stay positioned boxes, so nothing placed inside them
+   moves. The default sits in a layer under Tailwind's (k2-material-base,
+   ordered in globals.css), so an element's own absolute, fixed or sticky
+   class, or an unlayered rule that places it, still wins: unlayered CSS
+   beats every layer whatever its specificity. */
+@layer k2-material-base {
+  [data-style="glass"][data-palette="veil"] :is([data-material="frost"], [data-k2-thread-zen] [data-zen-send]) { position: relative; }
+}
+/* Tiles: white, soft shadow, no inner sheen. Raised controls keep the rim. */
+[data-style="glass"][data-palette="veil"] :is([data-material="tile"], [data-material="raised"]):not([data-floating]) {
+  border-color: var(--color-border);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08), 0 1px 1px rgba(0, 0, 0, 0.06);
+}
+/* A tile you press (Usage's totals) is edged in the control edge, 3:1 on
+   the page; the soft drop would darken the page beside that edge under it. */
+[data-style="glass"][data-palette="veil"] button[data-material="tile"]:not([data-floating]) { box-shadow: none; }
+/* Small accent text: #0a84ff is under 4.5:1 here, so text darkens, far
+   enough to hold 4.5:1 on the hover fills too (a hovered row, button or
+   list item). Fills and icons drawn with --color-accent are untouched. */
+[data-style="glass"][data-palette="veil"] {
+  --color-accent-text: color-mix(in srgb, var(--color-accent) 75%, black);
+}
+/* Obsidian: #0a84ff text on a selected row (accent at 10% over a tile) is
+   4.0:1, so small accent text lightens a little. Fills and icons keep
+   --color-accent. */
+[data-style="glass"][data-palette="obsidian"] {
+  --color-accent-text: color-mix(in srgb, var(--color-accent) 78%, white);
+}
+
+/* ── Fallback (G5): Frost becomes a tile ────────────────────────────────
+   lib/frost-support.ts stamps data-frost="tile" on <html> for reduced
+   transparency, no working backdrop-filter, or a platform forced tile-only. */
+[data-style="glass"][data-frost="tile"] [data-material="frost"] {
+  background: var(--tile-raised);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 1px solid var(--tile-edge);
+  box-shadow: var(--tile-sheen), var(--shadow-3);
+}
+[data-style="glass"][data-frost="tile"] [data-material="frost"][data-frost-shape] { box-shadow: var(--tile-sheen); }
+
+/* ── TILE: solid fill, the edge is the glass ────────────────────────────── */
+[data-style="glass"] [data-material="tile"],
+[data-style="glass"] [data-material="raised"] {
+  border: var(--tile-edge-width) solid var(--tile-edge);
+  border-radius: var(--radius-box);
+  box-shadow: var(--tile-sheen), var(--tile-shadow);
+}
+[data-style="glass"] [data-material="tile"] { background: var(--tile-fill); }
+[data-style="glass"] [data-material="raised"] { background: var(--tile-raised); }
+/* A pane group holds a terminal or editor: keep its contents inside the
+   rounded rim. (Menus portal to <body>, so they aren't clipped.) */
+[data-style="glass"] [data-material="tile"][data-clip] { overflow: hidden; }
+/* The only pane in its tab has no rim of its own: its column is the tile.
+   (Doubled attribute to outrank Veil's tile rule above.) */
+[data-style="glass"] [data-material="tile"][data-pane-solo][data-pane-solo] {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+/* A dialog or sheet floats above the app: tile rim, dialog drop shadow. */
+[data-style="glass"] [data-material][data-floating] {
+  box-shadow: var(--tile-sheen), var(--shadow-5);
+}
+/* A menu or toast sits closer to the page than a dialog does. */
+[data-style="glass"] [data-material][data-floating="menu"] {
+  box-shadow: var(--tile-sheen), var(--shadow-3);
+}
+
+/* ── Window chrome ──────────────────────────────────────────────────────
+   A title bar is not a tile: it sits straight on the canvas, as the phone's
+   header sits on the conversation. Its controls carry the frost. */
+[data-style="glass"] [data-chrome="bar"] {
+  background: transparent;
+  border-color: transparent;
+  /* No hairline, so the capsules centre on the full bar height. */
+  border-bottom-width: 0;
+}
+
+/* ── Controls still written by hand ─────────────────────────────────────
+   Many buttons, inputs and dropdown triggers don't use the primitives yet.
+   They read the field radius here, so Glass has no square controls. A
+   multi-line box reads the multi-line radius: a pill is for one line. */
+[data-style="glass"] :is(button[class~="border"], button[class~="bg-[var(--color-accent)]"], button[class~="bg-[var(--color-accent-fill)]"], select, input:not([type="checkbox"], [type="radio"], [type="range"])) {
+  border-radius: var(--radius-field);
+}
+[data-style="glass"] textarea {
+  border-radius: var(--radius-field-multiline);
+}
+
+/* Filled controls, not outlines. A field or select inside a tile sits one step
+   lighter than the tile (the phone's raised tile), and a secondary button is a
+   filled tile rather than a bare outline. */
+[data-style="glass"] [data-material] :is(button, input, select, textarea)[class~="bg-[var(--color-bg)]"] {
+  background: var(--tile-raised);
+}
+[data-style="glass"] button[class~="border"]:not([class*=" bg-"]:not([class~="bg-transparent"]), [class^="bg-"]:not([class~="bg-transparent"])) {
+  background: var(--tile-raised);
+}
+/* Shared controls keep their own edge, at 3:1 on the tile. Frosted pieces keep
+   the phone's frost edge; hand-built controls join as they move to the shared
+   ones. */
+[data-style="glass"] button[class~="border"]:not([class*=" bg-"]:not([class~="bg-transparent"]), [class^="bg-"]:not([class~="bg-transparent"])):not([class~="border-[var(--color-control-edge)]"], [data-dialog-action]) {
+  border-color: var(--tile-edge);
+}
+/* A quiet destructive button (danger-quiet) keeps its own red hover fill: its
+   label turns white on hover, which the grey wash would leave unreadable. */
+[data-style="glass"] button[class~="border"]:not([class*=" bg-"]:not([class~="bg-transparent"]), [class^="bg-"]:not([class~="bg-transparent"])):not([class*="hover:bg-[var(--color-danger"]):hover:not(:disabled) {
+  background: color-mix(in srgb, var(--tile-raised) 90%, var(--color-text-primary));
+  /* The edge lightens with the fill (as a Styles tile's does), so it keeps
+     3:1 against the hovered fill as well as the page. */
+  border-color: var(--color-text-muted);
+}
+[data-style="glass"] button[class~="border"][class*="hover:bg-[var(--color-danger"]:not([class*=" bg-"]:not([class~="bg-transparent"]), [class^="bg-"]:not([class~="bg-transparent"])):hover:not(:disabled) {
+  background: var(--color-danger-muted);
+}
+
+/* ── The light on an accent button ──────────────────────────────────────
+   A band at the very edge, over the border and along the outline, fading out
+   on the way down, as on the phone: --accent-light-width, -top and -end
+   (tokens.json). Every button filled with the accent has it, in place of the
+   light every control catches (--ring-field, a tile's sheen). It is a layer
+   over the button, so the button's size, its fill in every state and its
+   border stay as they are: an inset shadow, which follows the corner on every
+   engine, faded by height with a mask.
+   The rule, on the phone too: filled with the accent and you press it, it has
+   the light; it only tells you something, it is flat (a badge, a bar, your own
+   bubble, the open half of Preview | Edit). A button written with the accent's
+   class to show a choice says so with data-accent-picked.
+   A button filled with red has the same light, by the same rule (Delete, Hang
+   up, a dialog's "Quit Anyway", the muted red of a confirm dialog); a red dot,
+   bar or wash is flat. */
+[data-style="glass"] {
+  /* One dot of the screen, and how many of them a 1px border and Veil's
+     half-pixel one are drawn as: always whole ones, and fewer rather than more.
+     The layer starts exactly there. Any less and a strip of plain accent shows
+     above the light; any more and the light hangs out of the button. Each step
+     is right at the scales Windows offers. */
+  --k2-accent-light-dot: 0.5px;
+  --k2-accent-light-border: calc(var(--k2-accent-light-dot) * 2);
+  --k2-accent-light-hairline: var(--k2-accent-light-dot);
+  --k2-accent-light-band: inset 0 0 0 var(--accent-light-width) var(--accent-light-top);
+}
+@media (max-resolution: 1.99dppx) { [data-style="glass"] { --k2-accent-light-border: var(--k2-accent-light-dot); } }
+@media (max-resolution: 1.99dppx) { [data-style="glass"] { --k2-accent-light-dot: calc(1px / 1.75); } }
+@media (max-resolution: 1.62dppx) { [data-style="glass"] { --k2-accent-light-dot: calc(1px / 1.5); } }
+@media (max-resolution: 1.37dppx) { [data-style="glass"] { --k2-accent-light-dot: calc(1px / 1.25); } }
+@media (max-resolution: 1.12dppx) { [data-style="glass"] { --k2-accent-light-dot: 1px; } }
+@media (min-resolution: 2.01dppx) { [data-style="glass"] { --k2-accent-light-dot: calc(1px / 2.25); } }
+@media (min-resolution: 2.38dppx) { [data-style="glass"] { --k2-accent-light-dot: calc(1px / 2.5); } }
+@media (min-resolution: 2.99dppx) { [data-style="glass"] { --k2-accent-light-dot: calc(1px / 3); --k2-accent-light-border: 1px; } }
+@media (max-resolution: 1dppx) {
+  /* Half a dot can't be drawn here, and WebKit made the band one dot or two, by
+     where the button stood. So it is made of whole ones, a half dot being a
+     whole one at half the strength, as Chromium draws it: the two rings add up
+     to the light's own colour. */
+  @supports (width: round(down, 1.5px, 1px)) {
+    [data-style="glass"] {
+      --k2-accent-light-band:
+        inset 0 0 0 round(down, var(--accent-light-width), 1px) color-mix(in srgb, var(--accent-light-top) 60%, transparent),
+        inset 0 0 0 round(up, var(--accent-light-width), 1px) color-mix(in srgb, var(--accent-light-top) 50%, transparent);
+    }
+  }
+}
+/* The layer needs a positioned box; the button's own position class wins (as
+   Veil's glass, above). */
+@layer k2-material-base {
+  [data-style="glass"] button.bg-\[var\(--color-accent-fill\)\]:not([data-accent-picked]),
+  [data-style="glass"] button.bg-\[var\(--color-accent\)\]:not([data-accent-picked]),
+  [data-style="glass"] [data-zen-send]:enabled,
+  [data-style="glass"] .lv-mon-btn[data-primary],
+  [data-style="glass"] [data-card-primary],
+  [data-style="glass"] button.bg-\[var\(--color-danger\)\],
+  [data-style="glass"] button.bg-\[var\(--color-status-error\)\],
+  [data-style="glass"] button.bg-\[var\(--color-danger-muted\)\],
+  [data-style="glass"] [data-card-danger],
+  [data-style="glass"] [data-dialog-action="main"] { position: relative; }
+}
+[data-style="glass"] button.bg-\[var\(--color-accent-fill\)\]:not([data-accent-picked]),
+[data-style="glass"] button.bg-\[var\(--color-accent\)\]:not([data-accent-picked]),
+[data-style="glass"] [data-zen-send]:enabled,
+[data-style="glass"] .lv-mon-btn[data-primary],
+[data-style="glass"] [data-card-primary],
+[data-style="glass"] button.bg-\[var\(--color-danger\)\],
+[data-style="glass"] button.bg-\[var\(--color-status-error\)\],
+[data-style="glass"] button.bg-\[var\(--color-danger-muted\)\],
+[data-style="glass"] [data-card-danger],
+[data-style="glass"] [data-dialog-action="main"] {
+  --ring-field: 0 0 #0000;
+  --tile-sheen: 0 0 #0000;
+  --k2-accent-light-out: 0px;
+}
+[data-style="glass"] button.border.bg-\[var\(--color-accent-fill\)\]:not([data-accent-picked]),
+[data-style="glass"] button.border[data-card-primary],
+[data-style="glass"] button.border.bg-\[var\(--color-danger\)\],
+[data-style="glass"] button.border.bg-\[var\(--color-danger-muted\)\],
+[data-style="glass"] button.border[data-card-danger] { --k2-accent-light-out: var(--k2-accent-light-border); }
+/* A control whose keyboard ring is its own ::after (data-k2-focus) shows the
+   ring there instead. The two ids are on no element; they are for their weight:
+   where the true curve patches a border's inner corners on ::after, this is the
+   layer drawn, and needs no patch: the light covers the border, and the curve's
+   clip trims it with the button, whose plain corner it takes. */
+[data-style="glass"] button.bg-\[var\(--color-accent-fill\)\]:not([data-accent-picked]):not([data-k2-focus]:focus-visible):not(#accent-light #over-the-edge-patch)::after,
+[data-style="glass"] button.bg-\[var\(--color-accent\)\]:not([data-accent-picked]):not([data-k2-focus]:focus-visible):not(#accent-light #over-the-edge-patch)::after,
+[data-style="glass"] [data-zen-send]:enabled:not([data-k2-focus]:focus-visible):not(#accent-light #over-the-edge-patch)::after,
+[data-style="glass"] .lv-mon-btn[data-primary]:not([data-k2-focus]:focus-visible):not(#accent-light #over-the-edge-patch)::after,
+[data-style="glass"] [data-card-primary]:not([data-k2-focus]:focus-visible):not(#accent-light #over-the-edge-patch)::after,
+[data-style="glass"] button.bg-\[var\(--color-danger\)\]:not([data-k2-focus]:focus-visible):not(#accent-light #over-the-edge-patch)::after,
+[data-style="glass"] button.bg-\[var\(--color-status-error\)\]:not([data-k2-focus]:focus-visible):not(#accent-light #over-the-edge-patch)::after,
+[data-style="glass"] button.bg-\[var\(--color-danger-muted\)\]:not([data-k2-focus]:focus-visible):not(#accent-light #over-the-edge-patch)::after,
+[data-style="glass"] [data-card-danger]:not([data-k2-focus]:focus-visible):not(#accent-light #over-the-edge-patch)::after,
+[data-style="glass"] [data-dialog-action="main"]:not([data-k2-focus]:focus-visible):not(#accent-light #over-the-edge-patch)::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--k2-accent-light-out));
+  box-sizing: border-box;
+  pointer-events: none;
+  border: 0;
+  border-radius: inherit;
+  clip-path: none;
+  box-shadow: var(--k2-accent-light-band);
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent var(--accent-light-end));
+  mask-image: linear-gradient(to bottom, #000, transparent var(--accent-light-end));
+}
+
+[data-style="glass"] [data-settings-card] { border-radius: var(--radius-box); }
+/* A Settings card's rows round with the card. The card doesn't clip (a row
+   can hold an inline menu or popover that hangs past it), so a hovered or
+   selected row's square band stuck out past the card's top corners on its
+   first row and its bottom ones on its last. The rows that reach the card's
+   edge take its inner curve, the radius less the rim; a band row inside a
+   list (a <ul> of rows, or a button in each <li>) takes it too. Only a band
+   row (.k2-row-band) inside a list, so a small control that happens to be a
+   row's first child keeps its own shape. Terminal's cut card clips its
+   corners already. */
+[data-style="glass"] [data-settings-card] > :first-child,
+[data-style="glass"] [data-settings-card] > :first-child > .k2-row-band:first-child,
+[data-style="glass"] [data-settings-card] > :first-child > :first-child > .k2-row-band:first-child {
+  border-top-left-radius: calc(var(--radius-box) - var(--tile-edge-width));
+  border-top-right-radius: calc(var(--radius-box) - var(--tile-edge-width));
+}
+[data-style="glass"] [data-settings-card] > :last-child,
+[data-style="glass"] [data-settings-card] > :last-child > .k2-row-band:last-child,
+[data-style="glass"] [data-settings-card] > :last-child > :last-child > .k2-row-band:last-child {
+  border-bottom-left-radius: calc(var(--radius-box) - var(--tile-edge-width));
+  border-bottom-right-radius: calc(var(--radius-box) - var(--tile-edge-width));
+}
+/* A tile you pick from a radio group (ui/RadioTile: Create an agent's kinds).
+   At rest the tile's own edge; the control edge under the pointer; picked, the
+   accent as text, 2px (the border plus an inset line), so the choice reads
+   at a glance in both modes. (Doubled attribute to outrank Veil's tile edge
+   and drop.) */
+[data-style="glass"] [data-radio-tile][data-radio-tile][data-material]:hover { border-color: var(--color-control-edge); }
+[data-style="glass"] [data-radio-tile][data-radio-tile][data-material][data-checked] {
+  border-color: var(--color-accent-text);
+  box-shadow: inset 0 0 0 1px var(--color-accent-text), var(--tile-shadow);
+}
+
+/* ── Form controls, tuned to the phone ────────────────────────────────── */
+/* A checkbox is a small box with soft corners. Round by --radius-selector it
+   was a circle, which is a radio button: "pick one" where you can pick any. A
+   quarter of the base, at most five sixteenths of the box: 4px at the Corners
+   setting's 16, square at 0, and 5px at its largest, so never near a circle. Picked Squircle keeps its own (corners-squircle.css). */
+[data-style="glass"] .k2-checkbox { border-radius: min(calc(var(--radius-base) * 0.25), calc(var(--control-check) * 0.3125)); }
+[data-style="glass"] .k2-checkbox,
+[data-style="glass"] .k2-radio { border-width: 1.5px; }
+[data-style="glass"] .k2-checkbox:checked,
+[data-style="glass"] .k2-checkbox:indeterminate,
+[data-style="glass"] .k2-radio:checked { border-color: transparent; }
+[data-style="glass"] .k2-radio:checked {
+  background-image: radial-gradient(circle, var(--color-on-accent) 0 34%, transparent 38%);
+}
+/* Switch: a soft track, a white knob that sits above it. The track has the control
+   edge on as well as off (the design, 12-21; K5's own has it off only): on the
+   see-through drop-down the edge carries the 3:1, not the accent. */
+[data-style="glass"] .k2-switch[aria-checked] { box-shadow: inset 0 0 0 1px var(--color-control-edge); }
+[data-style="glass"] .k2-switch-knob,
+[data-style="glass"] .k2-switch[aria-checked="true"] .k2-switch-knob {
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35), 0 0 0 0.5px rgba(0, 0, 0, 0.08);
+}
+/* Disabled in Veil: a white knob on a pale track looked live (the 50% fade
+   that greys it on dark grounds leaves white on white), so it goes flat and
+   grey, as the other looks show it. */
+/* Off in Veil, the white knob on the pale track (1.3:1) takes the control
+   edge as its own rim, as the slider's thumb does, so where it sits reads at
+   3:1 as well as the track's edge. */
+[data-style="glass"][data-palette="veil"] .k2-switch[aria-checked="false"]:not(:disabled) .k2-switch-knob {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35), 0 0 0 1px var(--color-control-edge);
+}
+[data-style="glass"][data-palette="veil"] .k2-switch:disabled .k2-switch-knob {
+  background-color: color-mix(in srgb, var(--color-control-edge) 50%, var(--color-bg-surface));
+  box-shadow: none;
+}
+[data-style="glass"] .k2-switch,
+[data-style="glass"] .k2-switch-knob {
+  transition: background-color var(--motion-duration-medium) var(--motion-ease-standard),
+    transform var(--motion-duration-medium) var(--motion-ease-standard);
+}
+/* Slider: a white round thumb on a pill track. */
+[data-style="glass"] .k2-slider::-webkit-slider-thumb {
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35), 0 0 0 0.5px rgba(0, 0, 0, 0.08);
+}
+/* On a white card the white thumb needs its own edge: the control edge, 3:1
+   on every Veil ground. Dark Glass keeps the soft one; there the thumb is the
+   brightest thing on the card. */
+[data-style="glass"][data-palette="veil"] .k2-slider::-webkit-slider-thumb {
+  box-shadow: 0 0 0 1px var(--color-control-edge), 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+[data-style="glass"] .k2-slider:focus-visible::-webkit-slider-thumb {
+  background: #ffffff;
+  box-shadow: 0 0 0 2px var(--color-accent-text);
+  transform: none;
+}
+/* Segmented: a pill track with an accent thumb that slides inside it, inset
+   3px, the phone's Home | Agents toggle. One design in both palettes, the
+   same as Terminal's: the track is edged in the control edge (3:1 on a card),
+   unselected labels are secondary text (4.5:1 on the track), and the chosen
+   segment is the accent fill with a white label. The track is clear, not a
+   Frost wash: on a dark card any wash takes the chosen segment under 3:1
+   against it. Segmented.tsx places the thumb from the padding box, so its
+   top, bottom and the track's padding move together. [data-material]
+   outranks the tile fallback's edge. */
+[data-style="glass"] .k2-segmented[data-material="frost"] {
+  padding: 3px;
+  border: 1px solid var(--color-control-edge);
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+[data-style="glass"] .k2-segment-thumb {
+  top: 3px;
+  bottom: 3px;
+  background: var(--color-accent-fill);
+  /* Glass on the selected pill, drawn so it reads on desktop displays: a
+     soft light at the top that is gone before the label, and a faint rim.
+     The phone's top-only 0.5px line showed as a band here (2026-11-09). */
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 45%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 1px 3px color-mix(in srgb, var(--color-accent) 30%, transparent);
+}
+[data-style="glass"] .k2-segment-thumb[data-ready] {
+  transition: transform 180ms cubic-bezier(0.25, 0.8, 0.25, 1), width 180ms cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+[data-style="glass"] .k2-segment {
+  padding: 2px 12px;
+  border-radius: var(--radius-pill);
+  color: var(--color-text-secondary);
+  transition: color 180ms ease;
+}
+[data-style="glass"] .k2-segment[aria-checked="true"] { color: var(--color-on-accent); }
+
+/* ── k5net additions (not in K5) ─────────────────────────────────────────
+   the glass theme's §3, §5.3 and §7 (the design). Everything below is
+   k5net's own; everything above is K5's. */
+
+/* Each palette's scheme for what the engine draws itself (scroll bars, form
+   controls): no white scroll bar in dark (glass-theme.md §7). */
+[data-style="glass"][data-palette="obsidian"],
+[data-style="glass"][data-palette="yellow"] { color-scheme: dark; }
+[data-style="glass"][data-palette="veil"] { color-scheme: light; }
+
+/* Dusk's three accent tokens. In K5 they fall through to :root and
+   globals.css; here they are set on Dusk itself, at the same values. */
+[data-style="glass"][data-palette="yellow"] {
+  --color-accent-fill: color-mix(in srgb, var(--color-accent) 82%, black);
+  --color-accent-fill-hover: color-mix(in srgb, var(--color-accent-fill) 78%, black);
+  --color-accent-text: var(--color-accent);
+}
+
+/* The menu-bar drop-down. With native vibrancy (data-vibrancy="native") the
+   window is transparent, macOS draws the popover material behind the page in
+   the PALETTE's scheme (dark for Obsidian and Dusk, light for Veil, whatever
+   the Mac is set to: the shell's popover_appearance), and the page paints this
+   tint over it, heavy enough that every line of text holds 4.5:1 over a light
+   or a dark desktop (glass-theme.md §5.6). Without vibrancy
+   (data-vibrancy="none") the drop-down is K5's float: a raised tile, solid.
+   popover.html carries data-window="drop-down" on <html>. */
+/* --drop-danger-text: the drop-down's red words (the design, 12-21). The palettes' own
+   error text falls to 3.4:1 (Obsidian), 3.6 (Dusk) and 3.8 (Veil) on the tint alone over
+   the worst desktop; each of these is that red mixed toward white, or black on Veil,
+   until it holds 4.6:1 there. */
+[data-style="glass"] { --k5n-drop-radius: var(--radius-menu); }
+[data-style="glass"][data-palette="obsidian"] { --k5n-drop-tint: rgba(28, 28, 30, 0.82); --drop-danger-text: #ff9892; }
+[data-style="glass"][data-palette="yellow"] { --k5n-drop-tint: rgba(27, 26, 24, 0.82); --drop-danger-text: #f39999; }
+[data-style="glass"][data-palette="veil"] { --k5n-drop-tint: rgba(255, 255, 255, 0.85); --drop-danger-text: #bf0013; }
+/* Outranks the palette lines. */
+html[data-style="glass"][data-vibrancy="none"] { --k5n-drop-tint: var(--tile-raised); }
+/* A window the system draws opaque (no transparent window: Linux, or the
+   macOS file's "transparent" turned off) has square corners, so the page's
+   edge lies on the window's (glass-theme.md §5.4, tier C). */
+html[data-style="glass"][data-drop-shape="square"] { --k5n-drop-radius: 0px; }
+/* On glass, the muted role reads as secondary, and Veil's warn words take its
+   darker amber (K5 Veil's --color-status-warn-amber-bright), so both hold
+   4.5:1 over any desktop. */
+html[data-style="glass"][data-window="drop-down"] { --color-text-muted: var(--color-text-secondary); }
+html[data-style="glass"][data-palette="veil"][data-window="drop-down"] { --color-status-warn-text: #8f4c00; }
+/* Red words, on this window only, take the palette's --drop-danger-text (above). The
+   status marks keep --color-status-error. */
+html[data-style="glass"][data-window="drop-down"] { --color-status-error-text: var(--drop-danger-text); }
+
+/* The lit wash (a selected nav item, the Theme row while its menu is open): K5's
+   neutral wash, the primary text at 12% on the dark palettes, a dark 7% on Veil (K5's
+   mode toggle and page tabs). */
+[data-style="glass"] { --k5n-lit-wash: color-mix(in srgb, var(--color-text-primary) 12%, transparent); }
+[data-style="glass"][data-palette="veil"] { --k5n-lit-wash: rgba(0, 0, 0, 0.07); }
+/* Amber words on a lit row or tab of the main window: the palette's
+   own hold 4.5:1 on the washes, but for Veil's, which takes the drop-down's darker one. Red
+   ones on a lit tab take --drop-danger-text. */
+[data-style="glass"] { --k5n-lit-warn-text: var(--color-status-warn-text); }
+[data-style="glass"][data-palette="veil"] { --k5n-lit-warn-text: #8f4c00; }

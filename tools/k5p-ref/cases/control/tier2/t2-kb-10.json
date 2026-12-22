@@ -1,0 +1,40 @@
+{
+ "id": "T2-KB-10",
+ "rows": "section 4.3 rule K (draft 25), C21, C24",
+ "what": "the owner's held re-root, and a compromised signer signs entries on its prev: the machine accepts them and KEEPS the re-root; when the hold has run the re-root is applied and closes them",
+ "definitions": [
+  "DEF e0 0 - s1 t1,t2,t3 s1,s2",
+  "DEF h1 100 t1 s2 t1,t9 s2,s3 e0",
+  "ORD x1 e0 1 s1",
+  "ORD x2 x1 2 s1",
+  "BASE m1 e0"
+ ],
+ "events": [
+  "m1 DELIVER h1",
+  "m1 DELIVER x1",
+  "m1 DELIVER x2",
+  "m1 TICKS 86400",
+  "m1 HUBS"
+ ],
+ "trace": [
+  "DELIVER m1 h1",
+  "> HOLD m1 h1",
+  "> ALARM m1 held h1",
+  "DELIVER m1 x1",
+  "> ACCEPT m1 x1",
+  "DELIVER m1 x2",
+  "> ACCEPT m1 x2",
+  "# 86400 TICK m1 lines (one a second), and in them:",
+  "# (nothing)",
+  "HUBS m1",
+  "> APPLY m1 h1"
+ ],
+ "at the end": {
+  "m1": {
+   "last re-root": "h1",
+   "head": "h1",
+   "holds (held re-roots)": [],
+   "dropped for good": []
+  }
+ }
+}

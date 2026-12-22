@@ -1,0 +1,211 @@
+{
+ "record": "node-held-heads",
+ "rows": "CN170 (b) and (c) (control draft 102, \u00a78 L534-538)",
+ "what": "as node-held-clocked (m1 holds R, its hold ends at 100 s; hubs ha, hb, hc; ha answers at once; hb answers every ask; hc answers nothing). (b) the same until 107 s; then HEADs from hb arrive at 103, 110, 114 and 115 s, and hb's frames to m1 are lost until 130 s. (c) as node-held-clocked, with no HEAD from any hub after 100 s, for an hour",
+ "required": "(b) the HEADs at 103, 110 and 114 s start nothing (each within 7 s after the GET_HELD of 103 or 107 s); the one at 115 s starts a new ask (nonce 5), repeated at 116, 118 and 122 s (6, 7, 8); nothing to hb after 122 s, and R is not applied. (c) nothing is sent to hb or hc after 107 s, and R is not applied",
+ "(b) HEADs from hb at 103, 110, 114 and 115 s": {
+  "GET_HELD sent (second, nonce), by hub": {
+   "ha": [
+    [
+     100,
+     1
+    ]
+   ],
+   "hb": [
+    [
+     100,
+     1
+    ],
+    [
+     101,
+     2
+    ],
+    [
+     103,
+     3
+    ],
+    [
+     107,
+     4
+    ],
+    [
+     115,
+     5
+    ],
+    [
+     116,
+     6
+    ],
+    [
+     118,
+     7
+    ],
+    [
+     122,
+     8
+    ]
+   ],
+   "hc": [
+    [
+     100,
+     1
+    ],
+    [
+     101,
+     2
+    ],
+    [
+     103,
+     3
+    ],
+    [
+     107,
+     4
+    ]
+   ]
+  },
+  "applied at": null,
+  "log": [
+   "  100 > HOLDEND m1 R",
+   "  100 > ASK m1 ha (the hold ended)",
+   "  100 > SEND m1 ha GET_HELD nonce=1",
+   "  100 > RECV m1 ha HELD_END nonce=1",
+   "  100 > WHOLE m1 ha 1",
+   "  100 > ASK m1 hb (the hold ended)",
+   "  100 > SEND m1 hb GET_HELD nonce=1",
+   "  100 > LOST hb m1 RR",
+   "  100 > LOST hb m1 HEAD",
+   "  100 > LOST hb m1 HELD_END nonce=1",
+   "  100 > ASK m1 hc (the hold ended)",
+   "  100 > SEND m1 hc GET_HELD nonce=1",
+   "  101 > ASK m1 hb (no whole answer: \u00a78's resend, a new nonce)",
+   "  101 > SEND m1 hb GET_HELD nonce=2",
+   "  101 > LOST hb m1 RR",
+   "  101 > LOST hb m1 HEAD",
+   "  101 > LOST hb m1 HELD_END nonce=2",
+   "  101 > ASK m1 hc (no whole answer: \u00a78's resend, a new nonce)",
+   "  101 > SEND m1 hc GET_HELD nonce=2",
+   "  103 > ASK m1 hb (no whole answer: \u00a78's resend, a new nonce)",
+   "  103 > SEND m1 hb GET_HELD nonce=3",
+   "  103 > LOST hb m1 RR",
+   "  103 > LOST hb m1 HEAD",
+   "  103 > LOST hb m1 HELD_END nonce=3",
+   "  103 > ASK m1 hc (no whole answer: \u00a78's resend, a new nonce)",
+   "  103 > SEND m1 hc GET_HELD nonce=3",
+   "  103 > RECV m1 hb HEAD",
+   "  107 > ASK m1 hb (no whole answer: \u00a78's resend, a new nonce)",
+   "  107 > SEND m1 hb GET_HELD nonce=4",
+   "  107 > LOST hb m1 RR",
+   "  107 > LOST hb m1 HEAD",
+   "  107 > LOST hb m1 HELD_END nonce=4",
+   "  107 > ASK m1 hc (no whole answer: \u00a78's resend, a new nonce)",
+   "  107 > SEND m1 hc GET_HELD nonce=4",
+   "  110 > RECV m1 hb HEAD",
+   "  114 > RECV m1 hb HEAD",
+   "  115 > RECV m1 hb HEAD",
+   "  115 > ASK m1 hb (a HEAD from that hub, the hold's end still waits for it (draft 102))",
+   "  115 > SEND m1 hb GET_HELD nonce=5",
+   "  115 > LOST hb m1 RR",
+   "  115 > LOST hb m1 HEAD",
+   "  115 > LOST hb m1 HELD_END nonce=5",
+   "  116 > ASK m1 hb (no whole answer: \u00a78's resend, a new nonce)",
+   "  116 > SEND m1 hb GET_HELD nonce=6",
+   "  116 > LOST hb m1 RR",
+   "  116 > LOST hb m1 HEAD",
+   "  116 > LOST hb m1 HELD_END nonce=6",
+   "  118 > ASK m1 hb (no whole answer: \u00a78's resend, a new nonce)",
+   "  118 > SEND m1 hb GET_HELD nonce=7",
+   "  118 > LOST hb m1 RR",
+   "  118 > LOST hb m1 HEAD",
+   "  118 > LOST hb m1 HELD_END nonce=7",
+   "  122 > ASK m1 hb (no whole answer: \u00a78's resend, a new nonce)",
+   "  122 > SEND m1 hb GET_HELD nonce=8",
+   "  122 > LOST hb m1 RR",
+   "  122 > LOST hb m1 HEAD",
+   "  122 > LOST hb m1 HELD_END nonce=8"
+  ]
+ },
+ "(c) no HEAD for an hour": {
+  "ran until (s)": 3700,
+  "GET_HELD sent (second, nonce), by hub": {
+   "ha": [
+    [
+     100,
+     1
+    ]
+   ],
+   "hb": [
+    [
+     100,
+     1
+    ],
+    [
+     101,
+     2
+    ],
+    [
+     103,
+     3
+    ],
+    [
+     107,
+     4
+    ]
+   ],
+   "hc": [
+    [
+     100,
+     1
+    ],
+    [
+     101,
+     2
+    ],
+    [
+     103,
+     3
+    ],
+    [
+     107,
+     4
+    ]
+   ]
+  },
+  "applied at": null,
+  "log": [
+   "  100 > HOLDEND m1 R",
+   "  100 > ASK m1 ha (the hold ended)",
+   "  100 > SEND m1 ha GET_HELD nonce=1",
+   "  100 > RECV m1 ha HELD_END nonce=1",
+   "  100 > WHOLE m1 ha 1",
+   "  100 > ASK m1 hb (the hold ended)",
+   "  100 > SEND m1 hb GET_HELD nonce=1",
+   "  100 > LOST hb m1 RR",
+   "  100 > LOST hb m1 HEAD",
+   "  100 > LOST hb m1 HELD_END nonce=1",
+   "  100 > ASK m1 hc (the hold ended)",
+   "  100 > SEND m1 hc GET_HELD nonce=1",
+   "  101 > ASK m1 hb (no whole answer: \u00a78's resend, a new nonce)",
+   "  101 > SEND m1 hb GET_HELD nonce=2",
+   "  101 > LOST hb m1 RR",
+   "  101 > LOST hb m1 HEAD",
+   "  101 > LOST hb m1 HELD_END nonce=2",
+   "  101 > ASK m1 hc (no whole answer: \u00a78's resend, a new nonce)",
+   "  101 > SEND m1 hc GET_HELD nonce=2",
+   "  103 > ASK m1 hb (no whole answer: \u00a78's resend, a new nonce)",
+   "  103 > SEND m1 hb GET_HELD nonce=3",
+   "  103 > LOST hb m1 RR",
+   "  103 > LOST hb m1 HEAD",
+   "  103 > LOST hb m1 HELD_END nonce=3",
+   "  103 > ASK m1 hc (no whole answer: \u00a78's resend, a new nonce)",
+   "  103 > SEND m1 hc GET_HELD nonce=3",
+   "  107 > ASK m1 hb (no whole answer: \u00a78's resend, a new nonce)",
+   "  107 > SEND m1 hb GET_HELD nonce=4",
+   "  107 > LOST hb m1 RR",
+   "  107 > LOST hb m1 HEAD",
+   "  107 > LOST hb m1 HELD_END nonce=4",
+   "  107 > ASK m1 hc (no whole answer: \u00a78's resend, a new nonce)",
+   "  107 > SEND m1 hc GET_HELD nonce=4"
+  ]
+ }
+}

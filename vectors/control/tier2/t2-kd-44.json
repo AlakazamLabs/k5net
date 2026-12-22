@@ -1,0 +1,46 @@
+{
+ "id": "T2-KD-44",
+ "rows": "CN174 (b), CN161",
+ "what": "files the holder refuses, each neither held nor presented: one approval; a key that is no token of the admin list; the epoch of a re-root it has not accepted; a pass that names another machine as holder. A new session with a target is presented nothing",
+ "note": "nothing is held at any step of this case, so no `> OPENTO` line is owed in it; no id is saved for a refused pass. Step 4 read for itself (a holder that is suspended or removed) is not here: the node's own tests have it",
+ "definitions": [
+  "ROOT e1 0 - tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 -",
+  "PASS h1a 0 charlie tokA alpha 150",
+  "PASS hd 0 charlie tokA,tokD alpha 150",
+  "PASS h5 5 charlie tokA,tokB alpha 150",
+  "PASS hb 0 bravo tokA,tokB charlie 150",
+  "MACHINE charlie e1"
+ ],
+ "events": [
+  "GIVE h1a file",
+  "GIVE hd file",
+  "GIVE h5 file",
+  "GIVE hb file",
+  "SESSION alpha"
+ ],
+ "trace": [
+  "GIVE charlie h1a file",
+  "> REFUSE charlie h1a",
+  "> OUT charlie -",
+  "GIVE charlie hd file",
+  "> REFUSE charlie hd",
+  "> OUT charlie -",
+  "GIVE charlie h5 file",
+  "> REFUSE charlie h5",
+  "> OUT charlie -",
+  "GIVE charlie hb file",
+  "> REFUSE charlie hb",
+  "> OUT charlie -",
+  "SESSION charlie alpha",
+  "> OUT charlie -"
+ ],
+ "at the end": {
+  "last re-root": "e1",
+  "entries since": [],
+  "in force": [],
+  "kept": [],
+  "admits nothing from": [],
+  "passes honoured": [],
+  "passes held as holder": []
+ }
+}

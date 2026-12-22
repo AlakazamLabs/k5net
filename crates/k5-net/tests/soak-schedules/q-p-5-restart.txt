@@ -1,0 +1,2 @@
+1000 flow 1 0 1 lat 0 0
+60000 restart 1

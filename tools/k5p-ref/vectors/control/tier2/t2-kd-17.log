@@ -1,0 +1,22 @@
+ROOT e1 0 - tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 -
+RULE bravo charlie
+PASS p1 0 bravo tokA,tokD charlie 3600
+PASS p2 0 bravo tokA,tokB charlie 3600
+REMOVE rb e1 bravo tokC
+MACHINE charlie e1
+GIVE charlie p1 bravo
+> REFUSE charlie p1
+> OUT charlie -
+GIVE charlie p2 alpha
+> REFUSE charlie p2
+> OUT charlie -
+GIVE charlie p2 bravo
+> PASSED charlie p2
+> OUT charlie -
+GIVE charlie p2 bravo
+> REFUSE charlie p2
+> OUT charlie -
+GIVE charlie rb s1
+> ACCEPT charlie rb
+> PASSEND charlie p2
+> OUT charlie bravo

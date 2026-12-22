@@ -1,0 +1,579 @@
+{
+ "case": "SL-CN160",
+ "rows": "CN160 (control draft 87)",
+ "spec": "8.2 (L591)",
+ "what": "an ask over the second's allowance (64 entries and 32 parts a second per session) is held, not dropped: what the second allows at once, the rest when the next second begins; one kept ask per session and kind, the newest; a kept ask goes with its session",
+ "from": "from the spec's text (L591, L904): no case file; the reference made it",
+ "readings": [
+  "a second is one of the hub's clock: from a multiple of 1000 ms to the next; times here are in ms",
+  "a kept ask that its next second cannot cover in full would keep its rest for the second after (with count at most 64 and one part an ask, it never happens)",
+  "each event's line is the reference's; 'sent' counts the items answered for each ask"
+ ],
+ "cases": {
+  "an ask in a second whose allowance is used": {
+   "expect": "64 at once; the second ask nothing then, and its 64 when the next second begins",
+   "events": [
+    [
+     0,
+     "ask",
+     "s1",
+     "GET_ENTRIES",
+     "a1",
+     64
+    ],
+    [
+     200,
+     "ask",
+     "s1",
+     "GET_ENTRIES",
+     "a2",
+     64
+    ]
+   ],
+   "lines": [
+    "    0 s1 GET_ENTRIES a1 asks 64: 64 at once",
+    "  200 s1 GET_ENTRIES a2 asks 64: 0 at once, 64 kept",
+    " 1000 s1 GET_ENTRIES a2: 64 sent (kept, the next second)"
+   ],
+   "sent": {
+    "s1 a1": 64,
+    "s1 a2": 64
+   }
+  },
+  "two more asks in one second after the allowance is used": {
+   "expect": "a2 is dropped; a3, the newer, is kept and answered at the next second",
+   "events": [
+    [
+     0,
+     "ask",
+     "s1",
+     "GET_ENTRIES",
+     "a1",
+     64
+    ],
+    [
+     300,
+     "ask",
+     "s1",
+     "GET_ENTRIES",
+     "a2",
+     64
+    ],
+    [
+     400,
+     "ask",
+     "s1",
+     "GET_ENTRIES",
+     "a3",
+     64
+    ]
+   ],
+   "lines": [
+    "    0 s1 GET_ENTRIES a1 asks 64: 64 at once",
+    "  300 s1 GET_ENTRIES a2 asks 64: 0 at once, 64 kept",
+    "  400 s1 GET_ENTRIES a3 asks 64: 0 at once, 64 kept, a2 dropped (a newer ask replaces it)",
+    " 1000 s1 GET_ENTRIES a3: 64 sent (kept, the next second)"
+   ],
+   "sent": {
+    "s1 a1": 64,
+    "s1 a3": 64
+   }
+  },
+  "an ask for 64 when 40 of the second are left": {
+   "expect": "40 at once, 24 at the next second",
+   "events": [
+    [
+     0,
+     "ask",
+     "s1",
+     "GET_ENTRIES",
+     "a1",
+     24
+    ],
+    [
+     100,
+     "ask",
+     "s1",
+     "GET_ENTRIES",
+     "a2",
+     64
+    ]
+   ],
+   "lines": [
+    "    0 s1 GET_ENTRIES a1 asks 24: 24 at once",
+    "  100 s1 GET_ENTRIES a2 asks 64: 40 at once, 24 kept",
+    " 1000 s1 GET_ENTRIES a2: 24 sent (kept, the next second)"
+   ],
+   "sent": {
+    "s1 a1": 24,
+    "s1 a2": 64
+   }
+  },
+  "40 GET_PART asks in one second": {
+   "expect": "32 parts at once; of the other 8 only the newest (q40) is answered, at the next second",
+   "events": [
+    [
+     0,
+     "ask",
+     "s1",
+     "GET_PART",
+     "q1",
+     1
+    ],
+    [
+     10,
+     "ask",
+     "s1",
+     "GET_PART",
+     "q2",
+     1
+    ],
+    [
+     20,
+     "ask",
+     "s1",
+     "GET_PART",
+     "q3",
+     1
+    ],
+    [
+     30,
+     "ask",
+     "s1",
+     "GET_PART",
+     "q4",
+     1
+    ],
+    [
+     40,
+     "ask",
+     "s1",
+     "GET_PART",
+     "q5",
+     1
+    ],
+    [
+     50,
+     "ask",
+     "s1",
+     "GET_PART",
+     "q6",
+     1
+    ],
+    [
+     60,
+     "ask",
+     "s1",
+     "GET_PART",
+     "q7",
+     1
+    ],
+    [
+     70,
+     "ask",
+     "s1",
+     "GET_PART",
+     "q8",
+     1
+    ],
+    [
+     80,
+     "ask",
+     "s1",
+     "GET_PART",
+     "q9",
+     1
+    ],
+    [
+     90,
+     "ask",
+     "s1",
+     "GET_PART",
+     "q10",
+     1
+    ],
+    [
+     100,
+     "ask",
+     "s1",
+     "GET_PART",
+     "q11",
+     1
+    ],
+    [
+     110,
+     "ask",
+     "s1",
+     "GET_PART",
+     "q12",
+     1
+    ],
+    [
+     120,
+     "ask",
+     "s1",
+     "GET_PART",
+     "q13",
+     1
+    ],
+    [
+     130,
+     "ask",
+     "s1",
+     "GET_PART",
+     "q14",
+     1
+    ],
+    [
+     140,
+     "ask",
+     "s1",
+     "GET_PART",
+     "q15",
+     1
+    ],
+    [
+     150,
+     "ask",
+     "s1",
+     "GET_PART",
+     "q16",
+     1
+    ],
+    [
+     160,
+     "ask",
+     "s1",
+     "GET_PART",
+     "q17",
+     1
+    ],
+    [
+     170,
+     "ask",
+     "s1",
+     "GET_PART",
+     "q18",
+     1
+    ],
+    [
+     180,
+     "ask",
+     "s1",
+     "GET_PART",
+     "q19",
+     1
+    ],
+    [
+     190,
+     "ask",
+     "s1",
+     "GET_PART",
+     "q20",
+     1
+    ],
+    [
+     200,
+     "ask",
+     "s1",
+     "GET_PART",
+     "q21",
+     1
+    ],
+    [
+     210,
+     "ask",
+     "s1",
+     "GET_PART",
+     "q22",
+     1
+    ],
+    [
+     220,
+     "ask",
+     "s1",
+     "GET_PART",
+     "q23",
+     1
+    ],
+    [
+     230,
+     "ask",
+     "s1",
+     "GET_PART",
+     "q24",
+     1
+    ],
+    [
+     240,
+     "ask",
+     "s1",
+     "GET_PART",
+     "q25",
+     1
+    ],
+    [
+     250,
+     "ask",
+     "s1",
+     "GET_PART",
+     "q26",
+     1
+    ],
+    [
+     260,
+     "ask",
+     "s1",
+     "GET_PART",
+     "q27",
+     1
+    ],
+    [
+     270,
+     "ask",
+     "s1",
+     "GET_PART",
+     "q28",
+     1
+    ],
+    [
+     280,
+     "ask",
+     "s1",
+     "GET_PART",
+     "q29",
+     1
+    ],
+    [
+     290,
+     "ask",
+     "s1",
+     "GET_PART",
+     "q30",
+     1
+    ],
+    [
+     300,
+     "ask",
+     "s1",
+     "GET_PART",
+     "q31",
+     1
+    ],
+    [
+     310,
+     "ask",
+     "s1",
+     "GET_PART",
+     "q32",
+     1
+    ],
+    [
+     320,
+     "ask",
+     "s1",
+     "GET_PART",
+     "q33",
+     1
+    ],
+    [
+     330,
+     "ask",
+     "s1",
+     "GET_PART",
+     "q34",
+     1
+    ],
+    [
+     340,
+     "ask",
+     "s1",
+     "GET_PART",
+     "q35",
+     1
+    ],
+    [
+     350,
+     "ask",
+     "s1",
+     "GET_PART",
+     "q36",
+     1
+    ],
+    [
+     360,
+     "ask",
+     "s1",
+     "GET_PART",
+     "q37",
+     1
+    ],
+    [
+     370,
+     "ask",
+     "s1",
+     "GET_PART",
+     "q38",
+     1
+    ],
+    [
+     380,
+     "ask",
+     "s1",
+     "GET_PART",
+     "q39",
+     1
+    ],
+    [
+     390,
+     "ask",
+     "s1",
+     "GET_PART",
+     "q40",
+     1
+    ]
+   ],
+   "lines": [
+    "    0 s1 GET_PART q1 asks 1: 1 at once",
+    "   10 s1 GET_PART q2 asks 1: 1 at once",
+    "   20 s1 GET_PART q3 asks 1: 1 at once",
+    "   30 s1 GET_PART q4 asks 1: 1 at once",
+    "   40 s1 GET_PART q5 asks 1: 1 at once",
+    "   50 s1 GET_PART q6 asks 1: 1 at once",
+    "   60 s1 GET_PART q7 asks 1: 1 at once",
+    "   70 s1 GET_PART q8 asks 1: 1 at once",
+    "   80 s1 GET_PART q9 asks 1: 1 at once",
+    "   90 s1 GET_PART q10 asks 1: 1 at once",
+    "  100 s1 GET_PART q11 asks 1: 1 at once",
+    "  110 s1 GET_PART q12 asks 1: 1 at once",
+    "  120 s1 GET_PART q13 asks 1: 1 at once",
+    "  130 s1 GET_PART q14 asks 1: 1 at once",
+    "  140 s1 GET_PART q15 asks 1: 1 at once",
+    "  150 s1 GET_PART q16 asks 1: 1 at once",
+    "  160 s1 GET_PART q17 asks 1: 1 at once",
+    "  170 s1 GET_PART q18 asks 1: 1 at once",
+    "  180 s1 GET_PART q19 asks 1: 1 at once",
+    "  190 s1 GET_PART q20 asks 1: 1 at once",
+    "  200 s1 GET_PART q21 asks 1: 1 at once",
+    "  210 s1 GET_PART q22 asks 1: 1 at once",
+    "  220 s1 GET_PART q23 asks 1: 1 at once",
+    "  230 s1 GET_PART q24 asks 1: 1 at once",
+    "  240 s1 GET_PART q25 asks 1: 1 at once",
+    "  250 s1 GET_PART q26 asks 1: 1 at once",
+    "  260 s1 GET_PART q27 asks 1: 1 at once",
+    "  270 s1 GET_PART q28 asks 1: 1 at once",
+    "  280 s1 GET_PART q29 asks 1: 1 at once",
+    "  290 s1 GET_PART q30 asks 1: 1 at once",
+    "  300 s1 GET_PART q31 asks 1: 1 at once",
+    "  310 s1 GET_PART q32 asks 1: 1 at once",
+    "  320 s1 GET_PART q33 asks 1: 0 at once, 1 kept",
+    "  330 s1 GET_PART q34 asks 1: 0 at once, 1 kept, q33 dropped (a newer ask replaces it)",
+    "  340 s1 GET_PART q35 asks 1: 0 at once, 1 kept, q34 dropped (a newer ask replaces it)",
+    "  350 s1 GET_PART q36 asks 1: 0 at once, 1 kept, q35 dropped (a newer ask replaces it)",
+    "  360 s1 GET_PART q37 asks 1: 0 at once, 1 kept, q36 dropped (a newer ask replaces it)",
+    "  370 s1 GET_PART q38 asks 1: 0 at once, 1 kept, q37 dropped (a newer ask replaces it)",
+    "  380 s1 GET_PART q39 asks 1: 0 at once, 1 kept, q38 dropped (a newer ask replaces it)",
+    "  390 s1 GET_PART q40 asks 1: 0 at once, 1 kept, q39 dropped (a newer ask replaces it)",
+    " 1000 s1 GET_PART q40: 1 sent (kept, the next second)"
+   ],
+   "sent": {
+    "s1 q1": 1,
+    "s1 q2": 1,
+    "s1 q3": 1,
+    "s1 q4": 1,
+    "s1 q5": 1,
+    "s1 q6": 1,
+    "s1 q7": 1,
+    "s1 q8": 1,
+    "s1 q9": 1,
+    "s1 q10": 1,
+    "s1 q11": 1,
+    "s1 q12": 1,
+    "s1 q13": 1,
+    "s1 q14": 1,
+    "s1 q15": 1,
+    "s1 q16": 1,
+    "s1 q17": 1,
+    "s1 q18": 1,
+    "s1 q19": 1,
+    "s1 q20": 1,
+    "s1 q21": 1,
+    "s1 q22": 1,
+    "s1 q23": 1,
+    "s1 q24": 1,
+    "s1 q25": 1,
+    "s1 q26": 1,
+    "s1 q27": 1,
+    "s1 q28": 1,
+    "s1 q29": 1,
+    "s1 q30": 1,
+    "s1 q31": 1,
+    "s1 q32": 1,
+    "s1 q40": 1
+   }
+  },
+  "another session of the same peer": {
+   "expect": "the other session has its own allowance: 64 at once on each",
+   "events": [
+    [
+     0,
+     "ask",
+     "s1",
+     "GET_ENTRIES",
+     "a1",
+     64
+    ],
+    [
+     100,
+     "ask",
+     "s2",
+     "GET_ENTRIES",
+     "b1",
+     64
+    ]
+   ],
+   "lines": [
+    "    0 s1 GET_ENTRIES a1 asks 64: 64 at once",
+    "  100 s2 GET_ENTRIES b1 asks 64: 64 at once"
+   ],
+   "sent": {
+    "s1 a1": 64,
+    "s2 b1": 64
+   }
+  },
+  "a session that ends with a kept ask": {
+   "expect": "the kept ask goes with the session: a2 is never answered",
+   "events": [
+    [
+     0,
+     "ask",
+     "s1",
+     "GET_ENTRIES",
+     "a1",
+     64
+    ],
+    [
+     200,
+     "ask",
+     "s1",
+     "GET_ENTRIES",
+     "a2",
+     64
+    ],
+    [
+     500,
+     "end",
+     "s1"
+    ]
+   ],
+   "lines": [
+    "    0 s1 GET_ENTRIES a1 asks 64: 64 at once",
+    "  200 s1 GET_ENTRIES a2 asks 64: 0 at once, 64 kept",
+    "  500 s1 ends"
+   ],
+   "sent": {
+    "s1 a1": 64
+   }
+  }
+ }
+}

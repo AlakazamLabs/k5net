@@ -1,0 +1,276 @@
+{
+ "record": "node-walk-at-the-entry",
+ "rows": "CN200 (control draft 141, \u00a74.1 step 3, \u00a78.2)",
+ "what": "CN199's world (k5pref.cplane.cn199): machines with their heads, sessions with two ends, frames 1 ms on their way; an entry travels as ENTRY (it names its prev). Member M is Synced at E4 and holds a session with a hub H and with a member Q, which is at E4 too; H holds E5 and E6, two ordinary entries, and answers what it is asked. (a) At 0 s H sends M the ENTRY of E6 and nothing else: E5's frame was lost, and no HEAD comes. (b) As (a), and H's HEAD naming E6 follows the entry. Each run goes to 10 s.",
+ "required": "the row's own text (control \u00a74.1 step 3 and \u00a78.2, draft 141): given an ENTRY above its head whose prev it does not hold, M keeps it and asks its sender for that prev by name, once, and stays Synced; where the walk connects to the head the kept entries are applied in order in that step and passed on as any accepted entry is (Synced: every session but the sender's; Behind: none); a HEAD showing the higher epoch starts the catch-up beside the walk, and a copy either brings that it holds is dropped",
+ "readings": [
+  "CN199's world, as its record states it: names, not bytes; an ENTRY names its entry and the entry's prev; every frame is 1 ms on its way",
+  "an answer to a catch-up GET_ENTRIES is the entries above the head it names, each an ENTRY, in order; an answer to one by name is that entry",
+  "Q is at E4 like M; it takes what M passes on or answers, as any machine does; a machine Synced again sends its HEAD to every session, and one that sees a HEAD above its head asks by \u00a78.2",
+  "(b): the answer by name (E5) comes before the catch-up's answer (E5, E6), for H answers in the order it was asked"
+ ],
+ "cases": {
+  "(a) the ENTRY of E6 alone": {
+   "frames (t, from, to, what, entry, fate)": [
+    [
+     0.0,
+     "H",
+     "M",
+     "ENTRY",
+     "E6"
+    ],
+    [
+     0.001,
+     "M",
+     "H",
+     "GET_ENTRIES by name",
+     "E5"
+    ],
+    [
+     0.002,
+     "H",
+     "M",
+     "ENTRY",
+     "E5"
+    ],
+    [
+     0.003,
+     "M",
+     "Q",
+     "ENTRY",
+     "E5"
+    ],
+    [
+     0.003,
+     "M",
+     "Q",
+     "ENTRY",
+     "E6"
+    ]
+   ],
+   "heads at the end": {
+    "H": "E6",
+    "M": "E6",
+    "Q": "E6"
+   },
+   "peer_ids at the end": {
+    "H": "H",
+    "M": "M",
+    "Q": "Q"
+   },
+   "sessions at the end (ends, kind, erased at)": [
+    [
+     "H-M",
+     "normal",
+     []
+    ],
+    [
+     "M-Q",
+     "normal",
+     []
+    ]
+   ],
+   "lines (t, machine, what)": [
+    [
+     0.001,
+     "M",
+     "E6 (a copy on H-M) is above its head E4 and its prev E5 is not held: kept; it asks H for E5 by name (\u00a74.1 step 3, \u00a78.2's Synced row)"
+    ],
+    [
+     0.003,
+     "M",
+     "applies E5 (a copy on H-M), and saves it"
+    ],
+    [
+     0.003,
+     "M",
+     "applies E6 (kept by the walk, from H), and saves it"
+    ],
+    [
+     0.004,
+     "Q",
+     "applies E5 (a copy on M-Q), and saves it"
+    ],
+    [
+     0.004,
+     "Q",
+     "applies E6 (a copy on M-Q), and saves it"
+    ]
+   ]
+  },
+  "(b) the ENTRY of E6, then H's HEAD": {
+   "frames (t, from, to, what, entry, fate)": [
+    [
+     0.0,
+     "H",
+     "M",
+     "ENTRY",
+     "E6"
+    ],
+    [
+     0.0,
+     "H",
+     "M",
+     "HEAD",
+     "E6"
+    ],
+    [
+     0.001,
+     "M",
+     "H",
+     "GET_ENTRIES by name",
+     "E5"
+    ],
+    [
+     0.001,
+     "M",
+     "H",
+     "GET_ENTRIES",
+     "E4"
+    ],
+    [
+     0.002,
+     "H",
+     "M",
+     "ENTRY",
+     "E5"
+    ],
+    [
+     0.002,
+     "H",
+     "M",
+     "ENTRY",
+     "E5"
+    ],
+    [
+     0.002,
+     "H",
+     "M",
+     "ENTRY",
+     "E6"
+    ],
+    [
+     0.003,
+     "M",
+     "H",
+     "HEAD",
+     "E6"
+    ],
+    [
+     0.003,
+     "M",
+     "Q",
+     "HEAD",
+     "E6"
+    ],
+    [
+     0.004,
+     "Q",
+     "M",
+     "GET_ENTRIES",
+     "E4"
+    ],
+    [
+     0.005,
+     "M",
+     "Q",
+     "ENTRY",
+     "E5"
+    ],
+    [
+     0.005,
+     "M",
+     "Q",
+     "ENTRY",
+     "E6"
+    ],
+    [
+     0.006,
+     "Q",
+     "M",
+     "HEAD",
+     "E6"
+    ]
+   ],
+   "heads at the end": {
+    "H": "E6",
+    "M": "E6",
+    "Q": "E6"
+   },
+   "peer_ids at the end": {
+    "H": "H",
+    "M": "M",
+    "Q": "Q"
+   },
+   "sessions at the end (ends, kind, erased at)": [
+    [
+     "H-M",
+     "normal",
+     []
+    ],
+    [
+     "M-Q",
+     "normal",
+     []
+    ]
+   ],
+   "lines (t, machine, what)": [
+    [
+     0.001,
+     "M",
+     "E6 (a copy on H-M) is above its head E4 and its prev E5 is not held: kept; it asks H for E5 by name (\u00a74.1 step 3, \u00a78.2's Synced row)"
+    ],
+    [
+     0.001,
+     "M",
+     "Synced: a HEAD from H names E6, above its head E4: it asks H (\u00a78.2's Synced row)"
+    ],
+    [
+     0.003,
+     "M",
+     "applies E5 (a copy on H-M), and saves it"
+    ],
+    [
+     0.003,
+     "M",
+     "applies E6 (kept by the walk, from H), and saves it"
+    ],
+    [
+     0.003,
+     "M",
+     "its head E6 is the highest epoch it was shown: Synced; it sends its HEAD to every session (\u00a78.2)"
+    ],
+    [
+     0.003,
+     "M",
+     "E5 (a copy on H-M): an entry it holds: dropped (\u00a78.2)"
+    ],
+    [
+     0.003,
+     "M",
+     "E6 (a copy on H-M): an entry it holds: dropped (\u00a78.2)"
+    ],
+    [
+     0.004,
+     "Q",
+     "Synced: a HEAD from M names E6, above its head E4: it asks M (\u00a78.2's Synced row)"
+    ],
+    [
+     0.006,
+     "Q",
+     "applies E5 (a copy on M-Q), and saves it"
+    ],
+    [
+     0.006,
+     "Q",
+     "applies E6 (a copy on M-Q), and saves it"
+    ],
+    [
+     0.006,
+     "Q",
+     "its head E6 is the highest epoch it was shown: Synced; it sends its HEAD to every session (\u00a78.2)"
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,21 @@
+$ cargo-deny 0.22.0
+$ cargo deny --all-features check licenses   (exit 0)
+warning[license-not-encountered]: license was not encountered
+   ┌─ ./deny.toml:28:6
+   │
+28 │     "0BSD",
+   │      ━━━━ unmatched license allowance
+
+warning[license-not-encountered]: license was not encountered
+   ┌─ ./deny.toml:22:6
+   │
+22 │     "BSD-2-Clause",
+   │      ━━━━━━━━━━━━ unmatched license allowance
+
+warning[license-not-encountered]: license was not encountered
+   ┌─ ./deny.toml:27:6
+   │
+27 │     "BSL-1.0",
+   │      ━━━━━━━ unmatched license allowance
+
+licenses ok

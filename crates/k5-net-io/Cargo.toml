@@ -1,0 +1,36 @@
+[package]
+name = "k5-net-io"
+description = "Batched packet I/O for k5net: Linux TUN and UDP with offloads (macOS utun later)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage = "https://github.com/AlakazamLabs/k5net/tree/main/crates/k5-net-io"
+documentation = "https://docs.rs/k5-net-io"
+readme = "README.md"
+keywords = ["k5net", "tun", "utun", "udp", "io"]
+categories = ["network-programming", "os"]
+include.workspace = true
+# Not released yet. Releases are made only by the release owner.
+publish = false
+
+[lib]
+name = "k5net_io"
+path = "src/lib.rs"
+
+[dependencies]
+# Raw system calls only. MIT OR Apache-2.0, already in the lock (the Linux TUN spike).
+libc = "=0.2.191"
+
+[features]
+# The tests that open a real TUN device (see HOST-TESTS.md). Off in the normal gate:
+# compute jobs have no /dev/net/tun and no network namespace of their own.
+host-tun-tests = []
+# Send errors made to order (`Udp::inject_send_errors`), for the data loop's soak test.
+# Off by default; k5-net turns it on only with its development-only static peers feature,
+# which a release build refuses.
+inject = []
+
+[lints]
+workspace = true

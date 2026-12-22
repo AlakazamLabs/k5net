@@ -1,0 +1,44 @@
+{
+ "record": "pa8-4-watching-the-size",
+ "spec rows": [
+  "PA8.4 (\u00a78: watching the current size: a miss is repeated twice 1 s apart; three misses drop the size to the next lower value, probed at once; a smallest request unanswered is the liveness rule's)"
+ ],
+ "what": "a path in use at 1472, measured every 5 s (seconds): the network carries only 1440 from 3 s; carries nothing from 3 s; carries 1440 from 3 s and 1472 again from 6 s",
+ "required": "first: misses at 5, 6 and 7, the size drops to 1440 at 7 and 1440 is confirmed at once; second: the smallest request is unanswered at 5 and 10, the size is left as it is, for the liveness rule; third: misses at 5 and the repeat at 6 is answered, the size stays 1472",
+ "the network carries 1440 from 3 s": {
+  "size at 12 s": 1440,
+  "left to the liveness rule at (s)": [],
+  "lines": [
+   "   5 s > probe 1472 (the 5-second measurement): unanswered",
+   "   5 s > probe 1232 (smallest, at once): answered",
+   "   6 s > probe 1472 (repeated): unanswered",
+   "   7 s > probe 1472 (repeated): unanswered",
+   "   7 s > three misses: 1472 drops to 1440",
+   "   7 s > probe 1440 (the lower size, at once): answered",
+   "  10 s > probe 1440 (the 5-second measurement): answered"
+  ]
+ },
+ "the path carries nothing from 3 s": {
+  "size at 12 s": 1472,
+  "left to the liveness rule at (s)": [
+   5,
+   10
+  ],
+  "lines": [
+   "   5 s > probe 1472 (the 5-second measurement): unanswered",
+   "   5 s > probe 1232 (smallest, at once): unanswered",
+   "  10 s > probe 1472 (the 5-second measurement): unanswered",
+   "  10 s > probe 1232 (smallest, at once): unanswered"
+  ]
+ },
+ "1440 from 3 s, 1472 again from 6 s": {
+  "size at 12 s": 1472,
+  "left to the liveness rule at (s)": [],
+  "lines": [
+   "   5 s > probe 1472 (the 5-second measurement): unanswered",
+   "   5 s > probe 1232 (smallest, at once): answered",
+   "   6 s > probe 1472 (repeated): answered",
+   "  10 s > probe 1472 (the 5-second measurement): answered"
+  ]
+ }
+}

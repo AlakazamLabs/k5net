@@ -1,0 +1,6 @@
+1000 flow 1 2 0 bulk 0 0
+1000 flow 2 0 2 bulk 0 0
+1000 flow 3 2 0 lat 0 0
+1000 flow 4 2 0 bulk 1 0
+20000 addr 0 7701
+24308 burst 1 0 4220 272 41 116 0

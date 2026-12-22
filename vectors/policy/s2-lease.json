@@ -1,0 +1,35 @@
+{
+ "id": "S2-LEASE",
+ "input": "C's sessions with B (R2 and R5 connect them) and with E (no rule does), with the lease leaving each normal or control-only",
+ "required (\u00a78)": "\u00a72: 'A session that the lease has made control-only (Control \u00a76.3) stays as the control spec says; this table only lowers'",
+ "steps": [
+  {
+   "at": "C",
+   "peer": "B",
+   "the lease leaves": "normal",
+   "\u00a72": "a member, and may_talk(self, peer): admit at most yes",
+   "the session": "normal"
+  },
+  {
+   "at": "C",
+   "peer": "B",
+   "the lease leaves": "control-only",
+   "\u00a72": "a member, and may_talk(self, peer): admit at most yes",
+   "the session": "control-only"
+  },
+  {
+   "at": "C",
+   "peer": "E",
+   "the lease leaves": "normal",
+   "\u00a72": "any other member (no rule connects the two): admit at most no",
+   "the session": "none"
+  },
+  {
+   "at": "C",
+   "peer": "E",
+   "the lease leaves": "control-only",
+   "\u00a72": "any other member (no rule connects the two): admit at most no",
+   "the session": "none"
+  }
+ ]
+}

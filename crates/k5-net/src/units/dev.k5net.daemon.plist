@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  k5net: the mesh daemon, as a macOS LaunchDaemon. Shipped for reading and for the
+  steps in crates/k5-net/INSTALL.md; nothing installs it automatically. Started as root,
+  it splits (`--user _k5net`): a root helper opens the utun and
+  changes the mesh's routes on request, and refuses anything else; everything else runs
+  as the system user _k5net (made first by k5net-macos-user.sh add), with no way back to
+  root. Its log, one structured line per event, goes to /var/log/k5net/k5net.log (the
+  configuration's `log-file`; launchd's own lines there too), rotated nightly by newsyslog
+  and kept 7 days (k5net.newsyslog.conf).
+-->
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>dev.k5net.daemon</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/local/lib/k5net/current/k5net</string>
+		<string>run</string>
+		<string>--config</string>
+		<string>/etc/k5net/k5net.conf</string>
+		<string>--user</string>
+		<string>_k5net</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<dict>
+		<key>SuccessfulExit</key>
+		<false/>
+	</dict>
+	<key>ThrottleInterval</key>
+	<integer>5</integer>
+	<key>ExitTimeOut</key>
+	<integer>15</integer>
+	<key>Umask</key>
+	<integer>63</integer>
+	<key>StandardOutPath</key>
+	<string>/var/log/k5net/k5net.log</string>
+	<key>StandardErrorPath</key>
+	<string>/var/log/k5net/k5net.log</string>
+</dict>
+</plist>

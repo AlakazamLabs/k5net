@@ -1,0 +1,49 @@
+{
+ "record": "pn6-pn7-pn30-pn34-skip-rules",
+ "spec rows": [
+  "PN6",
+  "PN7",
+  "PN30",
+  "PN34",
+  "\u00a77.1 (refused, acknowledged and ignored; the skip rules; private ranges)"
+ ],
+ "what": "CANDs that must be refused, ignored or have records skipped",
+ "required (\u00a711)": "33 records refused; a gen already accepted acknowledged and ignored; lane 9, port 0, multicast, 169.254.169.254, fe80::1, the tunnel's range, the receiver's own address and a hub's address skipped; a private address skipped unless the receiver has its prefix or the peer claims one NAT; a hub's IP skipped at any port; the receiver's own listed addresses skipped",
+ "results": {
+  "PN6: a CAND with 33 records": "refused",
+  "PN6: the records": "applied",
+  "PN6: the same gen again on this session": "acknowledged and ignored",
+  "PN7: 192.168.1.1:53, no prefix of the receiver's, no claim": "applied",
+  "PN7: the same with a reflexive record at the receiver's hub-reported IP (the peer says one NAT)": "taken",
+  "PN30: 8 ports on a hub's IP": "every record skipped",
+  "PN34": {
+   "its own hub-reported address": "skipped",
+   "an address that peer observed for it and it lists to that peer": "skipped",
+   "the same IP, another port": "taken",
+   "an address observed for it only on a limited session (listed to nobody)": "taken"
+  }
+ },
+ "lines": [
+  "      0 > M REFUSE CAND gen 1 (33 records or more)",
+  "     10 > M CAND_ACK 1 to Q",
+  "     10 > M SKIP 198.51.100.20:4000 lane 9 (a lane not below the session's count)",
+  "     10 > M SKIP 198.51.100.21:0 lane 0 (a zero port)",
+  "     10 > M SKIP 224.0.0.5:4000 lane 0 (unspecified, multicast, loopback or link-local)",
+  "     10 > M SKIP 169.254.169.254:80 lane 0 (unspecified, multicast, loopback or link-local)",
+  "     10 > M SKIP fe80::1:4000 lane 0 (unspecified, multicast, loopback or link-local)",
+  "     10 > M SKIP 198.18.200.5:4000 lane 0 (inside the tunnel's own ranges)",
+  "     10 > M SKIP 192.0.2.1:4000 lane 0 (the receiver's own interface address)",
+  "     10 > M SKIP 198.18.5.1:4000 lane 0 (a hub's IP)",
+  "     10 > M PATH p1 Q pair direct 198.51.100.22:4000 lane 0 Probing (a candidate record)",
+  "   6000 > M CAND_ACK 1 to Q",
+  "   6000 > M IGNORE CAND gen 1 (acknowledged; not the newest session, or gen not above the last)",
+  "      0 > M CAND_ACK 1 to Q",
+  "      0 > M SKIP 192.168.1.1:53 lane 0 (a private range, with no prefix of the receiver's and no claim of one NAT)",
+  "      0 > M CAND_ACK 1 to Q",
+  "      0 > M SKIP 198.51.100.7:40000 lane 0 (an address the receiver itself lists as a candidate)",
+  "      0 > M SKIP 203.0.113.50:9000 lane 0 (an address the receiver itself lists as a candidate)",
+  "      0 > M PATH p1 Q pair direct 198.51.100.7:40001 lane 0 Probing (a candidate record)",
+  "      0 > M PATH p2 Q pair direct 203.0.113.60:7000 lane 0 Probing (a candidate record)"
+ ],
+ "the receiver": "interfaces 192.0.2.1 and 2001:db8:0:1::5; hub hA at 198.18.5.1:5000; the tunnel's range 198.18.200.0/24; its hub-reported address 198.51.100.7:40000; it lists 203.0.113.50:9000 to Q (an address Q observed for it)"
+}

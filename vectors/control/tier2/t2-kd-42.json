@@ -1,0 +1,28 @@
+{
+ "id": "T2-KD-42",
+ "rows": "CN12 (section 10 step 5)",
+ "what": "a pass that names another machine only, presented to this one by its holder on the holder's own session: refused at step 5, and nothing is honoured",
+ "note": "an honest holder presents a pass to its targets only (section 10, the holder's side); a faulty or hostile holder can present it to anyone it has a session with, and a machine the pass does not name refuses it",
+ "definitions": [
+  "ROOT e1 0 - tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 -",
+  "RULE bravo charlie",
+  "PASS pn 0 bravo tokA,tokB alpha 3600",
+  "MACHINE charlie e1"
+ ],
+ "events": [
+  "GIVE pn bravo"
+ ],
+ "trace": [
+  "GIVE charlie pn bravo",
+  "> REFUSE charlie pn",
+  "> OUT charlie -"
+ ],
+ "at the end": {
+  "last re-root": "e1",
+  "entries since": [],
+  "in force": [],
+  "kept": [],
+  "admits nothing from": [],
+  "passes honoured": []
+ }
+}

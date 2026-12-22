@@ -1,0 +1,72 @@
+{
+ "record": "node-invite-repeat",
+ "rows": "CN167 (control draft 99, \u00a79.1 \"Withdrawing\" step 2)",
+ "what": "a hub holds alpha's live, unbound invite inv1. (a) alpha's INVITE_END is answered 7, the answer lost, and sent again 1 s later. (b) after (a), INVITE_END from another member. (c) after (a), 64 other invites end at the hub, then alpha's repeat. (d) after (a), the hub restarts, then alpha's repeat. (e) alpha's first INVITE_END is lost on the way; a joiner's first frame binds the invite; alpha's repeat arrives. (f) an invite that ran out, then INVITE_END from its issuer",
+ "required": "(a) code 7 again; nothing at the hub changes; the tool shows it withdrawn. (b) 8. (c) 8 (forgotten with its nonce). (d) 8. (e) 8; the join goes on; the tool shows 'no unbound invite', not 'withdrawn'. (f) 8",
+ "readings": "CV8's world: the hub at e8 holds alpha's live, unbound invite inv1. The issuer I is alpha; its tool is results.Asker, which reads each INVITE_RESULT it is answered (a repeat is \u00a78's resend, sent when no answer came). At e8 alpha is the only admin: charlie (role 4) stands in for \"another admin member\", since step 2 asks only whether this sender withdrew it. The hub has no clock for an invite's `life`, so (f)'s running out is the hub's own end of the invite at that moment, and (c)'s 64 other invites are live invites put at the hub and ended there (their nonces distinct): what matters to the row is that 64 more end after the withdrawal.",
+ "(a)": {
+  "first answer (lost)": 7,
+  "the repeat 1 s later": 7,
+  "the hub before the repeat": {
+   "invites (id, state, bound)": [
+    [
+     "e5a2685a009b45f7",
+     "ended",
+     false
+    ]
+   ],
+   "live nonces": [],
+   "ended invites remembered": 1,
+   "withdrawn remembered (invite_id, issuer)": [
+    [
+     "e5a2685a009b45f7",
+     "cc229c45424cfd5a6e56b7cfd64f678c"
+    ]
+   ]
+  },
+  "the hub after it": {
+   "invites (id, state, bound)": [
+    [
+     "e5a2685a009b45f7",
+     "ended",
+     false
+    ]
+   ],
+   "live nonces": [],
+   "ended invites remembered": 1,
+   "withdrawn remembered (invite_id, issuer)": [
+    [
+     "e5a2685a009b45f7",
+     "cc229c45424cfd5a6e56b7cfd64f678c"
+    ]
+   ]
+  },
+  "I's tool shows": [
+   "INVITE_RESULT: ended by its issuer"
+  ]
+ },
+ "(b)": {
+  "charlie's INVITE_END for that invite_id": 8
+ },
+ "(c)": {
+  "ended invites remembered": 64,
+  "withdrawn one remembered": false,
+  "I's repeat after 64 others ended": 8
+ },
+ "(d)": {
+  "I's repeat after the hub's restart": 8
+ },
+ "(e)": {
+  "I's repeat": 8,
+  "the invite at the hub": [
+   "waiting",
+   true
+  ],
+  "I's tool shows": [
+   "INVITE_RESULT: the hub holds no unbound invite with this invite_id"
+  ]
+ },
+ "(f)": {
+  "I's INVITE_END for an invite that ran out": 8
+ }
+}

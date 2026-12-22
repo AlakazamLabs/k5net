@@ -1,0 +1,32 @@
+{
+ "id": "CV4",
+ "spec": "section 12 CV4; 6.1",
+ "what": "a heartbeat",
+ "build": [
+  {
+   "object": "heartbeat",
+   "name": "hb1",
+   "network_id": "@CV1.network_id",
+   "signer_gen": 1,
+   "issued": 1000,
+   "epoch": 8,
+   "head": "@CV2.e8.entry_id",
+   "signed_by": "signer_active",
+   "label": "k5r heartbeat",
+   "over": "bytes 0..86"
+  }
+ ],
+ "bytes_wanted": [
+  "the 86 bytes",
+  "the Ed25519 part",
+  "the ML-DSA part",
+  "all 3,459 bytes"
+ ],
+ "expect": {
+  "a machine at e8 with top below 1000": "accepts; top = 1000"
+ },
+ "open": [],
+ "settled_in_draft_28": [
+  "a hybrid signature is Ed25519's 64 bytes then ML-DSA's 3,309"
+ ]
+}

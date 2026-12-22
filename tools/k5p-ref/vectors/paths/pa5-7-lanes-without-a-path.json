@@ -1,0 +1,50 @@
+{
+ "record": "pa5-7-lanes-without-a-path",
+ "spec rows": [
+  "PA5.7 (\u00a75: a lane with no Validated path of its own sends on lane 0's choice; the socket rules; a lane above lanes_agreed is not used or probed)"
+ ],
+ "what": "five lanes: with its own Validated path; none, lane 0 direct; none, lane 0 relayed through a hub whose session has 4 lanes; lane 3, lane 0 relayed through a hub whose session has 2; lane 3 with lanes_agreed 3",
+ "required": "own path; lane 0's path from lane 0's socket; lane 0's relayed path from its own socket; from lane 0's socket; not used and not probed",
+ "cases": [
+  {
+   "lane": 1,
+   "own Validated path": true,
+   "lane 0's choice": "direct",
+   "hub session lanes": 4,
+   "lanes_agreed": 4,
+   "sends": "its own path, its own socket"
+  },
+  {
+   "lane": 2,
+   "own Validated path": false,
+   "lane 0's choice": "direct",
+   "hub session lanes": 4,
+   "lanes_agreed": 4,
+   "sends": "lane 0's path, lane 0's socket"
+  },
+  {
+   "lane": 2,
+   "own Validated path": false,
+   "lane 0's choice": "relayed",
+   "hub session lanes": 4,
+   "lanes_agreed": 4,
+   "sends": "lane 0's relayed path, its own socket"
+  },
+  {
+   "lane": 3,
+   "own Validated path": false,
+   "lane 0's choice": "relayed",
+   "hub session lanes": 2,
+   "lanes_agreed": 4,
+   "sends": "lane 0's relayed path, lane 0's socket"
+  },
+  {
+   "lane": 3,
+   "own Validated path": false,
+   "lane 0's choice": "relayed",
+   "hub session lanes": 4,
+   "lanes_agreed": 3,
+   "sends": "not used, not probed"
+  }
+ ]
+}

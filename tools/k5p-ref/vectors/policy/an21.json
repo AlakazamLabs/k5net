@@ -1,0 +1,102 @@
+{
+ "id": "AN21",
+ "input": "ICMP: a redirect; a timestamp request; an echo request from B on the flow A's ping opened; an echo reply with no flow; an echo reply from A, the end that opened the flow, on that flow",
+ "required (\u00a78)": "dropped; each of the two echo replies is counted, with no refusal record and no answer (\u00a73.2)",
+ "steps": [
+  {
+   "t": 0,
+   "what": "A to B, a redirect",
+   "from": "A",
+   "to": "B",
+   "packet": "4500003810000000400156620a00005a0a00000a0501f0a30a00005b00000000000000000000000000000000000000000000000000000000",
+   "at A (out)": {
+    "verdict": "drop",
+    "reason": "form: ICMP type"
+   },
+   "at B (in)": {
+    "verdict": "drop",
+    "reason": "form: ICMP type"
+   }
+  },
+  {
+   "t": 0,
+   "what": "A to B, a timestamp request",
+   "from": "A",
+   "to": "B",
+   "packet": "4500002810000000400156720a00005a0a00000a0d00e0ca12340001000000000000000000000000",
+   "at A (out)": {
+    "verdict": "drop",
+    "reason": "form: ICMP type"
+   },
+   "at B (in)": {
+    "verdict": "drop",
+    "reason": "form: ICMP type"
+   }
+  },
+  {
+   "t": 1,
+   "what": "A pings B (A opens the echo flow)",
+   "from": "A",
+   "to": "B",
+   "packet": "45000020100000004001567a0a00005a0a00000a080006fa1234000170696e67",
+   "at A (out)": {
+    "verdict": "pass",
+    "by": "a rule (a new entry, opened by this machine)"
+   },
+   "at B (in)": {
+    "verdict": "pass",
+    "by": "a rule (a new entry, opened by the peer)"
+   }
+  },
+  {
+   "t": 2,
+   "what": "an echo request from B on that flow",
+   "from": "B",
+   "to": "A",
+   "packet": "45000020100000004001567a0a00000a0a00005a080006fa1234000170696e67",
+   "at B (out)": {
+    "verdict": "drop",
+    "reason": "no rule",
+    "refusal record": "no rule",
+    "answer": "ICMP administratively prohibited to the local sender, from the peer's address"
+   },
+   "at A (in)": {
+    "verdict": "drop",
+    "reason": "no rule",
+    "refusal record": "no rule",
+    "answer": "ICMP administratively prohibited to the peer, from this machine's address"
+   }
+  },
+  {
+   "t": 3,
+   "what": "an echo reply with no flow",
+   "from": "A",
+   "to": "B",
+   "packet": "45000020100000004001567a0a00005a0a00000a0000de0c4321000170696e67",
+   "at A (out)": {
+    "verdict": "drop",
+    "reason": "an echo reply that belongs to no flow it may be sent on"
+   },
+   "at B (in)": {
+    "verdict": "drop",
+    "reason": "an echo reply that belongs to no flow it may be sent on"
+   }
+  },
+  {
+   "t": 4,
+   "what": "an echo reply from A, the end that opened the flow, on that flow",
+   "from": "A",
+   "to": "B",
+   "packet": "45000020100000004001567a0a00005a0a00000a00000efa1234000170696e67",
+   "at A (out)": {
+    "verdict": "drop",
+    "reason": "an echo reply that belongs to no flow it may be sent on"
+   },
+   "at B (in)": {
+    "verdict": "drop",
+    "reason": "an echo reply that belongs to no flow it may be sent on"
+   }
+  }
+ ],
+ "world": "the \u00a78 world (world.json), unless the vector names other rules"
+}

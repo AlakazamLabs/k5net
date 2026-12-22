@@ -1,0 +1,90 @@
+$ cargo test -p quinn-keys-spike
+   Compiling quinn-keys-spike v0.0.0 (./spikes/quinn-keys)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.34s
+     Running unittests src/main.rs ($CARGO_TARGET_DIR/debug/deps/quinn_keys_spike-48079fc73633d6f8)
+
+running 4 tests
+test provider::tests::packet_key_round_trip_and_tamper ... ok
+test provider::tests::header_protection_round_trip ... ok
+test provider::tests::unresolved_generation_fails_closed ... ok
+test provider::tests::token_aead_round_trip ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+$ cargo run -p quinn-keys-spike
+== A1 external AEAD keys, key update per re-handshake
+    virtual time 2.570 s, 1077 loop iterations
+    stream: 1048576 B client->server and 1048576 B back, byte-exact: true
+    handshake datagrams before Connected: client 1, server 1
+    re-handshakes completed: 12 (fresh QUIC generations supplied from outside: 11)
+    link: dropped 0, reordered 0, largest QUIC datagram 1360 B
+    client: next_1rtt_keys calls 13, max gen tx 12 rx 12, unresolved-key opens 0, auth failures 0
+    client: 1-RTT packets by generation sent {0: 80, 1: 84, 2: 76, 3: 84, 4: 76, 5: 84, 6: 76, 7: 84, 8: 76, 9: 84, 10: 76, 11: 84, 12: 61}
+    client: 1-RTT packets 1025, mean header 10.00 B, mean tag 16.00 B, mean frames+padding 1031.1 B, header sizes {10: 1025}
+    client: udp tx 1026 datagrams / 1085046 B; frames tx: stream 1024, ack 258, ping 0, max_data 0, max_stream_data 6, new_connection_id 5
+    client: rtt 10ms, lost packets 0
+    server: next_1rtt_keys calls 13, max gen tx 12 rx 12, unresolved-key opens 0, auth failures 0
+    server: 1-RTT packets by generation sent {0: 81, 1: 80, 2: 80, 3: 80, 4: 80, 5: 80, 6: 80, 7: 80, 8: 80, 9: 80, 10: 80, 11: 80, 12: 64}
+    server: 1-RTT packets 1025, mean header 10.00 B, mean tag 16.00 B, mean frames+padding 1032.0 B, header sizes {10: 1025}
+    server: udp tx 1025 datagrams / 1084752 B; frames tx: stream 1024, ack 257, ping 0, max_data 0, max_stream_data 6, new_connection_id 4
+    server: rtt 10ms, lost packets 0
+    client->server QUIC bytes per app byte: 1.0334 (34.1 B QUIC overhead per 1-RTT packet)
+    PASS
+== A2 as A1, 2% loss, 2% reordering, peer gets each key late
+    virtual time 2.570 s, 2540 loop iterations
+    stream: 1048576 B client->server and 1048576 B back, byte-exact: true
+    handshake datagrams before Connected: client 1, server 1
+    re-handshakes completed: 12 (fresh QUIC generations supplied from outside: 11)
+    link: dropped 49, reordered 43, largest QUIC datagram 1360 B
+    client: next_1rtt_keys calls 13, max gen tx 12 rx 12, unresolved-key opens 21, auth failures 0
+    client: 1-RTT packets by generation sent {0: 81, 1: 69, 2: 82, 3: 89, 4: 76, 5: 86, 6: 78, 7: 86, 8: 77, 9: 91, 10: 87, 11: 93, 12: 17}
+    client: 1-RTT packets 1012, mean header 10.00 B, mean tag 16.00 B, mean frames+padding 1116.2 B, header sizes {10: 1012}
+    client: udp tx 1013 datagrams / 1157446 B; frames tx: stream 1008, ack 237, ping 0, max_data 0, max_stream_data 6, new_connection_id 5
+    client: rtt 10.006382ms, lost packets 61
+    server: next_1rtt_keys calls 13, max gen tx 12 rx 12, unresolved-key opens 17, auth failures 0
+    server: 1-RTT packets by generation sent {0: 79, 1: 65, 2: 94, 3: 78, 4: 82, 5: 73, 6: 95, 7: 80, 8: 81, 9: 78, 10: 92, 11: 71, 12: 26}
+    server: 1-RTT packets 994, mean header 10.00 B, mean tag 16.00 B, mean frames+padding 1124.5 B, header sizes {10: 994}
+    server: udp tx 994 datagrams / 1143852 B; frames tx: stream 971, ack 260, ping 0, max_data 0, max_stream_data 8, new_connection_id 4
+    server: rtt 10.056103ms, lost packets 52
+    client->server QUIC bytes per app byte: 1.1024 (106.1 B QUIC overhead per 1-RTT packet)
+    PASS
+== B1 null QUIC crypto inside a K5P-like seal, zero-length CIDs
+    virtual time 2.570 s, 1033 loop iterations
+    stream: 1048576 B client->server and 1048576 B back, byte-exact: true
+    handshake datagrams before Connected: client 1, server 1
+    re-handshakes completed: 12 (fresh QUIC generations supplied from outside: 0)
+    link: dropped 0, reordered 0, largest QUIC datagram 1360 B
+    client: next_1rtt_keys calls 2, max gen tx 1 rx 1, unresolved-key opens 0, auth failures 0
+    client: 1-RTT packets by generation sent {0: 228, 1: 797}
+    client: 1-RTT packets 1025, mean header 2.00 B, mean tag 0.00 B, mean frames+padding 1030.7 B, header sizes {2: 1025}
+    client: udp tx 1026 datagrams / 1059989 B; frames tx: stream 1024, ack 258, ping 0, max_data 0, max_stream_data 6, new_connection_id 0
+    client: rtt 10ms, lost packets 0
+    server: next_1rtt_keys calls 2, max gen tx 1 rx 1, unresolved-key opens 0, auth failures 0
+    server: 1-RTT packets by generation sent {0: 227, 1: 797}
+    server: 1-RTT packets 1024, mean header 2.00 B, mean tag 0.00 B, mean frames+padding 1031.7 B, header sizes {2: 1024}
+    server: udp tx 1025 datagrams / 1059914 B; frames tx: stream 1024, ack 257, ping 0, max_data 0, max_stream_data 6, new_connection_id 0
+    server: rtt 10ms, lost packets 0
+    client->server QUIC bytes per app byte: 1.0095 (9.7 B QUIC overhead per 1-RTT packet)
+    K5P sim: 2051 packets, re-handshakes 12, sessions seen by receivers {0: 162, 1: 160, 2: 160, 3: 160, 4: 160, 5: 160, 6: 160, 7: 160, 8: 160, 9: 160, 10: 160, 11: 160, 12: 128}, stale drops 0, mean zero padding 2.19 B, largest outer packet 1392 B
+    PASS
+== B2 as B1, 2% loss, 2% reordering
+    virtual time 2.570 s, 1199 loop iterations
+    stream: 1048576 B client->server and 1048576 B back, byte-exact: true
+    handshake datagrams before Connected: client 1, server 1
+    re-handshakes completed: 12 (fresh QUIC generations supplied from outside: 0)
+    link: dropped 32, reordered 37, largest QUIC datagram 1360 B
+    client: next_1rtt_keys calls 2, max gen tx 1 rx 1, unresolved-key opens 0, auth failures 0
+    client: 1-RTT packets by generation sent {0: 327, 1: 703}
+    client: 1-RTT packets 1030, mean header 2.00 B, mean tag 0.00 B, mean frames+padding 1044.3 B, header sizes {2: 1030}
+    client: udp tx 1031 datagrams / 1079122 B; frames tx: stream 1026, ack 253, ping 0, max_data 0, max_stream_data 7, new_connection_id 0
+    client: rtt 10.00004ms, lost packets 18
+    server: next_1rtt_keys calls 2, max gen tx 1 rx 1, unresolved-key opens 0, auth failures 0
+    server: 1-RTT packets by generation sent {0: 312, 1: 683}
+    server: 1-RTT packets 995, mean header 2.00 B, mean tag 0.00 B, mean frames+padding 1098.5 B, header sizes {2: 995}
+    server: udp tx 996 datagrams / 1096315 B; frames tx: stream 993, ack 252, ping 0, max_data 0, max_stream_data 8, new_connection_id 0
+    server: rtt 10.168664ms, lost packets 32
+    client->server QUIC bytes per app byte: 1.0278 (28.3 B QUIC overhead per 1-RTT packet)
+    K5P sim: 2027 packets, re-handshakes 12, sessions seen by receivers {0: 162, 1: 157, 2: 155, 3: 156, 4: 155, 5: 134, 6: 170, 7: 157, 8: 158, 9: 150, 10: 157, 11: 156, 12: 127}, stale drops 0, mean zero padding 1.86 B, largest outer packet 1392 B
+    PASS
+ALL 4 SCENARIOS PASS

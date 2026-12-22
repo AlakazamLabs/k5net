@@ -1,0 +1,70 @@
+{
+ "spec": "k5net-policy-v1.md draft 8, \u00a78",
+ "world": {
+  "members": {
+   "A": {
+    "peer_id": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+    "role": 1,
+    "v4": "10.0.0.90",
+    "v6": "2001:2:0:a::/64"
+   },
+   "B": {
+    "peer_id": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+    "role": 2,
+    "v4": "10.0.0.10",
+    "v6": "2001:2:0:b::/64"
+   },
+   "C": {
+    "peer_id": "c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+    "role": 4,
+    "v4": "10.0.0.91",
+    "v6": "2001:2:0:c::/64"
+   },
+   "D": {
+    "peer_id": "d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4",
+    "role": 5,
+    "v4": "10.0.0.92",
+    "v6": "2001:2:0:d::/64"
+   },
+   "E": {
+    "peer_id": "e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5",
+    "role": 3,
+    "v4": "10.0.0.93",
+    "v6": "2001:2:0:e::/64"
+   }
+  },
+  "hub": {
+   "H": "48484848484848484848484848484848"
+  },
+  "rules": {
+   "R1": {
+    "rule": "role 1 -> any, TCP 22",
+    "bytes": "010100000000000000000000000000000000000000000000000000000000000000000616001600"
+   },
+   "R2": {
+    "rule": "role 4 -> role 2, TCP 443",
+    "bytes": "0104000000000000000000000000000000010200000000000000000000000000000006bb01bb01"
+   },
+   "R3": {
+    "rule": "role 1 -> any, ICMP echo",
+    "bytes": "010100000000000000000000000000000000000000000000000000000000000000000100000000"
+   },
+   "R4": {
+    "rule": "member A -> member B, UDP 5000-5010",
+    "bytes": "02a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a102b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b21188139213"
+   },
+   "R5": {
+    "rule": "role 4 -> role 2, proto 0, 8443-8443",
+    "bytes": "0104000000000000000000000000000000010200000000000000000000000000000000fb20fb20"
+   }
+  }
+ },
+ "fixed": {
+  "the network's prefixes": "10.0.0.0/24 and 2001:2:0::/48 (\u00a78, draft 7)",
+  "addresses": "A 10.0.0.90, B 10.0.0.10, C 10.0.0.91, D 10.0.0.92, E 10.0.0.93; each member's IPv6 address ::1 in 2001:2:0:a::/64 to 2001:2:0:e::/64 (\u00a78, draft 7)",
+  "peer_ids": "one byte sixteen times: A1, B2, C3, D4, E5, and 48 for H (\u00a78, draft 7)",
+  "free bytes of each packet": "\u00a78's values wherever a vector needs no other: TTL and hop limit 64, source ports from 40000, IPv4 identification 0x1000, TCP sequence 1000 and window 64240, echo identifier 0x1234 sequence 1, every checksum correct; where a vector needs others (more source ports, another identification, payloads), the file's bytes are the vector",
+  "time": "seconds from the vector's start"
+ },
+ "judged by": "the reference's engine (k5pref/policy/engine.py): each packet at the sender's check (out) and, if it passes or the row forces it, at the receiver's (in)"
+}

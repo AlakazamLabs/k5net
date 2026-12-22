@@ -1,0 +1,37 @@
+{
+ "id": "T2-KB-27",
+ "rows": "CN112 (draft 39)",
+ "what": "a re-root above the machine's own that its base's keys did not sign: refused, the conflict alarm; the same again: refused, no alarm; a re-root is applied; the first again: refused, and the alarm is raised again (the alarms are counted since the last re-root)",
+ "definitions": [
+  "DEF e0 0 - s1 t1,t2,t3 s1,s2",
+  "DEF bad 50 t8,t9 s1 t8,t9 s1,s2",
+  "DEF own 5 t1,t2 s1 t1,t2,t3 s1,s2",
+  "BASE m1 e0"
+ ],
+ "events": [
+  "m1 DELIVER bad",
+  "m1 DELIVER bad",
+  "m1 DELIVER own",
+  "m1 DELIVER bad"
+ ],
+ "trace": [
+  "DELIVER m1 bad",
+  "> REFUSE m1 bad",
+  "> ALARM m1 conflict bad",
+  "DELIVER m1 bad",
+  "> REFUSE m1 bad",
+  "DELIVER m1 own",
+  "> APPLY m1 own",
+  "DELIVER m1 bad",
+  "> REFUSE m1 bad",
+  "> ALARM m1 conflict bad"
+ ],
+ "at the end": {
+  "m1": {
+   "last re-root": "own",
+   "head": "own",
+   "holds (held re-roots)": [],
+   "dropped for good": []
+  }
+ }
+}

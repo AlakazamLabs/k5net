@@ -1,0 +1,36 @@
+{
+ "id": "T2-KA-03",
+ "rows": "CV3, CN5 (an entry on an ancestor is kept, not applied), C3, C4",
+ "what": "a fork at entry 0 (two signed entries on one parent): the machine freezes when it holds both; frozen, it admits the state at its own head, less every member that any branch it holds above that parent removes",
+ "note": "after f1 the machine holds a fork proof at parent e0 and freezes; charlie is removed on its own branch and so is out; delta, added on its own branch, stays admitted; xray, added only on the other branch, is not in its head's state and is not admitted; when f2 arrives bravo, removed on the other branch, is out too",
+ "definitions": [
+  "DEF e0 - 0 birth:alpha=ka,bravo=kb,charlie=kc ok",
+  "DEF e1 e0 1 remove:charlie ok",
+  "DEF e2 e1 2 add:delta=kd ok",
+  "DEF f1 e0 1 add:xray=kx ok",
+  "DEF f2 f1 2 remove:bravo ok",
+  "BASE m1 e0",
+  "START m1 e0"
+ ],
+ "events": [
+  "DELIVER m1 e1",
+  "DELIVER m1 e2",
+  "DELIVER m1 f1",
+  "DELIVER m1 f2"
+ ],
+ "trace": [
+  "DELIVER m1 e1",
+  "> ACCEPT m1 e1",
+  "> STATE m1 e1 20361413 0 alpha,bravo",
+  "DELIVER m1 e2",
+  "> ACCEPT m1 e2",
+  "> STATE m1 e2 07f1d864 0 alpha,bravo,delta",
+  "DELIVER m1 f1",
+  "> KEEP m1 f1",
+  "> FREEZE m1 e0",
+  "> STATE m1 e2 07f1d864 1 alpha,bravo,delta",
+  "DELIVER m1 f2",
+  "> KEEP m1 f2",
+  "> STATE m1 e2 07f1d864 1 alpha,delta"
+ ]
+}

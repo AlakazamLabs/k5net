@@ -1,0 +1,33 @@
+{
+ "id": "T2-KA-17",
+ "rows": "section 4.1 (draft 47)",
+ "what": "two bodies for one position, each passing every step, both arrive before their parent: when the parent is accepted the machine freezes with its head at the parent and accepts neither; the member one of them removes is out",
+ "note": "a stated limit: given one after the other (e2 accepted, then f2) the machine is frozen with its head at e2; here its head is e1. Both are frozen; the state they admit by differs by one entry until the re-root. A machine cannot wait for a sibling it does not know of",
+ "definitions": [
+  "DEF e0 - 0 birth:alpha=ka,bravo=kb,charlie=kc ok",
+  "DEF e1 e0 1 bind:alpha=ka2 ok",
+  "DEF e2 e1 2 add:xray=kx ok",
+  "DEF f2 e1 2 remove:bravo ok",
+  "BASE m1 e0",
+  "START m1 e0"
+ ],
+ "events": [
+  "DELIVER m1 f2",
+  "DELIVER m1 e2",
+  "DELIVER m1 e1"
+ ],
+ "trace": [
+  "DELIVER m1 f2",
+  "> KEEP m1 f2",
+  "> WANT m1 e1",
+  "> STATE m1 e0 3cddaa27 0 alpha,bravo,charlie",
+  "DELIVER m1 e2",
+  "> KEEP m1 e2",
+  "> WANT m1 e1",
+  "> STATE m1 e0 3cddaa27 0 alpha,bravo,charlie",
+  "DELIVER m1 e1",
+  "> ACCEPT m1 e1",
+  "> FREEZE m1 e1",
+  "> STATE m1 e1 82f90f41 1 alpha,charlie"
+ ]
+}

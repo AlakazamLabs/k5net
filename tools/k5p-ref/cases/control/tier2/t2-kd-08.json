@@ -1,0 +1,38 @@
+{
+ "id": "T2-KD-08",
+ "rows": "CN35",
+ "what": "the same notice with no re-root arriving: dropped after 600 seconds; given again after that, kept again",
+ "definitions": [
+  "ROOT e1 0 - tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 -",
+  "ROOT r1 5 e1 tokA,tokB alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 tokA,tokB",
+  "NOTICE n5 bravo 5 tokA",
+  "MACHINE charlie e1"
+ ],
+ "events": [
+  "GIVE n5 s1",
+  "TICKS 600",
+  "GIVE n5 s1"
+ ],
+ "trace": [
+  "GIVE charlie n5 s1",
+  "> KEEP charlie n5",
+  "> OUT charlie -",
+  "# 600 TICK lines (one a second), each followed by its > lines; the last few:",
+  "TICK charlie",
+  "> DROPKEPT charlie n5",
+  "> OUT charlie -",
+  "GIVE charlie n5 s1",
+  "> KEEP charlie n5",
+  "> OUT charlie -"
+ ],
+ "at the end": {
+  "last re-root": "e1",
+  "entries since": [],
+  "in force": [],
+  "kept": [
+   "n5"
+  ],
+  "admits nothing from": [],
+  "passes honoured": []
+ }
+}

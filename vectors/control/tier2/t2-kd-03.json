@@ -1,0 +1,39 @@
+{
+ "id": "T2-KD-03",
+ "rows": "CN21",
+ "what": "a one-token removal of an ordinary member while a suspension of another machine is in force: the suspension is still in force",
+ "definitions": [
+  "ROOT e1 0 - tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 -",
+  "NOTICE na alpha 0 tokC",
+  "REMOVE rb e1 bravo tokA",
+  "MACHINE charlie e1"
+ ],
+ "events": [
+  "GIVE na s1",
+  "GIVE rb s1"
+ ],
+ "trace": [
+  "GIVE charlie na s1",
+  "> ACT charlie na",
+  "> PASSON charlie na",
+  "> OUT charlie alpha",
+  "GIVE charlie rb s1",
+  "> ACCEPT charlie rb",
+  "> OUT charlie alpha,bravo"
+ ],
+ "at the end": {
+  "last re-root": "e1",
+  "entries since": [
+   "rb"
+  ],
+  "in force": [
+   "na"
+  ],
+  "kept": [],
+  "admits nothing from": [
+   "alpha",
+   "bravo"
+  ],
+  "passes honoured": []
+ }
+}

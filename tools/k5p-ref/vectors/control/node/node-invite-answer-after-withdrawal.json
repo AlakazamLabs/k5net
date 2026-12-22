@@ -1,0 +1,345 @@
+{
+ "record": "node-invite-answer-after-withdrawal",
+ "rows": "CN177 (control draft 113, \u00a78.1's table, the row INVITE)",
+ "what": "CV8's world, as CN176: the issuer I is alpha, its tool makers.Maker (resends at 1, 3 and 7 s while no answer has come; results.Asker reads each answer); the hub H is join.HubJoin. The clock runs in tenths of a second; each copy has its own time on the way to H and its answer's time back. (a) I sends an INVITE at 0 s; H holds it and answers 0, which reaches I at 1.2 s; I's repeat goes at 1 s, H answers it 5, and that answer is 3 s on its way (it reaches I at 4 s). I sends INVITE_END at 2 s; H ends the invite and answers 7, which reaches I at 2.5 s. (b) As (a), and it is the repeat that is slow: it reaches H at 2.5 s, after the INVITE_END, and H's 5 reaches I at 4 s. (c) The 0 is the late one: H's 0 is 3 s on its way (it reaches I at 3 s); the repeat of 1 s is answered 5, which reaches I at 1.5 s; I sends INVITE_END at 2 s, answered 7 at 2.5 s. Each runs to 8 s.",
+ "required": "(a) I's tool shows the invite held after the 0, withdrawn after the 7, and still withdrawn after the 5: the 5 answers a copy sent before the withdrawal; it is not taken as held, not shown as 'refused, code 5', not counted as a refusal. I sends no copy of the INVITE after the 0 and none of the INVITE_END after the 7. At H the invite is ended and its nonce remembered. (b) the same at I; at H the repeat, read after the INVITE_END, is answered 5 (H remembers the withdrawn invite's nonce, CN149) and changes nothing. (c) held after the 5 (it answers I's own repeat, \u00a78.1), withdrawn after the 7, and still withdrawn after the 0",
+ "(a)": {
+  "I's sends (t, what)": [
+   [
+    0.0,
+    "INVITE"
+   ],
+   [
+    1.0,
+    "INVITE"
+   ],
+   [
+    2.0,
+    "INVITE_END"
+   ]
+  ],
+  "I's answers (t, code, what its tool shows)": [
+   [
+    1.2,
+    0,
+    "held"
+   ],
+   [
+    2.5,
+    7,
+    "ended by its issuer"
+   ],
+   [
+    4.0,
+    5,
+    "ended by its issuer"
+   ]
+  ],
+  "I's tool shows": [
+   "INVITE_RESULT: held",
+   "INVITE_RESULT: ended by its issuer",
+   "INVITE_RESULT: code 5 answers a copy sent before: changes nothing (ended by its issuer)"
+  ],
+  "I's counts": {},
+  "at H (each copy as H read it)": [
+   {
+    "t (s)": 0.0,
+    "copy": "INVITE 1",
+    "answer": 0,
+    "H after it": {
+     "invites (id, state, bound)": [
+      [
+       "e5a2685a009b45f7",
+       "waiting",
+       false
+      ]
+     ],
+     "live nonces": [
+      "81818181818181818181818181818181"
+     ],
+     "ended invites remembered": 0,
+     "withdrawn remembered (invite_id, issuer)": []
+    }
+   },
+   {
+    "t (s)": 1.0,
+    "copy": "INVITE 2",
+    "answer": 5,
+    "H after it": {
+     "invites (id, state, bound)": [
+      [
+       "e5a2685a009b45f7",
+       "waiting",
+       false
+      ]
+     ],
+     "live nonces": [
+      "81818181818181818181818181818181"
+     ],
+     "ended invites remembered": 0,
+     "withdrawn remembered (invite_id, issuer)": []
+    }
+   },
+   {
+    "t (s)": 2.0,
+    "copy": "INVITE_END 1",
+    "answer": 7,
+    "H after it": {
+     "invites (id, state, bound)": [
+      [
+       "e5a2685a009b45f7",
+       "ended",
+       false
+      ]
+     ],
+     "live nonces": [],
+     "ended invites remembered": 1,
+     "withdrawn remembered (invite_id, issuer)": [
+      [
+       "e5a2685a009b45f7",
+       "cc229c45424cfd5a6e56b7cfd64f678c"
+      ]
+     ]
+    }
+   }
+  ],
+  "lines": [
+   " 0.0 > SEND I H INVITE (0 s to H)",
+   " 0.0 > H reads INVITE copy 1: held: INVITE_RESULT 0 (the answer 1.2 s on its way)",
+   " 1.0 > SEND I H INVITE (again) (0 s to H)",
+   " 1.0 > H reads INVITE copy 2: refused: the hub has held this nonce: INVITE_RESULT 5 (the answer 3 s on its way)",
+   " 1.2 > I INVITE_RESULT 0: held",
+   " 2.0 > SEND I H INVITE_END (0 s to H)",
+   " 2.0 > H reads INVITE_END copy 1: ended by its issuer: its name and addresses are free here, its nonce remembered: INVITE_RESULT 7 (the answer 0.5 s on its way)",
+   " 2.5 > I INVITE_RESULT 7: ended by its issuer",
+   " 4.0 > I INVITE_RESULT 5: ended by its issuer"
+  ]
+ },
+ "(b) the repeat slow": {
+  "I's sends (t, what)": [
+   [
+    0.0,
+    "INVITE"
+   ],
+   [
+    1.0,
+    "INVITE"
+   ],
+   [
+    2.0,
+    "INVITE_END"
+   ]
+  ],
+  "I's answers (t, code, what its tool shows)": [
+   [
+    1.2,
+    0,
+    "held"
+   ],
+   [
+    2.5,
+    7,
+    "ended by its issuer"
+   ],
+   [
+    4.0,
+    5,
+    "ended by its issuer"
+   ]
+  ],
+  "I's tool shows": [
+   "INVITE_RESULT: held",
+   "INVITE_RESULT: ended by its issuer",
+   "INVITE_RESULT: code 5 answers a copy sent before: changes nothing (ended by its issuer)"
+  ],
+  "I's counts": {},
+  "at H (each copy as H read it)": [
+   {
+    "t (s)": 0.0,
+    "copy": "INVITE 1",
+    "answer": 0,
+    "H after it": {
+     "invites (id, state, bound)": [
+      [
+       "e5a2685a009b45f7",
+       "waiting",
+       false
+      ]
+     ],
+     "live nonces": [
+      "81818181818181818181818181818181"
+     ],
+     "ended invites remembered": 0,
+     "withdrawn remembered (invite_id, issuer)": []
+    }
+   },
+   {
+    "t (s)": 2.0,
+    "copy": "INVITE_END 1",
+    "answer": 7,
+    "H after it": {
+     "invites (id, state, bound)": [
+      [
+       "e5a2685a009b45f7",
+       "ended",
+       false
+      ]
+     ],
+     "live nonces": [],
+     "ended invites remembered": 1,
+     "withdrawn remembered (invite_id, issuer)": [
+      [
+       "e5a2685a009b45f7",
+       "cc229c45424cfd5a6e56b7cfd64f678c"
+      ]
+     ]
+    }
+   },
+   {
+    "t (s)": 2.5,
+    "copy": "INVITE 2",
+    "answer": 5,
+    "H after it": {
+     "invites (id, state, bound)": [
+      [
+       "e5a2685a009b45f7",
+       "ended",
+       false
+      ]
+     ],
+     "live nonces": [],
+     "ended invites remembered": 1,
+     "withdrawn remembered (invite_id, issuer)": [
+      [
+       "e5a2685a009b45f7",
+       "cc229c45424cfd5a6e56b7cfd64f678c"
+      ]
+     ]
+    }
+   }
+  ],
+  "lines": [
+   " 0.0 > SEND I H INVITE (0 s to H)",
+   " 0.0 > H reads INVITE copy 1: held: INVITE_RESULT 0 (the answer 1.2 s on its way)",
+   " 1.0 > SEND I H INVITE (again) (1.5 s to H)",
+   " 1.2 > I INVITE_RESULT 0: held",
+   " 2.0 > SEND I H INVITE_END (0 s to H)",
+   " 2.0 > H reads INVITE_END copy 1: ended by its issuer: its name and addresses are free here, its nonce remembered: INVITE_RESULT 7 (the answer 0.5 s on its way)",
+   " 2.5 > H reads INVITE copy 2: refused: the hub has held this nonce: INVITE_RESULT 5 (the answer 1.5 s on its way)",
+   " 2.5 > I INVITE_RESULT 7: ended by its issuer",
+   " 4.0 > I INVITE_RESULT 5: ended by its issuer"
+  ]
+ },
+ "(c) the 0 late": {
+  "I's sends (t, what)": [
+   [
+    0.0,
+    "INVITE"
+   ],
+   [
+    1.0,
+    "INVITE"
+   ],
+   [
+    2.0,
+    "INVITE_END"
+   ]
+  ],
+  "I's answers (t, code, what its tool shows)": [
+   [
+    1.5,
+    5,
+    "held"
+   ],
+   [
+    2.5,
+    7,
+    "ended by its issuer"
+   ],
+   [
+    3.0,
+    0,
+    "ended by its issuer"
+   ]
+  ],
+  "I's tool shows": [
+   "INVITE_RESULT: held (code 5 in answer to a repeat of its own INVITE)",
+   "INVITE_RESULT: ended by its issuer",
+   "INVITE_RESULT: code 0 answers a copy sent before: changes nothing (ended by its issuer)"
+  ],
+  "I's counts": {},
+  "at H (each copy as H read it)": [
+   {
+    "t (s)": 0.0,
+    "copy": "INVITE 1",
+    "answer": 0,
+    "H after it": {
+     "invites (id, state, bound)": [
+      [
+       "e5a2685a009b45f7",
+       "waiting",
+       false
+      ]
+     ],
+     "live nonces": [
+      "81818181818181818181818181818181"
+     ],
+     "ended invites remembered": 0,
+     "withdrawn remembered (invite_id, issuer)": []
+    }
+   },
+   {
+    "t (s)": 1.0,
+    "copy": "INVITE 2",
+    "answer": 5,
+    "H after it": {
+     "invites (id, state, bound)": [
+      [
+       "e5a2685a009b45f7",
+       "waiting",
+       false
+      ]
+     ],
+     "live nonces": [
+      "81818181818181818181818181818181"
+     ],
+     "ended invites remembered": 0,
+     "withdrawn remembered (invite_id, issuer)": []
+    }
+   },
+   {
+    "t (s)": 2.0,
+    "copy": "INVITE_END 1",
+    "answer": 7,
+    "H after it": {
+     "invites (id, state, bound)": [
+      [
+       "e5a2685a009b45f7",
+       "ended",
+       false
+      ]
+     ],
+     "live nonces": [],
+     "ended invites remembered": 1,
+     "withdrawn remembered (invite_id, issuer)": [
+      [
+       "e5a2685a009b45f7",
+       "cc229c45424cfd5a6e56b7cfd64f678c"
+      ]
+     ]
+    }
+   }
+  ],
+  "lines": [
+   " 0.0 > SEND I H INVITE (0 s to H)",
+   " 0.0 > H reads INVITE copy 1: held: INVITE_RESULT 0 (the answer 3 s on its way)",
+   " 1.0 > SEND I H INVITE (again) (0 s to H)",
+   " 1.0 > H reads INVITE copy 2: refused: the hub has held this nonce: INVITE_RESULT 5 (the answer 0.5 s on its way)",
+   " 1.5 > I INVITE_RESULT 5: held",
+   " 2.0 > SEND I H INVITE_END (0 s to H)",
+   " 2.0 > H reads INVITE_END copy 1: ended by its issuer: its name and addresses are free here, its nonce remembered: INVITE_RESULT 7 (the answer 0.5 s on its way)",
+   " 2.5 > I INVITE_RESULT 7: ended by its issuer",
+   " 3.0 > I INVITE_RESULT 0: ended by its issuer"
+  ]
+ }
+}

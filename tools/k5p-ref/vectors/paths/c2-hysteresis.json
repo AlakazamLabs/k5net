@@ -1,0 +1,25 @@
+{
+ "record": "c2-hysteresis",
+ "spec rows": [
+  "\u00a75: hysteresis: 'only if the other's smoothed round-trip time has been lower by at least 20 % and at least 2 ms for 3 seconds'"
+ ],
+ "what": "two direct paths of rank 1: pa in use (srtt 10 ms) and pb (srtt 8 ms, exactly 20 % and 2 ms lower); then pb at 9 ms (10 % and 1 ms lower)",
+ "required": "with 8 ms: data moves to pb 3 seconds after the condition began (at least, not more than); with 9 ms: it never moves",
+ "clock": "whole milliseconds; the machine sends an IP packet every 100 ms while it has traffic; the peer's packets arrive every 100 ms on a path that carries them",
+ "moved to pb at (ms)": 3000,
+ "the 9 ms run": [
+  "      0 > IN USE pa",
+  "   5000 > REQUEST pa smallest (the 5-second measurement)",
+  "   5000 > REQUEST pb smallest (the 5-second measurement)",
+  "   5009 > RESPONSE pb rtt 9 ms; srtt 9000 us, rttvar 1423 us, rto 25 ms",
+  "   5010 > RESPONSE pa rtt 10 ms; srtt 10000 us, rttvar 1581 us, rto 25 ms"
+ ],
+ "log": [
+  "      0 > IN USE pa",
+  "   3000 > IN USE pb (a better path: srtt 20 %% and 2 ms lower for 3 s)",
+  "   5000 > REQUEST pa smallest (the 5-second measurement)",
+  "   5000 > REQUEST pb smallest (the 5-second measurement)",
+  "   5008 > RESPONSE pb rtt 8 ms; srtt 8000 us, rttvar 1265 us, rto 25 ms",
+  "   5010 > RESPONSE pa rtt 10 ms; srtt 10000 us, rttvar 1581 us, rto 25 ms"
+ ]
+}

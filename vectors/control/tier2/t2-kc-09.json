@@ -1,0 +1,50 @@
+{
+ "id": "T2-KC-09",
+ "rows": "CN29, CV5",
+ "what": "a re-root applied a day late without `lower` (est is kept), then the new signer key's heartbeats, oldest first; a heartbeat of the old epoch (refused)",
+ "note": "the re-root's time is 86,400 below this machine's est. top is set to it, est is not; so every path is control-only until a heartbeat of the new key is above est minus the lease",
+ "definitions": [
+  "RR r1 5 13600 0 s2",
+  "HB h13601 s2 13601 5 on",
+  "HB h50000 s2 50000 5 on",
+  "HB h100100 s2 100100 5 on",
+  "HB hold s1 100050 0 on",
+  "MACHINE M s1 saved 100000 100000"
+ ],
+ "events": [
+  "GIVE r1",
+  "GIVE h13601",
+  "GIVE h50000",
+  "GIVE hold",
+  "GIVE h100100"
+ ],
+ "trace": [
+  "GIVE M r1",
+  "> APPLY M r1",
+  "> TIME M 13600 100000",
+  "> LEASE M no",
+  "GIVE M h13601",
+  "> ACCEPT M h13601",
+  "> TIME M 13601 100000",
+  "> LEASE M yes",
+  "GIVE M h50000",
+  "> ACCEPT M h50000",
+  "> TIME M 50000 100000",
+  "> LEASE M yes",
+  "GIVE M hold",
+  "> REFUSE M hold",
+  "> TIME M 50000 100000",
+  "> LEASE M yes",
+  "GIVE M h100100",
+  "> ACCEPT M h100100",
+  "> TIME M 100100 100100",
+  "> LEASE M yes"
+ ],
+ "at the end": {
+  "top": 100100,
+  "est": 100100,
+  "time_epoch": 5,
+  "active signer key": "s2",
+  "lease holds": true
+ }
+}

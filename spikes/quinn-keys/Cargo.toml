@@ -1,0 +1,19 @@
+[package]
+name = "quinn-keys-spike"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.99"
+publish = false
+description = "Phase-0 spike: drive quinn-proto with packet keys supplied from outside and no TLS. Never shipped."
+
+[dependencies]
+# The QUIC state machine under test. No default features: no rustls, no ring
+# or aws-lc-rs provider inside quinn-proto, no bloom token log.
+quinn-proto = { version = "=0.11.19", default-features = false }
+# AEAD, header protection, HKDF and HMAC for the test provider. Already
+# approved for the cipher bench, same version.
+ring = { version = "=0.17.14", default-features = false }
+# quinn-proto's own buffer type appears in its public API (BytesMut in
+# PacketKey::decrypt and Endpoint::handle). Already in the tree through
+# quinn-proto.
+bytes = "1"

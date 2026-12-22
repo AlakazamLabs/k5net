@@ -1,0 +1,43 @@
+{
+ "id": "T2-KB-08",
+ "rows": "CN83",
+ "what": "the same with a two-token re-root that DROPS the vetoing token: the veto is no longer in force, and the held re-root by t3 is held again and applied after its hold",
+ "definitions": [
+  "DEF e0 0 - s1 t1,t2,t3 s1,s2",
+  "DEF ht 100 t3 s1 t3,tx s1,s2",
+  "DEF drop 50 t1,t2 s1 t2,t3,t4 s1,s2",
+  "BASE m1 e0"
+ ],
+ "events": [
+  "m1 DELIVER ht",
+  "m1 VETO t3@e0@t1",
+  "m1 DELIVER drop",
+  "m1 DELIVER ht",
+  "m1 TICKS 86400",
+  "m1 HUBS"
+ ],
+ "trace": [
+  "DELIVER m1 ht",
+  "> HOLD m1 ht",
+  "> ALARM m1 held ht",
+  "VETO m1 t3@e0@t1",
+  "> DROP m1 ht",
+  "DELIVER m1 drop",
+  "> APPLY m1 drop",
+  "DELIVER m1 ht",
+  "> HOLD m1 ht",
+  "> ALARM m1 held ht",
+  "# 86400 TICK m1 lines (one a second), and in them:",
+  "# (nothing)",
+  "HUBS m1",
+  "> APPLY m1 ht"
+ ],
+ "at the end": {
+  "m1": {
+   "last re-root": "ht",
+   "head": "ht",
+   "holds (held re-roots)": [],
+   "dropped for good": []
+  }
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "id": "AN28",
+ "input": "at hub H: a handshake from member B; from the signer's machine D; from a suspended member",
+ "required (\u00a78)": "sessions with B and D as the control plane says (normal); the suspended member gets K5P \u00a72's limited session",
+ "steps": [
+  {
+   "what": "at hub H, a handshake from member B",
+   "session": "normal"
+  },
+  {
+   "what": "at hub H, a handshake from the signer's machine D",
+   "session": "normal"
+  },
+  {
+   "what": "at hub H, a handshake from a suspended member (C)",
+   "session": "K5P \u00a72's limited session (a suspended member at a hub)"
+  }
+ ],
+ "note": "at a hub admit is the control plane's answer alone (policy \u00a72, K5P \u00a72): a member or the signer's machine, not removed, gets a normal session; a suspended one the limited session",
+ "world": "the \u00a78 world (world.json), unless the vector names other rules"
+}

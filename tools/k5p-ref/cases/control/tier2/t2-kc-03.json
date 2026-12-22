@@ -1,0 +1,31 @@
+{
+ "id": "T2-KC-03",
+ "rows": "CN19",
+ "what": "a freshly joined machine is handed a three-day-old heartbeat first, then the newest: both accepted in turn, and the lease is judged on the newest",
+ "definitions": [
+  "HB h1000 s1 1000 0 on",
+  "HB h260200 s1 260200 0 on",
+  "MACHINE M s1 joined 0 0"
+ ],
+ "events": [
+  "GIVE h1000",
+  "GIVE h260200"
+ ],
+ "trace": [
+  "GIVE M h1000",
+  "> ACCEPT M h1000",
+  "> TIME M 1000 1000",
+  "> LEASE M yes",
+  "GIVE M h260200",
+  "> ACCEPT M h260200",
+  "> TIME M 260200 260200",
+  "> LEASE M yes"
+ ],
+ "at the end": {
+  "top": 260200,
+  "est": 260200,
+  "time_epoch": 0,
+  "active signer key": "s1",
+  "lease holds": true
+ }
+}

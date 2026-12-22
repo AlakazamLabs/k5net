@@ -1,0 +1,33 @@
+{
+ "id": "T2-KA-15",
+ "rows": "section 2.4, 4.1 (draft 47), order 1",
+ "what": "a body that fails only the epoch rule and the true next entry both arrive before their parent: when the parent is accepted, the wrong-epoch body stays kept, the other is accepted, and the machine freezes; the member the wrong-epoch body would remove is still admitted",
+ "definitions": [
+  "DEF e0 - 0 birth:alpha=ka,bravo=kb,charlie=kc ok",
+  "DEF e1 e0 1 bind:alpha=ka2 ok",
+  "DEF x2 e1 7 remove:bravo ok",
+  "DEF e2 e1 2 add:xray=kx ok",
+  "BASE m1 e0",
+  "START m1 e0"
+ ],
+ "events": [
+  "DELIVER m1 x2",
+  "DELIVER m1 e2",
+  "DELIVER m1 e1"
+ ],
+ "trace": [
+  "DELIVER m1 x2",
+  "> KEEP m1 x2",
+  "> WANT m1 e1",
+  "> STATE m1 e0 3cddaa27 0 alpha,bravo,charlie",
+  "DELIVER m1 e2",
+  "> KEEP m1 e2",
+  "> WANT m1 e1",
+  "> STATE m1 e0 3cddaa27 0 alpha,bravo,charlie",
+  "DELIVER m1 e1",
+  "> ACCEPT m1 e1",
+  "> ACCEPT m1 e2",
+  "> FREEZE m1 e1",
+  "> STATE m1 e2 fcc7d960 1 alpha,bravo,charlie,xray"
+ ]
+}

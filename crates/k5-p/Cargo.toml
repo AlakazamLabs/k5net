@@ -1,0 +1,45 @@
+[package]
+name = "k5-p"
+description = "The K5P protocol as a state machine with no I/O of its own: handshake, cookies, transport, key update and pair key."
+# Published as 0.0.x until the protocol has had an outside review.
+version = "0.0.1"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage = "https://github.com/AlakazamLabs/k5net/tree/main/crates/k5-p"
+documentation = "https://docs.rs/k5-p"
+readme = "README.md"
+keywords = ["k5p", "k5net", "protocol", "handshake", "tunnel"]
+categories = ["network-programming", "cryptography"]
+include.workspace = true
+# Not released yet. Releases are made only by the release owner.
+publish = false
+
+[lib]
+name = "k5p"
+path = "src/lib.rs"
+
+[dependencies]
+k5-p-crypto = { path = "../k5-p-crypto", version = "0.0.1" }
+zeroize = { version = "1.9.2", default-features = false, features = ["alloc"] }
+
+[dev-dependencies]
+# The tests and the vectors run on the development provider (or, in the gate, on the
+# fast provider its test cfg names).
+k5-p-crypto = { path = "../k5-p-crypto", version = "0.0.1", features = ["dev-provider"] }
+
+# The live interop peer (tools/k5p-ref/INTEROP.md): built only with the test hooks, which a
+# release build refuses.
+[[example]]
+name = "interop_peer"
+required-features = ["test-hooks"]
+
+[features]
+default = []
+# Test only: builds handshake messages no correct implementation sends (src/test_hooks.rs).
+# Off by default; never enable it in a build that ships. scripts/check.sh checks both.
+test-hooks = []
+
+[lints]
+workspace = true

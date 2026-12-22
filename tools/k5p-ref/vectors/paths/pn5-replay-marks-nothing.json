@@ -1,0 +1,41 @@
+{
+ "record": "pn5-replay-marks-nothing",
+ "spec rows": [
+  "PN5 (its second case)",
+  "\u00a70: 'A packet authenticates only if its tag verifies and the replay window accepts it as new': a replay answers nothing, marks nothing alive"
+ ],
+ "what": "a data packet replayed 1,000 times from the remote address of a path whose peer has gone",
+ "required": "the path is not marked alive and goes Suspect, then Probing, on time",
+ "clock": "whole milliseconds; the machine sends an IP packet every 100 ms while it has traffic; the peer's packets arrive every 100 ms on a path that carries them",
+ "log": [
+  "      0 > IN USE p1",
+  "   1000 > NET the peer is gone; a third party replays its old packets from p1's remote address, 1,000 times: the replay window drops each, so none authenticates",
+  "   2000 > REQUEST p1 smallest (the path in use: nothing authenticated in the last second)",
+  "   2025 > STATE p1 Validated -> Suspect (a request unanswered at its rto (25 ms), nothing authenticated since it was sent)",
+  "   2025 > REQUEST p1 smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   2025 > DUPLICATE on p2 (p1 is Suspect; the copy's path chosen once)",
+  "   2075 > REQUEST p1 smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   2125 > REQUEST p1 smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   2175 > REQUEST p1 smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   2225 > REQUEST p1 smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   2275 > REQUEST p1 smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   2325 > REQUEST p1 smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   2375 > REQUEST p1 smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   2425 > REQUEST p1 smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   2475 > REQUEST p1 smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   2525 > REQUEST p1 smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   2575 > REQUEST p1 smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   2625 > REQUEST p1 smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   2675 > REQUEST p1 smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   2725 > REQUEST p1 smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   2775 > REQUEST p1 smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   2825 > REQUEST p1 smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   2875 > REQUEST p1 smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   2925 > REQUEST p1 smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   2975 > REQUEST p1 smallest (Suspect: every rto/2, at least 50 ms apart)",
+  "   3025 > STATE p1 Suspect -> Probing (max(3 x rto, 1 s) = 1000 ms in Suspect)",
+  "   3025 > IN USE p2 (commit: p1 went to Probing)",
+  "   4025 > REQUEST p1 smallest (the probing schedule)",
+  "   5000 > REQUEST p2 smallest (the 5-second measurement)"
+ ]
+}

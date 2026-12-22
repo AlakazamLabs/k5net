@@ -1,0 +1,20 @@
+{
+ "record": "r2-loss-rules",
+ "spec rows": [
+  "PA5.5 (\u00a75: fewer than half reached in 3 s, at least 20 sent: ranked below every other for 60 s)",
+  "PA7.21 (\u00a77.3: loss above 2 % over 5 s, at least 20 sent: 50 ms slower)"
+ ],
+ "what": "the peer's reports account for 40, 60 and 0 of 100, 100 and 10 packets sent on three paths in 3 s; losses of 3 %, 2 % and 1 of 19 over 5 s",
+ "required": "the first path ranked below every other for 60 s, not the others; 50 ms added for 3 %, nothing for 2 % or for fewer than 20 sent",
+ "ranked below until (ms)": {
+  "pA": 61000
+ },
+ "ms added": {
+  "3 of 100 lost in 5 s": 50,
+  "2 of 100": 0,
+  "1 of 19": 0
+ },
+ "lines": [
+  "   1000 > RANK BELOW pA for 60 s (40 of 100 reached the peer in 3 s)"
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "id": "T2-KC-16",
+ "rows": "CN128",
+ "what": "a one-hub list: that hub alone re-arms",
+ "note": "control draft 53, §6.3 rule 7. The spec's numbers; nothing is scaled. `HUBGIVE <heartbeat> <hub>`: that hub of the machine's list hands it the heartbeat on its session; `GIVE`: it comes any other way",
+ "definitions": [
+  "HUBS 1",
+  "HB h1000 s1 1000 0 on",
+  "MACHINE M s1 saved 1000 1000"
+ ],
+ "events": [
+  "HUBGIVE h1000 ha"
+ ],
+ "trace": [
+  "HUBGIVE M h1000 ha",
+  "> REARM M h1000",
+  "> TIME M 1000 1060",
+  "> LEASE M yes"
+ ],
+ "at the end": {
+  "top": 1000,
+  "est": 1060,
+  "time_epoch": 0,
+  "active signer key": "s1",
+  "lease holds": true
+ }
+}

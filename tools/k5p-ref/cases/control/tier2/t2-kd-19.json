@@ -1,0 +1,41 @@
+{
+ "id": "T2-KD-19",
+ "rows": "CN95 (its routine_need 1 clause), CN78 (a one-token 0x04 of an admin member)",
+ "what": "with routine_need 1: a key replacement of an ordinary member with one approval, and of an admin member with one (each rejected); with two (accepted)",
+ "definitions": [
+  "ROOT e1 0 - tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 1 -",
+  "REKEY k1 e1 bravo bravo2 tokC",
+  "REKEY ka e1 alpha alpha2 tokC",
+  "REKEY k2 e1 bravo bravo2 tokA,tokB",
+  "MACHINE charlie e1"
+ ],
+ "events": [
+  "GIVE k1 s1",
+  "GIVE ka s1",
+  "GIVE k2 s1"
+ ],
+ "trace": [
+  "GIVE charlie k1 s1",
+  "> REFUSE charlie k1",
+  "> OUT charlie alpha2,bravo2",
+  "GIVE charlie ka s1",
+  "> REFUSE charlie ka",
+  "> OUT charlie alpha2,bravo2",
+  "GIVE charlie k2 s1",
+  "> ACCEPT charlie k2",
+  "> OUT charlie alpha2,bravo"
+ ],
+ "at the end": {
+  "last re-root": "e1",
+  "entries since": [
+   "k2"
+  ],
+  "in force": [],
+  "kept": [],
+  "admits nothing from": [
+   "alpha2",
+   "bravo"
+  ],
+  "passes honoured": []
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "record": "pa7-4-one-peer-only",
+ "spec rows": [
+  "PA7.4 (\u00a77.1: a reflexive candidate for one peer only, sent to that peer and no one else, on the session of the table its response belonged to; on a limited session only when the peer is a hub)"
+ ],
+ "what": "responses accepted: from P and Q on normal sessions (each observed this machine at another address); from hub H on a limited session; from member R on a restricted session",
+ "required": "P's list has P's address only, Q's has Q's only; H's (limited) has H's; R gets no list at all",
+ "one-peer records in each list": {
+  "to P (normal session)": [
+   "198.19.0.7:61000"
+  ],
+  "to Q (normal session)": [
+   "198.19.0.8:62000"
+  ],
+  "to H, a hub (limited session)": [
+   "198.19.0.9:63000"
+  ],
+  "to R, a member (restricted session)": null
+ }
+}

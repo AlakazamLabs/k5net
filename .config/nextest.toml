@@ -1,0 +1,35 @@
+# cargo nextest, as scripts/check.sh's test step runs it: every test in a process of
+# its own, and tests of different binaries at the same time (cargo test runs one binary
+# after another). Nothing here retries a test, ends a slow one or lets a failure pass:
+# nextest's defaults (no retries, a slow test only reported, fail-fast) stand.
+#
+# A test file whose tests take a process-wide lock to run one at a time (SERIAL,
+# ONE_WORLD, ONE_AT_A_TIME: their comments say why) keeps that here: its tests are a
+# group of one thread, so no two of them ever run at once, as under cargo test.
+# scripts/check.sh checks that every such file in crates/*/tests has its group.
+[test-groups]
+k5-net-network = { max-threads = 1 }
+k5-net-join = { max-threads = 1 }
+k5-net-recovery = { max-threads = 1 }
+k5-net-real-node = { max-threads = 1 }
+k5-net-elephant = { max-threads = 1 }
+
+[[profile.default.overrides]]
+filter = 'package(=k5-net) & binary(=network)'
+test-group = 'k5-net-network'
+
+[[profile.default.overrides]]
+filter = 'package(=k5-net) & binary(=join)'
+test-group = 'k5-net-join'
+
+[[profile.default.overrides]]
+filter = 'package(=k5-net) & binary(=recovery)'
+test-group = 'k5-net-recovery'
+
+[[profile.default.overrides]]
+filter = 'package(=k5-net) & binary(=real_node)'
+test-group = 'k5-net-real-node'
+
+[[profile.default.overrides]]
+filter = 'package(=k5-net) & binary(=elephant)'
+test-group = 'k5-net-elephant'

@@ -1,0 +1,19 @@
+{
+ "case": "T2-KH-14",
+ "rows": "CN140 (draft 61)",
+ "what": "a network's only hub: its held re-root is applied at its hold's end with nobody asked",
+ "trace agrees": true,
+ "m1's lines agree": true,
+ "at the end agrees": true,
+ "log": [
+  "CHECK m1",
+  "> APPLY m1 ht"
+ ],
+ "at the end": {
+  "applied": "ht",
+  "holds (held re-roots)": [],
+  "vetoed in force": [],
+  "objected keys": [],
+  "answers counted (hub, nonce)": []
+ }
+}

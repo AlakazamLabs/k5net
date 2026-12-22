@@ -1,0 +1,36 @@
+{
+ "id": "NEG-CN4",
+ "rows": "CN4",
+ "from": "tier 1 kind: bytes. From the spec's text; no model part judges this case. The case names the object to build and the one thing wrong with it; the reference builds the bytes and reports its verdict. A disagreement is a question about the spec first",
+ "spec": "2.1, 2.4, 3",
+ "world": "the network after CV2's e1 (tier1/cv2.json); the machine under test holds that chain",
+ "what": "an entry whose bytes or state are not well formed",
+ "variants": [
+  {
+   "n": 1,
+   "build": "a valid add entry with the lowest bit of the first byte of state_hash flipped, approved and co-signed over those bytes",
+   "expect": "rejected; the head and the state do not change (this one is also T2-KA-06's h1)"
+  },
+  {
+   "n": 2,
+   "build": "a valid add entry with one byte 00 appended after the co-signature",
+   "expect": "rejected; the head and the state do not change"
+  },
+  {
+   "n": 3,
+   "build": "an add whose resulting state lists its members out of ascending peer_id order (section 3: two neighbouring member records swapped), with state_hash computed over those bytes, approved and co-signed",
+   "expect": "malformed: rejected; the head and the state do not change"
+  },
+  {
+   "n": 4,
+   "build": "an entry whose n_approvals byte (section 2.1) says 7, followed by seven approval records (the admin list holds at most 6 keys)",
+   "expect": "rejected; the head and the state do not change"
+  }
+ ],
+ "open": [
+  "variant 2: the ENTRY frame carries a length, so 'trailing bytes' can mean bytes inside the frame after the entry (this case) or a length that disagrees; the row does not say which"
+ ],
+ "settled": [
+  "'a count over its maximum' is n_approvals of 7: draft 37 gives n_approvals a maximum of 6, refused before the records are read"
+ ]
+}

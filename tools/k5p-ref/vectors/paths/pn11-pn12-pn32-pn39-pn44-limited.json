@@ -1,0 +1,40 @@
+{
+ "record": "pn11-pn12-pn32-pn39-pn44-limited",
+ "spec rows": [
+  "PN11",
+  "PN12 (not a hub's end of the door: PN64)",
+  "PN32",
+  "PN39 (a limited session that is not the hub's end of the door: PN64)",
+  "PN44",
+  "\u00a71 (two tables; a limited table: at most 4 direct, lane 0; a relayed path in both)",
+  "\u00a77.1 (a limited session's lists)"
+ ],
+ "what": "lists on limited sessions, at a hub and between two members",
+ "required (\u00a711)": "at a hub, on a limited session that is not its end of the door: over 4 records or a lane-1 record dropped whole (no CAND_ACK, gen not taken; counted, PN64 (e)), 4 records acknowledged and applied in that session's table only; a relayed path is in the table too, not counted; a fifth direct address no path; the pair table unchanged. Between two members: the CAND dropped, counted",
+ "results": {
+  "PN39: gen 1, 5 records": "dropped whole",
+  "PN39: gen 1, 4 records": "applied",
+  "PN39: a record on lane 1": "dropped whole",
+  "PN39: the two dropped whole, counted (paths draft 32, PN64 (e))": {
+   "a limited session's list over 4 records or not lane 0": 2
+  },
+  "PN44: a relayed grant": "in the limited table (not counted in its 4)",
+  "PN44: a fifth direct address": "no path",
+  "PN11: the pair table": "unchanged: 0 paths",
+  "PN32: two members on a restricted session, a CAND": "dropped"
+ },
+ "hub's lines": [
+  "      0 > H DROP CAND gen 1 (a limited session's list over 4 records or not lane 0: dropped whole; no CAND_ACK; its gen not taken; counted)",
+  "     10 > H CAND_ACK 1 to M",
+  "     10 > H PATH p1 M limited:r1 direct 198.51.100.30:4000 lane 0 Probing (a candidate record)",
+  "     10 > H PATH p2 M limited:r1 direct 198.51.100.31:4000 lane 0 Probing (a candidate record)",
+  "     10 > H PATH p3 M limited:r1 direct 198.51.100.32:4000 lane 0 Probing (a candidate record)",
+  "     10 > H PATH p4 M limited:r1 direct 198.51.100.33:4000 lane 0 Probing (a candidate record)",
+  "     20 > H DROP CAND gen 2 (a limited session's list over 4 records or not lane 0: dropped whole; no CAND_ACK; its gen not taken; counted)",
+  "     30 > H PATH p5 M limited:r1 relayed hub-relay lane 0 Probing (a relayed grant)",
+  "     31 > H NO PATH M ('198.51.100.50', 4000) (the table holds 4 direct paths)"
+ ],
+ "member's lines": [
+  "      0 > M DROP CAND gen 1 (two members on a restricted session exchange no lists; counted)"
+ ]
+}

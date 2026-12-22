@@ -1,0 +1,20 @@
+ROOT e1 0 - tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 -
+PASS h1a 0 charlie tokA alpha 150
+PASS hd 0 charlie tokA,tokD alpha 150
+PASS h5 5 charlie tokA,tokB alpha 150
+PASS hb 0 bravo tokA,tokB charlie 150
+MACHINE charlie e1
+GIVE charlie h1a file
+> REFUSE charlie h1a
+> OUT charlie -
+GIVE charlie hd file
+> REFUSE charlie hd
+> OUT charlie -
+GIVE charlie h5 file
+> REFUSE charlie h5
+> OUT charlie -
+GIVE charlie hb file
+> REFUSE charlie hb
+> OUT charlie -
+SESSION charlie alpha
+> OUT charlie -

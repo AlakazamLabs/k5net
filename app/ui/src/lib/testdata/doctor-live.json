@@ -1,0 +1,118 @@
+{
+  "contract": "k5net.app.doctor",
+  "version": 1,
+  "ok": true,
+  "checks": [
+    {
+      "check": "daemon",
+      "state": "ok",
+      "detail": "k5net 0.0.0; this machine 01010101010101010101010101010101; uid 400, not root: the utun and the mesh's routes go through the root helper, which refuses anything else"
+    },
+    {
+      "check": "key file",
+      "state": "ok",
+      "detail": "/var/db/k5net/key mode 600"
+    },
+    {
+      "check": "unit",
+      "state": "ok",
+      "detail": "started by launchd (dev.k5net.daemon): yes; unit file installed at /Library/LaunchDaemons/dev.k5net.daemon.plist, the same as shipped"
+    },
+    {
+      "check": "approver folder",
+      "state": "ok",
+      "detail": "/var/db/k5net-approver is excluded from Time Machine (read at the daemon's start, as root)"
+    },
+    {
+      "check": "cipher provider",
+      "state": "ok",
+      "detail": "aws-lc (Apple silicon); built in: aws-lc"
+    },
+    {
+      "check": "pacing",
+      "state": "ok",
+      "detail": "paces on the evidence (bucket 4000 us)"
+    },
+    {
+      "check": "tunnel",
+      "state": "ok",
+      "detail": "up 8576s, 1 lane(s)"
+    },
+    {
+      "check": "interface",
+      "state": "ok",
+      "detail": "utun10 index Some(33), MTU 1400, drained off"
+    },
+    {
+      "check": "offloads",
+      "state": "ok",
+      "detail": "none (a utun takes one packet at a time)"
+    },
+    {
+      "check": "forwarding",
+      "state": "ok",
+      "detail": "the host forwarded no IP packets between interfaces when the tunnel came up (policy §3.3)"
+    },
+    {
+      "check": "access rules",
+      "state": "ok",
+      "detail": "role 1 (admin) to any member: TCP port 22 (out and in); role 1 (admin) to any member: TCP port 5900 (out and in); role 1 (admin) to any member: ICMP echo (out and in). Refused: 0 packet(s) (0 recorded); flows 1, fragments 0"
+    },
+    {
+      "check": "randomness",
+      "state": "ok",
+      "detail": "no handshake found every index it drew already in use (K5P draft 66)"
+    },
+    {
+      "check": "sockets",
+      "state": "ok",
+      "detail": "batched sends and receives in use on every socket (GSO/GRO on Linux, sendmsg_x/recvmsg_x on macOS)"
+    },
+    {
+      "check": "route",
+      "state": "ok",
+      "detail": "198.18.0.0/24 through utun10"
+    },
+    {
+      "check": "route",
+      "state": "ok",
+      "detail": "2001:2::/48 through utun10"
+    },
+    {
+      "check": "route clash",
+      "state": "ok",
+      "detail": "no route of this machine overlaps the mesh"
+    },
+    {
+      "check": "metrics",
+      "state": "ok",
+      "detail": "off (`metrics 127.0.0.1:<port>` turns it on)"
+    },
+    {
+      "check": "peers",
+      "state": "ok",
+      "detail": "5 admitted by the network's roster"
+    },
+    {
+      "check": "names block",
+      "state": "ok",
+      "detail": "6 name(s) <name>.k5net in /etc/hosts"
+    },
+    {
+      "check": "roster",
+      "state": "ok",
+      "detail": "ready; epoch 0"
+    }
+  ],
+  "node": {
+    "ready": true,
+    "stopped": false,
+    "rules": 7,
+    "policy_members": 6,
+    "summary": "ready true stopped false inputs 1222 effects 638 sends 334 refused 0 while-down 0 disk 290 write-failed 0 (unlogged 0) skipped 0 told-down 0 filtered 0 frames-dropped 0 commands 1 answers 1 (dropped 0) signs 0 (failed 0) tries-as-member 0 rules 7 policy-members 6 alarms 0",
+    "frozen": false,
+    "rotation": "next key rotation in 89 days 2 h of running time (rotate-days 90)",
+    "device_key_next": "",
+    "alarms": []
+  }
+}

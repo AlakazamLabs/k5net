@@ -1,0 +1,36 @@
+{
+ "id": "T2-KC-24",
+ "rows": "CN135",
+ "what": "two hubs, the signer silent, one hub unreachable: no lease after the first hub's hand-over; ten minutes later the second hub is back and hands it (re-armed)",
+ "note": "control draft 53, §6.3 rule 7. The spec's numbers; nothing is scaled. `HUBGIVE <heartbeat> <hub>`: that hub of the machine's list hands it the heartbeat on its session; `GIVE`: it comes any other way",
+ "definitions": [
+  "HUBS 2",
+  "HB h1000 s1 1000 0 on",
+  "MACHINE M s1 saved 1000 1000"
+ ],
+ "events": [
+  "HUBGIVE h1000 ha",
+  "TICKS 600",
+  "HUBGIVE h1000 hb"
+ ],
+ "trace": [
+  "HUBGIVE M h1000 ha",
+  "> REFUSE M h1000",
+  "> TIME M 1000 1000",
+  "> LEASE M no",
+  "# 600 TICK lines (one a second), each followed by its > lines; after the last:",
+  "> TIME M 1000 1600",
+  "> LEASE M no",
+  "HUBGIVE M h1000 hb",
+  "> REARM M h1000",
+  "> TIME M 1000 1660",
+  "> LEASE M yes"
+ ],
+ "at the end": {
+  "top": 1000,
+  "est": 1660,
+  "time_epoch": 0,
+  "active signer key": "s1",
+  "lease holds": true
+ }
+}

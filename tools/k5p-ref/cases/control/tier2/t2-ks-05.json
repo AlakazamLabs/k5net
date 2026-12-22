@@ -1,0 +1,50 @@
+{
+ "id": "T2-KS-05",
+ "rows": "C16c, section 5.1",
+ "what": "the catch-up with one honest hub and one that names heads it won't deliver: each named head is given up after 10 seconds, the third failure has the hub ignored for 600 seconds, and the signer is caught up",
+ "note": "three heads named 9 seconds apart: the signer is held up for 28 seconds in all; a head the ignored hub names is not waited for; after 600 seconds it is heard again",
+ "definitions": [
+  "HUB h1 behind",
+  "HUB hf fail",
+  "NHUBS 2",
+  "SIGNER p0 1000 s1"
+ ],
+ "events": [
+  "START clean",
+  "HEADFROM hf",
+  "HEADFROM h1",
+  "TICKS 9",
+  "HEADFROM hf",
+  "TICKS 9",
+  "HEADFROM hf",
+  "TICKS 12",
+  "HEADFROM hf",
+  "TICKS 600",
+  "HEADFROM hf"
+ ],
+ "trace": [
+  "START clean",
+  "HEADFROM hf",
+  "HEADFROM h1",
+  "# 9 TICK lines (one a second); in them 0 > HEARTBEAT line(s), and these others:",
+  "# (none)",
+  "HEADFROM hf",
+  "# 9 TICK lines (one a second); in them 0 > HEARTBEAT line(s), and these others:",
+  "# (none)",
+  "HEADFROM hf",
+  "# 12 TICK lines (one a second); in them 1 > HEARTBEAT line(s), and these others:",
+  "> IGNORE hf",
+  "> CAUGHTUP",
+  "HEADFROM hf",
+  "# 600 TICK lines (one a second); in them 10 > HEARTBEAT line(s), and these others:",
+  "# (none)",
+  "HEADFROM hf"
+ ],
+ "at the end": {
+  "head": "p0",
+  "signer time": 1630,
+  "caught up": true,
+  "holds (held re-roots)": [],
+  "hubs ignored": []
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "record": "pa7-19-settled",
+ "spec rows": [
+  "PA7.19 (\u00a77.3: a receiver notes the highest counter of each lane at least every 50 ms; settled is the newest counter noted such that 250 ms have passed since, or the window has since moved past it)"
+ ],
+ "what": "two lanes, counters rising steadily from 0 at t=0: 1,000 packets a second, and 100,000; noted every 50 ms; a REPORT at 1,040 ms",
+ "required": "the slow lane's settled is 750 (the newest noted at least 250 ms before: at 750 ms); the fast lane's is 95,000 (noted at 950 ms, already more than 8,191 below the highest, 104,000), which noting every 50 ms makes so",
+ "settled at 1,040 ms": {
+  "a lane at 1,000 packets a second": 750,
+  "a lane at 100,000 packets a second": 95000
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "id": "T2-KC-05",
+ "rows": "CN90",
+ "what": "a heartbeat raises est and top by 10,000; the machine restarts 5 seconds later, before est is saved: at the start est equals top",
+ "definitions": [
+  "HB h11000 s1 11000 0 on",
+  "MACHINE M s1 saved 1000 1000"
+ ],
+ "events": [
+  "TICKS 30",
+  "GIVE h11000",
+  "TICKS 5",
+  "RESTART"
+ ],
+ "trace": [
+  "# 30 TICK lines (one a second), each followed by its > lines; after the last:",
+  "> TIME M 1000 1030",
+  "> LEASE M no",
+  "GIVE M h11000",
+  "> ACCEPT M h11000",
+  "> TIME M 11000 11000",
+  "> LEASE M yes",
+  "# 5 TICK lines (one a second), each followed by its > lines; after the last:",
+  "> TIME M 11000 11005",
+  "> LEASE M yes",
+  "RESTART M",
+  "> TIME M 11000 11000",
+  "> LEASE M no"
+ ],
+ "at the end": {
+  "top": 11000,
+  "est": 11000,
+  "time_epoch": 0,
+  "active signer key": "s1",
+  "lease holds": false
+ }
+}

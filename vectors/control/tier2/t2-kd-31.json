@@ -1,0 +1,45 @@
+{
+ "id": "T2-KD-31",
+ "rows": "CN65 (remove_need 2)",
+ "what": "with remove_need 2: a removal of an ordinary member with one approval is rejected, with two it is accepted; a one-token suspension of another member is acted on at once",
+ "note": "the row suspends 'the same machine'; here the suspension is of alpha, so that the removal of bravo and the notice do not end each other. A one-token notice against an admin member is acted on (CN78)",
+ "definitions": [
+  "ROOT e1 0 - tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 2 2 -",
+  "REMOVE r1 e1 bravo tokC",
+  "REMOVE r2 e1 bravo tokA,tokB",
+  "NOTICE na alpha 0 tokC",
+  "MACHINE charlie e1"
+ ],
+ "events": [
+  "GIVE na s1",
+  "GIVE r1 s1",
+  "GIVE r2 s1"
+ ],
+ "trace": [
+  "GIVE charlie na s1",
+  "> ACT charlie na",
+  "> PASSON charlie na",
+  "> OUT charlie alpha",
+  "GIVE charlie r1 s1",
+  "> REFUSE charlie r1",
+  "> OUT charlie alpha",
+  "GIVE charlie r2 s1",
+  "> ACCEPT charlie r2",
+  "> OUT charlie alpha,bravo"
+ ],
+ "at the end": {
+  "last re-root": "e1",
+  "entries since": [
+   "r2"
+  ],
+  "in force": [
+   "na"
+  ],
+  "kept": [],
+  "admits nothing from": [
+   "alpha",
+   "bravo"
+  ],
+  "passes honoured": []
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "id": "T2-KD-01",
+ "rows": "CN14",
+ "what": "a notice signed by a key not in the admin list; a one-token notice against a hub and against the signer's machine; a two-token one against the hub",
+ "definitions": [
+  "ROOT e1 0 - tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 -",
+  "NOTICE nq bravo 0 tokD",
+  "NOTICE nh hub 0 tokC",
+  "NOTICE ns signer 0 tokC",
+  "NOTICE nh2 hub 0 tokA,tokC",
+  "MACHINE charlie e1"
+ ],
+ "events": [
+  "GIVE nq s1",
+  "GIVE nh s1",
+  "GIVE ns s1",
+  "GIVE nh2 s1"
+ ],
+ "trace": [
+  "GIVE charlie nq s1",
+  "> REFUSE charlie nq",
+  "> OUT charlie -",
+  "GIVE charlie nh s1",
+  "> REFUSE charlie nh",
+  "> OUT charlie -",
+  "GIVE charlie ns s1",
+  "> REFUSE charlie ns",
+  "> OUT charlie -",
+  "GIVE charlie nh2 s1",
+  "> ACT charlie nh2",
+  "> PASSON charlie nh2",
+  "> OUT charlie hub"
+ ],
+ "at the end": {
+  "last re-root": "e1",
+  "entries since": [],
+  "in force": [
+   "nh2"
+  ],
+  "kept": [],
+  "admits nothing from": [
+   "hub"
+  ],
+  "passes honoured": []
+ }
+}

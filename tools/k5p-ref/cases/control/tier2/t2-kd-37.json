@@ -1,0 +1,49 @@
+{
+ "id": "T2-KD-37",
+ "rows": "section 10 step 4 (the audit of 2026-11-26)",
+ "what": "a pass is honoured; an entry kept beside the chain removes its holder: the pass ends at that moment; a second pass for that holder is refused",
+ "note": "a removal always overrides a pass, whenever it arrives: also when the machine only keeps the removing entry and does not accept it",
+ "definitions": [
+  "ROOT e1 0 - tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 -",
+  "RULE bravo charlie",
+  "ADD a1 e1 delta member tokA,tokB",
+  "REMOVE rb e1 bravo tokC",
+  "PASS pb 0 bravo tokA,tokB charlie 3600",
+  "PASS pb2 0 bravo tokA,tokB charlie 3600",
+  "MACHINE charlie e1"
+ ],
+ "events": [
+  "GIVE pb bravo",
+  "GIVE a1 s1",
+  "GIVE rb s1",
+  "GIVE pb2 bravo"
+ ],
+ "trace": [
+  "GIVE charlie pb bravo",
+  "> PASSED charlie pb",
+  "> OUT charlie delta",
+  "GIVE charlie a1 s1",
+  "> ACCEPT charlie a1",
+  "> OUT charlie -",
+  "GIVE charlie rb s1",
+  "> KEPT charlie rb",
+  "> FREEZE charlie e1",
+  "> PASSEND charlie pb",
+  "> OUT charlie bravo",
+  "GIVE charlie pb2 bravo",
+  "> REFUSE charlie pb2",
+  "> OUT charlie bravo"
+ ],
+ "at the end": {
+  "last re-root": "e1",
+  "entries since": [
+   "a1"
+  ],
+  "in force": [],
+  "kept": [],
+  "admits nothing from": [
+   "bravo"
+  ],
+  "passes honoured": []
+ }
+}

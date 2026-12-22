@@ -1,0 +1,34 @@
+name: k5-net-relay
+description: A bug or a question about the k5-net-relay crate (the relay envelope, frames and hub table).
+labels: ["k5-net-relay"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **A vulnerability goes to private reporting, never here:** see [SECURITY.md](https://github.com/AlakazamLabs/k5net/blob/main/SECURITY.md).
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The version of k5-net-relay, or the commit, you used.
+      placeholder: "0.0.1"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce it
+      description: A test, an example or steps, if you have one. Never paste keys or secrets.
+      render: rust
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+      description: The operating system, the CPU, and the Rust version (rustc -V).

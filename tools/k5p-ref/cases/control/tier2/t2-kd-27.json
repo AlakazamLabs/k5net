@@ -1,0 +1,40 @@
+{
+ "id": "T2-KD-27",
+ "rows": "CN7",
+ "what": "a removal (0x02) of a hub approved by one token; of the signer's machine by one token; of the hub by two",
+ "definitions": [
+  "ROOT e1 0 - tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 -",
+  "REMOVE rh e1 hub tokC",
+  "REMOVE rs e1 signer tokC",
+  "REMOVE rh2 e1 hub tokA,tokB",
+  "MACHINE charlie e1"
+ ],
+ "events": [
+  "GIVE rh s1",
+  "GIVE rs s1",
+  "GIVE rh2 s1"
+ ],
+ "trace": [
+  "GIVE charlie rh s1",
+  "> REFUSE charlie rh",
+  "> OUT charlie -",
+  "GIVE charlie rs s1",
+  "> REFUSE charlie rs",
+  "> OUT charlie -",
+  "GIVE charlie rh2 s1",
+  "> ACCEPT charlie rh2",
+  "> OUT charlie hub"
+ ],
+ "at the end": {
+  "last re-root": "e1",
+  "entries since": [
+   "rh2"
+  ],
+  "in force": [],
+  "kept": [],
+  "admits nothing from": [
+   "hub"
+  ],
+  "passes honoured": []
+ }
+}

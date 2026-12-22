@@ -1,0 +1,65 @@
+{
+ "id": "T2-KB-12",
+ "rows": "CN51, CV16, C15",
+ "what": "two re-roots from one base, one co-signed by the active key and one (a switch) by the standby, in both orders at two machines: each ends on the one it took and refuses the other; the machine given the HIGHER one it cannot move to shows the conflict alarm on that delivery (see the note); a re-root naming a brand-new signer key, approved by two tokens both kept, is held and after its hold accepted by both",
+ "note": "these lines have no HEAD frame. The machine on the higher re-root, given the lower one, refuses it and writes no ALARM line here: by a delivery alone it cannot tell an old re-root from one a peer is on. The alarm section 8.1 gives it comes from a peer's HEAD naming that re-root, which is not an event of these cases",
+ "definitions": [
+  "DEF e0 0 - s1 t1,t2,t3 s1,s2",
+  "DEF sa 5 t1,t2 s1 t1,t2,t3 s1,s5",
+  "DEF sb 9 t1,t2 s2 t1,t2,t3 s2,s6",
+  "DEF sn 30 t1,t2 n1 t1,t2,t3 n1,n2",
+  "BASE m1 e0",
+  "BASE m2 e0"
+ ],
+ "events": [
+  "m1 DELIVER sa",
+  "m1 DELIVER sb",
+  "m2 DELIVER sb",
+  "m2 DELIVER sa",
+  "m1 DELIVER sn",
+  "m2 DELIVER sn",
+  "m1 TICKS 86400",
+  "m1 HUBS",
+  "m2 TICKS 86400",
+  "m2 HUBS"
+ ],
+ "trace": [
+  "DELIVER m1 sa",
+  "> APPLY m1 sa",
+  "DELIVER m1 sb",
+  "> REFUSE m1 sb",
+  "> ALARM m1 conflict sb",
+  "DELIVER m2 sb",
+  "> APPLY m2 sb",
+  "DELIVER m2 sa",
+  "> REFUSE m2 sa",
+  "DELIVER m1 sn",
+  "> HOLD m1 sn",
+  "> ALARM m1 held sn",
+  "DELIVER m2 sn",
+  "> HOLD m2 sn",
+  "> ALARM m2 held sn",
+  "# 86400 TICK m1 lines (one a second), and in them:",
+  "# (nothing)",
+  "HUBS m1",
+  "> APPLY m1 sn",
+  "# 86400 TICK m2 lines (one a second), and in them:",
+  "# (nothing)",
+  "HUBS m2",
+  "> APPLY m2 sn"
+ ],
+ "at the end": {
+  "m1": {
+   "last re-root": "sn",
+   "head": "sn",
+   "holds (held re-roots)": [],
+   "dropped for good": []
+  },
+  "m2": {
+   "last re-root": "sn",
+   "head": "sn",
+   "holds (held re-roots)": [],
+   "dropped for good": []
+  }
+ }
+}

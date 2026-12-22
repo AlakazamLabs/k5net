@@ -1,0 +1,43 @@
+{
+ "id": "T2-KC-21",
+ "rows": "CN132",
+ "what": "a re-root applied after a start, with one hub already counted: the count is dropped, and the old heartbeat from the other hubs does nothing",
+ "note": "control draft 53, §6.3 rule 7. The spec's numbers; nothing is scaled. `HUBGIVE <heartbeat> <hub>`: that hub of the machine's list hands it the heartbeat on its session; `GIVE`: it comes any other way",
+ "definitions": [
+  "HUBS 3",
+  "HB h1000 s1 1000 0 on",
+  "RR r1 5 13600 0 s2",
+  "MACHINE M s1 saved 1000 1000"
+ ],
+ "events": [
+  "HUBGIVE h1000 ha",
+  "GIVE r1",
+  "HUBGIVE h1000 hb",
+  "HUBGIVE h1000 hc"
+ ],
+ "trace": [
+  "HUBGIVE M h1000 ha",
+  "> REFUSE M h1000",
+  "> TIME M 1000 1000",
+  "> LEASE M no",
+  "GIVE M r1",
+  "> APPLY M r1",
+  "> TIME M 13600 13600",
+  "> LEASE M no",
+  "HUBGIVE M h1000 hb",
+  "> REFUSE M h1000",
+  "> TIME M 13600 13600",
+  "> LEASE M no",
+  "HUBGIVE M h1000 hc",
+  "> REFUSE M h1000",
+  "> TIME M 13600 13600",
+  "> LEASE M no"
+ ],
+ "at the end": {
+  "top": 13600,
+  "est": 13600,
+  "time_epoch": 5,
+  "active signer key": "s2",
+  "lease holds": false
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "id": "T2-KB-02",
+ "rows": "CN40, section 4.3 step 1 (draft 25)",
+ "what": "a thief's held re-root at a HIGHER epoch does not stand in the way of the owner's two-token re-root: it is applied at once and the held one is dropped",
+ "definitions": [
+  "DEF e0 0 - s1 t1,t2,t3 s1,s2",
+  "DEF own 5 t1,t2 s1 t1,t2,t4 s1,s2",
+  "DEF thief 9 t3 s1 t3,tx s1,s2",
+  "BASE m1 e0"
+ ],
+ "events": [
+  "m1 DELIVER thief",
+  "m1 TICKS 3600",
+  "m1 DELIVER own"
+ ],
+ "trace": [
+  "DELIVER m1 thief",
+  "> HOLD m1 thief",
+  "> ALARM m1 held thief",
+  "# 3600 TICK m1 lines (one a second), and in them:",
+  "# (nothing)",
+  "DELIVER m1 own",
+  "> APPLY m1 own"
+ ],
+ "at the end": {
+  "m1": {
+   "last re-root": "own",
+   "head": "own",
+   "holds (held re-roots)": [],
+   "dropped for good": []
+  }
+ }
+}

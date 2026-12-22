@@ -1,0 +1,57 @@
+{
+ "id": "T2-KH-18",
+ "rows": "CN140's rule (draft 61): 'after the hold ended' is for each held re-root by itself",
+ "what": "an ask goes out while the hold still runs, and the hub answers it. A veto then reaches the hub (its frame on the way to the machine is lost), and the hold ends. The answer to the early ask is ignored: its ask was sent before the hold ended. The machine asks again; this answer names the vetoed key; the veto comes and the re-root is dropped",
+ "note": "a machine sends GET_HELD at other times than a hold's end (a new session's catch-up, the door); counting such an answer would apply a vetoed re-root",
+ "definitions": [
+  "HUBLIST h1",
+  "PARTY m1 b0 -",
+  "PARTY h1 b0 -",
+  "HELD m1 ht t3 one running"
+ ],
+ "events": [
+  "ASK h1",
+  "RECV m1 h1 ASK 1",
+  "PUBLISH 0",
+  "LOSE h1 m1 VETO",
+  "HOLDEND ht",
+  "RECV h1 m1 END 1",
+  "ASK h1",
+  "RECV m1 h1 ASK 2",
+  "RECV h1 m1 VETO",
+  "RECV h1 m1 END 2"
+ ],
+ "trace": [
+  "> SEND m1 h1 ASK 1",
+  "RECV h1 m1 ASK 1",
+  "> SEND h1 m1 HEAD",
+  "> SEND h1 m1 END 1 b0 - - -",
+  "PUBLISH h1 t3",
+  "> SEND h1 m1 VETO t3 b0",
+  "LOSE h1 m1 VETO t3 b0",
+  "HOLDEND m1 ht",
+  "RECV m1 h1 END 1 b0 - - -",
+  "> IGNORE m1 h1 1",
+  "> SEND m1 h1 ASK 2",
+  "RECV h1 m1 ASK 2",
+  "> SEND h1 m1 VETO t3 b0",
+  "> SEND h1 m1 HEAD",
+  "> SEND h1 m1 END 2 b0 t3 - -",
+  "RECV m1 h1 VETO t3 b0",
+  "> VETOED m1 t3",
+  "> DROP m1 ht",
+  "RECV m1 h1 END 2 b0 t3 - -",
+  "> IGNORE m1 h1 2"
+ ],
+ "at the end": {
+  "m1": {
+   "applied": null,
+   "holds (held re-roots)": [],
+   "vetoed in force": [
+    "t3"
+   ],
+   "objected keys": [],
+   "answers counted (hub, nonce)": []
+  }
+ }
+}

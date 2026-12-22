@@ -1,0 +1,24 @@
+{
+ "record": "pv5-schedule",
+ "spec rows": [
+  "PV5",
+  "\u00a73 (the probing schedule)"
+ ],
+ "what": "the send times of the first 12 requests on one path",
+ "required (\u00a711)": "0, 0.3, 0.6 s, then gaps of 1, 2, 4, 8, 16 and 32 s, then every 60 s; at most 8 requests (640 bytes) in any 60 s",
+ "ms": [
+  0,
+  300,
+  600,
+  1600,
+  3600,
+  7600,
+  15600,
+  31600,
+  63600,
+  123600,
+  183600,
+  243600
+ ],
+ "most requests in any 60 s": 8
+}

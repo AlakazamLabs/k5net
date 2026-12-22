@@ -1,0 +1,48 @@
+{
+ "id": "T2-KC-23",
+ "rows": "CN134",
+ "what": "the operator's settle after a re-arm with no heartbeat accepted since the start (refused); then a heartbeat is accepted and the settle acts",
+ "note": "control draft 53, §6.3 rule 7. The spec's numbers; nothing is scaled. `HUBGIVE <heartbeat> <hub>`: that hub of the machine's list hands it the heartbeat on its session; `GIVE`: it comes any other way",
+ "definitions": [
+  "HUBS 2",
+  "HB h1000 s1 1000 0 on",
+  "HB h1200 s1 1200 0 on",
+  "MACHINE M s1 saved 1000 1500"
+ ],
+ "events": [
+  "HUBGIVE h1000 ha",
+  "HUBGIVE h1000 hb",
+  "SETTLE",
+  "GIVE h1200",
+  "SETTLE"
+ ],
+ "trace": [
+  "HUBGIVE M h1000 ha",
+  "> REFUSE M h1000",
+  "> TIME M 1000 1500",
+  "> LEASE M no",
+  "HUBGIVE M h1000 hb",
+  "> REARM M h1000",
+  "> TIME M 1000 1560",
+  "> LEASE M yes",
+  "SETTLE M",
+  "> REFUSE M settle",
+  "> TIME M 1000 1560",
+  "> LEASE M yes",
+  "GIVE M h1200",
+  "> ACCEPT M h1200",
+  "> TIME M 1200 1560",
+  "> LEASE M yes",
+  "SETTLE M",
+  "> SETTLED M",
+  "> TIME M 1200 1200",
+  "> LEASE M yes"
+ ],
+ "at the end": {
+  "top": 1200,
+  "est": 1200,
+  "time_epoch": 0,
+  "active signer key": "s1",
+  "lease holds": true
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "id": "T2-KD-50",
+ "rows": "CN161 (a re-root), section 10 steps 6 and 8",
+ "what": "the holder holds a pass and accepts a re-root: the pass is deleted in that step; the same file again is refused (step 6: its epoch is no longer that of the last re-root); a pass of the re-root's epoch is taken, and its own side opens again",
+ "note": "before the re-root the pass of its epoch is refused; the list of ids is emptied when the re-root is accepted",
+ "definitions": [
+  "ROOT e1 0 - tokA,tokB,tokC alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 -",
+  "RULE bravo charlie",
+  "ROOT r1 5 e1 tokA,tokB alpha=admin,bravo=member,charlie=member,signer=signer,hub=hub - - 1 2 tokA,tokB",
+  "PASS h1 0 charlie tokA,tokB alpha,bravo 150",
+  "PASS h5 5 charlie tokA,tokB alpha 150",
+  "MACHINE charlie e1"
+ ],
+ "events": [
+  "GIVE h1 file",
+  "GIVE h5 file",
+  "GIVE r1 s1",
+  "GIVE h1 file",
+  "GIVE h5 file"
+ ],
+ "trace": [
+  "GIVE charlie h1 file",
+  "> TAKEN charlie h1",
+  "> OUT charlie -",
+  "> OPENTO charlie alpha,bravo",
+  "GIVE charlie h5 file",
+  "> REFUSE charlie h5",
+  "> OUT charlie -",
+  "> OPENTO charlie alpha,bravo",
+  "GIVE charlie r1 s1",
+  "> APPLY charlie r1",
+  "> UNHELD charlie h1",
+  "> OUT charlie -",
+  "> OPENTO charlie -",
+  "GIVE charlie h1 file",
+  "> REFUSE charlie h1",
+  "> OUT charlie -",
+  "GIVE charlie h5 file",
+  "> TAKEN charlie h5",
+  "> OUT charlie -",
+  "> OPENTO charlie alpha"
+ ],
+ "at the end": {
+  "last re-root": "r1",
+  "entries since": [],
+  "in force": [],
+  "kept": [],
+  "admits nothing from": [],
+  "passes honoured": [],
+  "passes held as holder": [
+   "h5"
+  ]
+ }
+}

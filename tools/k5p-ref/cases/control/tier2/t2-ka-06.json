@@ -1,0 +1,45 @@
+{
+ "id": "T2-KA-06",
+ "rows": "CN4 (the state_hash), CN5 (an epoch skipped), CN6 (a key another record holds), C12",
+ "what": "entries that must be refused, each by frame: a bad signature; a wrong state_hash; an add whose key another record has; an epoch that skips; then a good one; then a binding to a key another record has",
+ "definitions": [
+  "DEF e0 - 0 birth:alpha=ka,bravo=kb,charlie=kc ok",
+  "DEF e1 e0 1 remove:charlie ok",
+  "DEF s1 e0 1 add:xray=kx badsig",
+  "DEF h1 e0 1 add:yoke=ky badhash",
+  "DEF k1 e0 1 add:zulu=ka ok",
+  "DEF p2 e0 2 add:whisky=kw ok",
+  "DEF e2 e1 2 bind:bravo=ka ok",
+  "BASE m1 e0",
+  "START m1 e0"
+ ],
+ "events": [
+  "DELIVER m1 s1",
+  "DELIVER m1 h1",
+  "DELIVER m1 k1",
+  "DELIVER m1 p2",
+  "DELIVER m1 e1",
+  "DELIVER m1 e2"
+ ],
+ "trace": [
+  "DELIVER m1 s1",
+  "> REJECT m1 s1",
+  "> STATE m1 e0 3cddaa27 0 alpha,bravo,charlie",
+  "DELIVER m1 h1",
+  "> REJECT m1 h1",
+  "> STATE m1 e0 3cddaa27 0 alpha,bravo,charlie",
+  "DELIVER m1 k1",
+  "> REJECT m1 k1",
+  "> STATE m1 e0 3cddaa27 0 alpha,bravo,charlie",
+  "DELIVER m1 p2",
+  "> KEEP m1 p2",
+  "> STATE m1 e0 3cddaa27 0 alpha,bravo,charlie",
+  "DELIVER m1 e1",
+  "> ACCEPT m1 e1",
+  "> FREEZE m1 e0",
+  "> STATE m1 e1 20361413 1 alpha,bravo",
+  "DELIVER m1 e2",
+  "> REJECT m1 e2",
+  "> STATE m1 e1 20361413 1 alpha,bravo"
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "record": "c4-silent-30-s",
+ "spec rows": [
+  "\u00a74: 'Validated + about to carry data or a control frame, direct, and nothing has authenticated on it for 30 seconds: send a request; start duplicating: Suspect'",
+  "\u00a74: Suspect + an accepted response -> Validated"
+ ],
+ "what": "a pair with no traffic for 31 s; then data is due on its direct path, silent since 0",
+ "required": "a request goes with it, the path is Suspect and the data duplicated on the relayed path; the response makes it Validated again",
+ "clock": "whole milliseconds; the machine sends an IP packet every 100 ms while it has traffic; the peer's packets arrive every 100 ms on a path that carries them",
+ "log": [
+  "      0 > IN USE p1",
+  "  31000 > REQUEST p1 smallest (about to carry data, direct, nothing authenticated for 30 s)",
+  "  31000 > STATE p1 Validated -> Suspect (about to carry data on a direct path silent for 30 s)",
+  "  31000 > DUPLICATE on p2 (p1 is Suspect; the copy's path chosen once)",
+  "  31000 > REQUEST p2 smallest (the 5-second measurement)",
+  "  31010 > RESPONSE p1 rtt 10 ms; srtt 10000 us, rttvar 2109 us, rto 25 ms",
+  "  31010 > STATE p1 Suspect -> Validated (an accepted response)",
+  "  31010 > STOP DUPLICATING (p1 recovered)",
+  "  31010 > REQUEST p1 smallest (the 5-second measurement)",
+  "  31020 > RESPONSE p1 rtt 10 ms; srtt 10000 us, rttvar 1581 us, rto 25 ms",
+  "  31040 > RESPONSE p2 rtt 40 ms; srtt 40000 us, rttvar 8437 us, rto 74 ms"
+ ]
+}

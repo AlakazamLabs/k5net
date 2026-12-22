@@ -1,0 +1,32 @@
+[package]
+name = "k5-net-ctl"
+description = "The k5net daemon's local control socket and command line. (The control plane's objects and frames are k5-control's; its rules are k5-roster's and k5-signer's.)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage = "https://github.com/AlakazamLabs/k5net/tree/main/crates/k5-net-ctl"
+documentation = "https://docs.rs/k5-net-ctl"
+readme = "README.md"
+keywords = ["k5net", "control", "roster", "invite", "codec"]
+categories = ["network-programming"]
+include.workspace = true
+# Not released yet. Releases are made only by the release owner.
+publish = false
+
+[lib]
+name = "k5net_ctl"
+path = "src/lib.rs"
+
+[[bin]]
+name = "k5net-ctl"
+path = "src/bin/k5net-ctl.rs"
+
+# `k5net join`'s prompt that does not echo the join line (`k5net_io::tty`): the one
+# crate of this workspace where the terminal's system calls may be made.
+[target.'cfg(any(target_os = "linux", target_os = "macos"))'.dependencies]
+k5-net-io = { path = "../k5-net-io", version = "0.0.0" }
+
+[lints]
+workspace = true

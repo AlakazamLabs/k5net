@@ -1,0 +1,53 @@
+{
+ "id": "T2-KC-02",
+ "rows": "CN10, CN11",
+ "what": "a heartbeat with issued below top; one naming a head not held; one by a retired signer key; a restart, then a heartbeat with issued at or below the saved top",
+ "definitions": [
+  "HB h1500 s1 1500 0 on",
+  "HB hlow s1 1400 0 on",
+  "HB hoff s1 1600 0 off",
+  "HB hret s0 1700 0 on",
+  "HB hsame s1 1500 0 on",
+  "MACHINE M s1 saved 1000 1000"
+ ],
+ "events": [
+  "GIVE h1500",
+  "GIVE hlow",
+  "GIVE hoff",
+  "GIVE hret",
+  "RESTART",
+  "GIVE hsame"
+ ],
+ "trace": [
+  "GIVE M h1500",
+  "> ACCEPT M h1500",
+  "> TIME M 1500 1500",
+  "> LEASE M yes",
+  "GIVE M hlow",
+  "> REFUSE M hlow",
+  "> TIME M 1500 1500",
+  "> LEASE M yes",
+  "GIVE M hoff",
+  "> REFUSE M hoff",
+  "> TIME M 1500 1500",
+  "> LEASE M yes",
+  "GIVE M hret",
+  "> REFUSE M hret",
+  "> TIME M 1500 1500",
+  "> LEASE M yes",
+  "RESTART M",
+  "> TIME M 1500 1500",
+  "> LEASE M no",
+  "GIVE M hsame",
+  "> REFUSE M hsame",
+  "> TIME M 1500 1500",
+  "> LEASE M no"
+ ],
+ "at the end": {
+  "top": 1500,
+  "est": 1500,
+  "time_epoch": 0,
+  "active signer key": "s1",
+  "lease holds": false
+ }
+}

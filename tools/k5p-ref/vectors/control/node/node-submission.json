@@ -1,0 +1,109 @@
+{
+ "record": "node-submission",
+ "spec": "spec/k5p-control-v1.md, draft 68",
+ "what": "KC's signer world: CV2's e0 and e1, then h2 (add-hub2, p0): two hubs, hub and h2; alpha (admin), bravo and charlie; the signer's machine S. Sessions: alpha-hub, charlie-hub, hub-S, h2-S, bravo-h2. S has been running at signer time 1000: caught up, its TIME catch-up done, a HEAD from a hub this second. The admin's tool on alpha's machine submits b1 (KC's ord body on p0: a lease change approved by tokA and tokB) to hub; charlie, which learned the pending id, sends hub a false refusal for it. Everything in flight is then delivered, oldest first",
+ "grammar": {
+  "SESSION <a> <b>": "a session between a and b",
+  "> SEND <fid> <from> <to> <frame> <what>": "a frame sent; it waits in flight",
+  "DELIVER <fid>": "that frame arrives",
+  "RUN": "every frame in flight is delivered, oldest first, until none is left",
+  "(the order of sends)": "when one step sends one frame to several peers, the sends are in ascending order of the receiver's name, except a GET_ENTRIES on a HEAD showing a higher epoch (\u00a78.2: to that sender and to every hub), which goes first to that sender and then to the other hubs in ascending order of name. The order is the reference's, not a spec rule; it fixes the frame numbers",
+  "ISSUE <machine> <body>": "the admin's tool on that machine sends a SUBMIT to its hub",
+  "STRAY <machine> <id>": "that machine sends a hub a SUBMIT_RESULT it was never sent",
+  "> COSIGN / > REFUSE S <body>": "KC's signer lines (tier 2's format)",
+  "> ACCEPT / > REFUSE <machine> <entry>": "the KD machine's lines (tier 2's format)",
+  "> DROP <machine> <frame> <id> ...": "a frame a machine drops, and why",
+  "> GOT <machine> SUBMIT_RESULT <id>: <shown>": "the result reaches the machine that asked, as it shows it"
+ },
+ "notes": [
+  "every session in the record predates it (the SESSION lines name them): no HEAD exchange or heartbeat hand-over of a session's start is in it, and no time passes, so no HEAD of L217's 60 seconds either"
+ ],
+ "steps, with the spec line each follows": {
+  "ISSUE / > SEND alpha hub SUBMIT": "L537: SUBMIT, a body with approvals, to the signer; a hub forwards it. L330: the signer takes a submission over its session with a hub",
+  "> SEND hub S SUBMIT": "L550: a hub passes a SUBMIT to the signer's machine and remembers (entry_id, the peer it came from) for 60 seconds",
+  "STRAY / > DROP hub SUBMIT_RESULT ... from charlie": "L550: a hub takes a result only from the signer's machine; from any other peer it is dropped and counted, sent to nobody, and the pairs stay",
+  "> COSIGN S b1": "L331: co-signed only if it passes \u00a72.4 on the signer's own head; L341: a HEAD from a hub in the last 150 seconds; the position saved before it signs",
+  "> SEND S <hub> ENTRY": "L333: it publishes each signed entry to every hub (ENTRY, L526), the entry first and then the SUBMIT_RESULT (control draft 77)",
+  "> SEND S hub SUBMIT_RESULT": "L550: the signer sends its result to the peer the request came from; L538: code 0, accepted",
+  "> ACCEPT <machine> b1 and its ENTRY on": "L567: an ENTRY extending the head, valid: \u00a72.4; pass it on; L585 (control draft 77): to every session but the one it came on (L333: the hubs pass it to members, who pass it on to each other)",
+  "> SEND hub alpha SUBMIT_RESULT / > GOT alpha": "L550: a result it takes goes to every peer remembered for that id, and to them alone; the pairs are then forgotten"
+ },
+ "readings": [
+  "none: since control draft 77 the order of the signer's sends (L333) and the pass-on without an echo (L585) are the spec's"
+ ],
+ "frames": {
+  "SUBMIT b1 (the body with tokA's and tokB's approvals, no co-signature)": "0101145db59a490341902dd01d5e39200ccd8479e293d11bf90b9be67a6aff33f0a90300000000000000f2de55bbc588126a555394c743d82e0b7eebcf7824ad8707e22b27f53aa48be307180000008051010080510100805101005902000080510100803a0900eda0ac23e43ff6e2fa5eddaeb057e9ab360a1d0498c74f78d849d0f9ebcc52b802004fc173080ab9c7c1d3c343f93d155cf43322db5af79cae97870bb52639b3d8326d127104f677f270036e260c118bab80ec5d3e08ece410003c2e696515f565070196cc2b4b831baf0c23b3c7406eb3418af6e6c3a737a04f49d00654a06e6b68e1f30b28d7bfae34ead387a4a1be9905587bb524d071f2f09581fd74922643c0050000",
+  "the stray SUBMIT_RESULT from charlie (code 1)": "89136253b2af89b4c0782bc08902a754ff6f9bd8a8bdfbd9043f29fb4d6aa72401",
+  "ENTRY b1 (co-signed by s1)": "0101145db59a490341902dd01d5e39200ccd8479e293d11bf90b9be67a6aff33f0a90300000000000000f2de55bbc588126a555394c743d82e0b7eebcf7824ad8707e22b27f53aa48be307180000008051010080510100805101005902000080510100803a0900eda0ac23e43ff6e2fa5eddaeb057e9ab360a1d0498c74f78d849d0f9ebcc52b802004fc173080ab9c7c1d3c343f93d155cf43322db5af79cae97870bb52639b3d8326d127104f677f270036e260c118bab80ec5d3e08ece410003c2e696515f565070196cc2b4b831baf0c23b3c7406eb3418af6e6c3a737a04f49d00654a06e6b68e1f30b28d7bfae34ead387a4a1be9905587bb524d071f2f09581fd74922643c00500017c5cf366152cb087d7b640d7e88e0ff9164b52f57c71ec184ff5e36d566d8ad0a9c808ecd87c6b5f7e728f4908519074009236b4fd37bc4f0892502b3196950e9ca1c5807ddcc16ad99c15babaf5c9a2704f9e18021dece82eeabd63ef48bcbc71332efb305e52051d4f38de0d96f83b04ddc33833b8060eabe106d52a1b0a8079fe09b96cf1648cf7e5b9c9638a172008dfedca41d0f30a28238bb18333db93f504b2b76c00224d96ce68a117680af755ae7362b9398f8d6bfc1f4981602889643b193cdd5f70416cdd4ba820453bb94703948fcc4a8a0f093d5fd0af1df02f6ac0c9faa8ffa7aa7fb4002f6efac4401e32b5b6d22cd14186079f73270a680ccb84ab1e194579e5c477a113190cd42712424dbe714b7f2d4a33144503431d877e5e3f929e7152c57a9d2b09d23bdc68245e57d7b66520a4533e5764d54fbb51f590df83f521f12bc78c20177b7aca9bd97cd849f77dfd92851e5116622482d4eca655ab51b5ddfedadd2ccac076c31038786adbc9d41a327c7e4872be97c8f318a6933a1ca9d6b8c506300981eb7a5bb4b259d0b9c9a7ca765e15842c4d2c08d27e5d5c882e9718f3fe7e8b831f4b156ea3b7b127aeb5bab7b8c59e92d3a62d75e23289e8f466bd254dde52e48d03318c788e28e50468885428caa52d9aca53b8fdc6d8dfdb34ce5bd35091b019fa260f4fbd7a87678a1ed6a9434e30187bcb6b13871cfa1c3037bdd9b2b95f264c58dab19c57b00bc3a933def218ee612b54115a6a3004da37afba1cae329335023c727c0b748b497f111c47afbe0e932298195c8ffd9b7fc5d64f6fc92a52a96dc32114425796ed95f3f1b4e4885e6d53a64dc1a72e17f537d65843288943acd661afbee24dde1ebe9e215478b7ab85e985e831c543b5b69438c774f286259042d07f1596324bd3c68342d9601faf207e25a256130294a4c1fa0e431a055e485ccb9140dceae948c3b1e95a1e4482c82e9c2f5393b20ba4c4ab8ff6aa16a369af6ffe673bdbdd3b0180273d6b7002a3cd357c47b66c5397898ecd160c9a7e7cb823a2d1320df30eaaa60f04b64681d1c4dec1a2cf4b9d402c8c833dcb5b55758be5e2fc83990d85c4af2843227a40fe0757a82e7cc8a52a0d25041568e3920d01389d0c0bc98e6d77f7c549dac90c6d3daf83e51716ee932daec05221283ea8c67c54b020a1576d69bd2885cf0d9259ae69ce4496ea12bc41978a806772ab8996d4fff7482edd2b11f6ad55d1c2caef84f18c5fc1b31b1cb385e88d3a5ede679e11db9d631217582fb7c470af7c9abd42f47543f9ced5369e3f05ce3fd7fb951cf9fc8b670af4e50d6af93820bd4131e0666fa9a12566b3527b13df5778a024a9d28ca2b5dd577ba6e04968b16fcc3583c6bdb7567dd2f879fd81bc878eef418975680e937a31dff49c8cc790e65962dc5036429a8f1a856042d065c666539d915852539a39be8120bdb0970e936e0dce9fc9fa9541eadd2d74a7b601ac75f909ed2511d149fa5cf7137111a283442959ac390ebfbd49e9a83eb15c3d5a20027a2b94c40ca00636ad8c69442eab1399f0dd7506ec85bf9b22f0f4aa45160fea94240eb837630a763c9ce7688f10a31bf1cd83c0e092dfa061c3bbae3cbef1d2c00bef0481e7d1f6032c0ab58184938af738929e3d7fd47d1354abb4d0c12f4848e7d187ddc4263d7c8f5d620ef1b5f5ded8d3396e31eeb7b826fff5db74f2d1c8ac3a498a847a0a4da1ba7a18987c5058a60b497e6441fe81bbc3d61992d7e145f848cd140c01743be6295b07ec151c012ff7e1ba18bb303a5fb6875830da70988b79579e02f61a11d86cab5b49da257ad6183e9f23296aa8e63cd71e244ecb58edc9d8dcbc9fd73378bb54b3ef7baf90aabf98b69ca89f234301cbc6a2193f575fec6408d0e7a37c1ab68894ae58e33dcd1708323f318be02e1e77d112fdbd5678eeb38bbded1409806bf377c6c7abab118e9ecc1cb18dab68c0cb76fd0913f2dce64e5111909eaf2a308293be096a2da6ecdefedc690157998e79754a053ef1a6e2bf5be9603a35cd475d6554aab5c2d1422b6c23f1735e1c7c7b6b54e3d5b27e1fbd6a195e629e643c06c6f1d0a385e938782ac520dc83035ede1cf70220c4c67b162fa229089bffa898719b8f7782d4a2875d08b928cb96601166fd4c14a56dc2409b9369bf20dff613e1ea6cc33fc973cad7e57f48f8d6f63ae2b3ddaedffa4c6c2a6c62aaa6bc925a4d019fa3b12ae6c5f97a445ea3cc7c5a6e34be09ad98deecf29f8ccc5af43c2113494fd7cea529309f8cc5dc2bf65d6dee9c7461bb16189a0e409c754ccd7f5b4e127de235aff1e724ffc458f3ae4f03729b9a341c6b2e562188e15bcb7f1668e5bccaf8257f1d25c0d51276bd29338cfc07f1830c87817ab9e3bfcacde7c5ed1d0741c185cabeaf211128b4a144d152d0fc5ed90c3038cef32be09da612df477e1f7d2986ecafdc3bdab7d3e7eb029ce2b8774b4c9d2e91b65eb1ea70051ec8e7274ab038c36bec526cda967acb32a1aeaf626298af5ec0236a94feb9f8f3c8a20c62606f20f290795d595fa184e997f5fa0736c0759552de965718268f41dd5509210d65005664bb2e7eded72081ebfa45f62a786de9e717157ab56a6ed9c6a50101fa2a503908ad5c44ef6d0ae9e35802d522188101dedb962aadb1fa22c4a2f0f92f2ce7415a47e2c898cf25d29141594f54c26371e3329cd347d6066259748633e57ebd3015b3aafe2b6669cc2a1432450df56122979d54c0b4b4032651fd3c8fca42225a6a4a7ba865920b79f49b6e232bcc9570d8a680e552d8ca1b0bdff97e0d7871bdc72c11980da6d414708270cec28e7e6e24a87ab098375152315c3e3e8e9857dd30301c110eab3d09b3a4dc107af4908600975cf684213aa2f81453a71ef39b9862aaa676e47c0ee0197b9b0897c50882e3276ae09a51e2292e53c0cf73c8e7ed07074df498b92df8b71279c56ae06c0066c96d476433ddca0db8ab6325d512e9d3587ac9e078d5eeb54373ff7884f145cfb67c9ebe6beeb7e6ca1b77dd4b38ed1542b4797e11880ea1d0a6798d1532d104f66bf8a237283f19c55645e51e960adaefebeeaa9a0cffb2459161967e39b61292b9ac2a4d70fa816bfd5953392e7053f68d136e1784a2c6aea3ec24fbfc9355ee78fb8825ecb6da8ad2ac0a7d2b0ed3ab1f8be542b4d45b4f8a3ed455fe449a3f160eae4eadba60106c7dba2193f2580ca9aaca8d4848b78b10090d4fad3c9e3723ff8a8fc73c2e909640c2f6ec7cfce87f541539468d49bd2452d5c16070653ebbde2a67cd311b2ecf8196b2972db6255b970c90b58c202b973243c8796631d66600e671c0aedbd7f8a8fd64dfc20a7279a48df5e57c360c1b97fcc668752c3d52358ce316ffd9a845a6fd0f62f18eefae1074b4f385ce096450b7cbd11185a4b70a9ac8e156a9a20ff107323a337c1d4db5210c6721c281bfc2ca4610c2197a9f742151e9910e426afc0537fe3325070ad72be75188c1b84172dae38d3e8362d1631ece2ec4a8d2fe56ab0069ed2a6b1e54d0bd79f82c26ea77dd9ec700a75815bd4cfb738332f893bd059c1b53b7e1a33394ab66c9da03c7c8e07e0f947d9e9d3472537ba135e339dd85cb512efd8b98205ff1e4920f58f3e5d2381b3e0eb81204d7c6bf4d128722c8c0991dd2a2015f9f74d6c2ac59dc7dffec8393acbd6eac52f9e608a0de8b9e4f376641e3248ad782f85c05079d161251a4d9d0a71ffde44433f586b6e4573dd5890b7ebeeb6559c34ac30ba1239d9efbf91a49a02c1180eab945cc4086772b8e8102a4b8c394d65353536b251ba25e65fee76710a25a660df887b7f7ee67b81798dc22f4680ce7d0e32c9367e9fd412e1b980f3acb6c39bab6777ee0d6ddcb14abad95414f1f512744c59ca63aecb63584bd124e89b9070686971fa48227b5e9565ccf7efca2d29e90235abd8b44363f2ae7ee596948351607d43fd17ac580967b1247b9baf0389b28da004f432f65395757f58d19069bd81b372d1ac73bc70f800a12ca71ce17eb003238ba06156d7770c944521ee6423f99a686b7ca71484aa4a642402b8199aa9820b62dbee16b7cadbd0a8a0e696d56d71ea799aa0102f2370a24e06d71cd6e807515a40c830458cd89168dac6b1def460ac8e1b2f5d906cfe454b16845054d1a297f5d92aff7a7d85b8794cf6cfcbc5e99c9513bbf36311be2f88c5484bb7563e79a71cd7a4b18bbf75ae8690c6679cf7d5f82e3b320ad3a96801f8cae085f98063185ffd953f9ce8e4d177ef45f019c14c0ea44bcd8cc17d180938bc7bb98a3f9a20002c6e5398b33312896a37d170cf7fae8eb50128981df2b9a142bb84aa8773cd44fbd3e587a6629ce88aa2033bc0e95dabf4b8e3e22b33a27afa424f36904419cdf1a0bf652ec30794e69ea12a0bd598d9b9f7a3212251c5dfa8abf6b8feef37b321e09507067452fa566226002d86bc7c53a510fc777aad5a9d6e3d71241371113507c0a6c06beccfb485a64b75f46b62f1e761fa89f8f5e38a0cabf7b3ab66fd47eb0ff08d1ae69c92c9a974f5d1bf4d5057b3c464cb5e1c90e6e591b68ef24525ff2f28e0a50fcbdd66dab6f7fe80bcdaf096f04e9fbca24e4fbfe48e46bf1f98836109585be72cbcee1e42b698edee72a3952648bc6c8d12271bbd4eef50b1f2326d1ff294546ccdc0000000000000000000000000000000000000000050a12181e23",
+  "SUBMIT_RESULT b1 (code 0)": "89136253b2af89b4c0782bc08902a754ff6f9bd8a8bdfbd9043f29fb4d6aa72400"
+ },
+ "log": [
+  "SESSION alpha hub",
+  "SESSION charlie hub",
+  "SESSION hub S",
+  "SESSION h2 S",
+  "SESSION bravo h2",
+  "ISSUE alpha b1 (the admin's tool on alpha's machine; alpha's one hub is hub)",
+  "> SEND f1 alpha hub SUBMIT b1",
+  "STRAY charlie b1 (charlie learned the pending id; a false refusal, code 1)",
+  "> SEND f2 charlie hub SUBMIT_RESULT b1",
+  "RUN",
+  "DELIVER f1",
+  "> SEND f3 hub S SUBMIT b1",
+  "DELIVER f2",
+  "> DROP hub SUBMIT_RESULT b1 from charlie (counted)",
+  "DELIVER f3",
+  "> COSIGN S b1",
+  "> SEND f4 S h2 ENTRY b1",
+  "> SEND f5 S hub ENTRY b1",
+  "> SEND f6 S hub SUBMIT_RESULT b1",
+  "DELIVER f4",
+  "> ACCEPT h2 b1",
+  "> SEND f7 h2 bravo ENTRY b1",
+  "DELIVER f5",
+  "> ACCEPT hub b1",
+  "> SEND f8 hub alpha ENTRY b1",
+  "> SEND f9 hub charlie ENTRY b1",
+  "DELIVER f6",
+  "> SEND f10 hub alpha SUBMIT_RESULT b1",
+  "DELIVER f7",
+  "> ACCEPT bravo b1",
+  "DELIVER f8",
+  "> ACCEPT alpha b1",
+  "DELIVER f9",
+  "> ACCEPT charlie b1",
+  "DELIVER f10",
+  "> GOT alpha SUBMIT_RESULT b1: accepted"
+ ],
+ "at the end": {
+  "S": {
+   "head": "b1",
+   "co-signed": 1,
+   "saved position p0": "b1"
+  },
+  "hub": {
+   "head": "b1"
+  },
+  "h2": {
+   "head": "b1"
+  },
+  "alpha": {
+   "shown": [
+    "accepted"
+   ],
+   "waiting": 0
+  },
+  "bravo": {
+   "head": "b1"
+  },
+  "charlie": {
+   "head": "b1"
+  },
+  "hub's carriage": {
+   "pairs": 0,
+   "counted": {
+    "a result from a peer it sends no requests to": 1
+   }
+  }
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "id": "T2-KB-01",
+ "rows": "CV10, section 4.3",
+ "what": "a one-token re-root is held, shown as an alarm, and applied after its hold and a whole answer from the hubs; not before either",
+ "note": "the hub answer one second before the hold ends changes nothing; the one after it ends lets the re-root be applied",
+ "definitions": [
+  "DEF e0 0 - s1 t1,t2,t3 s1,s2",
+  "DEF thief 9 t3 s1 t3,tx s1,s2",
+  "BASE m1 e0"
+ ],
+ "events": [
+  "m1 DELIVER thief",
+  "m1 TICKS 86399",
+  "m1 HUBS",
+  "m1 TICKS 1",
+  "m1 HUBS"
+ ],
+ "trace": [
+  "DELIVER m1 thief",
+  "> HOLD m1 thief",
+  "> ALARM m1 held thief",
+  "# 86399 TICK m1 lines (one a second), and in them:",
+  "# (nothing)",
+  "HUBS m1",
+  "TICK m1",
+  "HUBS m1",
+  "> APPLY m1 thief"
+ ],
+ "at the end": {
+  "m1": {
+   "last re-root": "thief",
+   "head": "thief",
+   "holds (held re-roots)": [],
+   "dropped for good": []
+  }
+ }
+}

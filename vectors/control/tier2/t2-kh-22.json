@@ -1,0 +1,54 @@
+{
+ "id": "T2-KH-22",
+ "rows": "CN140 (draft 61): more than half, on an even list",
+ "what": "two hubs, and no veto anywhere. One hub's answer is whole: one of two is half, not more than half, and nothing is applied. The other hub's answer is whole too: two of two, and the re-root is applied",
+ "note": "a machine that takes half for enough applies at h1's HELD_END, one line early",
+ "definitions": [
+  "HUBLIST h1,h2",
+  "PARTY m1 b0 -",
+  "PARTY h1 b0 -",
+  "PARTY h2 b0 -",
+  "HELD m1 ht t3 one over"
+ ],
+ "events": [
+  "ASK h1",
+  "RECV m1 h1 ASK 1",
+  "RECV h1 m1 END",
+  "ASK h2",
+  "RECV m1 h2 ASK 1",
+  "RECV h2 m1 END"
+ ],
+ "trace": [
+  "> SEND m1 h1 ASK 1",
+  "RECV h1 m1 ASK 1",
+  "> SEND h1 m1 HEAD",
+  "> SEND h1 m1 END 1 b0 - - -",
+  "RECV m1 h1 END 1 b0 - - -",
+  "> WHOLE m1 h1 1",
+  "> SEND m1 h2 ASK 1",
+  "RECV h2 m1 ASK 1",
+  "> SEND h2 m1 HEAD",
+  "> SEND h2 m1 END 1 b0 - - -",
+  "RECV m1 h2 END 1 b0 - - -",
+  "> WHOLE m1 h2 1",
+  "> APPLY m1 ht"
+ ],
+ "at the end": {
+  "m1": {
+   "applied": "ht",
+   "holds (held re-roots)": [],
+   "vetoed in force": [],
+   "objected keys": [],
+   "answers counted (hub, nonce)": [
+    [
+     "h1",
+     1
+    ],
+    [
+     "h2",
+     1
+    ]
+   ]
+  }
+ }
+}
