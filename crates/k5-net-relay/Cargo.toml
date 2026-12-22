@@ -13,8 +13,6 @@ readme = "README.md"
 keywords = ["k5net", "relay", "forwarding", "hub"]
 categories = ["network-programming"]
 include.workspace = true
-# Not released yet. Releases are made only by the release owner.
-publish = false
 
 [lib]
 name = "k5net_relay"

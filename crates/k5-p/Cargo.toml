@@ -13,8 +13,6 @@ readme = "README.md"
 keywords = ["k5p", "k5net", "protocol", "handshake", "tunnel"]
 categories = ["network-programming", "cryptography"]
 include.workspace = true
-# Not released yet. Releases are made only by the release owner.
-publish = false
 
 [lib]
 name = "k5p"

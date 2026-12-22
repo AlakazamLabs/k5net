@@ -13,8 +13,6 @@ readme = "README.md"
 keywords = ["k5p", "k5net", "aead", "kdf", "key-exchange"]
 categories = ["cryptography"]
 include.workspace = true
-# Not released yet. Releases are made only by the release owner.
-publish = false
 
 [lib]
 name = "k5p_crypto"

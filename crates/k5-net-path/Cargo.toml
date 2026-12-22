@@ -13,8 +13,6 @@ readme = "README.md"
 keywords = ["k5net", "path", "udp", "nat", "mtu"]
 categories = ["network-programming"]
 include.workspace = true
-# Not released yet. Releases are made only by the release owner.
-publish = false
 
 [lib]
 name = "k5net_path"
