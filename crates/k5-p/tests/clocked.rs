@@ -3091,6 +3091,118 @@ fn n57_a_hub_erases_a_suspended_members_session_and_answers_with_the_door() {
     );
 }
 
+/// N5b (K5P draft 109) on the reference's record: which control frames the hub's end of
+/// the door takes from the suspended member and which it drops by their type. As N57 to
+/// 10 s; A is not told, so its end is a normal session's and sends each frame of the
+/// record, with the record's body, at the record's instant.
+///
+/// The record's IP packet has a run of its own: a member of this crate sends no IP to a
+/// hub, so there A takes B, which is a hub, for a peer that is none.
+///
+/// **What of the record is compared:** the session's kind at B, what B took and what it
+/// dropped, in order and each at its instant, the count, and the IP packet's drop. What
+/// B's path rules do with the list is `k5-net-path`'s `tests/door.rs`.
+#[test]
+fn n5b_the_references_record_of_the_frames_the_door_takes_and_drops() {
+    let v = vector("n57-suspended-at-hub")
+        .get("N5b (the door's frames, K5P draft 109)")
+        .clone();
+    let name = "N5b";
+    let to_the_door = [
+        (When::At(0), A, Do::Connect),
+        (When::At(5_000), B, Do::Suspend),
+        (When::At(10_000), A, Do::Connect),
+    ];
+    let run = |hands: Vec<(When, bool, Do)>, bodies: Vec<Body>, a_knows_the_hub: bool| {
+        let mut sim = Sim::new(name, &Json::parse("[]"), 0, hands);
+        sim.a = machine_of(true, &sim.shared, a_knows_the_hub);
+        sim.b = machine_of(false, &sim.shared, true);
+        sim.free = Some(everything_arrives);
+        sim.bodies = bodies;
+        sim.run(11_000);
+        assert_eq!(
+            sim.b
+                .endpoint
+                .session(&sim.b.peer, Slot::ControlOnly)
+                .map(|s| s.1),
+            Some(kind(v.get("the session at B"))),
+            "{name}: the session at B"
+        );
+        assert_eq!(sim.b.endpoint.session(&sim.b.peer, Slot::Current), None);
+        assert!(sim.refused_out.is_empty(), "{name}: {:?}", sim.refused_out);
+        sim
+    };
+    let mut hands = to_the_door.to_vec();
+    let mut bodies: Vec<Body> = Vec::new();
+    let mut given: Vec<(u64, u8)> = Vec::new();
+    for frame in v.get("input: frames given by hand").list() {
+        assert_eq!(frame.get("by").text(), "A", "{name}: the record");
+        let at = ms(frame.get("at (s)"));
+        let (hex, _) = frame
+            .get("ctype")
+            .text()
+            .split_once(' ')
+            .expect("a type and its name");
+        let ctype = u8::from_str_radix(hex.trim_start_matches("0x"), 16).expect("a type");
+        hands.push((When::At(at), A, Do::SendControl(ctype)));
+        bodies.push((at, A, frame.get("body (hex)").bytes()));
+        given.push((at, ctype));
+    }
+    assert_eq!(given.len(), 7, "{name}: the record");
+    let sim = run(hands, bodies, true);
+    // The record's words for each frame.
+    let words = |ctype: u8| match ctype {
+        0x1A => "a veto (OBJECTION)",
+        0x15 => "a suspension notice (SUSPENSION)",
+        0x30 => "its candidate list (CAND, gen 1)",
+        0x31 => "a CAND_ACK",
+        0x11 => "a GET_ENTRIES",
+        0x17 => "a SUBMIT",
+        0x38 => "a relay request (RELAY_OPEN)",
+        other => panic!("{name}: a frame the record does not have: {other:#04x}"),
+    };
+    let (mut taken, mut dropped) = (Vec::new(), Vec::new());
+    for (at, ctype) in &given {
+        let took = sim.control_in.contains(&(*at, B, *ctype));
+        let refused = sim
+            .counted
+            .iter()
+            .filter(|c| **c == (*at, B, "refused"))
+            .count();
+        assert_eq!(
+            refused,
+            usize::from(!took),
+            "{name}: {} is taken, or dropped and counted once",
+            words(*ctype)
+        );
+        let list = if took { &mut taken } else { &mut dropped };
+        list.push(words(*ctype));
+    }
+    let recorded =
+        |key: &str| -> Vec<String> { v.get(key).list().iter().map(|w| w.text().into()).collect() };
+    assert_eq!(taken, recorded("taken at B (past the door)"), "{name}");
+    assert_eq!(
+        dropped,
+        recorded("dropped on the door and counted at B"),
+        "{name}"
+    );
+    assert_eq!(
+        sim.b.endpoint.counters().ctype_refused,
+        v.get("B's count of door drops").number(),
+        "{name}: B's count"
+    );
+    // The IP packet: sent by A, and dropped by the transport at B.
+    let mut hands = to_the_door.to_vec();
+    hands.push((When::At(10_200), A, Do::TrySendIp));
+    let sim = run(hands, Vec::new(), false);
+    assert!(
+        v.get("the IP packet").text().starts_with("6/limited"),
+        "{name}: the record"
+    );
+    assert!(sim.counted.contains(&(10_200, B, "limited")), "{name}");
+    assert!(!sim.ip_in.iter().any(|(_, at)| *at == B), "{name}");
+}
+
 // ---- A promotion and the door's end on the reference's records (drafts 69 and 73) ----
 
 /// A stored pair key whose age this process knows: made at `at_ms` on its clock.
@@ -3626,17 +3738,20 @@ fn n70_b_the_references_record_of_a_door_that_ends_at_the_hub_first() {
 /// One case of N75 on the reference's record (`n75-door-member`): hub B and member A
 /// hold a pair key (first contact at 0 s); at 5 s A learns that a suspension against it
 /// is in force (in (a) the hub suspends it at that instant too); A handshakes at 10 s;
-/// at 11 s A sends a `GET_ENTRIES` and a `GET_HELD`; at 12 s the hub sends an `ENTRY`
-/// and a `HEAD`, and in (b), from its normal end, a `HEARTBEAT` and a `PK_REQ` too.
+/// at 11 s A sends a `GET_ENTRIES`, a `GET_HELD` and a `CAND`; at 12 s the hub sends an
+/// `ENTRY`, a `HEAD` and a `CAND_ACK`, and in (b), from its normal end, a `HEARTBEAT`, a
+/// `PK_REQ` and a `CAND` (which no hub sends) too.
 /// Every packet takes 1 ms, as in the record.
 ///
 /// **What of the record is compared:** every value of the case.
 fn n75(case: &str, in_force_at_the_hub: bool) {
-    const NAMES: [(&str, u8); 6] = [
+    const NAMES: [(&str, u8); 8] = [
         ("GET_ENTRIES", 0x11),
         ("GET_HELD", 0x25),
+        ("CAND", 0x30),
         ("ENTRY", 0x12),
         ("HEAD", 0x10),
+        ("CAND_ACK", 0x31),
         ("HEARTBEAT", 0x13),
         ("PK_REQ", 0x04),
     ];
@@ -3652,13 +3767,16 @@ fn n75(case: &str, in_force_at_the_hub: bool) {
         (When::At(10_000), A, Do::Connect),
         (When::At(11_000), A, Do::SendControl(0x11)),
         (When::At(11_000), A, Do::SendControl(0x25)),
+        (When::At(11_000), A, Do::SendControl(0x30)),
         (When::At(12_000), B, Do::SendControl(0x12)),
         (When::At(12_000), B, Do::SendControl(0x10)),
+        (When::At(12_000), B, Do::SendControl(0x31)),
     ]);
     if !in_force_at_the_hub {
         hands.extend([
             (When::At(12_000), B, Do::SendControl(0x13)),
             (When::At(12_000), B, Do::SendControl(0x04)),
+            (When::At(12_000), B, Do::SendControl(0x30)),
         ]);
     }
     let mut sim = Sim::new(&name, &Json::parse("[]"), 1, hands);
@@ -3736,9 +3854,9 @@ fn n75(case: &str, in_force_at_the_hub: bool) {
             }
         }
         let sent = if at_a == B || in_force_at_the_hub {
-            2
+            3
         } else {
-            4
+            6
         };
         assert_eq!(named, sent, "{name}: the record names each frame sent");
         let counted = sim
@@ -3766,7 +3884,7 @@ fn n75(case: &str, in_force_at_the_hub: bool) {
             "{name}: nothing else was dropped by its type"
         );
     }
-    // M was refused nothing (a refusal stops the run), and sent its two frames.
+    // M was refused nothing (a refusal stops the run), and sent its three frames.
     assert_eq!(
         c.get("M's refusals to send").number(),
         0,
@@ -3778,11 +3896,11 @@ fn n75(case: &str, in_force_at_the_hub: bool) {
         .iter()
         .map(Json::text)
         .collect();
-    assert_eq!(sent, ["0x11", "0x25"], "{name}: the record");
+    assert_eq!(sent, ["0x11", "0x25", "0x30"], "{name}: the record");
     assert_eq!(
         sim.all.iter().filter(|s| s.0 == 11_000 && s.1 == A).count(),
-        2,
-        "{name}: M's two packets at 11 s"
+        3,
+        "{name}: M's three packets at 11 s"
     );
     // Draft 76: M's two sessions at 11 s, each with the instant it became Established
     // at M, and the one §5 picks for its frames: the one made last.
@@ -3814,15 +3932,15 @@ fn n75(case: &str, in_force_at_the_hub: bool) {
         made_last.1, on,
         "{name}: the record's session is the one M made last"
     );
-    // M's two packets name one session of the hub's: its end of the handshake of 10 s.
+    // M's three packets name one session of the hub's: its end of the handshake of 10 s.
     let to: Vec<u32> = sim
         .wire
         .iter()
         .filter(|w| w.0 == 11_000 && w.1 == A && w.2 == TRANSPORT)
         .map(|w| w.3)
         .collect();
-    assert_eq!(to.len(), 2, "{name}: M's two transport packets at 11 s");
-    assert_eq!(to[0], to[1], "{name}: both on one session");
+    assert_eq!(to.len(), 3, "{name}: M's three transport packets at 11 s");
+    assert!(to.iter().all(|x| *x == to[0]), "{name}: all on one session");
     assert!(
         first_held(&sim, B, to[0]).is_some_and(|t| t >= 10_000),
         "{name}: M's frames went on the session made at 10 s, not on the older one: \
@@ -3904,6 +4022,8 @@ fn frame_named(what: &str) -> u8 {
         "PK_REQ" | "0x04" => 0x04,
         "HEAD" | "0x10" => 0x10,
         "ENTRY" | "0x12" => 0x12,
+        "CAND" | "0x30" => 0x30,
+        "CAND_ACK" | "0x31" => 0x31,
         other => panic!("a frame the record names: {other}"),
     }
 }
@@ -3913,8 +4033,8 @@ fn frames(list: &Json) -> Vec<u8> {
 }
 
 /// N77 on the reference's record: from the moment M learns of the notice against it,
-/// its older normal session with the hub is under the door's limits at M (two of the
-/// four frames it is given are refused, two of the hub's four are dropped and counted),
+/// its older normal session with the hub is under the door's limits at M (three of the
+/// six frames it is given are refused, three of the hub's six are dropped and counted),
 /// and a handshake the hub starts gives M a control-only session that never becomes a
 /// normal one.
 ///
@@ -3926,20 +4046,24 @@ fn frames(list: &Json) -> Vec<u8> {
 fn n77_the_references_record_of_an_older_session_under_the_door() {
     let v = door_and_members("N77");
     let name = "N77";
-    // At 6 s M is given a `GET_ENTRIES`, a `GET_HELD`, a `HEARTBEAT` and a `SUBMIT`, and
-    // the hub sends a `HEARTBEAT`, a `PK_REQ`, a `HEAD` and an `ENTRY`; at 7 s the hub
-    // starts a handshake.
+    // At 6 s M is given a `GET_ENTRIES`, a `GET_HELD`, a `CAND`, a `HEARTBEAT`, a
+    // `SUBMIT` and a `CAND_ACK`, and the hub sends a `HEARTBEAT`, a `PK_REQ`, a `CAND`, a
+    // `HEAD`, an `ENTRY` and a `CAND_ACK`; at 7 s the hub starts a handshake.
     let sim = door_run(
         name,
         vec![
             (When::At(6_000), A, Do::TrySendControl(0x11)),
             (When::At(6_000), A, Do::TrySendControl(0x25)),
+            (When::At(6_000), A, Do::TrySendControl(0x30)),
             (When::At(6_000), A, Do::TrySendControl(0x13)),
             (When::At(6_000), A, Do::TrySendControl(0x17)),
+            (When::At(6_000), A, Do::TrySendControl(0x31)),
             (When::At(6_000), B, Do::SendControl(0x13)),
             (When::At(6_000), B, Do::SendControl(0x04)),
+            (When::At(6_000), B, Do::SendControl(0x30)),
             (When::At(6_000), B, Do::SendControl(0x10)),
             (When::At(6_000), B, Do::SendControl(0x12)),
+            (When::At(6_000), B, Do::SendControl(0x31)),
             (When::At(7_000), B, Do::Connect),
         ],
         19_999,
@@ -3963,7 +4087,11 @@ fn n77_the_references_record_of_an_older_session_under_the_door() {
     );
     // What M was given, sent and refused.
     let given = frames(a.get("M was given (6 s)"));
-    assert_eq!(given, [0x11, 0x25, 0x13, 0x17], "{name}: the record");
+    assert_eq!(
+        given,
+        [0x11, 0x25, 0x30, 0x13, 0x17, 0x31],
+        "{name}: the record"
+    );
     let sent = frames(a.get("M sent (6 s)"));
     let refused: Vec<u8> = sim
         .refused_out
@@ -4013,7 +4141,11 @@ fn n77_the_references_record_of_an_older_session_under_the_door() {
     assert_eq!(recorded.len(), sent.len(), "{name}: the record");
     // What the hub sent, and what M did with each.
     let hub_sent = frames(a.get("the hub sent (6 s)"));
-    assert_eq!(hub_sent, [0x13, 0x04, 0x10, 0x12], "{name}: the record");
+    assert_eq!(
+        hub_sent,
+        [0x13, 0x04, 0x30, 0x10, 0x12, 0x31],
+        "{name}: the record"
+    );
     let hub_packets: Vec<u32> = sim
         .wire
         .iter()

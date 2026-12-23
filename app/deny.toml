@@ -2,7 +2,13 @@
 # release review's condition: every target the app's code may ever
 # build for, phones included, and the company allowlist, with Tauri's five MPL-2.0
 # crates the only exception.
-# Run, in app/: cargo deny check licenses bans sources
+# Run, in app/: cargo deny check advisories licenses bans sources
+# Advisories run at cargo-deny's defaults: every vulnerability fails, and of the
+# "unmaintained" and "unsound" notices only those on the app's own direct dependencies. At
+# the widest scope (both set to "all") five more are found in Tauri's dependencies:
+# RUSTSEC-2024-0429 (glib 0.18.5, unsound), and RUSTSEC-2024-0370 (proc-macro-error),
+# RUSTSEC-2026-0370 (zvariant), -0371 (zbus_names) and -0372 (zvariant_derive),
+# unmaintained.
 
 [graph]
 targets = [

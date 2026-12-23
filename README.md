@@ -43,8 +43,8 @@ shipped binary enables it.
 
 ## Crates
 
-All are `MIT OR Apache-2.0` and need Rust 1.99. None is published on crates.io yet
-(each is `publish = false`).
+All are `MIT OR Apache-2.0` and need Rust 1.99. Four are published on crates.io, at 0.0.1
+(below); every other one is `publish = false`.
 
 | Crate | Library or binary | What it is now |
 |---|---|---|
@@ -67,9 +67,12 @@ All are `MIT OR Apache-2.0` and need Rust 1.99. None is published on crates.io y
 `unsafe` code is in `k5-net-io` and `k5-enclave` only; every other crate's library
 forbids it. The inventory: [docs/unsafe.md](docs/unsafe.md).
 
-Four crates are to be published on crates.io first, as 0.0.1: `k5-p-crypto`, `k5-p`,
-`k5-net-path` and `k5-net-relay`. They stay at 0.0.x until the protocol has had an
-outside review. `k5-net-ctl` waits until it no longer depends on `k5-net-io`; the
+Four crates are on crates.io, at 0.0.1:
+[`k5-p-crypto`](https://crates.io/crates/k5-p-crypto),
+[`k5-p`](https://crates.io/crates/k5-p),
+[`k5-net-path`](https://crates.io/crates/k5-net-path) and
+[`k5-net-relay`](https://crates.io/crates/k5-net-relay). They stay at 0.0.x until the
+protocol has had an outside review. `k5-net-ctl` waits until it no longer depends on `k5-net-io`; the
 others stay unpublished.
 
 ## Build and check

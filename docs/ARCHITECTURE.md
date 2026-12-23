@@ -277,10 +277,9 @@ it forbids `unsafe` on every other system). Every use is listed in [unsafe.md](u
 
 **Checks** (counts from the tree; [assurance.md](assurance.md) has the commands):
 - **A reference implementation** in Python 3's standard library, written from the
-  specifications alone (`tools/k5p-ref/`), makes the bytes of the test vectors (two of the
-  newest were written by the Rust implementation first). Of the
-  453 vector files (the reference's outputs and the case files that say what each vector
-  is), 435 are read by a Rust test; [agreement.md](agreement.md) lists which and
+  specifications alone (`tools/k5p-ref/`), makes the bytes of the test vectors. Of the
+  454 vector files (the reference's outputs and the case files that say what each vector
+  is), 436 are read by a Rust test; [agreement.md](agreement.md) lists which and
   names the rest.
 - **Interop:** 18 scenarios, 33 runs, each run both ways between the reference's peer and
   `k5-p`'s, with 32 committed oracle transcripts the runs must equal.
@@ -293,5 +292,9 @@ it forbids `unsafe` on every other system). Every use is listed in [unsafe.md](u
   when one place in the code changes. The gate checks that each still finds its text; it
   does not run them.
 
-**Versions.** `k5-p-crypto`, `k5-p`, `k5-net-path` and `k5-net-relay` are 0.0.1, the other
-crates 0.0.0; none is published yet.
+**Versions.** Four crates are on crates.io, at 0.0.1:
+[`k5-p-crypto`](https://crates.io/crates/k5-p-crypto),
+[`k5-p`](https://crates.io/crates/k5-p),
+[`k5-net-path`](https://crates.io/crates/k5-net-path) and
+[`k5-net-relay`](https://crates.io/crates/k5-net-relay).
+The other crates are 0.0.0 and not published.

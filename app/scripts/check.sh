@@ -81,7 +81,7 @@ fi
 echo "tauri's features: $(echo "$feats" | sed -n 's/^tauri feature "\(.*\)"$/\1/p' | tr '\n' ' ')"
 
 step "cargo deny on the app's graph (every target in app/deny.toml)"
-(cd app && cargo deny check licenses bans sources)
+(cd app && cargo deny check advisories licenses bans sources)
 
 step "THIRD-PARTY-NOTICES for the app match its lockfiles"
 python3 -I app/scripts/notices.py --check

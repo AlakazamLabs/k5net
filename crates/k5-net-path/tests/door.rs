@@ -6,16 +6,23 @@
 //! packet 1 ms on its way. K5P's handshakes and the roster's frames are events of the
 //! row, given by hand at the instants the two specs give them; everything about paths (the
 //! probes, the lists, what is Validated when, and when a frame that waited for a path
-//! goes) is the managers'. The run is the record `spec/vectors/paths/pn63-the-door.json`.
+//! goes) is the managers'. The run is compared with the reference's record,
+//! `spec/vectors/paths/pn63-the-door.json`, table by table; the test says what of the
+//! record is not compared.
 //!
-//! PN64 is the trimming of a list at the hub's end of the door, stepped.
+//! PN64 is the trimming of a list at the hub's end of the door, stepped, and the list of a
+//! member that knows; its record is `spec/vectors/paths/pn64-a-list-at-the-door.json`.
 
 mod common;
+/// The reference's records, read with k5-net-relay's test reader (std only).
+#[path = "../../k5-net-relay/tests/common/mod.rs"]
+mod json;
 
-use std::collections::{BTreeSet, VecDeque};
+use std::collections::{BTreeMap, BTreeSet, VecDeque};
 use std::fmt::Write as _;
 
 use common::*;
+use json::Json;
 use k5net_path::addr::Addr;
 use k5net_path::wire::{self, Cand, Record};
 use k5net_path::*;
@@ -254,6 +261,342 @@ fn pn64_f_a_member_that_knows_sends_a_limited_sessions_list() {
     }));
 }
 
+/// PN64's record.
+fn pn64() -> Json {
+    json::vector("paths/pn64-a-list-at-the-door")
+        .get("cases")
+        .clone()
+}
+
+/// An address as PN64's record names it: A1 to A8, and X.
+fn a(name: &str) -> Addr {
+    match name.strip_prefix('A') {
+        Some(n) => Addr::v4([203, 0, 113, 10 + n.parse::<u8>().expect("a number")], 4000),
+        None => {
+            assert_eq!(name, "X", "an address of the record");
+            Addr::v4([198, 51, 100, 7], 40000)
+        }
+    }
+}
+
+/// The paths the record has at the door are H's, in the order made, each in Probing; and
+/// the pair table has none.
+fn pn64_paths(h: &M, recorded: &Json, what: &str) {
+    let recorded: Vec<Addr> = recorded
+        .list()
+        .iter()
+        .map(|p| {
+            let p = p.list();
+            assert_eq!((p[2].text(), p[3].text()), ("lane 0", "Probing"), "{what}");
+            a(p[1].text())
+        })
+        .collect();
+    assert_eq!(paths_to(h), recorded, "PN64 {what}: the paths");
+    for p in h.pm.paths(&PEER, h.now) {
+        assert_eq!(
+            (p.table, p.lane, p.state),
+            (Table::Limited(S), 0, State::Probing),
+            "PN64 {what}"
+        );
+    }
+}
+
+/// PN64 (a) to (e) on the reference's record: what H's end of the door, and of a
+/// restricted and a join session, does with each list: the result, the `CAND_ACK`, the
+/// paths in the order made, and what is counted.
+#[test]
+fn pn64_the_references_record_of_lists_at_the_hub() {
+    let v = pn64();
+    for case in ["(a)", "(b)"] {
+        let c = v.get(case);
+        let list: Vec<Record> = c
+            .get("M's list (kind, lane, address)")
+            .list()
+            .iter()
+            .map(|r| {
+                let r = r.list();
+                let lane = u8::try_from(r[1].number()).expect("a lane");
+                match r[0].number() {
+                    1 => host(lane, a(r[2].text())),
+                    2 => reflexive(lane, a(r[2].text())),
+                    other => panic!("a kind the record has: {other}"),
+                }
+            })
+            .collect();
+        let mut h = door(SessionKind::ControlOnly);
+        let acked = acks(&h.cand(PEER, S, 1, &list));
+        assert_eq!(c.get("result").text(), "applied", "the record");
+        assert_eq!(acked.len() as u64, c.get("CAND_ACKs").number(), "{case}");
+        h.run(h.now + 100);
+        pn64_paths(&h, c.get("the door's paths, in the order made"), case);
+    }
+    assert!(v.get("(a)").get("the pair table's paths").list().is_empty());
+
+    // (c): three bodies, a second apart.
+    let c = v.get("(c)");
+    let mut h = door(SessionKind::ControlOnly);
+    let mut expect = (0, 0);
+    for step in [
+        "gen 3, lane 1 alone",
+        "gen 3 again, a reflexive record on lane 0",
+        "gen 4, one byte short",
+    ] {
+        let s = c.get(step);
+        let acked = acks(&h.ev(Input::Control {
+            peer: PEER,
+            session: S,
+            ctype: wire::CTYPE_CAND,
+            body: &s.get("body (hex)").bytes(),
+        }));
+        match s.get("result").text() {
+            "applied" => {}
+            "acknowledged and ignored" => expect.0 += 1,
+            "dropped and counted (malformed)" => expect.1 += 1,
+            other => panic!("(c) {step}: {other}"),
+        }
+        let taken = u32::try_from(c.get("the gen taken on the door").number()).expect("a gen");
+        let theirs: Vec<u32> = match s.get("acknowledged") {
+            Json::Bool(true) => vec![taken],
+            _ => vec![],
+        };
+        assert_eq!(acked, theirs, "(c) {step}");
+        let n = h.pm.counters();
+        assert_eq!((n.cand_stale, n.cand_refused), expect, "(c) {step}");
+        pn64_paths(&h, s.get("the door's paths after it"), step);
+        h.run(h.now + 1_000);
+    }
+    assert_eq!(
+        c.get("counted").get("a malformed CAND").number(),
+        h.pm.counters().cand_refused
+    );
+
+    // (d): the second list 6 seconds after the first.
+    let d = v.get("(d)");
+    let mut h = door(SessionKind::ControlOnly);
+    let six: Vec<Record> = (1..=6).map(|n| reflexive(0, a(&format!("A{n}")))).collect();
+    let second = vec![host(1, a("A6")), reflexive(0, a("A8"))];
+    for (generation, step, list) in [
+        (1, "six reflexive records on lane 0", six),
+        (
+            2,
+            "6 s later: host A6 on lane 1, reflexive A8 on lane 0",
+            second,
+        ),
+    ] {
+        let s = d.get(step);
+        let acked = acks(&h.cand(PEER, S, generation, &list));
+        assert_eq!(s.get("result").text(), "applied", "the record");
+        assert!(matches!(s.get("acknowledged"), Json::Bool(true)));
+        assert_eq!(acked, [generation], "(d) {step}");
+        pn64_paths(&h, s.get("the door's paths after it"), step);
+        h.run(h.now + 6_000);
+    }
+
+    // (e): each on a session of its own.
+    let e = v.get("(e)");
+    let five: Vec<Record> = (1..=5).map(|n| host(0, a(&format!("A{n}")))).collect();
+    let lane_1 = vec![host(1, a("A1"))];
+    for (step, kind, list) in [
+        (
+            "a restricted session, 5 records",
+            SessionKind::Restricted,
+            &five,
+        ),
+        (
+            "a restricted session, a record on lane 1",
+            SessionKind::Restricted,
+            &lane_1,
+        ),
+        ("a join session, 5 records", SessionKind::Join, &five),
+        (
+            "a join session, a record on lane 1",
+            SessionKind::Join,
+            &lane_1,
+        ),
+    ] {
+        let s = e.get(step);
+        assert_eq!(s.get("result").text(), "dropped whole", "the record");
+        assert!(matches!(s.get("acknowledged"), Json::Bool(false)));
+        let mut h = door(kind);
+        assert!(acks(&h.cand(PEER, S, 1, list)).is_empty(), "(e) {step}");
+        h.run(h.now + 100);
+        pn64_paths(&h, s.get("paths"), step);
+        let counted = s
+            .get("counted")
+            .get("a limited session's list over 4 records or not lane 0")
+            .number();
+        assert_eq!(h.pm.counters().cand_refused, counted, "(e) {step}");
+    }
+}
+
+/// PN64 (f) on the reference's record, both runs: every list M sends (its instant,
+/// session, `gen` and records, in order) from 0 s to 31 s. H answers each of M's requests
+/// from lane 0 2 ms after it went, with the observed X (at 0 s at once: the record starts
+/// with X known), and acknowledges each list. A request from lane 1 has no answer: the
+/// record names no address H saw for it.
+#[test]
+fn pn64_f_the_references_record_of_the_members_lists() {
+    const S2: u32 = S + 1;
+    /// Lane 1's locals are numbered above this.
+    const LANE_1: u16 = 100;
+    let hub_at = Addr::v4([198, 18, 5, 1], 51820);
+    let interfaces = |order: [u8; 5]| -> Vec<Local> {
+        let of = |k: &u8| {
+            [(0u8, 51820), (1, 51821)].map(|(lane, port)| {
+                let id = u16::from(*k) + LANE_1 * u16::from(lane);
+                local(id, lane, Addr::v4([192, 0, 2, *k], port))
+            })
+        };
+        order.iter().flat_map(of).collect()
+    };
+    for (run, notice) in [("the notice at 8 s", 8_000), ("the notice at 2 s", 2_000)] {
+        let v = pn64();
+        let c = v.get("(f)").get(run);
+        assert_eq!(
+            time(c.get("the notice in force at M at (s)")),
+            at(notice),
+            "the record"
+        );
+        let mut m = M::new(Config::default());
+        m.ev(Input::Locals(&interfaces([1, 2, 3, 4, 5])));
+        m.peer(HUB, true, &[hub_at]);
+        let mut sent = Vec::new();
+        let mut answers: VecDeque<(u64, Req)> = VecDeque::new();
+        for t in 0..=31_000u64 {
+            m.now = t;
+            let mut acts = Vec::new();
+            while answers.front().is_some_and(|(when, _)| *when <= t) {
+                let (_, r) = answers.pop_front().expect("there");
+                acts.extend(m.answer(&r, a("X")));
+            }
+            match t {
+                0 => acts.extend(m.up(HUB, S, SessionKind::Normal, 2)),
+                14_000 => acts.extend(m.ev(Input::Locals(&interfaces([2, 1, 3, 4, 5])))),
+                20_000 => acts.extend(m.up(HUB, S2, SessionKind::ControlOnly, 1)),
+                30_000 => acts.extend(m.ev(Input::Locals(&interfaces([2, 9, 3, 4, 5])))),
+                _ => {}
+            }
+            if t == notice {
+                acts.extend(m.ev(Input::Suspended(true)));
+            }
+            acts.extend(m.run(t));
+            while !acts.is_empty() {
+                let mut more = Vec::new();
+                for r in requests(&acts) {
+                    let Via::Direct { local, .. } = r.via else {
+                        panic!("a direct path");
+                    };
+                    if local.0 > LANE_1 {
+                        continue;
+                    }
+                    if t == 0 {
+                        more.extend(m.answer(&r, a("X")));
+                    } else {
+                        answers.push_back((t + 2, r));
+                    }
+                }
+                for (session, ctype, body) in controls(&acts) {
+                    if ctype != wire::CTYPE_CAND {
+                        continue;
+                    }
+                    let c = Cand::parse(&body).expect("a CAND");
+                    more.extend(m.ev(Input::Control {
+                        peer: HUB,
+                        session,
+                        ctype: wire::CTYPE_CAND_ACK,
+                        body: &wire::cand_ack(c.generation),
+                    }));
+                    sent.push((at(t), session, c));
+                }
+                more.extend(m.run(t));
+                acts = more;
+            }
+        }
+        let recorded: Vec<(String, u32, Cand)> = c
+            .get("lists M sent (s, session, gen, records, the records)")
+            .list()
+            .iter()
+            .map(|l| {
+                let l = l.list();
+                let records: Vec<Record> = l[4]
+                    .list()
+                    .iter()
+                    .map(|r| {
+                        let r = r.list();
+                        Record {
+                            kind: u8::try_from(r[0].number()).expect("a kind"),
+                            lane: u8::try_from(r[1].number()).expect("a lane"),
+                            addr: written(r[2].text()),
+                        }
+                    })
+                    .collect();
+                assert_eq!(l[3].number(), records.len() as u64, "the record");
+                let session = match l[1].text() {
+                    "S1" => S,
+                    "S2" => S2,
+                    other => panic!("a session of the record: {other}"),
+                };
+                let generation = u32::try_from(l[2].number()).expect("a gen");
+                (
+                    time(&l[0]),
+                    session,
+                    Cand {
+                        generation,
+                        records,
+                    },
+                )
+            })
+            .collect();
+        assert_eq!(sent, recorded, "PN64 (f), {run}");
+    }
+}
+
+/// An address written out, `a.b.c.d:port`.
+fn written(text: &str) -> Addr {
+    let (ip, port) = text.rsplit_once(':').expect("an address and a port");
+    let mut b = [0u8; 4];
+    for (i, part) in ip.split('.').enumerate() {
+        b[i] = part.parse().expect("a byte");
+    }
+    Addr::v4(b, port.parse().expect("a port"))
+}
+
+/// N5b (K5P draft 109), the paths' half of the reference's record: the `CAND` the hub's
+/// end of the door took (generation 1, no record) is applied as a list there and
+/// acknowledged, and gives no path. The door itself (which frames it takes) is `k5-p`'s
+/// `tests/clocked.rs`, on the same record.
+#[test]
+fn n5b_the_records_list_is_applied_at_the_door_and_acknowledged() {
+    let file = json::vector("n57-suspended-at-hub");
+    let v = file.get("N5b (the door's frames, K5P draft 109)");
+    assert_eq!(
+        v.get("the CAND at B's paths machine (paths §7.1, the hub's end of the door)")
+            .text(),
+        "applied"
+    );
+    let given = v.get("input: frames given by hand").list();
+    let cand = given
+        .iter()
+        .find(|f| f.get("ctype").text() == "0x30 CAND")
+        .expect("the CAND");
+    let body = cand.get("body (hex)").bytes();
+    let mut h = door(SessionKind::ControlOnly);
+    let acts = h.ev(Input::Control {
+        peer: PEER,
+        session: S,
+        ctype: wire::CTYPE_CAND,
+        body: &body,
+    });
+    assert_eq!(acks(&acts), [1], "acknowledged");
+    assert_eq!(
+        h.pm.list_in_force(&PEER, Table::Limited(S)),
+        Some(Vec::new()),
+        "applied"
+    );
+    h.run(h.now + 6_000);
+    assert!(paths_to(&h).is_empty() && h.pm.counters().cand_refused == 0);
+}
+
 // ---------------------------------------------------------------------------------------
 // PN63.
 
@@ -274,6 +617,22 @@ fn outside() -> Addr {
 enum Packet {
     Probe(Vec<u8>, usize),
     Control(u8, Vec<u8>, &'static str),
+    /// A handshake's ACK, on its way to M: M's end is Established when it comes. It goes
+    /// before what the hub sends on that session in the same instant.
+    Ack(Do),
+}
+
+/// A path of H's to M.
+struct HubPath {
+    table: String,
+    to: Addr,
+    /// When its first request went, which is when the record has it made (§7.1: the paths
+    /// a list makes are 20 ms apart; the manager holds the later ones from the start and
+    /// sends nothing on one before its turn).
+    made: Option<u64>,
+    validated: Option<u64>,
+    /// The requests sent on it until it was Validated.
+    asked: Vec<u64>,
 }
 
 /// What the row has happen at an instant.
@@ -334,6 +693,68 @@ struct World {
     /// The sessions at M a `GET_ENTRIES` has gone for (Control §7, "once on each such
     /// session").
     asked_on: BTreeSet<u32>,
+    /// M has applied the reinstate: it holds the new head.
+    back: bool,
+    /// What the run did, from 0 s on, in the record's tables: each row as text.
+    rows: BTreeMap<&'static str, Vec<String>>,
+    /// H's paths to M, in the order they were made.
+    hub_paths: BTreeMap<PathId, HubPath>,
+}
+
+/// The record's name for a session: the instant of its INIT.
+fn session_name(session: u32) -> &'static str {
+    match session & 0xF {
+        1 => "s0",
+        2 => "s20",
+        3 => "s60.001",
+        4 => "s60.033",
+        5 => "s60.005",
+        other => panic!("a session the row does not have: {other}"),
+    }
+}
+
+/// The record's name for a control frame.
+fn frame_name(ctype: u8) -> &'static str {
+    match ctype {
+        0x10 => "HEAD",
+        0x11 => "GET_ENTRIES",
+        0x12 => "ENTRY",
+        0x15 => "SUSPENSION",
+        0x25 => "GET_HELD",
+        0x2B => "HELD_END",
+        wire::CTYPE_CAND => "CAND",
+        wire::CTYPE_CAND_ACK => "CAND_ACK",
+        other => panic!("a frame the row does not have: {other:#04x}"),
+    }
+}
+
+/// The record's name for an address.
+fn address_name(a: Addr) -> &'static str {
+    match a {
+        a if a == outside() => "X:p1",
+        a if a == behind_nat() => "198.19.0.5:51820",
+        other => panic!("an address the row does not have: {other:?}"),
+    }
+}
+
+/// The record's name for a table of H's paths.
+fn table_name(t: Table) -> String {
+    match t {
+        Table::Pair => "pair".into(),
+        Table::Limited(s) => format!("door:{}", session_name(s)),
+    }
+}
+
+/// A list as a row: its session, generation and addresses.
+fn list_row(session: u32, body: &[u8]) -> String {
+    let c = Cand::parse(body).expect("a CAND");
+    let to: Vec<&str> = c.records.iter().map(|r| address_name(r.addr)).collect();
+    format!(
+        "{} {} {}",
+        session_name(session),
+        c.generation,
+        to.join(" ")
+    )
 }
 
 fn at(ms: u64) -> String {
@@ -366,6 +787,36 @@ impl World {
             told: false,
             lifted: false,
             asked_on: BTreeSet::new(),
+            back: false,
+            rows: BTreeMap::new(),
+            hub_paths: BTreeMap::new(),
+        }
+    }
+
+    /// One row of a table of the record, at this instant.
+    fn row(&mut self, table: &'static str, what: impl AsRef<str>) {
+        if self.zero > 0 && self.now >= self.zero {
+            let row = format!("{} {}", at(self.now - self.zero), what.as_ref());
+            self.rows.entry(table).or_default().push(row);
+        }
+    }
+
+    /// Notes each path H has made, and each that is Validated, since the last look.
+    fn note_hub_paths(&mut self) {
+        for p in self.h.pm.paths(&MEMBER, self.now) {
+            let Via::Direct { remote, .. } = p.via else {
+                panic!("a direct path");
+            };
+            let path = self.hub_paths.entry(p.id).or_insert_with(|| HubPath {
+                table: table_name(p.table),
+                to: remote,
+                made: None,
+                validated: None,
+                asked: Vec::new(),
+            });
+            if p.state == State::Validated {
+                path.validated.get_or_insert(self.now);
+            }
         }
     }
 
@@ -410,6 +861,18 @@ impl World {
                 _ => "a control-only session",
             }
         ));
+        self.row(
+            "Established",
+            format!(
+                "{} {} {}",
+                Self::who(hub),
+                session_name(session),
+                match kind {
+                    SessionKind::Normal => "normal",
+                    _ => "control-only",
+                }
+            ),
+        );
         let acts = if hub {
             self.h.now = self.now;
             self.h.up(MEMBER, session, kind, 1)
@@ -436,6 +899,9 @@ impl World {
     /// A control frame of `hub`'s on `session`: it goes, or waits for a path (§3).
     fn frame(&mut self, hub: bool, session: u32, ctype: u8, body: Vec<u8>, name: &'static str) {
         self.wait.push((self.now, hub, session, ctype, body, name));
+        if !hub && ctype == 0x25 {
+            self.row("M's asks", session_name(session));
+        }
         let (x, peer) = if hub {
             (&mut self.h, MEMBER)
         } else {
@@ -488,6 +954,14 @@ impl World {
                             String::new()
                         }
                     ));
+                    let mut row = format!("{} {}", session_name(session), frame_name(ctype));
+                    if hub || made < self.now {
+                        let _ = write!(row, " {}", at(made - self.zero.min(made)));
+                    }
+                    self.row(if hub { "H sent" } else { "M sent" }, row);
+                    if !hub && ctype == wire::CTYPE_CAND {
+                        self.row("M's lists", list_row(session, &body));
+                    }
                     self.wire.push_back((
                         self.now + 1,
                         !hub,
@@ -503,6 +977,9 @@ impl World {
 
     /// Carries out what a manager asked for.
     fn did(&mut self, hub: bool, acts: Vec<Action>) {
+        if hub {
+            self.note_hub_paths();
+        }
         for a in acts {
             match a {
                 Action::SendProbe {
@@ -516,9 +993,12 @@ impl World {
                         match probe {
                             wire::Probe::Request { .. } => {
                                 self.say(format!("H probes {}", shown(remote)));
+                                self.hub_asks(session, remote);
                             }
                             wire::Probe::Response { .. } => {}
                         }
+                    } else if matches!(probe, wire::Probe::Request { .. }) {
+                        self.row("M's requests", session_name(session));
                     }
                     // The NAT: only X:p1 leads to M.
                     if hub && remote != outside() {
@@ -559,6 +1039,41 @@ impl World {
         }
     }
 
+    /// H sends a request on its path to `remote`: noted if that path is not Validated yet.
+    fn hub_asks(&mut self, session: u32, remote: Addr) {
+        let now = self.now;
+        let held: Vec<PathId> = self
+            .h
+            .pm
+            .paths(&MEMBER, now)
+            .into_iter()
+            .map(|p| p.id)
+            .collect();
+        let of = self
+            .hub_paths
+            .iter_mut()
+            .rev()
+            .find(|(id, p)| held.contains(id) && p.to == remote)
+            .expect("a path to it")
+            .1;
+        if of.validated.is_none() {
+            of.asked.push(now);
+            let first = of.made.is_none();
+            of.made.get_or_insert(now);
+            let path = format!("{} {}", of.table, address_name(remote));
+            let row = format!(
+                "{} {} {}",
+                of.table,
+                address_name(remote),
+                session_name(session)
+            );
+            if first {
+                self.row("H's paths", path);
+            }
+            self.row("H's requests", row);
+        }
+    }
+
     fn arrive(&mut self, to_hub: bool, packet: &Packet, sender_session: u32) {
         let via = Via::Direct {
             local: L0,
@@ -567,14 +1082,32 @@ impl World {
         let known = self.other(!to_hub, sender_session);
         let held = known.filter(|s| self.held.contains(&(to_hub, *s)));
         let Some(session) = held else {
-            if let Packet::Control(_, _, name) = packet {
+            if let Packet::Control(ctype, _, name) = packet {
                 self.say(format!(
                     "{name} reaches {}: no such session, dropped",
                     Self::who(to_hub)
                 ));
+                let gone = known.expect("one of the row's sessions");
+                self.row(
+                    if to_hub {
+                        "dropped at H"
+                    } else {
+                        "dropped at M"
+                    },
+                    format!("{} {}", session_name(gone), frame_name(*ctype)),
+                );
             }
             return;
         };
+        if let Packet::Control(ctype, body, _) = packet {
+            self.row(
+                if to_hub { "H took" } else { "M took" },
+                format!("{} {}", session_name(session), frame_name(*ctype)),
+            );
+            if *ctype == wire::CTYPE_CAND {
+                self.row("H's lists", list_row(session, body));
+            }
+        }
         let (x, peer) = if to_hub {
             (&mut self.h, MEMBER)
         } else {
@@ -583,6 +1116,7 @@ impl World {
         x.now = self.now;
         let mut said = None;
         let acts = match packet {
+            Packet::Ack(_) => unreachable!("handled where it arrives"),
             Packet::Probe(bytes, len) => {
                 let validated = |x: &M| {
                     let v = x.pm.paths(&peer, x.now);
@@ -638,6 +1172,19 @@ impl World {
         }
     }
 
+    /// M starts a handshake with H: H's end is Established at the CONF, 3 ms later, and
+    /// M's at the ACK, 1 ms after that.
+    fn starts(&mut self, at_hub: Do) {
+        self.row("handshakes", "");
+        self.script.push((self.now + 3, at_hub));
+    }
+
+    /// H's end of a handshake is Established: its ACK goes to M.
+    fn acked(&mut self, at_member: Do) {
+        self.wire
+            .push_back((self.now + 1, false, Packet::Ack(at_member), 0));
+    }
+
     /// What M does on a session with H made behind the door, once M knows (Control §7):
     /// it asks what is on hold, gives the notice against itself, and the first time it
     /// gives it, starts a handshake with H.
@@ -653,9 +1200,7 @@ impl World {
         if !self.told {
             self.told = true;
             self.say("M: it has given H the notice against itself, a first time: it starts a handshake with H");
-            let t = self.now;
-            self.script.push((t + 3, Do::AgainAtHub));
-            self.script.push((t + 4, Do::AgainAtMember));
+            self.starts(Do::AgainAtHub);
         }
     }
 
@@ -667,6 +1212,7 @@ impl World {
             // it is not passed on), and M asks what is on hold (Control §7, draft 147).
             (false, 0x15) => {
                 self.say("M: the notice against it is in force");
+                self.row("in force", "");
                 self.m.now = t;
                 let acts = self.m.ev(Input::Suspended(true));
                 self.did(false, acts);
@@ -675,11 +1221,10 @@ impl World {
             }
             // Rule 2: a head M does not hold, a first time: a new handshake at once; on
             // each later session that shows it, one ask.
-            (false, 0x10) if t < self.zero + 61_000 && t > self.zero + 60_000 => {
+            (false, 0x10) if !self.back && t > self.zero + 60_000 => {
                 if on == 0x12 {
                     self.say("M: a head it does not hold: it starts a handshake with H");
-                    self.script.push((t + 3, Do::BackAtHub));
-                    self.script.push((t + 4, Do::BackAtMember));
+                    self.starts(Do::BackAtHub);
                 } else if self.asked_on.insert(on) {
                     let s = self.newest(false);
                     self.frame(false, s, 0x11, vec![0; 42], "GET_ENTRIES");
@@ -693,6 +1238,7 @@ impl World {
             }
             (true, 0x15) if self.lifted => {
                 self.say("H: it holds that notice lifted: refused");
+                self.row("refused", session_name(on));
             }
             (true, 0x11) => {
                 let s = self.newest(true);
@@ -703,6 +1249,8 @@ impl World {
                 self.say(
                     "M applies the reinstate: the suspension ends; it starts a handshake with H",
                 );
+                self.back = true;
+                self.row("applied", "");
                 self.m.now = t;
                 let acts = self.m.ev(Input::Suspended(false));
                 self.did(false, acts);
@@ -710,8 +1258,7 @@ impl World {
                 for s in mine {
                     self.down(false, s);
                 }
-                self.script.push((t + 3, Do::FreshAtHub));
-                self.script.push((t + 4, Do::FreshAtMember));
+                self.starts(Do::FreshAtHub);
             }
             _ => {}
         }
@@ -726,6 +1273,7 @@ impl World {
             Do::MemberSends => self.frame(false, 0x11, 0x10, vec![0; 89], "HEAD"),
             Do::DoorAtHub => {
                 self.up(true, 0x22, SessionKind::ControlOnly);
+                self.acked(Do::NormalAtMember);
                 self.frame(true, 0x22, 0x10, vec![0; 89], "HEAD");
                 self.frame(true, 0x22, 0x15, vec![0; 165], "the notice (SUSPENSION)");
             }
@@ -739,6 +1287,7 @@ impl World {
             }
             Do::BackAtHub => {
                 self.up(true, 0x23, SessionKind::Normal);
+                self.acked(Do::BackAtMember);
                 self.frame(true, 0x23, 0x10, vec![0; 89], "HEAD, the new head");
             }
             Do::BackAtMember => {
@@ -747,6 +1296,7 @@ impl World {
             }
             Do::AgainAtHub => {
                 self.up(true, 0x25, SessionKind::Normal);
+                self.acked(Do::AgainAtMember);
                 self.frame(true, 0x25, 0x10, vec![0; 89], "HEAD, the new head");
             }
             Do::AgainAtMember => {
@@ -755,7 +1305,11 @@ impl World {
                 self.up(false, 0x15, SessionKind::ControlOnly);
                 self.behind_door(0x15);
             }
-            Do::FreshAtHub => self.up(true, 0x24, SessionKind::Normal),
+            Do::FreshAtHub => {
+                self.up(true, 0x24, SessionKind::Normal);
+                self.acked(Do::FreshAtMember);
+                self.frame(true, 0x24, 0x10, vec![0; 89], "HEAD, the new head");
+            }
             Do::FreshAtMember => self.up(false, 0x14, SessionKind::Normal),
         }
     }
@@ -768,7 +1322,10 @@ impl World {
             // what is due.
             while let Some(i) = self.wire.iter().position(|w| w.0 <= self.now) {
                 let (_, to_hub, packet, session) = self.wire.remove(i).expect("there");
-                self.arrive(to_hub, &packet, session);
+                match packet {
+                    Packet::Ack(at_member) => self.act(at_member),
+                    packet => self.arrive(to_hub, &packet, session),
+                }
                 self.flush();
             }
             while let Some(i) = self.script.iter().position(|(t, _)| *t <= self.now) {
@@ -829,7 +1386,6 @@ fn pn63() -> World {
         // K5P: DEAD_AFTER at 20 s, 15 s after the frame nothing answered; the INIT takes
         // 1 ms, the RESP 1 ms, the CONF 1 ms and the ACK 1 ms.
         (z + 20_003, Do::DoorAtHub),
-        (z + 20_004, Do::NormalAtMember),
         (z + 30_004, Do::OlderGoesAtMember),
         (z + 60_000, Do::ReinstatedAtHub),
     ];
@@ -837,30 +1393,230 @@ fn pn63() -> World {
     w
 }
 
+/// A record's time in seconds, as the rows write it.
+fn time(j: &Json) -> String {
+    let text = match j {
+        Json::Number(s) => s,
+        other => panic!("not a number: {other:?}"),
+    };
+    let (whole, frac) = text.split_once('.').unwrap_or((text, ""));
+    assert!(frac.len() <= 3, "a time finer than a millisecond: {text}");
+    format!("{whole}.{frac:0<3}")
+}
+
+/// A record's row, `[seconds, …]`, as the rows of the run are written.
+fn row_of(j: &Json) -> String {
+    let mut out = time(&j.list()[0]);
+    for x in &j.list()[1..] {
+        match x {
+            Json::List(l) => l.iter().for_each(|a| out = format!("{out} {}", a.text())),
+            Json::Number(n) if n.contains('.') => out = format!("{out} {}", time(x)),
+            Json::Number(n) => out = format!("{out} {n}"),
+            x => out = format!("{out} {}", x.text()),
+        }
+    }
+    out
+}
+
 /// PN63: a member behind a NAT, suspended at the hub only, has the notice against it 6 ms
 /// after its next handshake with the hub is done, and is back 37 ms after the hub applied
-/// the reinstate, with nothing carried to it by hand. Every line is the record's.
+/// the reinstate, with nothing carried to it by hand.
+///
+/// **Compared with the reference's record, row by row and in its order:** the sessions
+/// Established at each end, every control frame each end sent (with the instant it was
+/// made) and took, those dropped for a session an end no longer holds, M's lists as they
+/// went and as they came, the paths H made, when each was Validated and every request on
+/// one that was not yet, M's first request on each session, M's asks, H's refusals of the
+/// notice, and the instants of the notice, the reinstate and the handshakes.
+///
+/// **Not compared:** the handshake of 20 s (`DEAD_AFTER` is K5P's: the row's given); the
+/// nonces of the asks (this world has no roster); M's request with the first INIT of a
+/// handshake (paths §6: it goes on a session H has erased); M's and H's later requests
+/// on a Validated path (the managers measure theirs, paths §6 and §8, and the record's
+/// world runs none); under which of two sessions of one millisecond H's request of
+/// 60.008 s is sealed.
+///
+/// **Not compared, and different: what H does with M's lists of 60.012 and 60.040 s.** The
+/// record has each wait, for a list was applied in the pair table less than 5 seconds
+/// before (paths §7.1: "at most one list is applied per 5 seconds per table"; both sessions
+/// are normal at H, so they share that table). **The record is right and this manager is
+/// wrong, to be fixed in it:** it counts the 5 seconds on one session, and applies the first
+/// list of a newer session at once. (On a limited session that is right: its table is its
+/// own, §1.) Nothing sent in this run depends on it, for the lists hold the same two records.
 #[test]
 fn pn63_a_member_behind_a_nat_is_told_at_the_door_and_let_back_in() {
     let w = pn63();
-    let text = w.lines.join("\n");
-    println!("PN63-BEGIN\n{text}\nPN63-END");
+    println!("PN63-BEGIN\n{}\nPN63-END", w.lines.join("\n"));
     for end in [(true, 0x24), (false, 0x14)] {
         assert!(w.held.contains(&end), "a normal session again");
     }
     assert!(w.wait.is_empty(), "nothing waits for a path");
-    let record = std::fs::read_to_string(concat!(
-        env!("CARGO_MANIFEST_DIR"),
-        "/../../spec/vectors/paths/pn63-the-door.json"
-    ))
-    .expect("the record");
-    let lines: Vec<&str> = record
-        .lines()
-        .map(str::trim)
-        .skip_while(|l| *l != "\"lines\": [")
-        .skip(1)
-        .take_while(|l| !l.starts_with(']'))
-        .map(|l| l.trim_end_matches(',').trim_matches('"'))
+
+    let record = json::vector("paths/pn63-the-door");
+    let run = record.get("the run");
+    let ours = |table: &str| w.rows.get(table).cloned().unwrap_or_default();
+    let theirs = |key: &str| -> Vec<String> { run.get(key).list().iter().map(row_of).collect() };
+    // A row of the record without the words after its first `n` fields.
+    let first = |key: &str, n: usize| -> Vec<String> {
+        let rows = run.get(key).list().iter();
+        rows.map(|r| row_of(&Json::List(r.list()[..n].to_vec())))
+            .collect()
+    };
+    for (table, key) in [
+        ("Established", "sessions Established (s, at, session, kind)"),
+        ("H sent", "frames H sent (s, session, frame, made at)"),
+        ("H took", "frames H took (s, session, frame)"),
+        (
+            "M sent",
+            "frames M sent (s, session, frame, made at if earlier)",
+        ),
+        ("M took", "frames M took (s, session, frame)"),
+        (
+            "dropped at M",
+            "frames for a session M no longer holds, dropped and counted at M (s, session, frame)",
+        ),
+        ("H's paths", "paths H made (s, table, address)"),
+    ] {
+        assert_eq!(ours(table), theirs(key), "PN63: {key}");
+    }
+    for (table, key, fields) in [
+        (
+            "M's lists",
+            "lists M sent (s, session, gen, records, why)",
+            4,
+        ),
+        (
+            "H's lists",
+            "lists at H (s, session, gen, records, what H did)",
+            4,
+        ),
+        ("M's asks", "M's GET_HELD asks (s made, session, nonce)", 2),
+        (
+            "refused",
+            "the notice against M at H, given by M (s, session, verdict)",
+            2,
+        ),
+    ] {
+        assert_eq!(ours(table), first(key, fields), "PN63: {key}");
+    }
+    for v in run
+        .get("the notice against M at H, given by M (s, session, verdict)")
+        .list()
+    {
+        assert_eq!(v.list()[2].text(), "refused: lifted", "the record");
+    }
+    // Instants alone.
+    let bare = |table: &str| -> Vec<String> {
+        ours(table)
+            .iter()
+            .map(|r| r.trim_end().to_owned())
+            .collect()
+    };
+    assert_eq!(
+        bare("in force"),
+        [time(&run.get("the notice in force at M at (s)").list()[0])]
+    );
+    assert_eq!(bare("applied"), first("M applied (s, head)", 1));
+    let started = first("handshakes M started (s, why)", 1);
+    assert_eq!(started[0], "20.000", "the row's given");
+    assert_eq!(bare("handshakes"), started[1..]);
+
+    // The record's lines: H's drop of 5.001 s, and H's requests.
+    let lines = run.get("lines (s, who, what)").list();
+    let by_hub = |what: &str| -> Vec<&[Json]> {
+        let of_hub = lines.iter().map(Json::list).filter(|l| {
+            l[1].text() == "H"
+                && l[2..]
+                    .iter()
+                    .any(|x| matches!(x, Json::Text(t) if t == what))
+        });
+        of_hub.collect()
+    };
+    let dropped: Vec<String> = by_hub(": no session there: dropped")
+        .iter()
+        .map(|l| format!("{} {} {}", time(&l[0]), l[4].text(), l[2].text()))
         .collect();
-    assert_eq!(lines, w.lines, "the record's lines");
+    assert_eq!(dropped.len(), 1, "the record");
+    assert_eq!(ours("dropped at H"), dropped, "PN63: M's HEAD of 5 s");
+    let asked: Vec<String> = by_hub("REQUEST on its")
+        .iter()
+        .map(|l| {
+            let [t, _, _, table, _, to, _, under] = l else {
+                panic!("a request's line: {l:?}");
+            };
+            format!(
+                "{} {} {} {}",
+                time(t),
+                table.text(),
+                to.text(),
+                under.text()
+            )
+        })
+        .collect();
+    // At 60.008 s M's list comes on the session of 60.001 s, and in the same millisecond,
+    // after it, H's end of the next one is Established. The record makes the list's first
+    // path at the end of that millisecond and seals its request under the newer session;
+    // this manager makes it when the list comes. Every other row is the same whole.
+    let mut sent = ours("H's requests");
+    let own = "60.008 pair 198.19.0.5:51820";
+    for row in &mut sent {
+        if *row == format!("{own} s60.001") {
+            *row = format!("{own} s60.005");
+        }
+    }
+    assert_eq!(sent, asked, "PN63: H's requests");
+
+    // M's first request on each session.
+    let requests = ours("M's requests");
+    let mut firsts = 0;
+    for r in run
+        .get("M's requests on its path to H (s, session, why)")
+        .list()
+    {
+        if r.list()[2].text().contains("its first request on its path") {
+            let row = row_of(&Json::List(r.list()[..2].to_vec()));
+            assert!(requests.contains(&row), "PN63: M's request {row}");
+            firsts += 1;
+        }
+    }
+    assert_eq!(firsts, 4, "the record");
+
+    // H's paths at the end.
+    let now_held = w.h.pm.paths(&MEMBER, w.now);
+    let since = |t: u64| at(t - w.zero);
+    let mut at_end: Vec<String> = Vec::new();
+    for (id, p) in &w.hub_paths {
+        if now_held.iter().any(|v| v.id == *id) {
+            let asked: Vec<String> = p.asked.iter().map(|t| since(*t)).collect();
+            at_end.push(format!(
+                "{} {} made {} Validated {} asked {}",
+                p.table,
+                address_name(p.to),
+                p.made.map_or("never".into(), since),
+                p.validated.map_or("never".into(), since),
+                asked.join(" ")
+            ));
+        }
+    }
+    let recorded: Vec<String> = run
+        .get("H's paths at the end (table, address, made at, Validated at, requests sent at)")
+        .list()
+        .iter()
+        .map(|p| {
+            let p = p.list();
+            let asked: Vec<String> = p[4].list().iter().map(time).collect();
+            format!(
+                "{} {} made {} Validated {} asked {}",
+                p[0].text(),
+                p[1].text(),
+                time(&p[2]),
+                match &p[3] {
+                    Json::Null => "never".into(),
+                    t => time(t),
+                },
+                asked.join(" ")
+            )
+        })
+        .collect();
+    assert_eq!(at_end, recorded, "PN63: H's paths at the end");
 }

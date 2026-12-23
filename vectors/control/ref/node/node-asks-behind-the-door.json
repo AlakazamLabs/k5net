@@ -1,0 +1,2534 @@
+{
+ "record": "node-asks-behind-the-door",
+ "rows": "CN201 (control draft 147, \u00a77 and \u00a78's table: GET_HELD from behind the door)",
+ "what": "Hub H and member M, an approver's device; a notice against M (approved by token key tokS) is in force at both but where a case says other. R is a held re-root of the form one token, approved by tokA. M asks H GET_HELD with a nonce; H answers by \u00a78.1: each held re-root (an ENTRY), HEAD, then HELD_END naming its nonce and the held re-roots; the answer is whole when M holds every re-root it names (\u00a74.3). Every frame is 1 ms on its way, unless a case loses it. Sessions are Established when a case says (the handshakes that make them are not run); a session's two ends are erased each by itself. (a) H holds R and M was never given it. Their session S1, the door at both ends, is Established at 0 s; every frame arrives. (b) As (a), but H is given R at 10 s; H's HEAD arrives at 60 s; the next session S2 is Established at 120 s. (c) The notice is in force at H, which holds R, and M does not know; M holds a session S0 whose other end H has erased. At 0 s M is given the notice as a file; its next session with H, S1, is Established at 2 s, and S0 is erased at M in that instant, before H's answer comes. (d) As (a), but nothing H sends arrives except a HEAD at 60, 120 and 180 s; the next session S2 is Established at 200 s. (e) As (a), but M restarts before 0 s. (f) As (d), but at 0 s, after its ask, M applies a reinstate that lifts the notice (H has not); a new session S2 at 30 s, the door at H's end. (g) After (a): at 5 s M's operator vetoes tokA, the key that approved R; H holds a session with another machine Q.",
+ "required": "(a) one GET_HELD at 0 s; M holds R, with the alarm; no other ask on that session. (b) one ask at 0 s, answered with nothing on hold; none at 60 s; one at 120 s with another nonce, and M holds R. (c) asks at 0 s, before M's own notice goes, and at 1 s, both lost; one at 2 s on the new session, none for the older one's end; M holds R; none after. (d) asks at 0, 1, 3 and 7 s, none at the HEADs; then at 200, 201, 203 and 207 s; no nonce twice. (e) as (a). (f) one ask at 0 s and none after it. (g) the veto goes to H through the door; H drops R and passes the veto to Q",
+ "readings": [
+  "CN201's world: names, not bytes; the door's frame rules are scenarios.door_in_takes and door_from_hub_takes (K5P \u00a72), the same as on the K5P machine; a session is the case's, and a handshake that \u00a77 has M start (the first time it sends the notice against itself to H; in (f) the one the end of the suspension starts) is recorded and not run: the case names every session there is (the row says so, control draft 147)",
+  "a session made while the notice is in force is control-only at M, and a newer one takes the older one's place in the slot, which is erased at M at that instant (K5P \u00a75, draft 109): S1 at 120 s in (b) and at 200 s in (d)",
+  "H's answer is \u00a78.1's: an ENTRY for each held re-root, HEAD, then HELD_END naming the nonce and the held re-roots; the answer is whole when M holds each re-root it names (\u00a74.3)",
+  "on a session made while the notice is in force M asks first and then gives the notice against itself (\u00a77: it asks before it gives the hub the notice; on a new session that notice goes last); a repeat has a new nonce (\u00a78's table)",
+  "(c): the file's notice came on no session, so M passes it on to its session with H, after its ask; the older session is erased at M at 2 s, in the instant S1 is Established, and its repeats ended there (the new ask's rule)",
+  "(e): a restart keeps the notice (on the disk) and forgets what M sent before; the session of 0 s is the first after it, so M asks on it as in (a)",
+  "(f): the reinstate is applied at 0 s after the ask, in the same millisecond; it ends the ask's repeats, and S2 at 30 s is a session of a machine no longer suspended",
+  "on each new session with M, H sends its HEAD (\u00a78.2) and, at its end of the door, the notice in force against M (\u00a77); M drops that notice as a repeat. H's HEAD every 60 seconds (\u00a74.1) is not run: each case names the HEADs that matter",
+  "(g): the veto goes on every session M holds (\u00a74.3), here S1, the door; H takes it there (the door takes OBJECTION), drops R (one token, tokA's) and passes the veto on to every session but the one it came on"
+ ],
+ "cases": {
+  "(a)": {
+   "M's GET_HELD (s, session, nonce)": [
+    [
+     0.0,
+     "S1",
+     1
+    ]
+   ],
+   "what M sent (s, session, frame)": [
+    [
+     0.0,
+     "S1",
+     "GET_HELD"
+    ],
+    [
+     0.0,
+     "S1",
+     "SUSPENSION"
+    ]
+   ],
+   "what H sent (s, session, frame)": [
+    [
+     0.0,
+     "S1",
+     "HEAD"
+    ],
+    [
+     0.0,
+     "S1",
+     "SUSPENSION"
+    ],
+    [
+     0.001,
+     "S1",
+     "ENTRY"
+    ],
+    [
+     0.001,
+     "S1",
+     "HEAD"
+    ],
+    [
+     0.001,
+     "S1",
+     "HELD_END"
+    ]
+   ],
+   "lost (s, session, frame)": [],
+   "answers whole at M (s, session, nonce)": [
+    [
+     0.002,
+     "S1",
+     1
+    ]
+   ],
+   "M holds at the end": [
+    "R"
+   ],
+   "M's alarm": [
+    [
+     0.002,
+     "suspended by tokS",
+     "held: R",
+     "the veto offered"
+    ]
+   ],
+   "handshakes M started (s, why)": [
+    [
+     0.0,
+     "the first time it sends the notice against itself to H (\u00a77)"
+    ]
+   ],
+   "H holds at the end": [
+    "R"
+   ],
+   "H dropped (s, re-root)": [],
+   "Q was sent (s, session, frame, what)": [],
+   "lines (s, who, what)": [
+    [
+     0.0,
+     "M",
+     "and",
+     "H",
+     ": session",
+     "S1",
+     "Established",
+     "(the door at H, M)"
+    ],
+    [
+     0.0,
+     "H",
+     "sends",
+     "HEAD",
+     "on",
+     "S1"
+    ],
+    [
+     0.0,
+     "H",
+     "sends",
+     "SUSPENSION",
+     "on",
+     "S1"
+    ],
+    [
+     0.0,
+     "M",
+     "sends",
+     "GET_HELD",
+     "on",
+     "S1",
+     "(a later session while the notice is in force (\u00a77))"
+    ],
+    [
+     0.0,
+     "M",
+     "sends",
+     "SUSPENSION",
+     "on",
+     "S1"
+    ],
+    [
+     0.0,
+     "M",
+     "starts a handshake with H at once: the first time it sends the notice against itself to H"
+    ],
+    [
+     0.001,
+     "H",
+     "sends",
+     "ENTRY",
+     "on",
+     "S1"
+    ],
+    [
+     0.001,
+     "H",
+     "sends",
+     "HEAD",
+     "on",
+     "S1"
+    ],
+    [
+     0.001,
+     "H",
+     "sends",
+     "HELD_END",
+     "on",
+     "S1"
+    ],
+    [
+     0.001,
+     "H",
+     "the notice against M:",
+     "a repeat, dropped"
+    ],
+    [
+     0.002,
+     "M",
+     "holds",
+     "R",
+     "(a held re-root, one token, approved by tokA)"
+    ],
+    [
+     0.002,
+     "M",
+     "ALARM: suspended by tokS; held re-root",
+     "R",
+     "(approved by tokA); the veto offered"
+    ],
+    [
+     0.002,
+     "M",
+     "the answer to its ask",
+     "1",
+     "on",
+     "S1",
+     "is whole"
+    ]
+   ]
+  },
+  "(b)": {
+   "M's GET_HELD (s, session, nonce)": [
+    [
+     0.0,
+     "S1",
+     1
+    ],
+    [
+     120.0,
+     "S2",
+     2
+    ]
+   ],
+   "what M sent (s, session, frame)": [
+    [
+     0.0,
+     "S1",
+     "GET_HELD"
+    ],
+    [
+     0.0,
+     "S1",
+     "SUSPENSION"
+    ],
+    [
+     120.0,
+     "S2",
+     "GET_HELD"
+    ],
+    [
+     120.0,
+     "S2",
+     "SUSPENSION"
+    ]
+   ],
+   "what H sent (s, session, frame)": [
+    [
+     0.0,
+     "S1",
+     "HEAD"
+    ],
+    [
+     0.0,
+     "S1",
+     "SUSPENSION"
+    ],
+    [
+     0.001,
+     "S1",
+     "HEAD"
+    ],
+    [
+     0.001,
+     "S1",
+     "HELD_END"
+    ],
+    [
+     60.0,
+     "S1",
+     "HEAD"
+    ],
+    [
+     120.0,
+     "S2",
+     "HEAD"
+    ],
+    [
+     120.0,
+     "S2",
+     "SUSPENSION"
+    ],
+    [
+     120.001,
+     "S2",
+     "ENTRY"
+    ],
+    [
+     120.001,
+     "S2",
+     "HEAD"
+    ],
+    [
+     120.001,
+     "S2",
+     "HELD_END"
+    ]
+   ],
+   "lost (s, session, frame)": [],
+   "answers whole at M (s, session, nonce)": [
+    [
+     0.002,
+     "S1",
+     1
+    ],
+    [
+     120.002,
+     "S2",
+     2
+    ]
+   ],
+   "M holds at the end": [
+    "R"
+   ],
+   "M's alarm": [
+    [
+     120.002,
+     "suspended by tokS",
+     "held: R",
+     "the veto offered"
+    ]
+   ],
+   "handshakes M started (s, why)": [
+    [
+     0.0,
+     "the first time it sends the notice against itself to H (\u00a77)"
+    ]
+   ],
+   "H holds at the end": [
+    "R"
+   ],
+   "H dropped (s, re-root)": [],
+   "Q was sent (s, session, frame, what)": [],
+   "lines (s, who, what)": [
+    [
+     0.0,
+     "M",
+     "and",
+     "H",
+     ": session",
+     "S1",
+     "Established",
+     "(the door at H, M)"
+    ],
+    [
+     0.0,
+     "H",
+     "sends",
+     "HEAD",
+     "on",
+     "S1"
+    ],
+    [
+     0.0,
+     "H",
+     "sends",
+     "SUSPENSION",
+     "on",
+     "S1"
+    ],
+    [
+     0.0,
+     "M",
+     "sends",
+     "GET_HELD",
+     "on",
+     "S1",
+     "(a later session while the notice is in force (\u00a77))"
+    ],
+    [
+     0.0,
+     "M",
+     "sends",
+     "SUSPENSION",
+     "on",
+     "S1"
+    ],
+    [
+     0.0,
+     "M",
+     "starts a handshake with H at once: the first time it sends the notice against itself to H"
+    ],
+    [
+     0.001,
+     "H",
+     "sends",
+     "HEAD",
+     "on",
+     "S1"
+    ],
+    [
+     0.001,
+     "H",
+     "sends",
+     "HELD_END",
+     "on",
+     "S1"
+    ],
+    [
+     0.001,
+     "H",
+     "the notice against M:",
+     "a repeat, dropped"
+    ],
+    [
+     0.002,
+     "M",
+     "the answer to its ask",
+     "1",
+     "on",
+     "S1",
+     "is whole"
+    ],
+    [
+     10.0,
+     "H",
+     "is given",
+     "R",
+     "(held)"
+    ],
+    [
+     60.0,
+     "H",
+     "sends",
+     "HEAD",
+     "on",
+     "S1"
+    ],
+    [
+     120.0,
+     "M",
+     "erases",
+     "S1",
+     "(K5P \u00a75: S2 takes its place in the control-only slot)"
+    ],
+    [
+     120.0,
+     "M",
+     "and",
+     "H",
+     ": session",
+     "S2",
+     "Established",
+     "(the door at H, M)"
+    ],
+    [
+     120.0,
+     "H",
+     "sends",
+     "HEAD",
+     "on",
+     "S2"
+    ],
+    [
+     120.0,
+     "H",
+     "sends",
+     "SUSPENSION",
+     "on",
+     "S2"
+    ],
+    [
+     120.0,
+     "M",
+     "sends",
+     "GET_HELD",
+     "on",
+     "S2",
+     "(a later session while the notice is in force (\u00a77))"
+    ],
+    [
+     120.0,
+     "M",
+     "sends",
+     "SUSPENSION",
+     "on",
+     "S2"
+    ],
+    [
+     120.001,
+     "H",
+     "sends",
+     "ENTRY",
+     "on",
+     "S2"
+    ],
+    [
+     120.001,
+     "H",
+     "sends",
+     "HEAD",
+     "on",
+     "S2"
+    ],
+    [
+     120.001,
+     "H",
+     "sends",
+     "HELD_END",
+     "on",
+     "S2"
+    ],
+    [
+     120.001,
+     "H",
+     "the notice against M:",
+     "a repeat, dropped"
+    ],
+    [
+     120.002,
+     "M",
+     "holds",
+     "R",
+     "(a held re-root, one token, approved by tokA)"
+    ],
+    [
+     120.002,
+     "M",
+     "ALARM: suspended by tokS; held re-root",
+     "R",
+     "(approved by tokA); the veto offered"
+    ],
+    [
+     120.002,
+     "M",
+     "the answer to its ask",
+     "2",
+     "on",
+     "S2",
+     "is whole"
+    ]
+   ]
+  },
+  "(c)": {
+   "M's GET_HELD (s, session, nonce)": [
+    [
+     0.0,
+     "S0",
+     1
+    ],
+    [
+     1.0,
+     "S0",
+     2
+    ],
+    [
+     2.0,
+     "S1",
+     3
+    ]
+   ],
+   "what M sent (s, session, frame)": [
+    [
+     0.0,
+     "S0",
+     "GET_HELD"
+    ],
+    [
+     0.0,
+     "S0",
+     "SUSPENSION"
+    ],
+    [
+     1.0,
+     "S0",
+     "GET_HELD"
+    ],
+    [
+     2.0,
+     "S1",
+     "GET_HELD"
+    ],
+    [
+     2.0,
+     "S1",
+     "SUSPENSION"
+    ]
+   ],
+   "what H sent (s, session, frame)": [
+    [
+     2.0,
+     "S1",
+     "HEAD"
+    ],
+    [
+     2.0,
+     "S1",
+     "SUSPENSION"
+    ],
+    [
+     2.001,
+     "S1",
+     "ENTRY"
+    ],
+    [
+     2.001,
+     "S1",
+     "HEAD"
+    ],
+    [
+     2.001,
+     "S1",
+     "HELD_END"
+    ]
+   ],
+   "lost (s, session, frame)": [
+    [
+     0.001,
+     "S0",
+     "GET_HELD"
+    ],
+    [
+     0.001,
+     "S0",
+     "SUSPENSION"
+    ],
+    [
+     1.001,
+     "S0",
+     "GET_HELD"
+    ]
+   ],
+   "answers whole at M (s, session, nonce)": [
+    [
+     2.002,
+     "S1",
+     3
+    ]
+   ],
+   "M holds at the end": [
+    "R"
+   ],
+   "M's alarm": [
+    [
+     2.002,
+     "suspended by tokS",
+     "held: R",
+     "the veto offered"
+    ]
+   ],
+   "handshakes M started (s, why)": [
+    [
+     0.0,
+     "the first time it sends the notice against itself to H (\u00a77)"
+    ]
+   ],
+   "H holds at the end": [
+    "R"
+   ],
+   "H dropped (s, re-root)": [],
+   "Q was sent (s, session, frame, what)": [],
+   "lines (s, who, what)": [
+    [
+     0.0,
+     "H",
+     "its end of S0 was erased when the notice came into force here"
+    ],
+    [
+     0.0,
+     "M",
+     "the notice against itself is in force here"
+    ],
+    [
+     0.0,
+     "M",
+     "sends",
+     "GET_HELD",
+     "on",
+     "S0",
+     "(the notice comes into force (\u00a77))"
+    ],
+    [
+     0.0,
+     "M",
+     "sends",
+     "SUSPENSION",
+     "on",
+     "S0"
+    ],
+    [
+     0.0,
+     "M",
+     "starts a handshake with H at once: the first time it sends the notice against itself to H"
+    ],
+    [
+     0.001,
+     "H",
+     "GET_HELD",
+     "on",
+     "S0",
+     ": no session here (its end is erased): lost"
+    ],
+    [
+     0.001,
+     "H",
+     "SUSPENSION",
+     "on",
+     "S0",
+     ": no session here (its end is erased): lost"
+    ],
+    [
+     1.0,
+     "M",
+     "sends",
+     "GET_HELD",
+     "on",
+     "S0",
+     "(\u00a78's repeat)"
+    ],
+    [
+     1.001,
+     "H",
+     "GET_HELD",
+     "on",
+     "S0",
+     ": no session here (its end is erased): lost"
+    ],
+    [
+     2.0,
+     "M",
+     "and",
+     "H",
+     ": session",
+     "S1",
+     "Established",
+     "(the door at H, M)"
+    ],
+    [
+     2.0,
+     "H",
+     "sends",
+     "HEAD",
+     "on",
+     "S1"
+    ],
+    [
+     2.0,
+     "H",
+     "sends",
+     "SUSPENSION",
+     "on",
+     "S1"
+    ],
+    [
+     2.0,
+     "M",
+     "S0 erased here"
+    ],
+    [
+     2.0,
+     "M",
+     "sends",
+     "GET_HELD",
+     "on",
+     "S1",
+     "(a later session while the notice is in force (\u00a77))"
+    ],
+    [
+     2.0,
+     "M",
+     "sends",
+     "SUSPENSION",
+     "on",
+     "S1"
+    ],
+    [
+     2.001,
+     "H",
+     "sends",
+     "ENTRY",
+     "on",
+     "S1"
+    ],
+    [
+     2.001,
+     "H",
+     "sends",
+     "HEAD",
+     "on",
+     "S1"
+    ],
+    [
+     2.001,
+     "H",
+     "sends",
+     "HELD_END",
+     "on",
+     "S1"
+    ],
+    [
+     2.001,
+     "H",
+     "the notice against M:",
+     "a repeat, dropped"
+    ],
+    [
+     2.002,
+     "M",
+     "holds",
+     "R",
+     "(a held re-root, one token, approved by tokA)"
+    ],
+    [
+     2.002,
+     "M",
+     "ALARM: suspended by tokS; held re-root",
+     "R",
+     "(approved by tokA); the veto offered"
+    ],
+    [
+     2.002,
+     "M",
+     "the answer to its ask",
+     "3",
+     "on",
+     "S1",
+     "is whole"
+    ]
+   ]
+  },
+  "(d)": {
+   "M's GET_HELD (s, session, nonce)": [
+    [
+     0.0,
+     "S1",
+     1
+    ],
+    [
+     1.0,
+     "S1",
+     2
+    ],
+    [
+     3.0,
+     "S1",
+     3
+    ],
+    [
+     7.0,
+     "S1",
+     4
+    ],
+    [
+     200.0,
+     "S2",
+     5
+    ],
+    [
+     201.0,
+     "S2",
+     6
+    ],
+    [
+     203.0,
+     "S2",
+     7
+    ],
+    [
+     207.0,
+     "S2",
+     8
+    ]
+   ],
+   "what M sent (s, session, frame)": [
+    [
+     0.0,
+     "S1",
+     "GET_HELD"
+    ],
+    [
+     0.0,
+     "S1",
+     "SUSPENSION"
+    ],
+    [
+     1.0,
+     "S1",
+     "GET_HELD"
+    ],
+    [
+     3.0,
+     "S1",
+     "GET_HELD"
+    ],
+    [
+     7.0,
+     "S1",
+     "GET_HELD"
+    ],
+    [
+     200.0,
+     "S2",
+     "GET_HELD"
+    ],
+    [
+     200.0,
+     "S2",
+     "SUSPENSION"
+    ],
+    [
+     201.0,
+     "S2",
+     "GET_HELD"
+    ],
+    [
+     203.0,
+     "S2",
+     "GET_HELD"
+    ],
+    [
+     207.0,
+     "S2",
+     "GET_HELD"
+    ]
+   ],
+   "what H sent (s, session, frame)": [
+    [
+     0.0,
+     "S1",
+     "HEAD"
+    ],
+    [
+     0.0,
+     "S1",
+     "SUSPENSION"
+    ],
+    [
+     0.001,
+     "S1",
+     "ENTRY"
+    ],
+    [
+     0.001,
+     "S1",
+     "HEAD"
+    ],
+    [
+     0.001,
+     "S1",
+     "HELD_END"
+    ],
+    [
+     1.001,
+     "S1",
+     "ENTRY"
+    ],
+    [
+     1.001,
+     "S1",
+     "HEAD"
+    ],
+    [
+     1.001,
+     "S1",
+     "HELD_END"
+    ],
+    [
+     3.001,
+     "S1",
+     "ENTRY"
+    ],
+    [
+     3.001,
+     "S1",
+     "HEAD"
+    ],
+    [
+     3.001,
+     "S1",
+     "HELD_END"
+    ],
+    [
+     7.001,
+     "S1",
+     "ENTRY"
+    ],
+    [
+     7.001,
+     "S1",
+     "HEAD"
+    ],
+    [
+     7.001,
+     "S1",
+     "HELD_END"
+    ],
+    [
+     60.0,
+     "S1",
+     "HEAD"
+    ],
+    [
+     120.0,
+     "S1",
+     "HEAD"
+    ],
+    [
+     180.0,
+     "S1",
+     "HEAD"
+    ],
+    [
+     200.0,
+     "S2",
+     "HEAD"
+    ],
+    [
+     200.0,
+     "S2",
+     "SUSPENSION"
+    ],
+    [
+     200.001,
+     "S2",
+     "ENTRY"
+    ],
+    [
+     200.001,
+     "S2",
+     "HEAD"
+    ],
+    [
+     200.001,
+     "S2",
+     "HELD_END"
+    ],
+    [
+     201.001,
+     "S2",
+     "ENTRY"
+    ],
+    [
+     201.001,
+     "S2",
+     "HEAD"
+    ],
+    [
+     201.001,
+     "S2",
+     "HELD_END"
+    ],
+    [
+     203.001,
+     "S2",
+     "ENTRY"
+    ],
+    [
+     203.001,
+     "S2",
+     "HEAD"
+    ],
+    [
+     203.001,
+     "S2",
+     "HELD_END"
+    ],
+    [
+     207.001,
+     "S2",
+     "ENTRY"
+    ],
+    [
+     207.001,
+     "S2",
+     "HEAD"
+    ],
+    [
+     207.001,
+     "S2",
+     "HELD_END"
+    ]
+   ],
+   "lost (s, session, frame)": [
+    [
+     0.0,
+     "S1",
+     "HEAD"
+    ],
+    [
+     0.0,
+     "S1",
+     "SUSPENSION"
+    ],
+    [
+     0.001,
+     "S1",
+     "ENTRY"
+    ],
+    [
+     0.001,
+     "S1",
+     "HEAD"
+    ],
+    [
+     0.001,
+     "S1",
+     "HELD_END"
+    ],
+    [
+     1.001,
+     "S1",
+     "ENTRY"
+    ],
+    [
+     1.001,
+     "S1",
+     "HEAD"
+    ],
+    [
+     1.001,
+     "S1",
+     "HELD_END"
+    ],
+    [
+     3.001,
+     "S1",
+     "ENTRY"
+    ],
+    [
+     3.001,
+     "S1",
+     "HEAD"
+    ],
+    [
+     3.001,
+     "S1",
+     "HELD_END"
+    ],
+    [
+     7.001,
+     "S1",
+     "ENTRY"
+    ],
+    [
+     7.001,
+     "S1",
+     "HEAD"
+    ],
+    [
+     7.001,
+     "S1",
+     "HELD_END"
+    ],
+    [
+     200.0,
+     "S2",
+     "HEAD"
+    ],
+    [
+     200.0,
+     "S2",
+     "SUSPENSION"
+    ],
+    [
+     200.001,
+     "S2",
+     "ENTRY"
+    ],
+    [
+     200.001,
+     "S2",
+     "HEAD"
+    ],
+    [
+     200.001,
+     "S2",
+     "HELD_END"
+    ],
+    [
+     201.001,
+     "S2",
+     "ENTRY"
+    ],
+    [
+     201.001,
+     "S2",
+     "HEAD"
+    ],
+    [
+     201.001,
+     "S2",
+     "HELD_END"
+    ],
+    [
+     203.001,
+     "S2",
+     "ENTRY"
+    ],
+    [
+     203.001,
+     "S2",
+     "HEAD"
+    ],
+    [
+     203.001,
+     "S2",
+     "HELD_END"
+    ],
+    [
+     207.001,
+     "S2",
+     "ENTRY"
+    ],
+    [
+     207.001,
+     "S2",
+     "HEAD"
+    ],
+    [
+     207.001,
+     "S2",
+     "HELD_END"
+    ]
+   ],
+   "answers whole at M (s, session, nonce)": [],
+   "M holds at the end": [],
+   "M's alarm": [],
+   "handshakes M started (s, why)": [
+    [
+     0.0,
+     "the first time it sends the notice against itself to H (\u00a77)"
+    ]
+   ],
+   "H holds at the end": [
+    "R"
+   ],
+   "H dropped (s, re-root)": [],
+   "Q was sent (s, session, frame, what)": [],
+   "lines (s, who, what)": [
+    [
+     0.0,
+     "M",
+     "and",
+     "H",
+     ": session",
+     "S1",
+     "Established",
+     "(the door at H, M)"
+    ],
+    [
+     0.0,
+     "H",
+     "sends",
+     "HEAD",
+     "on",
+     "S1"
+    ],
+    [
+     0.0,
+     "H",
+     "HEAD",
+     "on",
+     "S1",
+     ": lost (the case)"
+    ],
+    [
+     0.0,
+     "H",
+     "sends",
+     "SUSPENSION",
+     "on",
+     "S1"
+    ],
+    [
+     0.0,
+     "H",
+     "SUSPENSION",
+     "on",
+     "S1",
+     ": lost (the case)"
+    ],
+    [
+     0.0,
+     "M",
+     "sends",
+     "GET_HELD",
+     "on",
+     "S1",
+     "(a later session while the notice is in force (\u00a77))"
+    ],
+    [
+     0.0,
+     "M",
+     "sends",
+     "SUSPENSION",
+     "on",
+     "S1"
+    ],
+    [
+     0.0,
+     "M",
+     "starts a handshake with H at once: the first time it sends the notice against itself to H"
+    ],
+    [
+     0.001,
+     "H",
+     "sends",
+     "ENTRY",
+     "on",
+     "S1"
+    ],
+    [
+     0.001,
+     "H",
+     "ENTRY",
+     "on",
+     "S1",
+     ": lost (the case)"
+    ],
+    [
+     0.001,
+     "H",
+     "sends",
+     "HEAD",
+     "on",
+     "S1"
+    ],
+    [
+     0.001,
+     "H",
+     "HEAD",
+     "on",
+     "S1",
+     ": lost (the case)"
+    ],
+    [
+     0.001,
+     "H",
+     "sends",
+     "HELD_END",
+     "on",
+     "S1"
+    ],
+    [
+     0.001,
+     "H",
+     "HELD_END",
+     "on",
+     "S1",
+     ": lost (the case)"
+    ],
+    [
+     0.001,
+     "H",
+     "the notice against M:",
+     "a repeat, dropped"
+    ],
+    [
+     1.0,
+     "M",
+     "sends",
+     "GET_HELD",
+     "on",
+     "S1",
+     "(\u00a78's repeat)"
+    ],
+    [
+     1.001,
+     "H",
+     "sends",
+     "ENTRY",
+     "on",
+     "S1"
+    ],
+    [
+     1.001,
+     "H",
+     "ENTRY",
+     "on",
+     "S1",
+     ": lost (the case)"
+    ],
+    [
+     1.001,
+     "H",
+     "sends",
+     "HEAD",
+     "on",
+     "S1"
+    ],
+    [
+     1.001,
+     "H",
+     "HEAD",
+     "on",
+     "S1",
+     ": lost (the case)"
+    ],
+    [
+     1.001,
+     "H",
+     "sends",
+     "HELD_END",
+     "on",
+     "S1"
+    ],
+    [
+     1.001,
+     "H",
+     "HELD_END",
+     "on",
+     "S1",
+     ": lost (the case)"
+    ],
+    [
+     3.0,
+     "M",
+     "sends",
+     "GET_HELD",
+     "on",
+     "S1",
+     "(\u00a78's repeat)"
+    ],
+    [
+     3.001,
+     "H",
+     "sends",
+     "ENTRY",
+     "on",
+     "S1"
+    ],
+    [
+     3.001,
+     "H",
+     "ENTRY",
+     "on",
+     "S1",
+     ": lost (the case)"
+    ],
+    [
+     3.001,
+     "H",
+     "sends",
+     "HEAD",
+     "on",
+     "S1"
+    ],
+    [
+     3.001,
+     "H",
+     "HEAD",
+     "on",
+     "S1",
+     ": lost (the case)"
+    ],
+    [
+     3.001,
+     "H",
+     "sends",
+     "HELD_END",
+     "on",
+     "S1"
+    ],
+    [
+     3.001,
+     "H",
+     "HELD_END",
+     "on",
+     "S1",
+     ": lost (the case)"
+    ],
+    [
+     7.0,
+     "M",
+     "sends",
+     "GET_HELD",
+     "on",
+     "S1",
+     "(\u00a78's repeat)"
+    ],
+    [
+     7.001,
+     "H",
+     "sends",
+     "ENTRY",
+     "on",
+     "S1"
+    ],
+    [
+     7.001,
+     "H",
+     "ENTRY",
+     "on",
+     "S1",
+     ": lost (the case)"
+    ],
+    [
+     7.001,
+     "H",
+     "sends",
+     "HEAD",
+     "on",
+     "S1"
+    ],
+    [
+     7.001,
+     "H",
+     "HEAD",
+     "on",
+     "S1",
+     ": lost (the case)"
+    ],
+    [
+     7.001,
+     "H",
+     "sends",
+     "HELD_END",
+     "on",
+     "S1"
+    ],
+    [
+     7.001,
+     "H",
+     "HELD_END",
+     "on",
+     "S1",
+     ": lost (the case)"
+    ],
+    [
+     60.0,
+     "H",
+     "sends",
+     "HEAD",
+     "on",
+     "S1"
+    ],
+    [
+     120.0,
+     "H",
+     "sends",
+     "HEAD",
+     "on",
+     "S1"
+    ],
+    [
+     180.0,
+     "H",
+     "sends",
+     "HEAD",
+     "on",
+     "S1"
+    ],
+    [
+     200.0,
+     "M",
+     "erases",
+     "S1",
+     "(K5P \u00a75: S2 takes its place in the control-only slot)"
+    ],
+    [
+     200.0,
+     "M",
+     "and",
+     "H",
+     ": session",
+     "S2",
+     "Established",
+     "(the door at H, M)"
+    ],
+    [
+     200.0,
+     "H",
+     "sends",
+     "HEAD",
+     "on",
+     "S2"
+    ],
+    [
+     200.0,
+     "H",
+     "HEAD",
+     "on",
+     "S2",
+     ": lost (the case)"
+    ],
+    [
+     200.0,
+     "H",
+     "sends",
+     "SUSPENSION",
+     "on",
+     "S2"
+    ],
+    [
+     200.0,
+     "H",
+     "SUSPENSION",
+     "on",
+     "S2",
+     ": lost (the case)"
+    ],
+    [
+     200.0,
+     "M",
+     "sends",
+     "GET_HELD",
+     "on",
+     "S2",
+     "(a later session while the notice is in force (\u00a77))"
+    ],
+    [
+     200.0,
+     "M",
+     "sends",
+     "SUSPENSION",
+     "on",
+     "S2"
+    ],
+    [
+     200.001,
+     "H",
+     "sends",
+     "ENTRY",
+     "on",
+     "S2"
+    ],
+    [
+     200.001,
+     "H",
+     "ENTRY",
+     "on",
+     "S2",
+     ": lost (the case)"
+    ],
+    [
+     200.001,
+     "H",
+     "sends",
+     "HEAD",
+     "on",
+     "S2"
+    ],
+    [
+     200.001,
+     "H",
+     "HEAD",
+     "on",
+     "S2",
+     ": lost (the case)"
+    ],
+    [
+     200.001,
+     "H",
+     "sends",
+     "HELD_END",
+     "on",
+     "S2"
+    ],
+    [
+     200.001,
+     "H",
+     "HELD_END",
+     "on",
+     "S2",
+     ": lost (the case)"
+    ],
+    [
+     200.001,
+     "H",
+     "the notice against M:",
+     "a repeat, dropped"
+    ],
+    [
+     201.0,
+     "M",
+     "sends",
+     "GET_HELD",
+     "on",
+     "S2",
+     "(\u00a78's repeat)"
+    ],
+    [
+     201.001,
+     "H",
+     "sends",
+     "ENTRY",
+     "on",
+     "S2"
+    ],
+    [
+     201.001,
+     "H",
+     "ENTRY",
+     "on",
+     "S2",
+     ": lost (the case)"
+    ],
+    [
+     201.001,
+     "H",
+     "sends",
+     "HEAD",
+     "on",
+     "S2"
+    ],
+    [
+     201.001,
+     "H",
+     "HEAD",
+     "on",
+     "S2",
+     ": lost (the case)"
+    ],
+    [
+     201.001,
+     "H",
+     "sends",
+     "HELD_END",
+     "on",
+     "S2"
+    ],
+    [
+     201.001,
+     "H",
+     "HELD_END",
+     "on",
+     "S2",
+     ": lost (the case)"
+    ],
+    [
+     203.0,
+     "M",
+     "sends",
+     "GET_HELD",
+     "on",
+     "S2",
+     "(\u00a78's repeat)"
+    ],
+    [
+     203.001,
+     "H",
+     "sends",
+     "ENTRY",
+     "on",
+     "S2"
+    ],
+    [
+     203.001,
+     "H",
+     "ENTRY",
+     "on",
+     "S2",
+     ": lost (the case)"
+    ],
+    [
+     203.001,
+     "H",
+     "sends",
+     "HEAD",
+     "on",
+     "S2"
+    ],
+    [
+     203.001,
+     "H",
+     "HEAD",
+     "on",
+     "S2",
+     ": lost (the case)"
+    ],
+    [
+     203.001,
+     "H",
+     "sends",
+     "HELD_END",
+     "on",
+     "S2"
+    ],
+    [
+     203.001,
+     "H",
+     "HELD_END",
+     "on",
+     "S2",
+     ": lost (the case)"
+    ],
+    [
+     207.0,
+     "M",
+     "sends",
+     "GET_HELD",
+     "on",
+     "S2",
+     "(\u00a78's repeat)"
+    ],
+    [
+     207.001,
+     "H",
+     "sends",
+     "ENTRY",
+     "on",
+     "S2"
+    ],
+    [
+     207.001,
+     "H",
+     "ENTRY",
+     "on",
+     "S2",
+     ": lost (the case)"
+    ],
+    [
+     207.001,
+     "H",
+     "sends",
+     "HEAD",
+     "on",
+     "S2"
+    ],
+    [
+     207.001,
+     "H",
+     "HEAD",
+     "on",
+     "S2",
+     ": lost (the case)"
+    ],
+    [
+     207.001,
+     "H",
+     "sends",
+     "HELD_END",
+     "on",
+     "S2"
+    ],
+    [
+     207.001,
+     "H",
+     "HELD_END",
+     "on",
+     "S2",
+     ": lost (the case)"
+    ]
+   ]
+  },
+  "(e)": {
+   "M's GET_HELD (s, session, nonce)": [
+    [
+     0.0,
+     "S1",
+     1
+    ]
+   ],
+   "what M sent (s, session, frame)": [
+    [
+     0.0,
+     "S1",
+     "GET_HELD"
+    ],
+    [
+     0.0,
+     "S1",
+     "SUSPENSION"
+    ]
+   ],
+   "what H sent (s, session, frame)": [
+    [
+     0.0,
+     "S1",
+     "HEAD"
+    ],
+    [
+     0.0,
+     "S1",
+     "SUSPENSION"
+    ],
+    [
+     0.001,
+     "S1",
+     "ENTRY"
+    ],
+    [
+     0.001,
+     "S1",
+     "HEAD"
+    ],
+    [
+     0.001,
+     "S1",
+     "HELD_END"
+    ]
+   ],
+   "lost (s, session, frame)": [],
+   "answers whole at M (s, session, nonce)": [
+    [
+     0.002,
+     "S1",
+     1
+    ]
+   ],
+   "M holds at the end": [
+    "R"
+   ],
+   "M's alarm": [
+    [
+     0.002,
+     "suspended by tokS",
+     "held: R",
+     "the veto offered"
+    ]
+   ],
+   "handshakes M started (s, why)": [
+    [
+     0.0,
+     "the first time it sends the notice against itself to H (\u00a77)"
+    ]
+   ],
+   "H holds at the end": [
+    "R"
+   ],
+   "H dropped (s, re-root)": [],
+   "Q was sent (s, session, frame, what)": [],
+   "lines (s, who, what)": [
+    [
+     0.0,
+     "M",
+     "restarted before 0 s: the notice in force is on its disk; what it held in memory is gone"
+    ],
+    [
+     0.0,
+     "M",
+     "and",
+     "H",
+     ": session",
+     "S1",
+     "Established",
+     "(the door at H, M)"
+    ],
+    [
+     0.0,
+     "H",
+     "sends",
+     "HEAD",
+     "on",
+     "S1"
+    ],
+    [
+     0.0,
+     "H",
+     "sends",
+     "SUSPENSION",
+     "on",
+     "S1"
+    ],
+    [
+     0.0,
+     "M",
+     "sends",
+     "GET_HELD",
+     "on",
+     "S1",
+     "(a later session while the notice is in force (\u00a77))"
+    ],
+    [
+     0.0,
+     "M",
+     "sends",
+     "SUSPENSION",
+     "on",
+     "S1"
+    ],
+    [
+     0.0,
+     "M",
+     "starts a handshake with H at once: the first time it sends the notice against itself to H"
+    ],
+    [
+     0.001,
+     "H",
+     "sends",
+     "ENTRY",
+     "on",
+     "S1"
+    ],
+    [
+     0.001,
+     "H",
+     "sends",
+     "HEAD",
+     "on",
+     "S1"
+    ],
+    [
+     0.001,
+     "H",
+     "sends",
+     "HELD_END",
+     "on",
+     "S1"
+    ],
+    [
+     0.001,
+     "H",
+     "the notice against M:",
+     "a repeat, dropped"
+    ],
+    [
+     0.002,
+     "M",
+     "holds",
+     "R",
+     "(a held re-root, one token, approved by tokA)"
+    ],
+    [
+     0.002,
+     "M",
+     "ALARM: suspended by tokS; held re-root",
+     "R",
+     "(approved by tokA); the veto offered"
+    ],
+    [
+     0.002,
+     "M",
+     "the answer to its ask",
+     "1",
+     "on",
+     "S1",
+     "is whole"
+    ]
+   ]
+  },
+  "(f)": {
+   "M's GET_HELD (s, session, nonce)": [
+    [
+     0.0,
+     "S1",
+     1
+    ]
+   ],
+   "what M sent (s, session, frame)": [
+    [
+     0.0,
+     "S1",
+     "GET_HELD"
+    ],
+    [
+     0.0,
+     "S1",
+     "SUSPENSION"
+    ]
+   ],
+   "what H sent (s, session, frame)": [
+    [
+     0.0,
+     "S1",
+     "HEAD"
+    ],
+    [
+     0.0,
+     "S1",
+     "SUSPENSION"
+    ],
+    [
+     0.001,
+     "S1",
+     "ENTRY"
+    ],
+    [
+     0.001,
+     "S1",
+     "HEAD"
+    ],
+    [
+     0.001,
+     "S1",
+     "HELD_END"
+    ],
+    [
+     30.0,
+     "S2",
+     "HEAD"
+    ],
+    [
+     30.0,
+     "S2",
+     "SUSPENSION"
+    ]
+   ],
+   "lost (s, session, frame)": [
+    [
+     0.0,
+     "S1",
+     "HEAD"
+    ],
+    [
+     0.0,
+     "S1",
+     "SUSPENSION"
+    ],
+    [
+     0.001,
+     "S1",
+     "ENTRY"
+    ],
+    [
+     0.001,
+     "S1",
+     "HEAD"
+    ],
+    [
+     0.001,
+     "S1",
+     "HELD_END"
+    ],
+    [
+     30.0,
+     "S2",
+     "HEAD"
+    ],
+    [
+     30.0,
+     "S2",
+     "SUSPENSION"
+    ]
+   ],
+   "answers whole at M (s, session, nonce)": [],
+   "M holds at the end": [],
+   "M's alarm": [],
+   "handshakes M started (s, why)": [
+    [
+     0.0,
+     "the first time it sends the notice against itself to H (\u00a77)"
+    ],
+    [
+     0.0,
+     "the suspension has ended here (K5P \u00a72)"
+    ]
+   ],
+   "H holds at the end": [
+    "R"
+   ],
+   "H dropped (s, re-root)": [],
+   "Q was sent (s, session, frame, what)": [],
+   "lines (s, who, what)": [
+    [
+     0.0,
+     "M",
+     "and",
+     "H",
+     ": session",
+     "S1",
+     "Established",
+     "(the door at H, M)"
+    ],
+    [
+     0.0,
+     "H",
+     "sends",
+     "HEAD",
+     "on",
+     "S1"
+    ],
+    [
+     0.0,
+     "H",
+     "HEAD",
+     "on",
+     "S1",
+     ": lost (the case)"
+    ],
+    [
+     0.0,
+     "H",
+     "sends",
+     "SUSPENSION",
+     "on",
+     "S1"
+    ],
+    [
+     0.0,
+     "H",
+     "SUSPENSION",
+     "on",
+     "S1",
+     ": lost (the case)"
+    ],
+    [
+     0.0,
+     "M",
+     "sends",
+     "GET_HELD",
+     "on",
+     "S1",
+     "(a later session while the notice is in force (\u00a77))"
+    ],
+    [
+     0.0,
+     "M",
+     "sends",
+     "SUSPENSION",
+     "on",
+     "S1"
+    ],
+    [
+     0.0,
+     "M",
+     "starts a handshake with H at once: the first time it sends the notice against itself to H"
+    ],
+    [
+     0.0,
+     "M",
+     "applies a reinstate that lifts the notice: the notice ends here"
+    ],
+    [
+     0.0,
+     "M",
+     "erases",
+     "S1",
+     "(K5P \u00a72: the suspension has ended here)"
+    ],
+    [
+     0.001,
+     "H",
+     "sends",
+     "ENTRY",
+     "on",
+     "S1"
+    ],
+    [
+     0.001,
+     "H",
+     "ENTRY",
+     "on",
+     "S1",
+     ": lost (the case)"
+    ],
+    [
+     0.001,
+     "H",
+     "sends",
+     "HEAD",
+     "on",
+     "S1"
+    ],
+    [
+     0.001,
+     "H",
+     "HEAD",
+     "on",
+     "S1",
+     ": lost (the case)"
+    ],
+    [
+     0.001,
+     "H",
+     "sends",
+     "HELD_END",
+     "on",
+     "S1"
+    ],
+    [
+     0.001,
+     "H",
+     "HELD_END",
+     "on",
+     "S1",
+     ": lost (the case)"
+    ],
+    [
+     0.001,
+     "H",
+     "the notice against M:",
+     "a repeat, dropped"
+    ],
+    [
+     30.0,
+     "M",
+     "and",
+     "H",
+     ": session",
+     "S2",
+     "Established",
+     "(the door at H)"
+    ],
+    [
+     30.0,
+     "H",
+     "sends",
+     "HEAD",
+     "on",
+     "S2"
+    ],
+    [
+     30.0,
+     "H",
+     "HEAD",
+     "on",
+     "S2",
+     ": lost (the case)"
+    ],
+    [
+     30.0,
+     "H",
+     "sends",
+     "SUSPENSION",
+     "on",
+     "S2"
+    ],
+    [
+     30.0,
+     "H",
+     "SUSPENSION",
+     "on",
+     "S2",
+     ": lost (the case)"
+    ]
+   ]
+  },
+  "(g)": {
+   "M's GET_HELD (s, session, nonce)": [
+    [
+     0.0,
+     "S1",
+     1
+    ]
+   ],
+   "what M sent (s, session, frame)": [
+    [
+     0.0,
+     "S1",
+     "GET_HELD"
+    ],
+    [
+     0.0,
+     "S1",
+     "SUSPENSION"
+    ],
+    [
+     5.0,
+     "S1",
+     "OBJECTION"
+    ]
+   ],
+   "what H sent (s, session, frame)": [
+    [
+     0.0,
+     "S1",
+     "HEAD"
+    ],
+    [
+     0.0,
+     "S1",
+     "SUSPENSION"
+    ],
+    [
+     0.001,
+     "S1",
+     "ENTRY"
+    ],
+    [
+     0.001,
+     "S1",
+     "HEAD"
+    ],
+    [
+     0.001,
+     "S1",
+     "HELD_END"
+    ],
+    [
+     5.001,
+     "HQ",
+     "OBJECTION"
+    ]
+   ],
+   "lost (s, session, frame)": [],
+   "answers whole at M (s, session, nonce)": [
+    [
+     0.002,
+     "S1",
+     1
+    ]
+   ],
+   "M holds at the end": [
+    "R"
+   ],
+   "M's alarm": [
+    [
+     0.002,
+     "suspended by tokS",
+     "held: R",
+     "the veto offered"
+    ]
+   ],
+   "handshakes M started (s, why)": [
+    [
+     0.0,
+     "the first time it sends the notice against itself to H (\u00a77)"
+    ]
+   ],
+   "H holds at the end": [],
+   "H dropped (s, re-root)": [
+    [
+     5.001,
+     "R"
+    ]
+   ],
+   "Q was sent (s, session, frame, what)": [
+    [
+     5.002,
+     "HQ",
+     "OBJECTION",
+     "tokA"
+    ]
+   ],
+   "lines (s, who, what)": [
+    [
+     0.0,
+     "M",
+     "and",
+     "H",
+     ": session",
+     "S1",
+     "Established",
+     "(the door at H, M)"
+    ],
+    [
+     0.0,
+     "H",
+     "sends",
+     "HEAD",
+     "on",
+     "S1"
+    ],
+    [
+     0.0,
+     "H",
+     "sends",
+     "SUSPENSION",
+     "on",
+     "S1"
+    ],
+    [
+     0.0,
+     "M",
+     "sends",
+     "GET_HELD",
+     "on",
+     "S1",
+     "(a later session while the notice is in force (\u00a77))"
+    ],
+    [
+     0.0,
+     "M",
+     "sends",
+     "SUSPENSION",
+     "on",
+     "S1"
+    ],
+    [
+     0.0,
+     "M",
+     "starts a handshake with H at once: the first time it sends the notice against itself to H"
+    ],
+    [
+     0.0,
+     "H",
+     "and",
+     "Q",
+     ": session",
+     "HQ",
+     "Established"
+    ],
+    [
+     0.001,
+     "H",
+     "sends",
+     "ENTRY",
+     "on",
+     "S1"
+    ],
+    [
+     0.001,
+     "H",
+     "sends",
+     "HEAD",
+     "on",
+     "S1"
+    ],
+    [
+     0.001,
+     "H",
+     "sends",
+     "HELD_END",
+     "on",
+     "S1"
+    ],
+    [
+     0.001,
+     "H",
+     "the notice against M:",
+     "a repeat, dropped"
+    ],
+    [
+     0.002,
+     "M",
+     "holds",
+     "R",
+     "(a held re-root, one token, approved by tokA)"
+    ],
+    [
+     0.002,
+     "M",
+     "ALARM: suspended by tokS; held re-root",
+     "R",
+     "(approved by tokA); the veto offered"
+    ],
+    [
+     0.002,
+     "M",
+     "the answer to its ask",
+     "1",
+     "on",
+     "S1",
+     "is whole"
+    ],
+    [
+     5.0,
+     "M",
+     "its operator vetoes",
+     "tokA"
+    ],
+    [
+     5.0,
+     "M",
+     "sends",
+     "OBJECTION",
+     "on",
+     "S1"
+    ],
+    [
+     5.001,
+     "H",
+     "drops R: its key tokA is vetoed"
+    ],
+    [
+     5.001,
+     "H",
+     "sends",
+     "OBJECTION",
+     "on",
+     "HQ"
+    ]
+   ]
+  }
+ }
+}

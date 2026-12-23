@@ -4,11 +4,11 @@ Printed by `python3 -I scripts/agreement.py` (it reads files and runs nothing).
 
 | Vector folder | Files | Same bytes as the reference's copy | No reference copy | Differs from it | Read by a Rust test | Only as fuzz seeds | Read by none |
 |---|---|---|---|---|---|---|---|
-| `spec/vectors/` | 69 | 64 | 1 | 4 | 66 | 3 | 0 |
-| `spec/vectors/paths/` | 11 | 10 | 0 | 1 | 11 | 0 | 0 |
+| `spec/vectors/` | 68 | 68 | 0 | 0 | 65 | 3 | 0 |
+| `spec/vectors/paths/` | 12 | 12 | 0 | 0 | 12 | 0 | 0 |
 | `vectors/control/` | 1 | 1 | 0 | 0 | 0 | 0 | 1 |
 | `vectors/control/ref/mldsa-edge/` | 2 | 2 | 0 | 0 | 2 | 0 | 0 |
-| `vectors/control/ref/node/` | 62 | 62 | 0 | 0 | 58 | 0 | 4 |
+| `vectors/control/ref/node/` | 63 | 63 | 0 | 0 | 59 | 0 | 4 |
 | `vectors/control/ref/spec-led/` | 9 | 9 | 0 | 0 | 6 | 0 | 3 |
 | `vectors/control/ref/tier1/` | 9 | 9 | 0 | 0 | 9 | 0 | 0 |
 | `vectors/control/ref/tier1-neg/` | 16 | 16 | 0 | 0 | 14 | 0 | 2 |
@@ -20,7 +20,7 @@ Printed by `python3 -I scripts/agreement.py` (it reads files and runs nothing).
 | `vectors/control/tier2/` | 167 | 167 | 0 | 0 | 167 | 0 | 0 |
 | `vectors/policy/` | 44 | 44 | 0 | 0 | 44 | 0 | 0 |
 | `vectors/policy/ref/` | 1 | 0 | 1 | 0 | 1 | 0 | 0 |
-| all | 453 | 446 | 2 | 5 | 435 | 3 | 15 |
+| all | 454 | 453 | 1 | 0 | 436 | 3 | 15 |
 
 ## Read by no Rust test or fuzz target
 
@@ -44,17 +44,12 @@ Each is a file no Rust code opens; a row may still have a Rust test that builds 
 
 ## Different from the reference's copy
 
-- `spec/vectors/n-negatives.json`
-- `spec/vectors/n57-suspended-at-hub.json`
-- `spec/vectors/n75-door-member.json`
-- `spec/vectors/n77-n79-door-and-members.json`
-- `spec/vectors/paths/pn63-the-door.json`
+None.
 
 ## Which Rust files read each vector file
 
 | Vector file | Read by |
 |---|---|
-| `spec/vectors/cn201-asks-behind-the-door.json` | `crates/k5-node/tests/held.rs`, `fuzz/src/corpus.rs` |
 | `spec/vectors/k5p-audit82-group-c.json` | `crates/k5-p/tests/clocked.rs`, `fuzz/src/corpus.rs` |
 | `spec/vectors/n-negatives.json` | `crates/k5-p/tests/common/mod.rs`, `crates/k5-p/tests/endpoint.rs`, `crates/k5-p/tests/gate.rs`, `crates/k5-p/tests/lane.rs`, `crates/k5-p/tests/negatives.rs`, `crates/k5-p/tests/small_path.rs`, `fuzz/src/corpus.rs` |
 | `spec/vectors/n-rotation-24h.json` | `crates/k5-p/tests/clocked.rs`, `crates/k5-p/tests/rotation.rs`, `fuzz/src/corpus.rs` |
@@ -67,7 +62,7 @@ Each is a file no Rust code opens; a row may still have a Rust test that builds 
 | `spec/vectors/n45-n46-first-contact.json` | `crates/k5-p/tests/clocked.rs`, `fuzz/src/corpus.rs` |
 | `spec/vectors/n50-long-cut.json` | `crates/k5-p/tests/clocked.rs`, `fuzz/src/corpus.rs` |
 | `spec/vectors/n56-previous-sessions.json` | `crates/k5-p/tests/clocked.rs`, `fuzz/src/corpus.rs` |
-| `spec/vectors/n57-suspended-at-hub.json` | `crates/k5-node/tests/node.rs`, `crates/k5-p/tests/clocked.rs`, `fuzz/src/corpus.rs` |
+| `spec/vectors/n57-suspended-at-hub.json` | `crates/k5-net-path/tests/door.rs`, `crates/k5-node/tests/node.rs`, `crates/k5-p/tests/clocked.rs`, `fuzz/src/corpus.rs` |
 | `spec/vectors/n58-cookie-after-restart.json` | `crates/k5-p/tests/clocked.rs`, `fuzz/src/corpus.rs` |
 | `spec/vectors/n59-dead-current-session.json` | `crates/k5-p/tests/clocked.rs`, `fuzz/src/corpus.rs` |
 | `spec/vectors/n60-restricted-after.json` | `crates/k5-p/tests/clocked.rs`, `fuzz/src/corpus.rs` |
@@ -106,6 +101,7 @@ Each is a file no Rust code opens; a row may still have a Rust test that builds 
 | `spec/vectors/paths/pn61-two-hubs-another-ip.json` | `crates/k5-net-path/tests/rebind_records.rs` |
 | `spec/vectors/paths/pn62-measured-at-once-and-the-ceiling.json` | `crates/k5-net-path/tests/rebind_records.rs` |
 | `spec/vectors/paths/pn63-the-door.json` | `crates/k5-net-path/tests/door.rs` |
+| `spec/vectors/paths/pn64-a-list-at-the-door.json` | `crates/k5-net-path/tests/door.rs` |
 | `spec/vectors/relay-audit-rows.json` | `crates/k5-net-relay/tests/vectors.rs`, `fuzz/src/corpus.rs` |
 | `spec/vectors/relay-draft-14.json` | `crates/k5-net-relay/tests/vectors.rs`, `fuzz/src/corpus.rs` |
 | `spec/vectors/relay-draft-18.json` | `crates/k5-net-relay/tests/vectors.rs`, `crates/k5-net/tests/relay.rs`, `fuzz/src/corpus.rs` |
@@ -140,6 +136,7 @@ Each is a file no Rust code opens; a row may still have a Rust test that builds 
 | `vectors/control/ref/node/audit78-group-a.json` | `crates/k5-control/tests/group_a.rs`, `crates/k5-node/tests/group_a.rs`, `crates/k5-roster/tests/group_a.rs`, `crates/k5-signer/tests/base_epoch.rs`, `crates/k5-signer/tests/group_a.rs`, `crates/k5-signer/tests/standby.rs` |
 | `vectors/control/ref/node/cn136-site-cut.json` | `crates/k5-node/tests/network.rs` |
 | `vectors/control/ref/node/cn138-lost-record.json` | `crates/k5-node/tests/timecases.rs` |
+| `vectors/control/ref/node/node-asks-behind-the-door.json` | `crates/k5-node/tests/held.rs` |
 | `vectors/control/ref/node/node-binding-answer-without-entry.json` | `crates/k5-node/tests/bindrec.rs` |
 | `vectors/control/ref/node/node-binding-given-up-on-a-word.json` | `crates/k5-node/tests/bindrec.rs` |
 | `vectors/control/ref/node/node-binding-limits-follow-the-machine.json` | `crates/k5-signer/tests/ks.rs` |

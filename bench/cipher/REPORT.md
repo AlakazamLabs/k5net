@@ -1,6 +1,6 @@
 # Phase-0 cipher benchmark: report
 
-Decides and informs Q9
+Decides Q1 (pure Rust or the fast provider for the AEAD) and informs Q9
 (AEGIS). How the numbers were taken is in `README.md`; every row, with every
 round, is in `results/*.csv` and `results/*.json`.
 
@@ -317,7 +317,7 @@ chip for scale:
   - larger at 64 B (Zen 2: 1.65 against 0.81 GB/s).
 
   The gain is largest on the fleet we have, where AES-GCM is weakest. That is
-  the "large gain" case names.
+  the "large gain" case that Q9 names.
 - **Pure-Rust AEGIS with hardware AES:**
   - AEGIS-256 matches the C build on x86 and reaches 81-93% of it on Apple;
   - AEGIS-128L reaches 39-59% of C on x86 and 83-93% on Apple.
@@ -370,6 +370,6 @@ output is in `deny-licenses.txt`.
 
 ## Re-running
 
-See `README.md`. These results come from code an earlier commit. Benchmarks
+See `README.md`. These results come from an earlier commit of the code. Benchmarks
 run on idle nodes, pinned for known hardware. Re-measure after phase 1 rather
 than reuse these numbers for other questions.

@@ -28,7 +28,8 @@ allow = [
     "0BSD",
 ]
 
-# Workspace crates are publish = false and carry no licence of their own.
+# Crates that are publish = false are not checked for a licence. The four that are
+# published (k5-p-crypto, k5-p, k5-net-path, k5-net-relay) are, like any other crate.
 [licenses.private]
 ignore = true
 

@@ -1813,23 +1813,61 @@ fn named(ctype: u8, body: &[u8]) -> &'static str {
         Frame::Head { .. } => "HEAD",
         Frame::GetHeld { .. } => "GET_HELD",
         Frame::HeldEnd { .. } => "HELD_END",
-        Frame::Entry(_) => "ENTRY, the held re-root",
-        Frame::Suspension(_) => "SUSPENSION, the notice against M",
+        Frame::Entry(_) => "ENTRY",
+        Frame::Suspension(_) => "SUSPENSION",
+        Frame::Veto(_) => "OBJECTION",
         other => panic!("{other:?}"),
     }
 }
 
-/// The record of CN201 (a) to (e): what goes between H and M, in whole seconds. Each
-/// second first M's frames arrive at H, then H's at M, until neither has more to say.
+/// What a case of CN201 loses.
+#[derive(Clone, Copy, PartialEq)]
+enum Lost {
+    Nothing,
+    /// The hub's end of the session is gone: all that M sends on it.
+    AtTheHub,
+    /// All that H sends but the `HEAD`s of 60, 120 and 180 s, which the case gives it.
+    FromTheHub,
+}
+
+/// One case of CN201 run on two real nodes, in the record's tables. The record's frames
+/// take 1 ms each way and this run's none, so each row has the whole second it falls in:
+/// within one second first M's frames arrive at H, then H's at M, until neither has more
+/// to say.
 struct Tape {
-    lines: Vec<String>,
-    case: char,
     zero: u64,
+    /// The record's name of each session, and the node's number for it.
+    names: Vec<(u32, &'static str)>,
+    from_m: Vec<String>,
+    from_h: Vec<String>,
+    lost: Vec<String>,
+    handshakes: Vec<String>,
+    nonces: Vec<[u8; 8]>,
+    /// The machine `Q` of case (g).
+    other: Option<PeerId>,
 }
 
 impl Tape {
-    /// All that waits, both ways, on session `n`; `lost` drops what H sends.
-    fn carry(&mut self, hub: &mut Host, m: &mut Host, n: u32, lost: bool) {
+    fn new(m: &Host, names: &[(u32, &'static str)]) -> Tape {
+        Tape {
+            zero: m.ms,
+            names: names.to_vec(),
+            from_m: Vec::new(),
+            from_h: Vec::new(),
+            lost: Vec::new(),
+            handshakes: Vec::new(),
+            nonces: Vec::new(),
+            other: None,
+        }
+    }
+
+    fn row(&self, ms: u64, n: u32, what: &str) -> String {
+        let name = self.names.iter().find(|s| s.0 == n).expect("a session").1;
+        format!("{} {name} {what}", (ms - self.zero) / 1000)
+    }
+
+    /// All that waits, both ways, on session `n`.
+    fn carry(&mut self, hub: &mut Host, m: &mut Host, n: u32, lost: Lost) {
         let (hub_id, m_id) = (hub.me, m.me);
         loop {
             let (from_m, from_h) = (std::mem::take(&mut m.sent), std::mem::take(&mut hub.sent));
@@ -1838,104 +1876,216 @@ impl Tape {
             // it (the case names every session there is).
             for peer in std::mem::take(&mut m.handshakes) {
                 assert_eq!(peer, hub_id);
-                let at = (m.ms - self.zero) / 1000;
-                let case = self.case;
-                self.lines
-                    .push(format!("{case} {at} s: M starts a handshake with H"));
+                self.handshakes
+                    .push(((m.ms - self.zero) / 1000).to_string());
             }
             if from_m.is_empty() && from_h.is_empty() {
                 return;
             }
             for (_, ctype, body) in from_m.into_iter().filter(|f| f.0 == hub_id) {
-                self.say(m.ms, n, "M", named(ctype, &body));
-                if !lost {
+                let row = self.row(m.ms, n, named(ctype, &body));
+                if let Ok(Frame::GetHeld { nonce }) = Frame::decode(ctype, &body) {
+                    self.nonces.push(nonce);
+                }
+                self.from_m.push(row.clone());
+                if lost == Lost::AtTheHub {
+                    self.lost.push(row);
+                } else {
                     hub.frame(m_id, n, ctype, &body);
                 }
             }
-            for (_, ctype, body) in from_h.into_iter().filter(|f| f.0 == m_id) {
-                self.say(m.ms, n, "H", named(ctype, &body));
-                m.frame(hub_id, n, ctype, &body);
+            for (to, ctype, body) in from_h {
+                if Some(to) == self.other {
+                    self.from_h.push(format!(
+                        "{} HQ {}",
+                        (m.ms - self.zero) / 1000,
+                        named(ctype, &body)
+                    ));
+                }
+                if to != m_id {
+                    continue;
+                }
+                let row = self.row(m.ms, n, named(ctype, &body));
+                self.from_h.push(row.clone());
+                let second = (m.ms - self.zero) / 1000;
+                let arrives = ctype == HEAD && [60, 120, 180].contains(&second);
+                if lost == Lost::FromTheHub && !arrives {
+                    self.lost.push(row);
+                } else {
+                    m.frame(hub_id, n, ctype, &body);
+                }
             }
         }
     }
 
-    fn say(&mut self, ms: u64, n: u32, who: &str, what: &str) {
-        let at = (ms - self.zero) / 1000;
-        self.lines.push(format!(
-            "{} {at} s, session {n}: {who} sends {what}",
-            self.case
-        ));
-    }
-
-    fn up(&mut self, hub: &mut Host, m: &mut Host, n: u32, lost: bool) {
-        if !lost {
-            hub.session_up(m.me, n);
-        }
+    fn up(&mut self, hub: &mut Host, m: &mut Host, n: u32, lost: Lost) {
+        hub.session_up(m.me, n);
         m.session_up(hub.me, n);
         self.carry(hub, m, n, lost);
     }
 
-    fn until(&mut self, hub: &mut Host, m: &mut Host, second: u64, n: u32, lost: bool) {
+    fn until(&mut self, hub: &mut Host, m: &mut Host, second: u64, n: u32, lost: Lost) {
         while m.ms < self.zero + second * 1000 {
             m.tick(1);
             hub.tick(1);
-            if lost {
+            if lost == Lost::FromTheHub {
+                // The case names H's `HEAD`s: they are given at its instants, in place of
+                // the ones H sends 60 seconds after its last on the session.
+                assert!(hub.sent.iter().all(|(_, ctype, _)| *ctype == HEAD));
                 hub.sent.clear();
-                // All that arrives of H's is a `HEAD` each minute.
-                let second = (m.ms - self.zero) / 1000;
-                if second.is_multiple_of(60) && second < 200 {
-                    self.say(m.ms, n, "H", "HEAD");
-                    let head = head_of(m);
-                    m.frame(hub.me, n, HEAD, &head);
+                if [60, 120, 180].contains(&((m.ms - self.zero) / 1000)) {
+                    hub.sent.push((m.me, HEAD, head_of(hub)));
                 }
             }
             self.carry(hub, m, n, lost);
         }
     }
 
-    fn end(&mut self, kb: &Kb, m: &Host) {
-        let what = match machine(m).held() == [kb.id_of["ht"]] {
-            true => "M holds the re-root",
-            false => "M holds none",
+    /// One second on, session `n` takes the place of the one before it, which each end
+    /// erases in that instant; then that second's `Tick`. (H erases its end first: its
+    /// `HEAD` of every 60 seconds may be due on it in the same instant, as at 120 s of
+    /// (b), and the record runs none.)
+    fn next(&mut self, hub: &mut Host, m: &mut Host, before: u32, n: u32, lost: Lost) {
+        hub.session_down(m.me, before);
+        m.ms += 1000;
+        hub.ms += 1000;
+        hub.session_up(m.me, n);
+        m.session_up(hub.me, n);
+        m.session_down(hub.me, before);
+        self.carry(hub, m, n, lost);
+        m.give(Input::Tick);
+        hub.give(Input::Tick);
+        self.carry(hub, m, n, lost);
+    }
+
+    /// The run is the record's case, value by value.
+    fn check(&self, kb: &Kb, case: &str, record: &json::Json, hub: &Host, m: &Host) {
+        let c = record.get("cases").get(case);
+        // A row's whole second, and the texts after it.
+        let rows = |key: &str| -> Vec<String> {
+            let rows = c.get(key).list().iter().map(json::Json::list);
+            rows.map(|r| {
+                let texts: Vec<&str> = r[1..].iter().map(json::Json::text).collect();
+                format!("{} {}", second_of(&r[0]), texts.join(" "))
+            })
+            .collect()
         };
-        self.lines.push(format!("{} end: {what}", self.case));
+        let what = format!("CN201 {case}");
+        assert_eq!(
+            self.from_m,
+            rows("what M sent (s, session, frame)"),
+            "{what}: M sent"
+        );
+        assert_eq!(
+            self.from_h,
+            rows("what H sent (s, session, frame)"),
+            "{what}: H sent"
+        );
+        let mut lost = rows("lost (s, session, frame)");
+        let mut ours = self.lost.clone();
+        lost.sort();
+        ours.sort();
+        assert_eq!(ours, lost, "{what}: lost");
+        let started: Vec<String> = c
+            .get("handshakes M started (s, why)")
+            .list()
+            .iter()
+            .map(|h| second_of(&h.list()[0]))
+            .collect();
+        assert_eq!(self.handshakes, started, "{what}: handshakes");
+        // One nonce for each ask, none twice, as in the record.
+        let asks = c.get("M's GET_HELD (s, session, nonce)").list();
+        let mut theirs: Vec<&str> = asks.iter().map(|a| a.list()[2].text()).collect();
+        theirs.sort_unstable();
+        theirs.dedup();
+        let mut ours = self.nonces.clone();
+        ours.sort_unstable();
+        ours.dedup();
+        assert_eq!(theirs.len(), asks.len(), "{what}: the record");
+        assert_eq!(
+            (self.nonces.len(), ours.len()),
+            (asks.len(), asks.len()),
+            "{what}: a new nonce for each ask"
+        );
+        let held = |host: &Host| match machine(host).held().as_slice() {
+            [] => 0,
+            [one] if *one == kb.id_of["ht"] => 1,
+            other => panic!("{what}: {other:?}"),
+        };
+        assert_eq!(
+            held(hub),
+            c.get("H holds at the end").list().len(),
+            "{what}: H holds"
+        );
+        // The record's (g) is wrong on this value: see the test.
+        if case != "(g)" {
+            assert_eq!(
+                held(m),
+                c.get("M holds at the end").list().len(),
+                "{what}: M holds"
+            );
+        }
+        assert_eq!(
+            m.alarms.iter().any(|a| a.contains("a re-root is held")),
+            !c.get("M's alarm").list().is_empty(),
+            "{what}: M's alarm: {:?}",
+            m.alarms
+        );
     }
 }
 
-/// CN201 (a) to (e) on the clock: the lines are the record's.
+/// The whole second a record's time falls in.
+fn second_of(j: &json::Json) -> String {
+    let text = j.text();
+    text.split_once('.').map_or(text, |(s, _)| s).to_owned()
+}
+
+/// CN201 on the reference's record (`ref/node/node-asks-behind-the-door`), each case on
+/// two real nodes.
+///
+/// **Compared:** every frame M and H sent (its second, session and type, in order), the
+/// frames lost, the handshakes M started, that each ask has a nonce of its own, what each
+/// end holds at the end, and whether M raised the held re-root's alarm; in (g) what `Q`
+/// was sent too.
+///
+/// **Not compared:** the milliseconds; the instants of the whole answers (a node does not
+/// say them: no repeat follows one); the hub's `HEAD` every 60 seconds where the record
+/// runs none, so (a) and (e) end at 50 s; and in **(g) what M holds at the end. There the
+/// record is wrong,** and is to be corrected in the reference: it leaves M holding the
+/// re-root its own operator vetoed, and control §4.3 has M drop it (while a veto is in
+/// force at a machine, a held re-root the vetoed key approved is dropped there), as M does
+/// here ([`cn201_g_a_suspended_approver_vetoes_what_it_was_given`]).
 #[test]
-fn cn201_the_record_of_the_asks_on_the_clock() {
-    let mut tape = Tape {
-        lines: Vec::new(),
-        case: 'a',
-        zero: 0,
-    };
-    for case in ['a', 'b', 'd', 'e'] {
+fn cn201_the_references_record_of_the_asks_on_the_clock() {
+    let record = json::vector("node/node-asks-behind-the-door");
+    let (s1, s2) = ((1, "S1"), (2, "S2"));
+
+    // (a) and (e): H holds R; in (e) M restarts first.
+    for case in ["(a)", "(e)"] {
         let (kb, mut hub, mut m) = suspended_pair();
-        tape.case = case;
-        tape.zero = m.ms;
-        if case != 'b' {
-            import(&mut hub, ENTRY, &kb.bytes["ht"]);
-            hub.sent.clear();
-        }
-        if case == 'e' {
+        import(&mut hub, ENTRY, &kb.bytes["ht"]);
+        hub.sent.clear();
+        if case == "(e)" {
             m.crash();
-            tape.zero = m.ms;
         }
-        let lost = case == 'd';
-        tape.up(&mut hub, &mut m, 1, lost);
-        if case == 'b' {
-            tape.until(&mut hub, &mut m, 10, 1, false);
-            import(&mut hub, ENTRY, &kb.bytes["ht"]);
-        }
-        let next = if case == 'd' { 200 } else { 120 };
-        tape.until(&mut hub, &mut m, next, 1, lost);
-        if case == 'b' || case == 'd' {
-            tape.up(&mut hub, &mut m, 2, lost);
-            tape.until(&mut hub, &mut m, next + 20, 2, lost);
-        }
-        tape.end(&kb, &m);
+        m.handshakes.clear();
+        let mut tape = Tape::new(&m, &[s1]);
+        tape.up(&mut hub, &mut m, 1, Lost::Nothing);
+        tape.until(&mut hub, &mut m, 50, 1, Lost::Nothing);
+        tape.check(&kb, case, &record, &hub, &m);
     }
+
+    // (b): H is given R at 10 s; the next session at 120 s.
+    let (kb, mut hub, mut m) = suspended_pair();
+    let mut tape = Tape::new(&m, &[s1, s2]);
+    tape.up(&mut hub, &mut m, 1, Lost::Nothing);
+    tape.until(&mut hub, &mut m, 10, 1, Lost::Nothing);
+    import(&mut hub, ENTRY, &kb.bytes["ht"]);
+    tape.until(&mut hub, &mut m, 119, 1, Lost::Nothing);
+    tape.next(&mut hub, &mut m, 1, 2, Lost::Nothing);
+    tape.until(&mut hub, &mut m, 150, 2, Lost::Nothing);
+    tape.check(&kb, "(b)", &record, &hub, &m);
+
     // (c): the notice reaches M as a file, on a session whose other end is gone.
     let kb = one_hub();
     let hub_id = kb.hubs[0].1;
@@ -1946,26 +2096,95 @@ fn cn201_the_record_of_the_asks_on_the_clock() {
     import(&mut hub, SUSPENSION, &notice);
     m.session_up(hub_id, 1);
     m.sent.clear();
-    (tape.case, tape.zero) = ('c', m.ms);
+    m.handshakes.clear();
+    let mut tape = Tape::new(&m, &[(1, "S0"), (2, "S1")]);
     import(&mut m, SUSPENSION, &notice);
     hub.sent.clear();
-    tape.carry(&mut hub, &mut m, 1, true);
-    for _ in 0..2 {
-        m.tick(1);
-        tape.carry(&mut hub, &mut m, 1, true);
-    }
     hub.ms = m.ms;
-    tape.up(&mut hub, &mut m, 2, false);
-    m.session_down(hub_id, 1);
-    tape.until(&mut hub, &mut m, 60, 2, false);
-    tape.end(&kb, &m);
+    tape.carry(&mut hub, &mut m, 1, Lost::AtTheHub);
+    tape.until(&mut hub, &mut m, 1, 1, Lost::AtTheHub);
+    tape.next(&mut hub, &mut m, 1, 2, Lost::Nothing);
+    tape.until(&mut hub, &mut m, 50, 2, Lost::Nothing);
+    tape.check(&kb, "(c)", &record, &hub, &m);
 
-    println!("CN201-BEGIN\n{}\nCN201-END", tape.lines.join("\n"));
-    let record = std::fs::read_to_string(concat!(
-        env!("CARGO_MANIFEST_DIR"),
-        "/../../spec/vectors/cn201-asks-behind-the-door.json"
-    ))
-    .expect("the record");
-    let record = json::Json::parse(&record);
-    assert_eq!(judge::rerootcase::lines(record.get("lines")), tape.lines);
+    // (d): nothing of H's arrives but three HEADs; the next session at 200 s.
+    let (kb, mut hub, mut m) = suspended_pair();
+    import(&mut hub, ENTRY, &kb.bytes["ht"]);
+    hub.sent.clear();
+    let mut tape = Tape::new(&m, &[s1, s2]);
+    tape.up(&mut hub, &mut m, 1, Lost::FromTheHub);
+    tape.until(&mut hub, &mut m, 199, 1, Lost::FromTheHub);
+    tape.next(&mut hub, &mut m, 1, 2, Lost::FromTheHub);
+    tape.until(&mut hub, &mut m, 230, 2, Lost::FromTheHub);
+    tape.check(&kb, "(d)", &record, &hub, &m);
+
+    // (g): after (a), the veto at 5 s; H holds a session with Q.
+    let (kb, mut hub, mut m) = suspended_pair();
+    import(&mut hub, ENTRY, &kb.bytes["ht"]);
+    let q = a_peer(&kb, true);
+    hub.session_up(q, 5);
+    hub.sent.clear();
+    let mut tape = Tape::new(&m, &[s1]);
+    tape.other = Some(q);
+    tape.up(&mut hub, &mut m, 1, Lost::Nothing);
+    tape.until(&mut hub, &mut m, 5, 1, Lost::Nothing);
+    import(&mut m, OBJECTION, &kb.veto("t3@e0@t1"));
+    tape.carry(&mut hub, &mut m, 1, Lost::Nothing);
+    tape.until(&mut hub, &mut m, 50, 1, Lost::Nothing);
+    tape.check(&kb, "(g)", &record, &hub, &m);
+    let g = record.get("cases").get("(g)");
+    let to_q = g.get("Q was sent (s, session, frame, what)").list();
+    assert_eq!(to_q.len(), 1, "the record");
+    assert_eq!(to_q[0].list()[2].text(), "OBJECTION", "the record");
+}
+
+/// CN201 (f) on the reference's record: at 0 s, after its ask, M applies a reinstate that
+/// lifts the notice; nothing of H's arrives; a new session at 30 s, the door at H's end.
+///
+/// **Compared:** M's asks and its notice (none after 0 s), every frame of H's, the
+/// handshake for the notice, and what each end holds. **Not compared:** what a machine
+/// that is suspended no longer sends on a session of its own (its `HEAD`), which the
+/// record's world does not run, and the handshake the end of the suspension starts, which
+/// is K5P's (`k5-p`'s N78) and no effect of the node.
+#[test]
+fn cn201_f_the_references_record_of_a_reinstate_after_the_ask() {
+    let record = json::vector("node/node-asks-behind-the-door");
+    let c = record.get("cases").get("(f)");
+    let (kb, mut hub, mut m) = suspended_pair();
+    import(&mut hub, ENTRY, &kb.bytes["ht"]);
+    hub.sent.clear();
+    let mut tape = Tape::new(&m, &[(1, "S1"), (2, "S2")]);
+    tape.up(&mut hub, &mut m, 1, Lost::FromTheHub);
+    let hub_id = hub.me;
+    import(&mut m, ENTRY, &reinstate(&kb, [9; 8]));
+    assert!(!m.suspended, "reinstated: {:?} {:?}", m.answers, m.alarms);
+    // K5P §2: the end of the suspension erases every session M holds. What the node had
+    // for the old one goes with it.
+    m.session_down(hub_id, 1);
+    m.sent.clear();
+    m.handshakes.clear();
+    tape.until(&mut hub, &mut m, 29, 1, Lost::FromTheHub);
+    tape.next(&mut hub, &mut m, 1, 2, Lost::FromTheHub);
+    tape.until(&mut hub, &mut m, 50, 2, Lost::FromTheHub);
+    let rows = |key: &str| -> Vec<String> {
+        let rows = c.get(key).list().iter().map(json::Json::list);
+        rows.map(|r| format!("{} {} {}", second_of(&r[0]), r[1].text(), r[2].text()))
+            .collect()
+    };
+    let of_the_door: Vec<String> = tape
+        .from_m
+        .iter()
+        .filter(|r| !r.ends_with(" HEAD"))
+        .cloned()
+        .collect();
+    assert_eq!(of_the_door, rows("what M sent (s, session, frame)"));
+    assert_eq!(tape.from_h, rows("what H sent (s, session, frame)"));
+    assert_eq!(tape.nonces.len(), 1, "one ask");
+    let started = c.get("handshakes M started (s, why)").list();
+    assert_eq!(started.len(), 2, "the record");
+    assert_eq!(tape.handshakes, [second_of(&started[0].list()[0])]);
+    assert!(c.get("M holds at the end").list().is_empty(), "the record");
+    assert!(machine(&m).held().is_empty());
+    assert_eq!(c.get("H holds at the end").list().len(), 1, "the record");
+    assert_eq!(machine(&hub).held(), [kb.id_of["ht"]]);
 }

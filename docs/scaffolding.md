@@ -33,8 +33,9 @@ Each crate has:
   `readme`, `keywords`, `categories`, `rust-version`, `edition` and `include`. Shared
   fields come from `[workspace.package]` (version 0.0.0, edition 2024, Rust 1.99,
   `MIT OR Apache-2.0`, the repository URL, the `include` list);
-- **`publish = false`**, set in each crate's own manifest. Nothing is published from a
-  working tree;
+- **`publish = false`**, set in the crate's own manifest, but for the four crates on
+  crates.io (`k5-p-crypto`, `k5-p`, `k5-net-path`, `k5-net-relay`), which don't have it.
+  Nothing is published from a working tree;
 - `README.md`, opening with the Experimental banner, then what the crate will hold, its
   status, MSRV, licence, an Issues link and the Security line;
 - `CHANGELOG.md` with an `Unreleased` section;
